@@ -10,7 +10,7 @@
 import {
   getCategoryState, saveCategoryState, recordItemAcquire, removeItemAcquireRecord,
 } from '../../js/state.js';
-import { CURRENT_LANG, trItem, escapeHtml, pickLang } from '../../js/i18n.js';
+import { CURRENT_LANG, trItem, escapeHtml } from '../../js/i18n.js';
 import { NESTING_PERMANENT, NESTING_ROTATIONS } from './data/nesting-rotation.js';
 import { nestingWeekAt, nestingWeekStart as weekStartReal } from './nesting-week.js';
 import { injectCategoryViewStyles } from './category-view.js';
@@ -30,16 +30,17 @@ let states = {};
 let tickTimer = null;
 let clickHandler = null;
 let keyHandler = null;
+let railHandler = null;
 
 /* ── 表示用の書式 ── */
 function fmtDate(d, withTime = true) {
   const en = CURRENT_LANG === 'en';
-  const wd = (CURRENT_LANG === 'en' ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : CURRENT_LANG === 'zh' ? ['日', '一', '二', '三', '四', '五', '六'] : ['日', '月', '火', '水', '木', '金', '土'])[d.getDay()];
+  const wd = (en ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : CURRENT_LANG === 'zh' ? ['日', '一', '二', '三', '四', '五', '六'] : ['日', '月', '火', '水', '木', '金', '土'])[d.getDay()];
   const time = withTime ? ` ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '';
   return `${d.getMonth() + 1}/${d.getDate()}(${wd})${time}`;
 }
+function fmtShort(d) { return `${d.getMonth() + 1}/${d.getDate()}`; }
 function fmtLeft(ms) {
-  const en = CURRENT_LANG === 'en';
   const m = Math.max(0, Math.floor(ms / 60000));
   const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;
   if (CURRENT_LANG === 'en') return d > 0 ? `${d}d ${h}h` : `${h}h ${mi}m`;
@@ -54,18 +55,17 @@ const CUR = {
   ac: { ja: '星のキャンドル', zh: '升华蜡烛', en: 'Ascended Candles', icon: 'i-star-candle' },
 };
 function priceOf(e) { const k = ['c', 'h', 'ac'].find(x => e[x] != null); return k ? { k, v: e[k] } : null; }
+function curName(k) { const c = CUR[k]; return CURRENT_LANG === 'en' ? c.en : CURRENT_LANG === 'zh' ? c.zh : c.ja; }
 function priceHtml(e) {
   const p = priceOf(e);
   if (!p) return '';
-  const c = CUR[p.k];
-  return `<span class="nw-price nw-price-${p.k}" title="${escapeHtml(CURRENT_LANG === 'en' ? c.en : c.ja)}"><svg class="inline-icon" width="11" height="11" aria-hidden="true"><use href="#${c.icon}"/></svg>${p.v}</span>`;
+  return `<span class="nw-price nw-price-${p.k}" title="${escapeHtml(curName(p.k))}"><svg class="inline-icon" width="10" height="10" aria-hidden="true"><use href="#${CUR[p.k].icon}"/></svg>${p.v}</span>`;
 }
 /** 未所持の品の価格を通貨ごとに足す */
 function remainHtml(list) {
-  const en = CURRENT_LANG === 'en';
   const sum = { c: 0, h: 0, ac: 0 };
   list.forEach(e => { if (isOwned(e)) return; const p = priceOf(e); if (p) sum[p.k] += p.v; });
-  const parts = ['c', 'ac', 'h'].filter(k => sum[k] > 0).map(k => `${CURRENT_LANG === 'en' ? CUR[k].en : CURRENT_LANG === 'zh' ? CUR[k].zh : CUR[k].ja} ${sum[k]}`);
+  const parts = ['c', 'ac', 'h'].filter(k => sum[k] > 0).map(k => `${curName(k)} ${sum[k]}`);
   if (parts.length) return `${T('Left: ', '剩余 ', '残り ')}${parts.join(' ・ ')}`;
   return list.length && list.every(isOwned) ? (T('All owned', '全部已拥有', 'すべて所持')) : '';
 }
@@ -111,8 +111,24 @@ export async function mount(container) {
     const el = e.target.closest?.('[data-act="toggle-owned"]');
     if (el && el === e.target) { e.preventDefault(); toggleOwned(el.dataset.cat, el.dataset.id); }
   };
+  // 週チップ → その週のまとまりまで移動（閉じていれば開く）
+  railHandler = e => {
+    const chip = e.target.closest('[data-week-chip]');
+    if (!chip || !containerEl) return;
+    const week = chip.dataset.weekChip;
+    if (week === 'now') {
+      containerEl.querySelector('#nwThisWeek')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const box = containerEl.querySelector(`details[data-week="${week}"]`);
+    if (box) {
+      box.open = true;
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
   container.addEventListener('click', clickHandler);
   container.addEventListener('keydown', keyHandler);
+  container.addEventListener('click', railHandler);
 
   // 残り時間は1分ごとに書き換え、週が変わったら全体を描き直す
   let lastK = nestingWeekAt().k;
@@ -131,8 +147,9 @@ export function unmount() {
   if (containerEl) {
     if (clickHandler) containerEl.removeEventListener('click', clickHandler);
     if (keyHandler) containerEl.removeEventListener('keydown', keyHandler);
+    if (railHandler) containerEl.removeEventListener('click', railHandler);
   }
-  clickHandler = keyHandler = null;
+  clickHandler = keyHandler = railHandler = null;
   containerEl = null;
 }
 
@@ -140,42 +157,36 @@ export function unmount() {
    描画
    ================================================================ */
 function tileHtml(e) {
-  const en = CURRENT_LANG === 'en';
   const item = itemOf(e);
   if (!item) return '';
   const owned = isOwned(e);
   const name = trItem(item);
   const wikiUrl = `https://www.google.com/search?q=${encodeURIComponent(name + '　Sky')}`;
   return `
-    <div class="cv-item-tile nw-entry">
-      <div class="cv-item-tile-frame ${owned ? 'is-owned' : ''}" data-act="toggle-owned" data-cat="${e.cat}" data-id="${e.id}" title="${escapeHtml(name)}" tabindex="0" role="button" aria-pressed="${owned}" aria-label="${escapeHtml(name)}${T(' (tap to toggle owned)', '（点击切换持有状态）', '（押すと所持を切り替え）')}">
-        <div class="cv-item-tile-img-wrap">
-          <img src="${item.img || `images/${e.cat}/${e.id}.png`}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('cv-img-fallback')">
-          <span class="cv-item-tile-fallback"><svg class="inline-icon" width="22" height="22"><use href="#i-building"/></svg></span>
-        </div>
-        <span class="cv-tile-owned-check"><svg class="inline-icon" width="11" height="11" style="stroke:currentColor;fill:none;stroke-width:2.2"><use href="#i-check"/></svg></span>
-      </div>
-      <a href="${wikiUrl}" target="_blank" rel="noopener noreferrer" class="cv-item-tile-name">${escapeHtml(name)}</a>
-      ${priceHtml(e)}
+    <div class="nw-tile">
+      <button type="button" class="nw-tile-frame${owned ? ' is-owned' : ''}" data-act="toggle-owned" data-cat="${e.cat}" data-id="${e.id}" title="${escapeHtml(name)}" aria-pressed="${owned}" aria-label="${escapeHtml(name)}${T(' (tap to toggle owned)', '（点击切换持有状态）', '（押すと所持を切り替え）')}">
+        <span class="nw-tile-img">
+          <img src="${item.img || `images/${e.cat}/${e.id}.png`}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('nw-img-fallback')">
+          <span class="nw-tile-fallback"><svg class="inline-icon" width="20" height="20"><use href="#i-building"/></svg></span>
+        </span>
+        ${priceHtml(e)}
+        <span class="nw-tile-check"><svg class="inline-icon" width="11" height="11" style="stroke:currentColor;fill:none;stroke-width:2.4"><use href="#i-check"/></svg></span>
+      </button>
+      <a href="${wikiUrl}" target="_blank" rel="noopener noreferrer" class="nw-tile-name">${escapeHtml(name)}</a>
     </div>`;
 }
 
-function groupHtml({ title, sub, list, isNow = false, id = '' }) {
+function gridHtml(list) {
+  return `<div class="nw-item-grid">${list.map(tileHtml).join('')}</div>`;
+}
+
+function statLine(list) {
   const owned = list.filter(isOwned).length;
-  return `
-    <section class="nw-group${isNow ? ' is-now' : ''}"${id ? ` id="${id}"` : ''}>
-      <div class="nw-group-head">
-        <div class="nw-group-title">${title}${isNow ? `<span class="nw-now-pill">${T('This week', '本周', '今週')}</span>` : ''}</div>
-        ${sub ? `<div class="nw-group-sub">${sub}</div>` : ''}
-        <div class="nw-group-meta"><span class="nw-group-count">${owned}/${list.length}</span><span class="nw-group-remain">${remainHtml(list)}</span></div>
-      </div>
-      <div class="cv-item-grid nw-grid">${list.map(tileHtml).join('')}</div>
-    </section>`;
+  return `<span class="nw-figure">${owned}<span class="nw-figure-den">/${list.length}</span></span>`;
 }
 
 function render() {
   if (!containerEl) return;
-  const en = CURRENT_LANG === 'en';
   const now = nestingWeekAt();
   const n = NESTING_ROTATIONS.length;
   const thisWeek = NESTING_ROTATIONS[now.index];
@@ -203,55 +214,118 @@ function render() {
     const end = new Date(weekStartReal(now.k + off + 1).getTime() - 1000);
     weeks.push({ i, off, start, end });
   }
-  const weekSub = w => (w.off === 0
-    ? `${fmtDate(w.start)} 〜 ${fmtDate(w.end)}`
-    : `${T('Next: ', '下次 ', '次は ')}${fmtDate(w.start)} 〜 ${fmtDate(w.end)}${w.off === 1 ? (T(' (next week)', '（下周）', '（来週）')) : ''}`);
+
+  // 週番号の横並び（13週のレール）
+  const rail = weeks.map(w => {
+    const isNow = w.off === 0;
+    return `<button type="button" class="nw-chip${isNow ? ' is-now' : ''}" data-week-chip="${isNow ? 'now' : w.i}" aria-label="${weekLabel(w.i)} ${fmtDate(w.start, false)}">
+      <span class="nw-chip-n">${w.i + 1}</span>
+      <span class="nw-chip-d">${fmtShort(w.start)}</span>
+      ${isNow ? `<span class="nw-chip-tag">${T('now', '本周', '今週')}</span>` : ''}
+    </button>`;
+  }).join('');
 
   containerEl.innerHTML = `
     <div class="item-view nesting-view">
-      <div class="cv-wrap">
+      <div class="nw-wrap">
         <a href="#/item" class="back-link">${T('&larr; Back to Main Menu', '&larr; 返回总菜单', '&larr; 総合メニューへ戻る')}</a>
-        <h1 class="item-large-title">${T('Nesting Workshop Rotation', '筑巢工房 周替一览', '巣づくり工房の週替わり')}</h1>
 
-        <div class="cv-header-card">
-          <div class="cv-header-info">
-            <div class="cv-header-icon"><svg class="inline-icon" width="24" height="24"><use href="#i-building"/></svg></div>
-            <div>
-              <div class="cv-header-name">${T('Nesting Workshop', '筑巢工房', '巣づくり工房')}</div>
-              <div class="cv-header-count">${ownedAll} / ${allList.length} ${T('owned', '已持有', '所持')}</div>
-            </div>
+        <header class="nw-hero">
+          <div>
+            <p class="nw-eyebrow">${T('Nesting Workshop · rotation', '筑巢工房 · 周替一览', '巣づくり工房・週替わり')}</p>
+            <h1 class="nw-title">${T('Nesting Workshop', '筑巢工房', '巣づくり工房')}</h1>
+            <p class="nw-lede">${T(
+              `Every Friday the workshop swaps its stock. ${n} weeks make one full cycle; these ${allList.length} props are what you can buy or have bought.`,
+              `每周五换一批货，${n} 周一巡。这一页收着工房能买的 ${allList.length} 件道具，还标了你已经有几件。`,
+              `毎週金曜に入れ替わる工房の品。${n}週で一巡し、ここには買える${allList.length}点をまとめています。`
+            )}</p>
           </div>
-          <div class="cv-header-pct">${pct}%</div>
-        </div>
+          <div class="nw-hero-stat">
+            <span class="nw-figure nw-figure-lg">${ownedAll}<span class="nw-figure-den">/${allList.length}</span></span>
+            <span class="nw-stat-label">${T('owned', '已持有', '所持')}</span>
+            <span class="nw-bar"><i style="width:${pct}%"></i></span>
+          </div>
+        </header>
 
-        <div class="nw-now-card">
-          <div class="nw-now-label">${T('Now on sale', '本周在售', 'いま並んでいるのは')}</div>
-          <div class="nw-now-week">${weekLabel(now.index)}<span class="nw-now-of">${T(` of ${n}`, `（共${n}周）`, `（全${n}週）`)}</span></div>
-          <div class="nw-now-range">${fmtDate(now.start)} 〜 ${fmtDate(now.end)}</div>
-          <div class="nw-now-left">${T('Changes in ', '距离换新还有 ', '入れ替わりまで あと')}<b id="nwLeft">${fmtLeft(now.end.getTime() + 1000 - Date.now())}</b>${T(`, then ${weekLabel(nextIndex)}`, `（下次是${weekLabel(nextIndex)}）`, `（次は${weekLabel(nextIndex)}）`)}</div>
-          <a class="nw-now-jump" href="#nwThisWeek">${T(`${thisWeek.length} items this week`, `查看本周 ${thisWeek.length} 件`, `今週の品 ${thisWeek.length}つを見る`)}</a>
-        </div>
+        <nav class="nw-rail" aria-label="${T('Weeks', '周次', '週')}">${rail}</nav>
 
-        ${groupHtml({ title: weekLabel(now.index), sub: weekSub(weeks[0]), list: thisWeek, isNow: true, id: 'nwThisWeek' })}
-        ${groupHtml({ title: T('Always available', '常设（随时可买）', '常設（いつでも買える）'), list: NESTING_PERMANENT })}
+        <section class="nw-now" id="nwThisWeek">
+          <div class="nw-now-side">
+            <p class="nw-kicker">${T('On sale now', '本周在售', 'いま並んでいる品')}</p>
+            <p class="nw-weeknum">${now.index + 1}<span class="nw-weeknum-den">/${n}</span></p>
+            <p class="nw-range">${fmtDate(now.start)} — ${fmtDate(now.end)}</p>
+            <p class="nw-countdown">${T('Changes in ', '距离换新还有 ', '入れ替わりまで ')}<b id="nwLeft">${fmtLeft(now.end.getTime() + 1000 - Date.now())}</b></p>
+            <p class="nw-next">${T('Then ', '下次 ', '次は ')}${weekLabel(nextIndex)} ${T('on ', '', '')}${fmtShort(weekStartReal(now.k + 1))}</p>
+          </div>
+          <div class="nw-now-items">
+            <div class="nw-now-head">
+              <span class="nw-now-title">${T("This week's props", '本周道具', '今週の品')}</span>
+              ${statLine(thisWeek)}
+            </div>
+            ${gridHtml(thisWeek)}
+            <p class="nw-now-cost">${remainHtml(thisWeek)}</p>
+          </div>
+        </section>
 
-        <p class="cv-sec-label nw-sec">${T('Upcoming weeks', '接下来的几周', 'これからの週')}</p>
-        ${weeks.slice(1).map(w => groupHtml({ title: weekLabel(w.i), sub: weekSub(w), list: NESTING_ROTATIONS[w.i] })).join('')}
+        <section class="nw-block">
+          <div class="nw-block-head">
+            <h2 class="nw-block-title">${T('Always available', '常设 · 随时可买', '常設・いつでも買える')}</h2>
+            ${statLine(NESTING_PERMANENT)}
+          </div>
+          ${gridHtml(NESTING_PERMANENT)}
+          ${remainHtml(NESTING_PERMANENT) ? `<p class="nw-block-foot">${remainHtml(NESTING_PERMANENT)}</p>` : ''}
+        </section>
 
-        ${others.length ? groupHtml({
-          title: T('Not in the current rotation', '不在当前轮换中的物品', '今の週替わりに無い品'),
-          sub: T('Sold before the 2024 shop change, or given for free.', '2024 年改版前工房出售的物品，或免费获得的物品。', '以前の工房（2024年の変更前）で売っていた品や、無料でもらえた品です。'),
-          list: others,
-        }) : ''}
+        <section class="nw-upcoming">
+          <div class="nw-block-head">
+            <h2 class="nw-block-title">${T('Upcoming weeks', '接下来的几周', 'これからの週')}</h2>
+            <p class="nw-block-hint">${T('Tap a week to see its props', '点开某周可看那周的道具', '週を押すと品が出ます')}</p>
+          </div>
+          ${weeks.slice(1).map(w => {
+            const list = NESTING_ROTATIONS[w.i];
+            const owned = list.filter(isOwned).length;
+            return `
+            <details class="nw-week" data-week="${w.i}">
+              <summary>
+                <span class="nw-week-main">
+                  <span class="nw-week-name">${weekLabel(w.i)}</span>
+                  <span class="nw-week-date">${fmtDate(w.start)} — ${fmtDate(w.end)}${w.off === 1 ? ` · ${T('next week', '下周', '来週')}` : ''}</span>
+                </span>
+                <span class="nw-week-meta">${owned}/${list.length}</span>
+                <span class="nw-week-caret" aria-hidden="true"><svg class="inline-icon" width="12" height="12" style="stroke:currentColor"><use href="#i-chevron-right"/></svg></span>
+              </summary>
+              ${gridHtml(list)}
+              ${remainHtml(list) ? `<p class="nw-block-foot">${remainHtml(list)}</p>` : ''}
+            </details>`;
+          }).join('')}
+        </section>
 
-        <p class="nw-note">${T('The workshop changes its props every Friday (Pacific time). The rotation follows <a href="https://sky-planner.com/shop/nesting" target="_blank" rel="noopener noreferrer">Sky Planner</a>; TGC sometimes changes the order, and props from more than one week may be on sale at once. Tap an item to mark it as owned.', '工房每周五（太平洋时间 0 点；日本时间夏令时 16:00、其余 17:00）换新一批道具，顺序参照 <a href="https://sky-planner.com/shop/nesting" target="_blank" rel="noopener noreferrer">Sky Planner</a> 的排表。官方有时会调整顺序，也可能同时上架两周的道具。点击道具即可切换持有状态。', '工房の品は毎週金曜（太平洋時間の0時。日本時間では夏時間中16:00、それ以外は17:00）に入れ替わります。週の順は <a href="https://sky-planner.com/shop/nesting" target="_blank" rel="noopener noreferrer">Sky Planner</a> の表に合わせています。運営が順番を変えることや、2週分の品が同時に並ぶことがあります。品を押すと所持を切り替えられます。')}</p>
+        ${others.length ? `
+        <section class="nw-block">
+          <div class="nw-block-head">
+            <h2 class="nw-block-title">${T('Not in the rotation', '不在当前轮换中的物品', '今の週替わりに無い品')}</h2>
+            ${statLine(others)}
+          </div>
+          <p class="nw-block-hint">${T('Sold before the 2024 shop change, or given for free.', '2024 年改版前工房出售的物品，或免费获得的物品。', '以前の工房（2024年の変更前）で売っていた品や、無料でもらえた品です。')}</p>
+          ${gridHtml(others)}
+        </section>` : ''}
+
+        <p class="nw-note">${T('The workshop changes its props every Friday (Pacific time). The rotation follows <a href="https://sky-planner.com/shop/nesting" target="_blank" rel="noopener noreferrer">Sky Planner</a>; TGC sometimes changes the order, and props from more than one week may be on sale at once. Tap an item to mark it as owned.', '工房每周五（太平洋时间 0 点；日本时间夏令时 16:00、其余 17:00）换新一批道具，顺序参照 <a href="https://sky-planner.com/shop/nesting" target="_blank" rel="noopener noreferrer">Sky Planner</a> 的排表。官方有时会调整顺序，也可能同时上架两周的道具。点击道具即可切换持有状态。', '工房の品は毎週金曜（太平洋時間の0時。日本時間では夏時間中16:00、それ以外は17:00）に入れ替わります。週の順は <a href="https://sky-planner.com/shop/nesting" target="_blank" rel="noopener noreferrer">Sky Planner</a> の表に合わせています。運営が順番を変えたり、2週分の品が同時に並ぶことがあります。品を押すと所持を切り替えられます。')}</p>
+        <p class="nw-jumpnote"><a href="#nwThisWeek" class="nw-jump">${T('Back to this week', '回到本周', '今週へ戻る')}</a></p>
       </div>
     </div>`;
 
-  const jump = containerEl.querySelector('.nw-now-jump');
+  const jump = containerEl.querySelector('.nw-jump');
   if (jump) jump.addEventListener('click', ev => {
-    ev.preventDefault(); // ハッシュルーターなので #nwThisWeek には移動させず、スクロールだけする
+    ev.preventDefault();
     containerEl.querySelector('#nwThisWeek')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  // 開いた週のチップを強調
+  containerEl.querySelectorAll('details[data-week]').forEach(dt => {
+    dt.addEventListener('toggle', () => {
+      if (!dt.open) return;
+      containerEl.querySelectorAll('.nw-chip').forEach(c => c.classList.toggle('is-open', c.dataset.weekChip === dt.dataset.week));
+    });
   });
 }
 
@@ -264,8 +338,10 @@ function toggleOwned(cat, id) {
   try { checkAndUnlockTitles(); } catch (e) { /* 称号の判定に失敗しても所持の切り替えは続ける */ }
   // 同じ品が常設と週の両方に出ることがあるので、全部まとめて描き直す（スクロール位置は保つ）
   const y = window.scrollY;
+  const openWeeks = [...containerEl.querySelectorAll('details[data-week]')].filter(d => d.open).map(d => d.dataset.week);
   render();
   appendItemFooter(containerEl, 'nesting');
+  openWeeks.forEach(w => { const d = containerEl.querySelector(`details[data-week="${w}"]`); if (d) d.open = true; });
   window.scrollTo(0, y);
   const again = containerEl.querySelector(`[data-act="toggle-owned"][data-cat="${cat}"][data-id="${id}"]`);
   if (again && document.activeElement === document.body) again.focus({ preventScroll: true });
@@ -276,45 +352,144 @@ function injectStyles() {
   const el = document.createElement('style');
   el.id = STYLE_ID;
   el.textContent = `
-.nesting-view .nw-now-card {
-  background: var(--card); border-radius: var(--r); padding: 18px 20px; margin-top: 12px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 4px;
-  border-left: 4px solid var(--orange);
-}
-.nesting-view .nw-now-label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-2); }
-.nesting-view .nw-now-week { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); }
-.nesting-view .nw-now-of { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-2); margin-left: 6px; }
-.nesting-view .nw-now-range { font-size: 14px; color: var(--text); font-variant-numeric: tabular-nums; }
-.nesting-view .nw-now-left { font-size: 13px; color: var(--text-2); }
-.nesting-view .nw-now-left b { color: var(--text); font-variant-numeric: tabular-nums; }
-.nesting-view .nw-now-jump { align-self: flex-start; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--blue); text-decoration: none; }
+.nesting-view { --nw-accent: var(--orange); }
+.nesting-view .nw-wrap { max-width: 720px; margin: 0 auto; }
+@media (min-width: 860px) { .nesting-view .nw-wrap { max-width: 960px; } }
 
-.nesting-view .nw-group {
-  background: var(--card); border-radius: var(--r); padding: 14px 14px 16px; margin-top: 12px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.07); scroll-margin-top: 72px;
-}
-.nesting-view .nw-group.is-now { box-shadow: 0 0 0 2px var(--orange), 0 1px 4px rgba(0,0,0,0.07); }
-.nesting-view .nw-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 12px; }
-.nesting-view .nw-group-title { font-size: 16px; font-weight: 700; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
-.nesting-view .nw-now-pill {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: #fff; background: var(--orange);
-  padding: 2px 8px; border-radius: 999px;
-}
-.nesting-view .nw-group-sub { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; flex-basis: 100%; }
-.nesting-view .nw-group-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--text-2); flex-basis: 100%; }
-.nesting-view .nw-group-count { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
-.nesting-view .nw-sec { padding: 22px 4px 0; }
+/* ── 見出し ── */
+.nesting-view .nw-hero { display: grid; gap: 18px; padding: 14px 2px 4px; }
+@media (min-width: 720px) { .nesting-view .nw-hero { grid-template-columns: 1fr auto; align-items: end; gap: 32px; } }
+.nesting-view .nw-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-2); }
+.nesting-view .nw-title { margin-top: 8px; font-size: clamp(30px, 5.4vw, 44px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; color: var(--text); text-wrap: balance; }
+.nesting-view .nw-lede { margin-top: 12px; max-width: 46ch; font-size: 13px; line-height: 1.7; color: var(--text-2); text-wrap: pretty; }
+.nesting-view .nw-hero-stat { display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.nesting-view .nw-hero-stat .nw-bar { margin-top: 0; flex: 1 1 90px; min-width: 90px; }
+@media (min-width: 720px) { .nesting-view .nw-hero-stat { flex-direction: column; align-items: flex-end; text-align: right; } .nesting-view .nw-hero-stat .nw-bar { flex: 0 0 auto; } }
+.nesting-view .nw-figure { font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.nesting-view .nw-figure-lg { font-size: 30px; letter-spacing: -0.02em; line-height: 1; }
+.nesting-view .nw-figure-den { font-size: 0.62em; font-weight: 600; color: var(--text-2); letter-spacing: 0; }
+.nesting-view .nw-stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
+.nesting-view .nw-bar { margin-top: 7px; width: 132px; height: 5px; border-radius: 999px; background: var(--sep); overflow: hidden; }
+.nesting-view .nw-bar i { display: block; height: 100%; border-radius: inherit; background: var(--nw-accent); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 
+/* ── 週のレール ── */
+.nesting-view .nw-rail { display: flex; gap: 8px; overflow-x: auto; padding: 18px 2px 10px; margin: 0 -2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.nesting-view .nw-rail::-webkit-scrollbar { display: none; }
+.nesting-view .nw-chip {
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  position: relative; min-width: 54px; height: 60px; justify-content: center; padding: 8px 10px; border: 1px solid var(--sep); border-radius: 12px;
+  background: var(--card); color: var(--text-2); font-family: inherit; cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.nesting-view .nw-chip:hover { transform: translateY(-2px); border-color: var(--text-3); color: var(--text); }
+.nesting-view .nw-chip:active { transform: scale(0.97); }
+.nesting-view .nw-chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.nesting-view .nw-chip-n { font-size: 15px; font-weight: 700; line-height: 1.1; color: inherit; font-variant-numeric: tabular-nums; }
+.nesting-view .nw-chip-d { font-size: 10px; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; opacity: 0.9; }
+.nesting-view .nw-chip.is-now, .nesting-view .nw-chip.is-open { background: var(--text); border-color: var(--text); color: var(--bg); }
+.nesting-view .nw-chip.is-now .nw-chip-tag { position: absolute; left: 0; right: 0; bottom: 4px; font-size: 8.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--nw-accent); }
+
+/* ── 今週 ── */
+.nesting-view .nw-now {
+  margin-top: 10px; padding: 22px; border-radius: 20px; background: var(--card);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px -24px rgba(0,0,0,0.5);
+  display: grid; gap: 20px; scroll-margin-top: 16px;
+}
+@media (min-width: 720px) { .nesting-view .nw-now { grid-template-columns: 200px 1fr; gap: 32px; padding: 26px; } }
+.nesting-view .nw-now-side { display: flex; flex-direction: column; gap: 4px; }
+.nesting-view .nw-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nw-accent); }
+.nesting-view .nw-weeknum { font-size: 46px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+.nesting-view .nw-weeknum-den { margin-left: 2px; font-size: 15px; font-weight: 600; color: var(--text-2); letter-spacing: 0; }
+.nesting-view .nw-range { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.nesting-view .nw-countdown { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--sep); font-size: 12px; color: var(--text-2); line-height: 1.5; }
+.nesting-view .nw-countdown b { display: block; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); font-variant-numeric: tabular-nums; }
+.nesting-view .nw-next { font-size: 11px; color: var(--text-2); opacity: 0.9; }
+.nesting-view .nw-now-items { min-width: 0; }
+.nesting-view .nw-now-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.nesting-view .nw-now-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.nesting-view .nw-now-cost { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--sep); font-size: 12px; line-height: 1.5; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+/* ── 品タイル ── */
+.nesting-view .nw-item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 16px 12px; align-items: start; }
+@media (min-width: 720px) { .nesting-view .nw-item-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 14px; } .nesting-view .nw-now-items .nw-item-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); } }
+.nesting-view .nw-tile { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.nesting-view .nw-tile-frame {
+  position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; padding: 0; overflow: hidden;
+  border: 2px solid transparent; border-radius: 14px; background: var(--bg);
+  font-family: inherit; cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.18s ease;
+}
+.nesting-view .nw-tile-frame:hover { transform: translateY(-3px); box-shadow: 0 10px 22px -14px rgba(28,28,30,0.55); }
+.nesting-view .nw-tile-frame:active { transform: translateY(-1px) scale(0.985); }
+.nesting-view .nw-tile-frame:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.nesting-view .nw-tile-frame.is-owned { border-color: var(--green); }
+.nesting-view .nw-tile-img { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; filter: grayscale(1) opacity(0.42); transition: filter 0.22s ease; }
+.nesting-view .nw-tile-frame.is-owned .nw-tile-img { filter: none; }
+.nesting-view .nw-tile-img img { width: 100%; height: 100%; object-fit: contain; padding: 13%; display: block; }
+.nesting-view .nw-tile-img.nw-img-fallback img { display: none; }
+.nesting-view .nw-tile-fallback { display: none; color: var(--text-3); }
+.nesting-view .nw-tile-img.nw-img-fallback .nw-tile-fallback { display: block; }
+.nesting-view .nw-tile-check {
+  position: absolute; top: 7px; right: 7px; display: grid; place-items: center;
+  width: 18px; height: 18px; border-radius: 999px; background: var(--green); color: #fff;
+  opacity: 0; transform: scale(0.8); transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.nesting-view .nw-tile-frame.is-owned .nw-tile-check { opacity: 1; transform: scale(1); }
 .nesting-view .nw-price {
-  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-  font-size: 12px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums;
+  position: absolute; left: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 6px; border-radius: 999px; background: rgba(255,255,255,0.82);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font-size: 10.5px; font-weight: 700; line-height: 1.4; color: var(--text-2); font-variant-numeric: tabular-nums;
 }
-.nesting-view .nw-price .inline-icon { stroke: currentColor; }
-.nesting-view .nw-note { font-size: 12px; line-height: 1.7; color: var(--text-2); margin: 18px 4px 8px; }
-.nesting-view .nw-note a { color: var(--blue); }
+[data-theme="dark"] .nesting-view .nw-price { background: rgba(28,28,30,0.78); }
+.nesting-view .nw-price .inline-icon { stroke: currentColor; color: currentColor; }
+.nesting-view .nw-tile-name {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 12.5px; line-height: 1.45; color: var(--text); text-decoration: none; text-wrap: pretty;
+  min-height: 2.9em;
+}
+.nesting-view .nw-tile-name:hover { color: var(--blue); }
+
+/* ── 常設・その他 ── */
+.nesting-view .nw-block { margin-top: 22px; padding: 20px; border-radius: 20px; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+.nesting-view .nw-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--sep); }
+.nesting-view .nw-block-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.nesting-view .nw-block-hint { font-size: 11.5px; color: var(--text-2); }
+.nesting-view .nw-block-foot { margin-top: 12px; font-size: 11.5px; line-height: 1.5; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+/* ── これからの週（折りたたみ） ── */
+.nesting-view .nw-upcoming { margin-top: 22px; padding: 20px; border-radius: 20px; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+.nesting-view .nw-upcoming .nw-block-head { margin-bottom: 0; }
+.nesting-view .nw-week { border-bottom: 1px solid var(--sep); }
+.nesting-view .nw-week summary {
+  display: grid; grid-template-columns: 1fr auto 18px; align-items: center; gap: 12px;
+  padding: 13px 2px; cursor: pointer; list-style: none;
+  transition: background 0.18s ease, padding-left 0.18s ease;
+}
+.nesting-view .nw-week summary::-webkit-details-marker { display: none; }
+.nesting-view .nw-week summary:hover { background: var(--bg); padding-left: 8px; }
+.nesting-view .nw-week summary:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.nesting-view .nw-week-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nesting-view .nw-week-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.nesting-view .nw-week[open] .nw-week-name { color: var(--text); }
+.nesting-view .nw-week-date { font-size: 11px; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nesting-view .nw-week-meta { font-size: 11px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.nesting-view .nw-week-caret { display: grid; place-items: center; color: var(--text-3); transition: transform 0.22s ease, color 0.18s ease; }
+.nesting-view .nw-week[open] .nw-week-caret { transform: rotate(90deg); color: var(--text); }
+.nesting-view .nw-week[open] { padding-bottom: 4px; }
+.nesting-view .nw-week > .nw-item-grid { padding: 6px 2px 14px; }
+
+/* ── 脚注 ── */
+.nesting-view .nw-note { margin: 34px 2px 0; max-width: 62ch; font-size: 11.5px; line-height: 1.8; color: var(--text-2); text-wrap: pretty; }
+.nesting-view .nw-note a { color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--blue-bg); }
+.nesting-view .nw-jumpnote { margin-top: 12px; }
+.nesting-view .nw-jump { font-size: 12px; font-weight: 600; color: var(--blue); text-decoration: none; }
 
 @media (prefers-contrast: more) {
-  .nesting-view .nw-now-card, .nesting-view .nw-group { border: 1px solid var(--text-2); }
+  .nesting-view .nw-now, .nesting-view .nw-tile-frame { border-color: var(--text-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nesting-view .nw-chip, .nesting-view .nw-tile-frame, .nesting-view .nw-bar i, .nesting-view .nw-week-caret { transition: none; }
 }
 `;
   document.head.appendChild(el);

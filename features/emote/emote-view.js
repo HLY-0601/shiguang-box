@@ -295,7 +295,6 @@ function buildShell() {
         <div class="em-list" id="emList"></div>
 
         <footer style="text-align:center; padding:24px 16px; color:var(--text-2); font-size:13px; border-top:1px solid var(--sep); margin-top:40px; line-height:1.6;">
-          ${t('このサイトはSky 星を紡ぐ子どもたちの非公式ファンサイトです。thatgamecompanyは一切関与していません。', 'This site is an unofficial fan site for Sky: Children of the Light. thatgamecompany is not involved in any way.')}<br>
           <strong>姝青</strong><br>
           <span style="color:var(--text-2); font-size:12px; margin-top:4px; display:inline-block;">
             ${t('参考・画像引用元:', 'References & image sources:')}

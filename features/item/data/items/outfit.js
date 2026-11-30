@@ -129,4 +129,5 @@ export const ITEMS = [
   { id: 'outfit_119', img: '/shiguang-box/assets/fashion-day/wide-leg-jeans-pack.png', nameEn: "Style Wide-Leg Jeans Pack", name: 'スタイル　ワイドレッグジーンズ　パック', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: true, type: 'onesie' },
   // ── 聖なる星の日々 2026（テスト版） ──
   { id: 'outfit_120', img: '/shiguang-box/assets/feast-2026/pink-outfit.png', nameEn: "Winter Pink Outfit", name: 'ウィンターピンクアウトフィット', event: '聖なる星の日々', cost: 'free', dye: true, noReprint: false, type: 'onesie' },
+  { id: 'outfit_121', img: '/shiguang-box/assets/kfc/outfit-dress.png', nameEn: "KFC Collab Dress", name: 'ケンタッキーコラボ　ドレス', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
 ];

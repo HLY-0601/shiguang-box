@@ -37,4 +37,5 @@ export const ITEMS = [
   // ── お洒落な日々（テスト版） ──
   { id: 'face_accessory_034', img: '/shiguang-box/assets/fashion-day/heart-sunglasses.png', nameEn: "Style Heart Sunglasses", name: 'スタイル　ハートサングラス', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: true },
   { id: 'face_accessory_035', img: '/shiguang-box/assets/fashion-day/flame-sunglasses.png', nameEn: "Style Flame Sunglasses", name: 'スタイル　フレームサングラス', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: true }
+  { id: 'face_accessory_036', img: '/shiguang-box/assets/kfc/sunglasses.png', nameEn: "KFC Collab Sunglasses", name: 'ケンタッキーコラボ　サングラス', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
 ];

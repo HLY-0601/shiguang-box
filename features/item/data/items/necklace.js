@@ -70,4 +70,5 @@ export const ITEMS = [
   { id: 'necklace_063', img: '/shiguang-box/assets/fashion-day/necklace.png', nameEn: "Style Necklace", name: 'スタイル　ネックレス', event: 'お洒落な日々', cost: 'free', dye: false, noReprint: false },
   // ── 聖なる星の日々 2026（テスト版） ──
   { id: 'necklace_064', img: '/shiguang-box/assets/feast-2026/wreath-necklace.png', nameEn: "Winter Wreath Necklace", name: 'ウィンターリースネックレス', event: '聖なる星の日々', cost: 'free', dye: false, noReprint: false },
+  { id: 'necklace_065', img: '/shiguang-box/assets/kfc/necklace.png', nameEn: "KFC Collab Bow Tie", name: 'ケンタッキーコラボ　タイ', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
 ];

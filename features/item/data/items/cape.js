@@ -202,4 +202,5 @@ export const ITEMS = [
   { id: 'cape_189', img: '/shiguang-box/assets/fashion-day/fluffy-coat.png', nameEn: "Style Fluffy Coat", name: 'スタイル　ふわふわコート', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: true, color: '紫' },
   // ── 聖なる星の日々 2026（テスト版） ──
   { id: 'cape_190', img: '/shiguang-box/assets/feast-2026/red-cape.png', nameEn: "Winter Red Cape", name: 'ウィンターレッドケープ', event: '聖なる星の日々', cost: 'free', dye: false, noReprint: false, color: '赤' },
+  { id: 'cape_191', img: '/shiguang-box/assets/kfc/cape.png', nameEn: "KFC Collab Cape", name: 'ケンタッキーコラボ　ケープ', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
 ];

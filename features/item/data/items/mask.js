@@ -123,4 +123,5 @@ export const ITEMS = [
   // ── お洒落な日々（テスト版） ──
   { id: 'mask_119', img: '/shiguang-box/assets/fashion-day/mask.png', nameEn: "Style Mask", name: 'スタイル　仮面', event: 'お洒落な日々', cost: 'free', dye: true, noReprint: false },
   { id: 'mask_120', img: '/shiguang-box/assets/kfc/mask.png', nameEn: "KFC Collab Mustache Mask", name: 'ケンタッキーコラボ　マスク', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'mask_121', img: '/shiguang-box/assets/collab/childlike-mask.png', nameEn: "Back to Childhood Mask", name: '童心に帰る　仮面', event: '児童節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
 ];

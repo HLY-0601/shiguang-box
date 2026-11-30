@@ -196,4 +196,5 @@ export const ITEMS = [
   // ── お洒落な日々（テスト版） ──
   { id: 'hairstyle_188', img: '/shiguang-box/assets/fashion-day/hairstyle.png', nameEn: "Style Hairstyle", name: 'スタイル　ヘアスタイル', event: 'お洒落な日々', cost: 'free', dye: true, noReprint: false },
   { id: 'hairstyle_189', img: 'images/hairstyle/hairstyle_189.png', nameEn: "Style Butterfly Clips", name: 'お洒落バタフライクリップ', event: 'お洒落な日々', cost: 'premium', dye: true, noReprint: false },
+  { id: 'hairstyle_190', img: '/shiguang-box/assets/collab/qingshan-hair.png', nameEn: "Qingshan Luotuo Hair", name: '青衫落拓　ヘア', event: '絵夢節（国服・限定）', cost: 'premium', dye: true, noReprint: false },
 ];

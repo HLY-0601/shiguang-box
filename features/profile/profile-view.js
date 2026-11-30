@@ -222,8 +222,7 @@ function renderShell() {
         </section>
       </main>
 
-      <p class="footnote" style="margin-top:6px;">${escapeHtml(t('このサイトはSky 星を紡ぐ子どもたちの非公式ファンサイトです。thatgamecompanyは一切関与していません。', 'This site is an unofficial fan site for Sky: Children of the Light. thatgamecompany is not involved in any way.'))}</p>
-        <p class="footnote">${escapeHtml('// ' + footnoteText)}</p>
+        <p class="footnote">${escapeHtml(footnoteText)}</p>
         <p class="footnote" style="margin-top:6px;"><a href="#/tai-info" class="pv-footnote-link">${escapeHtml(t('設定・クレジット・プライバシーポリシー', 'Settings, Credits & Privacy Policy'))}</a></p>
     </div>
     <div class="pv-toast" id="pvToast" role="status" aria-live="polite"></div>
@@ -353,7 +352,7 @@ function renderShardBadge() {
     const toParts = d => new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
     if (toParts(now) !== toParts(status.start)) {
       els.shardDot.className = 'shard-dot';
-      els.shardRealmText.textContent = t('なし', 'None');
+      els.shardRealmText.textContent = PROFILE.name;
       els.shardBadge.classList.add('upcoming');
       els.shardBadge.title = t('本日（日本時間）はこの後、闇の破片の出現予定はありません', 'No more Shard Eruptions are expected today (Japan time).');
       els.shardBadge.style.display = '';
@@ -365,7 +364,7 @@ function renderShardBadge() {
   const remain = fmtSkyRemain(status.active ? (status.end - now) : (status.start - now));
 
   els.shardDot.className = `shard-dot ${status.color} ${status.active ? 'active' : ''}`;
-  els.shardRealmText.textContent = place;
+  els.shardRealmText.textContent = PROFILE.name;
   els.shardBadge.classList.toggle('upcoming', !status.active);
   els.shardBadge.title = status.active
     ? tpl(t('{color}が来ています（{realm}・{place}）／終了まで{remain}', '{color} is here ({realm} · {place}) / Ends in {remain}'), { color: colorName, realm: realmName(CURRENT_LANG, SHARD_REALMS[status.realmIdx]), place, remain })

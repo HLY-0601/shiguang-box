@@ -789,9 +789,10 @@ export const ITEM_COST_DATA = {
     { id: 'portable_item_063', name: '聖なるスノーボード', nameEn: "Winter Feast Snowboard", source: '聖なる星の日々', cost: { type: 'ticket', note: 'イベント限定の通貨「チケット」での交換アイテムです（キャンドル等の通常価格はありません）。', noteEn: "This item is exchanged with the event-limited \"Ticket\" currency (there is no regular Candle price or similar)." }, revisitCost: { type: 'candle', value: 145 }, dye: false },
     { id: 'portable_item_065', name: '月灯りリュート', nameEn: "Moonlight Lute", source: '月灯りの日々', cost: { type: 'money', value: 1950 }, dye: false },
     // 2026-11-05: itemには有るのに値段表に無く、ウィッシュリストの合計・所持アイテムの合計から漏れていた分
-    { id: 'portable_item_064', name: '星月夜の傘', nameEn: "Starry Night's Canopy", source: '親愛なるファン・ゴッホへ', cost: { type: 'unknown' }, dye: false },
+    { id: 'portable_item_064', name: '星月夜の傘', nameEn: "Starry Night's Canopy", source: '親愛なるファン・ゴッホへ', cost: { type: 'money', value: 1960, note: '元表記は国服で98元。日本円は為替概算（1元≒20円）のため、実際の金額と異なる場合があります。', noteEn: 'Listed at 98 CNY on the Chinese server. The JPY value is a rough currency conversion (1 CNY ~ 20 JPY).' }, dye: false },
     // 2026-11-23: 物品庫にはあるが値段表に漏れていた分。シーズンパックの乗り物で価格は未確認
     { id: 'portable_item_066', name: 'ザ・パール', nameEn: "The Pearl", source: '遥かなる真珠の季節（シーズンパック）', cost: { type: 'unknown' }, dye: false },
+    { id: 'portable_item_067', name: '飛鳥の紙傘', nameEn: "Bird Paper Umbrella", source: '七夕節（国服・限定）', cost: { type: 'money', value: 1960, note: '元表記は国服で98元。日本円は為替概算（1元≒20円）のため、実際の金額と異なる場合があります。', noteEn: 'Listed at 98 CNY on the Chinese server. The JPY value is a rough currency conversion (1 CNY ~ 20 JPY).' }, dye: false, limited: true },
   ],
   mask: [
     { id: 'mask_001', name: 'デフォルト　マスク', nameEn: "Default Mask", source: '初期装備', cost: { type: 'na', note: '初期から所持している基本アイテムのため、コストはかかりません。', noteEn: "This is a basic item owned from the start, so it costs nothing." }, dye: true },
@@ -1062,6 +1063,8 @@ export const ITEM_COST_DATA = {
     { id: 'small_placeable_135', name: 'ボトルシップ', nameEn: "Bottled Ship Prop", source: '遥かなる真珠の季節（季節の案内人）', cost: { type: 'na', note: '季節の案内人のクエストツリーで、全員が入手できるアイテムです。キャンドル等の価格は設定されていません。', noteEn: "Available to everyone from the Season Guide's Quest Tree. No Candle price (or similar) is set." }, dye: false },
     { id: 'small_placeable_136', name: '真珠の究極チェア', nameEn: "Pearl Ultimate Couch Prop", source: '遥かなる真珠の季節（季節の案内人・究極の贈り物）', cost: { type: 'na', note: 'シーズンハートで交換する「究極の贈り物」のため、キャンドル等の価格は設定されていません。', noteEn: "This is an \"Ultimate Gift\" exchanged with Season Hearts, so no Candle price (or similar) is set." }, dye: false },
     { id: 'small_placeable_134', name: '月灯りの蓮クッション', nameEn: "Moonlight Lotus Cushion", source: '月灯りの日々', cost: { type: 'ticket', note: '通常のキャンドルではなく「チケット」18枚（月灯りの日々限定の交換通貨）での交換です。', noteEn: "Exchanged with 18 \"Tickets\" (a currency limited to the Days of Moonlight event), not regular Candles." }, revisitCost: { type: 'unknown', note: '復刻時の価格は未確認です。判明次第このデータを更新してください。', noteEn: "The re-release price hasn't been confirmed yet. Please update this data once it's known." }, dye: false },
+    { id: 'small_placeable_138', name: '仙境茶会の扉', nameEn: "Wonderland Tea Party Door", source: '聖なる星の日々', cost: { type: 'money', value: 2560, note: '元表記は国服で128元。日本円は為替概算（1元≒20円）のため、実際の金額と異なる場合があります。', noteEn: 'Listed at 128 CNY on the Chinese server. The JPY value is a rough currency conversion (1 CNY ~ 20 JPY).' }, dye: false },
+    { id: 'small_placeable_139', name: '中国キズナアイ　大鉄頭', nameEn: "Kizuna AI China Iron Head", source: '中国キズナアイコラボ', cost: { type: 'money', value: 1960, note: '元表記は国服で98元。日本円は為替概算（1元≒20円）のため、実際の金額と異なる場合があります。', noteEn: 'Listed at 98 CNY on the Chinese server. The JPY value is a rough currency conversion (1 CNY ~ 20 JPY).' }, dye: false },
   ],
   cape: [
   { id: 'cape_001', name: 'デフォルトのケープ', nameEn: "Base Cape", source: '初期装備', cost: { type: 'na', note: '初期装備のため、購入コストはありません。', noteEn: "This is a Starting Item, so there is no purchase cost." }, dye: true },

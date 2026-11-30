@@ -150,9 +150,9 @@ export const FONTS = {
 
 export const BASE_THEME = Object.freeze({
   v: 1, name: '', base: '',
-  accent: '#3F51B5', // 群青（ウルトラマリン）
+  accent: '#17706A', // 深青緑（単一アクセント）
   hue: null,          // 背景の色合い(0-360)。null＝アクセント色に合わせる
-  tint: 40,           // 背景に乗せる色の濃さ(0-100)
+  tint: 8,            // 背景に乗せる色の濃さ(0-100)
   bg: null,           // 「好きな色」の背景(#RRGGBB)。指定時は明るさもこの色から決まる
   force: null,        // 明るさの固定: null(切替に従う) / 'light' / 'dark'
   grad: { on: false, shift: -30, angle: 160 },

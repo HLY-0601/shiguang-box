@@ -140,3 +140,21 @@ button, a, [role="button"] { transition: color 160ms var(--eu-ease), background-
 
 /* 9. 見出し装飾の整理: 端末風バーは残すが色を落とす */
 .term-bar { background: transparent; }
+
+/* 明暗差をはっきりさせる。テーマエンジンが生成する --hub-* を上書きする */
+:root[data-hub-theme="on"][data-theme="light"] {
+  --hub-bg: #EBE9E2 !important;
+  --hub-card: #FFFFFF !important;
+  --hub-card-glass: rgba(255, 255, 255, 0.92) !important;
+  --hub-sep: rgba(24, 24, 22, 0.13) !important;
+}
+:root[data-hub-theme="on"][data-theme="dark"] {
+  --hub-bg: #0B0D0C !important;
+  --hub-card: #171A18 !important;
+  --hub-card-glass: rgba(23, 26, 24, 0.86) !important;
+  --hub-sep: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* ページ土台の色も明暗で明確に分ける */
+html[data-theme="light"] { background: #EBE9E2 !important; }
+html[data-theme="dark"] { background: #0B0D0C !important; }

@@ -133,4 +133,7 @@ export const ITEMS = [
   { id: 'outfit_122', img: '/shiguang-box/assets/collab/cinnamoroll-overalls.png', nameEn: "Cinnamoroll Overalls", name: 'シナモロール　オーバーオール', event: 'シナモロールコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'outfit_123', img: '/shiguang-box/assets/collab/pizza-outfit.png', nameEn: "Pizza Hut Outfit", name: 'ピザハット　コスチューム', event: 'ピザハットコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'outfit_124', img: '/shiguang-box/assets/collab/kizuna-cn-dress.png', nameEn: "Kizuna AI China Dress", name: '中国キズナアイ　ドレス', event: '中国キズナアイコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'outfit_125', img: '/shiguang-box/assets/collab/magpie-pants.png', nameEn: "Magpie Bridge Meeting Pants", name: '鵲橋相会　パンツ', event: '七夕節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
+  { id: 'outfit_126', img: '/shiguang-box/assets/collab/hailing-outfit.png', nameEn: "Hai Ling Outfit", name: '海霊　ドレス', event: '海洋節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
+  { id: 'outfit_127', img: '/shiguang-box/assets/collab/langjun-dress.png', nameEn: "Langjun New Year Dress", name: '琅駿啓歳　ドレス', event: '来福の日々', cost: 'premium', dye: false, noReprint: false },
 ];

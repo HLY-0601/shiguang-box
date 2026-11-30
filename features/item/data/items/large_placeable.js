@@ -143,7 +143,7 @@ export const ITEMS = [
   { id: 'large_placeable_134', img: 'images/large_placeable/large_placeable_134.png', nameEn: "Arles Paint Box", name: '木製の絵の具箱', event: '巣づくり工房', cost: 'free', dye: false, noReprint: false },
   { id: 'large_placeable_135', img: 'images/large_placeable/large_placeable_135.png', nameEn: "Arles Rocking Chair", name: '木製のロッキングチェア', event: '巣づくり工房', cost: 'free', dye: false, noReprint: false },
   { id: 'large_placeable_136', img: 'images/large_placeable/large_placeable_136.png', nameEn: "Arles Desk", name: '木製のデスク', event: '巣づくり工房', cost: 'free', dye: false, noReprint: false },
-  { id: 'large_placeable_137', img: '/shiguang-box/assets/collab/cinnamoroll-swing.png', nameEn: "Cinnamoroll Cloud Swing", name: 'シナモロール　雲のブランコ', event: 'シナモロールコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'large_placeable_137', img: '/shiguang-box/assets/collab/cinnamoroll-cloud-swing.png', nameEn: "Cinnamoroll Cloud Swing", name: 'シナモロール　雲のブランコ', event: 'シナモロールコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'large_placeable_138', img: '/shiguang-box/assets/collab/classic-music-set.png', nameEn: "Classic Music Set", name: 'クラシック音楽のセット', event: 'NetEase Cloud Musicコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'large_placeable_139', img: '/shiguang-box/assets/collab/pizza-share.png', nameEn: "Pizza Hut Share Pizza", name: 'ピザハット　シェアピザ', event: 'ピザハットコラボ', cost: 'premium', dye: false, noReprint: true },
 ];

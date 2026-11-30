@@ -147,4 +147,6 @@ export const ITEMS = [
   { id: 'small_placeable_136', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/4/49/Pearl-Ultimate-Prop-icon.png/revision/latest/scale-to-width-down/51', nameEn: "Pearl Ultimate Couch Prop", name: '真珠の究極チェア', event: '遥かなる真珠の季節', cost: 'premium', dye: false, noReprint: true, type: '座る' },
   { id: 'small_placeable_134', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/f/f6/Moonlight-Lotus-Cushion-Icon.png/revision/latest/scale-to-width-down/51', nameEn: "Moonlight Lotus Cushion", name: '月灯りの蓮クッション', event: '月灯りの日々', cost: 'free', dye: false, noReprint: false, type: '装飾' },  // チケット18枚
   { id: 'small_placeable_137', img: 'images/small_placeable/small_placeable_137.png', nameEn: "Arles Oil Lamp", name: 'アルルのオイルランプ', event: '巣づくり工房', cost: 'free', dye: false, noReprint: false, type: '装飾/光源' },
+  { id: 'small_placeable_138', img: '/shiguang-box/assets/collab/wonderland-tea-door.png', nameEn: "Wonderland Tea Party Door", name: '仙境茶会の扉', event: '聖なる星の日々', cost: 'premium', dye: false, noReprint: true },
+  { id: 'small_placeable_139', img: '/shiguang-box/assets/collab/kizuna-cn-iron-head.png', nameEn: "Kizuna AI China Iron Head", name: '中国キズナアイ　大鉄頭', event: '中国キズナアイコラボ', cost: 'premium', dye: false, noReprint: true },
 ];

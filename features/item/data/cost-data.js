@@ -85,7 +85,7 @@ export const ITEM_COST_DATA = {
     { id: 'necklace_047', name: '自然のウミガメアクセサリー', nameEn: "Nature Turtle Accessory", source: '自然の日々（定期開催）', cost: { type: 'money', value: 2600 }, dye: false },
     { id: 'necklace_048', name: 'オーシャン・ブルースカーフ', nameEn: "Nature Wave Scarf", source: '自然の日々（定期開催）', cost: { type: 'ticket', note: 'イベント限定の通貨「チケット」での交換アイテムです（キャンドル等の通常価格はありません）。', noteEn: "This item is exchanged with the event-limited \"Ticket\" currency (there is no regular Candle price or similar)." }, revisitCost: { type: 'heart', value: 14 }, dye: true },
     { id: 'necklace_049', name: '陽光の肩乗り海月', nameEn: "Jelly Shoulder Buddy", source: '陽光の日々（定期開催）', cost: { type: 'money', value: 400 }, dye: false },
-    { id: 'necklace_049b', name: 'いたずら肩乗り猫', nameEn: "Mischief Feline Friend", source: 'いたずらな日々（定期開催）', cost: { type: 'unknown' }, dye: false },
+    { id: 'necklace_049b', name: 'いたずら肩乗り猫', nameEn: "Mischief Feline Friend", source: 'いたずらな日々（定期開催）', cost: { type: 'money', value: 360, note: '元表記は国服で 18 元。', noteEn: 'Originally listed at CNY 18 on the Chinese server.' }, dye: false },
     { id: 'necklace_050', name: 'お洒落スタイリッシュタイ', nameEn: "Style Dapper Necktie", source: 'お洒落な日々（定期開催）', cost: { type: 'money', value: 1950, setId: 'set_osyare_trio', note: 'アウトフィット・フェイスアクセサリーとのセット価格です（単品の価格ではありません）。', noteEn: "This is the bundle price with the Outfit and Face Accessory -- not the price of this item alone." }, dye: false },
     { id: 'necklace_051', name: '聖なる木の葉タイ', nameEn: "Feast Necktie", source: '聖なる星の日々（定期開催）', cost: { type: 'heart', value: 15 }, dye: false },
     { id: 'necklace_052', name: '冬編むマフラー', nameEn: "Winter Feast Scarf", source: '聖なる星の日々（定期開催）', cost: { type: 'candle', value: 50 }, dye: true },
@@ -711,6 +711,7 @@ export const ITEM_COST_DATA = {
     { id: 'hair_accessory_082', name: '遥かなる真珠の究極ヘアアクセサリー', nameEn: "Pearl Ultimate Hair Accessory", source: '遥かなる真珠の季節（季節の案内人・究極の贈り物）', cost: { type: 'na', note: 'シーズンハートで交換する「究極の贈り物」のため、キャンドル等の価格は設定されていません。', noteEn: "This is an \"Ultimate Gift\" exchanged with Season Hearts, so no Candle price (or similar) is set." }, dye: false },
     { id: 'hair_accessory_083', name: '老いた漁師　ヘアアクセサリー', nameEn: "Old Angler Hair Accessory", source: '遥かなる真珠の季節（アドベンチャーパス）', cost: { type: 'na', note: 'アドベンチャーパス（ペンダント）を購入していれば、ハート等で無料交換できるアイテムのため、追加の価格は設定されていません。', noteEn: "If you've bought the Adventure Pass (Pendant), this item can be exchanged for free with Hearts, so no additional price is set." }, dye: true },
     { id: 'hair_accessory_081', name: '月灯りの光背', nameEn: "Moonlight Nimbus", source: '月灯りの日々', cost: { type: 'money', value: 1300 }, dye: true },
+    { id: 'hair_accessory_086', name: '金鍍金の魔法帽', nameEn: "Gilded Magic Hat", source: 'かくれんぼ（国服・限定）', cost: { type: 'money', value: 600, note: '元表記は国服で30元。日本円は為替概算（1元≒20円）のため、実際の金額と異なる場合があります。', noteEn: 'Listed at 30 CNY on the Chinese server. The JPY value is a rough currency conversion (1 CNY ~ 20 JPY) and may differ from the actual price.' }, dye: true, limited: true },
   ],
   portable_item: [
     { id: 'portable_item_001', name: 'ハープ', nameEn: "Harp", source: '恒常精霊', cost: { type: 'heart', value: 5 }, dye: false },
@@ -905,6 +906,7 @@ export const ITEM_COST_DATA = {
     { id: 'mask_116', name: '月灯りベール', nameEn: "Moonlight Veil", source: '月灯りの日々', cost: { type: 'money', value: 400 }, dye: false },
     // 2026-11-05: itemには有るのに値段表に無く、ウィッシュリストの合計・所持アイテムの合計から漏れていた分
     { id: 'mask_115', name: '羽まつげのマスク', nameEn: "Feathery Lash Mask", source: '夏のキャンプ', cost: { type: 'unknown' }, dye: false },
+    { id: 'mask_121', name: '童心に帰る　仮面', nameEn: "Back to Childhood Mask", source: '児童節（国服・限定）', cost: { type: 'money', value: 240, note: '元表記は国服で12元。日本円は為替概算（1元≒20円）のため、実際の金額と異なる場合があります。', noteEn: 'Listed at 12 CNY on the Chinese server. The JPY value is a rough currency conversion (1 CNY ~ 20 JPY) and may differ from the actual price.' }, dye: false, limited: true },
   ],
   small_placeable: [
     { id: 'small_placeable_001', name: '祖たる賢者 設置アイテム', nameEn: "Memory Lantern Prop", source: '想いを編む季節（季節精霊・過去）', cost: { type: 'candle', value: 10 }, dye: false },

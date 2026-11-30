@@ -12,6 +12,7 @@ import { RUNTIME_PAIRS } from './i18n-zh-runtime.js';
 import { COMPANION_PAIRS } from './i18n-zh-companion.js';
 
 const ZH_ENTRIES = [
+  ["巣づくり工房", "筑巢工房"],
   ["ケンタッキーコラボ", "肯德基联动"],
   ["ケンタッキーコラボ　ケープ", "肯德基联动 斗篷"],
   ["ケンタッキーコラボ　ドレス", "肯德基联动 连衣裙"],

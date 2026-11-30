@@ -162,7 +162,7 @@ function renderShell() {
     ? `<img src="${escapeHtml(PROFILE.avatarImage)}" alt="${escapeHtml(PROFILE.name)}">`
     : escapeHtml(initial);
   const year = new Date().getFullYear();
-  const footnoteText = localizedField(PROFILE, 'footnote') || `© ${year} ${PROFILE.name}`;
+  const footnoteText = localizedField(PROFILE, 'footnote') || `© 2024-${year} ${PROFILE.name}`;
 
   return `
     <div class="profile-view">

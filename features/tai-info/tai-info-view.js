@@ -272,7 +272,7 @@ function renderShell() {
 
         <footer class="ti-footer">
           <span>本网站是 Sky 光·遇的非官方粉丝网站，与 thatgamecompany 无关。</span><br>
-          <span>© 2026 姝青 | 京ICP备202414753号</span>
+          <span>© 2024-2026 姝青 | 京ICP备202414753号</span>
         </footer>
       </div>
     </div>

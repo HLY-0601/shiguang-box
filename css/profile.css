@@ -17,73 +17,56 @@
    profile-view.js の mount() が最初の描画時に <link rel="stylesheet">
    を動的に1回だけ挿入する。
    ================================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
 
 .profile-view {
   /* トークン（ライト） */
-  --pv-bg: #EEF5FC;
-  --pv-panel: rgba(255, 255, 255, 0.66);
-  --pv-panel-alt: rgba(255, 255, 255, 0.5);
-  --pv-row: rgba(255, 255, 255, 0.42);
-  --pv-border: rgba(15, 23, 42, 0.08);
-  --pv-border-strong: rgba(2, 132, 199, 0.38);
-  --pv-text: #0F172A;
-  --pv-text-muted: #51607A;
-  --pv-sky: #0284C7;
-  --pv-sky-bright: #0369A1;
-  --pv-sky-deep: #0EA5E9;
-  --pv-sky-deep-contrast: #075985;
+  --pv-bg: transparent;
+  --pv-panel: #FFFFFF;
+  --pv-panel-alt: #FBFAF7;
+  --pv-row: #FFFFFF;
+  --pv-border: rgba(24, 24, 22, 0.10);
+  --pv-border-strong: rgba(23, 112, 106, 0.45);
+  --pv-text: #17181A;
+  --pv-text-muted: #6E716C;
+  --pv-sky: #17706A;
+  --pv-sky-bright: #0E5651;
+  --pv-sky-deep: #3E8F87;
+  --pv-sky-deep-contrast: #0E5651;
   --pv-teal: #0F766E;
-  --pv-indigo: #818CF8;
-  --pv-indigo-contrast: #4338CA;
-  --pv-radius: 20px;
-  --pv-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pv-indigo: #9AA39D;
+  --pv-indigo-contrast: #4C5550;
+  --pv-radius: 16px;
+  --pv-font: 'Noto Sans JP', 'PingFang SC', -apple-system, sans-serif;
   --pv-font-mono: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
 
   font-family: var(--pv-font);
   color: var(--pv-text);
   --pv-grid-line: rgba(2, 132, 199, 0.05);
-  /* 背景（ぼかした光だまり＋34pxの方眼＋縦グラデーション） */
-  background-color: var(--pv-bg);
-  background-image:
-    radial-gradient(ellipse 60% 40% at 18% 10%, rgba(56,189,248,0.16), transparent 60%),
-    radial-gradient(ellipse 55% 35% at 85% 8%, rgba(125,211,252,0.13), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 78% 92%, rgba(45,212,191,0.12), transparent 60%),
-    radial-gradient(ellipse 55% 40% at 12% 88%, rgba(56,189,248,0.1), transparent 60%),
-    linear-gradient(var(--pv-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--pv-grid-line) 1px, transparent 1px),
-    linear-gradient(180deg, #EEF5FC 0%, #F7FBFF 50%, #EEF5FC 100%);
-  background-size: auto, auto, auto, auto, 34px 34px, 34px 34px, 100% 100%;
+  /* 背景は親の紙色をそのまま使う（光だまり・方眼は廃止） */
+  background: transparent;
   min-height: 100%;
   padding: 0 0 24px;
 }
 [data-theme="dark"] .profile-view {
-  --pv-grid-line: rgba(56, 189, 248, 0.06);
-  background-image:
-    radial-gradient(ellipse 60% 40% at 18% 10%, rgba(56,189,248,0.16), transparent 60%),
-    radial-gradient(ellipse 55% 35% at 85% 8%, rgba(125,211,252,0.13), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 78% 92%, rgba(45,212,191,0.12), transparent 60%),
-    radial-gradient(ellipse 55% 40% at 12% 88%, rgba(56,189,248,0.1), transparent 60%),
-    linear-gradient(var(--pv-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--pv-grid-line) 1px, transparent 1px),
-    linear-gradient(180deg, #0B1220 0%, #0E1B30 50%, #0B1220 100%);
+  background: transparent;
 }
 .profile-view .tool-nav-head { --sep: var(--pv-border); }
 /* 元サイトの .inline-icon（アイコンは空色・線2.2） */
 :where(.profile-view) .inline-icon { stroke: var(--pv-sky); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; color: var(--pv-sky); }
 
 [data-theme="dark"] .profile-view {
-  --pv-bg: #0B1220;
-  --pv-panel: rgba(19, 30, 48, 0.6);
-  --pv-panel-alt: rgba(12, 23, 41, 0.55);
-  --pv-row: rgba(16, 29, 50, 0.5);
-  --pv-border: rgba(148, 163, 184, 0.18);
-  --pv-border-strong: rgba(56, 189, 248, 0.45);
-  --pv-text: #EDF2F9;
-  --pv-text-muted: #A9B8CC;
-  --pv-sky: #38BDF8;
-  --pv-sky-bright: #7DD3FC;
-  --pv-teal: #2DD4BF;
+  --pv-bg: transparent;
+  --pv-panel: #1A1D1B;
+  --pv-panel-alt: #202421;
+  --pv-row: #222623;
+  --pv-border: rgba(255, 255, 255, 0.12);
+  --pv-border-strong: rgba(108, 200, 191, 0.45);
+  --pv-text: #EDEEEA;
+  --pv-text-muted: #9B9E98;
+  --pv-sky: #6CC8BF;
+  --pv-sky-bright: #8ED9D1;
+  --pv-teal: #6CC8BF;
 }
 
 .profile-view * { box-sizing: border-box; }

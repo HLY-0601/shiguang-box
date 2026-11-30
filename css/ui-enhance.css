@@ -1,181 +1,142 @@
 /* ================================================================
-   ui-enhance.css — v4 质感拉满版
-   参考 21st.dev / magicui / reactbits / uiverse
+   ui-enhance.css — 质感层 v5（taste-skill 方向）
+   方針: 単一アクセント／純色のみ／グラデーション・発光・ガラス過多を廃止。
+   余白と字組みで上品さを出す。ここは後読みなので、原則 !important は使わない。
    ================================================================ */
 
 :root {
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --eu-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --eu-line: rgba(24, 24, 22, 0.09);
+  --eu-line-strong: rgba(24, 24, 22, 0.16);
+  --eu-paper: #F6F5F1;
+  --eu-ink: #17181A;
+  --eu-muted: #6E716C;
+}
+[data-theme="dark"] {
+  --eu-line: rgba(255, 255, 255, 0.11);
+  --eu-line-strong: rgba(255, 255, 255, 0.22);
+  --eu-paper: #121412;
+  --eu-ink: #EDEEEA;
+  --eu-muted: #9B9E98;
 }
 
-/* ── 1. 页面背景：蓝紫径向光晕 ─────────────────────────────── */
-html[data-theme="light"] body {
-  background:
-    radial-gradient(ellipse 900px 600px at 15% -10%, rgba(63, 81, 181, 0.15), transparent 60%),
-    radial-gradient(ellipse 700px 500px at 95% 20%, rgba(156, 39, 176, 0.12), transparent 60%),
-    radial-gradient(ellipse 500px 400px at 50% 100%, rgba(0, 188, 212, 0.08), transparent 60%) !important;
-}
-html[data-theme="dark"] body {
-  background:
-    radial-gradient(ellipse 900px 600px at 15% -10%, rgba(140, 158, 255, 0.18), transparent 60%),
-    radial-gradient(ellipse 700px 500px at 95% 20%, rgba(186, 104, 200, 0.15), transparent 60%),
-    radial-gradient(ellipse 500px 400px at 50% 100%, rgba(0, 229, 255, 0.10), transparent 60%) !important;
-}
+/* 1. 背景: 単色の紙。紫の放射グラデは廃止 */
+html[data-theme="light"] body,
+html[data-theme="dark"] body { background: var(--hub-bg); }
 
-/* ── 2. 大标题：流动渐变动画 ─────────────────────────────── */
+/* 2. 字組み */
 .item-view h1.item-large-title,
 .dash-wrap h1.item-large-title {
-  background: linear-gradient(120deg, #3F51B5 0%, #7c4dff 25%, #e040fb 50%, #7c4dff 75%, #3F51B5 100%) !important;
-  background-size: 200% auto !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
-  animation: enhance-gradient-shift 6s linear infinite !important;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--hub-text);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+  animation: none;
 }
-@keyframes enhance-gradient-shift {
-  0%   { background-position: 0% center; }
-  100% { background-position: 200% center; }
-}
+.item-view h2, .dash-wrap h2 { letter-spacing: -0.02em; }
+.item-view p, .dash-wrap p { text-wrap: pretty; }
+.dash-countdown, .nw-left, .nw-price, .item-footer-sub { font-variant-numeric: tabular-nums; }
 
-/* ── 3. 分类卡片：玻璃拟态 + hover 扫光 ──────────────────────── */
+/* 3. カード: ガラス・掃光・拡大をやめ、白地＋細線＋浅い影 */
 .cat-card, .feature-btn, .welcome-card {
-  backdrop-filter: saturate(1.8) blur(20px) !important;
-  -webkit-backdrop-filter: saturate(1.8) blur(20px) !important;
-  border: 1.5px solid rgba(63, 81, 181, 0.25) !important;
-  box-shadow: 0 4px 16px rgba(63, 81, 181, 0.12), 0 16px 40px rgba(0, 0, 0, 0.1) !important;
-  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-spring), border-color 0.3s ease !important;
-  position: relative;
-  overflow: hidden;
+  background: var(--hub-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--eu-line);
+  border-radius: var(--hub-r);
+  box-shadow: 0 1px 2px rgba(20, 20, 18, 0.04);
+  transform: none;
+  transition: border-color 180ms var(--eu-ease), box-shadow 180ms var(--eu-ease), transform 180ms var(--eu-ease);
+  overflow: visible;
 }
-/* 扫光层 */
-.cat-card::after, .feature-btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transition: left 0.6s var(--ease-spring);
-  pointer-events: none;
-}
-.cat-card:hover::after, .feature-btn:hover::after {
-  left: 100%;
-}
-.cat-card::before, .feature-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent 60%);
-  pointer-events: none;
+.cat-card::after, .feature-btn::after, .cat-card::before, .feature-btn::before {
+  content: none;
+  background: none;
+  animation: none;
 }
 .cat-card:hover, .feature-btn:hover {
-  transform: translateY(-8px) scale(1.02) !important;
-  box-shadow: 0 16px 32px rgba(63, 81, 181, 0.25), 0 32px 64px rgba(124, 77, 255, 0.2) !important;
-  border-color: #7c4dff !important;
+  transform: translateY(-2px);
+  border-color: var(--eu-line-strong);
+  box-shadow: 0 8px 20px rgba(20, 20, 18, 0.07);
 }
-.cat-card:active, .feature-btn:active {
-  transform: translateY(-3px) scale(0.98) !important;
-}
+.cat-card:active, .feature-btn:active { transform: translateY(0); }
+.cat-grid .cat-card { animation: none; }
+.feature-btn:hover .feature-icon.icon-chip { transform: none; }
+.feature-icon.icon-chip { transition: none; }
 
-/* 分类网格错峰入场 */
-.cat-grid .cat-card {
-  animation: enhance-fade-up 0.5s var(--ease-spring) both;
-}
-.cat-grid .cat-card:nth-child(1) { animation-delay: 0.05s; }
-.cat-grid .cat-card:nth-child(2) { animation-delay: 0.12s; }
-.cat-grid .cat-card:nth-child(3) { animation-delay: 0.19s; }
-.cat-grid .cat-card:nth-child(4) { animation-delay: 0.26s; }
-.cat-grid .cat-card:nth-child(5) { animation-delay: 0.33s; }
-.cat-grid .cat-card:nth-child(6) { animation-delay: 0.40s; }
-.cat-grid .cat-card:nth-child(n+7) { animation-delay: 0.45s; }
-
-/* 图标 hover 旋转放大 */
-.feature-icon.icon-chip {
-  transition: transform 0.4s var(--ease-bounce) !important;
-}
-.feature-btn:hover .feature-icon.icon-chip {
-  transform: scale(1.2) rotate(-10deg) !important;
-}
-
-/* ── 4. 提示横幅：渐变边框 ────────────────────────────────── */
+/* 4. ヒント帯: グラデ枠をやめ、淡い面＋左の細いアクセント */
 .pf-hint-banner {
-  background: linear-gradient(135deg, rgba(63, 81, 181, 0.1), rgba(156, 39, 176, 0.08)) !important;
-  border: 1.5px solid #3F51B5 !important;
-  border-radius: 12px !important;
+  background: var(--hub-accent-bg);
+  border: 0;
+  border-left: 2px solid var(--hub-accent);
+  border-radius: var(--hub-r-sm);
 }
 
-/* ── 5. 底部 dock + 侧边栏毛玻璃 ──────────────────────────── */
+/* 5. dock / サイドパネル: 発光なし、半透明は控えめ */
 .site-dock, #side-left-root, .side-panel {
-  backdrop-filter: saturate(1.8) blur(24px) !important;
-  -webkit-backdrop-filter: saturate(1.8) blur(24px) !important;
-  border-color: rgba(63, 81, 181, 0.15) !important;
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border-color: var(--eu-line);
 }
-
-/* dock 按钮 hover 上浮 + 发光 */
 .site-dock a, .site-dock button, .site-dock .dock-item {
-  transition: transform 0.3s var(--ease-bounce), box-shadow 0.3s ease, color 0.3s ease !important;
-  border-radius: 12px !important;
+  transition: background-color 160ms var(--eu-ease), color 160ms var(--eu-ease);
+  border-radius: 10px;
 }
 .site-dock a:hover, .site-dock button:hover, .site-dock .dock-item:hover {
-  transform: translateY(-4px) !important;
-  box-shadow: 0 6px 16px rgba(124, 77, 255, 0.35) !important;
+  transform: none;
+  box-shadow: none;
+  background: var(--hub-accent-bg);
+  color: var(--hub-accent-ink);
+}
+.site-dock .site-dock-label { letter-spacing: 0.02em; font-weight: 600; }
+
+/* 右パネル: 1行1区切りの静かなリストへ */
+#sideDashBody .dash-row {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--eu-line);
+  border-radius: 0;
+  padding: 11px 2px;
+  margin: 0;
+}
+#sideDashBody .dash-row:last-child { border-bottom: 0; }
+#sideDashBody .dash-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--hub-text-3);
+  text-transform: uppercase;
+}
+#sideDashBody .dash-row b { color: var(--hub-text); font-weight: 600; }
+#sideDashBody .dash-countdown { color: var(--hub-text-2); font-weight: 600; }
+
+/* 左パネルのナビ: 選択中の行だけ淡い面 */
+.side-panel .pf-drawer-nav .is-active,
+.side-panel .pf-drawer-nav [aria-current="page"] {
+  background: var(--hub-accent-bg);
+  color: var(--hub-accent-ink);
+  border-radius: 10px;
 }
 
-/* ── 6. 按钮全局 hover 微反馈 ───────────────────────────── */
-button, a, [role="button"] {
-  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring) !important;
-}
-
-/* ── 7. 输入框聚焦发光 ─────────────────────────────────────── */
+/* 6. 入力: 発光リングを細いリングに */
 input:focus, select:focus, textarea:focus {
-  border-color: #3F51B5 !important;
-  box-shadow: 0 0 0 4px rgba(63, 81, 181, 0.2) !important;
-  outline: none !important;
+  border-color: var(--hub-accent);
+  box-shadow: 0 0 0 3px var(--hub-accent-bg);
+  outline: none;
 }
 
-/* ── 8. 页面淡入 ───────────────────────────────────────────── */
-#app-root > * {
-  animation: enhance-fade-up 0.4s var(--ease-spring) both;
-}
-@keyframes enhance-fade-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+/* 7. 汎用ボタン: 位置を動かさない */
+button, a, [role="button"] { transition: color 160ms var(--eu-ease), background-color 160ms var(--eu-ease), border-color 160ms var(--eu-ease), opacity 160ms var(--eu-ease); }
 
-/* ── 9. 滚动条：蓝紫渐变 ────────────────────────────────── */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #3F51B5 transparent;
-}
-*::-webkit-scrollbar { width: 8px; height: 8px; }
-*::-webkit-scrollbar-track { background: transparent; }
-*::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #3F51B5, #7c4dff);
-  border-radius: 8px;
-}
-*::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #7c4dff, #e040fb);
-}
-
-/* ── 10. 焦点发光 ──────────────────────────────────────────── */
-:focus-visible {
-  outline: 2px solid #3F51B5 !important;
-  outline-offset: 2px !important;
-}
-
-/* ── 11. 左侧边栏选中项高亮 ────────────────────────────────── */
-#side-left-root a.active, #side-left-root .nav-item.active {
-  background: linear-gradient(90deg, rgba(63, 81, 181, 0.2), rgba(124, 77, 255, 0.1)) !important;
-  border-left: 3px solid #7c4dff !important;
-}
-
-/* ── 12. 尊重动效偏好 ──────────────────────────────────────── */
+/* 8. 画面遷移は淡いフェードのみ */
+#app-root > * { animation: eu-fade 240ms var(--eu-ease) both; }
+@keyframes eu-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-  }
+  #app-root > * { animation: none; }
 }
+
+/* 9. 見出し装飾の整理: 端末風バーは残すが色を落とす */
+.term-bar { background: transparent; }

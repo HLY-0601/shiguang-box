@@ -18,19 +18,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Yomogi&display=swap');
 
 .item-view {
-  --bg: #F2F2F7;
+  --bg: #F6F5F1;
   --card: #FFFFFF;
-  --sep: rgba(60, 60, 67, 0.12);
+  --sep: rgba(24, 24, 22, 0.10);
   --orange: #FF9500;
   --orange-d: #FF6200;
   --orange-bg: rgba(255, 149, 0, 0.10);
-  --blue: #007AFF;
-  --blue-bg: rgba(0, 122, 255, 0.08);
+  --blue: #17706A;
+  --blue-bg: rgba(23, 112, 106, 0.08);
   --green: #34C759;
   --green-bg: rgba(52, 199, 89, 0.10);
-  --text: #1C1C1E;
-  --text-2: #8E8E93;
-  --text-3: #C7C7CC;
+  --text: #17181A;
+  --text-2: #6E716C;
+  --text-3: #A9ABA5;
   --r: 16px;
   --r-sm: 10px;
   /* 🎨 アイテムタイルに重ねるお気に入り/ウィッシュリストボタンの背景。
@@ -49,19 +49,19 @@
 }
 
 [data-theme="dark"] .item-view {
-  --bg: #000000;
-  --card: #1C1C1E;
+  --bg: #121412;
+  --card: #1A1D1B;
   --sep: rgba(255, 255, 255, 0.14);
   --orange: #FF9F0A;
   --orange-d: #FF8A00;
   --orange-bg: rgba(255, 159, 10, 0.16);
-  --blue: #0A84FF;
-  --blue-bg: rgba(10, 132, 255, 0.16);
+  --blue: #6CC8BF;
+  --blue-bg: rgba(108, 200, 191, 0.14);
   --green: #30D158;
   --green-bg: rgba(48, 209, 88, 0.16);
-  --text: #F2F2F7;
-  --text-2: #98989D;
-  --text-3: #636366;
+  --text: #EDEEEA;
+  --text-2: #9B9E98;
+  --text-3: #6A6D67;
   --tile-btn-bg: rgba(60, 60, 60, 0.55);
 }
 

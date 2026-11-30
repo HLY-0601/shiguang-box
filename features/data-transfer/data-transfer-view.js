@@ -213,8 +213,6 @@ function renderShell() {
  </div>
 
  <footer>
- <span>${escapeHtml(tt('このサイトはSky 星を紡ぐ子どもたちの非公式ファンサイトです。thatgamecompanyは一切関与していません。', 'This is an unofficial fan site for Sky: Children of the Light. thatgamecompany is not involved in any way.'))}</span><br>
- <br>
  <a href="#/tai-info">${escapeHtml(t('footer.infoLink'))}</a>
  </footer>
  </div>

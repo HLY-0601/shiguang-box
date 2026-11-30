@@ -802,7 +802,13 @@ const DEFAULT_THEME_SEEDED_KEY = 'sky_hub_default_theme_seeded_v1';
 function seedDefaultThemeIfNeeded() {
   let seeded = false;
   try { seeded = localStorage.getItem(DEFAULT_THEME_SEEDED_KEY) === '1'; } catch (_) { /* noop */ }
-  if (seeded) return;
+  // 旧既定テーマ（インディゴ #3F51B5）が保存されている場合は、フラグ済みでも新既定色へ移行する
+  let legacy = false;
+  try {
+    const raw = JSON.parse(localStorage.getItem(THEME_KEY));
+    legacy = !!(raw && raw.active && String(raw.active.accent || '').toUpperCase() === '#3F51B5');
+  } catch (_) { /* noop */ }
+  if (seeded && !legacy) return;
   try {
     const st = loadState();
     if (!st.active) {

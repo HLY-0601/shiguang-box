@@ -12,6 +12,9 @@ import { RUNTIME_PAIRS } from './i18n-zh-runtime.js';
 import { COMPANION_PAIRS } from './i18n-zh-companion.js';
 
 const ZH_ENTRIES = [
+  ["有友節（国服・限定）", "有友节（国服限定）"],
+  ["ひよこ着ぐるみ　ヘア", "小黄鸭玩偶服 发型"],
+  ["青衫落拓　ケープ", "青衫落拓 斗篷"],
   ["絵夢節（国服・限定）", "绘梦节（国服限定）"],
   ["青衫落拓　ヘア", "青衫落拓 发型"],
   ["シナモロールコラボ", "大耳狗联动"],

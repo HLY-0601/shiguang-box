@@ -314,25 +314,23 @@ function injectStyles() {
   style.id = STYLE_ID;
   style.textContent = `
 .item-view .titp-gauge-card {
-  background: linear-gradient(135deg, var(--orange-d) 0%, var(--orange) 55%, #FFBB00 100%);
-  border-radius: var(--r); padding: 22px 20px; color: #fff;
+  background: var(--card);
+  border: 1px solid var(--sep); border-radius: var(--r); padding: 22px 20px; color: var(--text);
   position: relative; overflow: hidden;
-  box-shadow: 0 4px 18px rgba(255,120,0,0.28);
+  box-shadow: none;
   display: flex; align-items: center; gap: 18px;
 }
 .item-view .titp-gauge-card::before {
-  content: ''; position: absolute; top: -40px; right: -30px; width: 180px; height: 180px;
-  background: rgba(255,255,255,0.09); border-radius: 50%; pointer-events: none;
+  content: none;
 }
 .item-view .titp-gauge-card::after {
-  content: ''; position: absolute; bottom: -60px; right: 60px; width: 220px; height: 220px;
-  background: rgba(255,255,255,0.05); border-radius: 50%; pointer-events: none;
+  content: none;
 }
 .item-view .titp-gauge-wrap { flex-shrink: 0; position: relative; width: 96px; height: 96px; z-index: 1; }
 .item-view .titp-gauge-svg { width: 96px; height: 96px; transform: rotate(-90deg); }
-.item-view .titp-g-track { fill: none; stroke: rgba(255,255,255,0.28); stroke-width: 8; }
+.item-view .titp-g-track { fill: none; stroke: var(--sep); stroke-width: 8; }
 .item-view .titp-g-fill {
-  fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round;
+  fill: none; stroke: var(--blue); stroke-width: 8; stroke-linecap: round;
   stroke-dasharray: 238.8; stroke-dashoffset: 238.8;
   transition: stroke-dashoffset 1.4s cubic-bezier(0.22,1,0.36,1);
 }
@@ -340,13 +338,13 @@ function injectStyles() {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
 }
-.item-view .titp-gauge-pct { font-size: 21px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; color: #fff; }
+.item-view .titp-gauge-pct { font-size: 21px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; color: var(--text); }
 .item-view .titp-gauge-pct-unit { font-size: 13px; }
 .item-view .titp-gauge-lbl { font-size: 8px; opacity: 0.78; margin-top: 3px; letter-spacing: 0.8px; }
 .item-view .titp-gauge-text { flex: 1; min-width: 0; z-index: 1; }
 .item-view .titp-gauge-title { font-size: 13px; opacity: 0.85; margin-bottom: 12px; letter-spacing: 0.2px; }
 .item-view .titp-gauge-nums { display: flex; gap: 24px; }
-.item-view .titp-gauge-num { font-size: 26px; font-weight: 700; letter-spacing: -0.8px; line-height: 1; color: #fff; }
+.item-view .titp-gauge-num { font-size: 26px; font-weight: 700; letter-spacing: -0.8px; line-height: 1; color: var(--text); }
 .item-view .titp-gauge-num-lbl { font-size: 11px; opacity: 0.8; margin-top: 4px; }
 
 /* 達成率ゼロ（所持アイテム0件）時のヒント。item/index.htmlの.hintと同じ見た目 */

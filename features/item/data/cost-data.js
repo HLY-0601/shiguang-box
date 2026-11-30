@@ -553,6 +553,7 @@ export const ITEM_COST_DATA = {
     { id: 'hairstyle_185', name: '見せびらかしの商人　ヘアスタイル', nameEn: "Showy Merchant Hair", source: '遥かなる真珠の季節（季節精霊）', cost: { type: 'candle', value: 18 }, dye: false },
     { id: 'hairstyle_186', name: '腕っぷし自慢の船乗り　ヘアスタイル', nameEn: "Wrestling Sailor Hair", source: '遥かなる真珠の季節（季節精霊）', cost: { type: 'candle', value: 32 }, dye: true },
     { id: 'hairstyle_187', name: '転げまわる幼子　ヘアスタイル', nameEn: "Cuddly Rolling Child Hair", source: '遥かなる真珠の季節（アドベンチャーパス）', cost: { type: 'na', note: 'アドベンチャーパス（ペンダント）を購入していれば、ハート等で無料交換できるアイテムのため、追加の価格は設定されていません。', noteEn: "If you've bought the Adventure Pass (Pendant), this item can be exchanged for free with Hearts, so no additional price is set." }, dye: false },
+    { id: 'hairstyle_190', name: '青衫落拓　ヘア', nameEn: "Qingshan Luotuo Hair", source: '絵夢節（国服・限定）', cost: { type: 'money', value: 600, setId: 'set_qingshan_luotuo', note: '斗篷とのセット（青衫落拓礼包）価格です（単品の価格ではありません）。元表記は国服で30元。日本円は為替概算（1元≒20円）のため、実際の金額と異なる場合があります。', noteEn: "This is the bundle price with the Cape (Qingshan Luotuo Pack) -- not the price of this item alone. Listed at 30 CNY on the Chinese server. The JPY value is a rough currency conversion (1 CNY ~ 20 JPY) and may differ from the actual price." }, dye: true, limited: true },
   ],
   face_accessory: [
     { id: 'face_accessory_001', name: '固辞する航行者　フェイスアクセサリー', nameEn: "Rejecting Voyager Face Accessory", source: '恒常精霊', cost: { type: 'heart', value: 3 }, dye: false },

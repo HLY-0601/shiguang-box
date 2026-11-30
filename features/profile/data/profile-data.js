@@ -6,7 +6,7 @@
  ================================================================ */
 
 export const PROFILE = {
-  name: '夜悦',
+  name: '姝青',
   tagline: '我不想恨海情天，我想我的生活如日中天',
   taglineEn: 'I do not want a love-torn sky; I want my life in full daylight.',
   mbti: 'INTJ',

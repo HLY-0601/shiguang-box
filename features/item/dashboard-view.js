@@ -16,6 +16,7 @@
  カテゴリグリッドの所持数集計にのみ使う。
  ================================================================ */
 import { CURRENT_LANG, trCat, escapeHtml, pickLang } from '../../js/i18n.js';
+import { nestingWeekAt } from './nesting-week.js';
 import { getCategoryState, isCountableItem } from '../../js/state.js';
 import { CATEGORY_REGISTRY } from './data/categories.js';
 import * as titlesPanel from './titles-panel.js';
@@ -54,6 +55,7 @@ function injectStyles() {
  style.id = STYLE_ID;
  style.textContent = `
  .item-view .dash-wrap { max-width: 720px; margin: 0 auto; }
+ .item-view .dash-nesting-week { display:block; margin-top:2px; font-size:11px; font-weight:600; color: var(--text-2); letter-spacing:0; }
  @media (min-width: 850px) { .item-view .dash-wrap { max-width: 960px; } }
 
  /* 💡 初回訪問ヒントバナー（item/profiles.js の .pf-hint-banner を移植）。
@@ -203,6 +205,21 @@ function renderShell() {
  href: '#/item/all', icon: 'i-grid',
  label: pickLang('Browse & Select All Items at Once', '全アイテムを一覧で見る・選択'),
  desc: pickLang('View items from every category together as image tiles, and tap to mark what you own', '全カテゴリのアイテムを画像タイルでまとめて表示し、タップで所持を一気に選択できます'),
+ })}
+
+ <p class="sec-label">${pickLang('Nesting Workshop', '巣づくり工房')}</p>
+ ${featureBtnHtml({
+ href: '#/item/nesting', icon: 'i-building',
+ label: CURRENT_LANG === 'en'
+   ? `Nesting Workshop Rotation <small class="dash-nesting-week">Week ${nestingWeekAt().index + 1} now</small>`
+   : CURRENT_LANG === 'zh'
+     ? `筑巢工房 周替一览 <small class="dash-nesting-week">本周是第 ${nestingWeekAt().index + 1} 周</small>`
+     : `巣づくり工房の週替わり <small class="dash-nesting-week">今は第${nestingWeekAt().index + 1}週</small>`,
+ desc: CURRENT_LANG === 'en'
+   ? "See this week's workshop props, the 13-week rotation, and what you still need to buy"
+   : CURRENT_LANG === 'zh'
+     ? '查看本周在售道具、13 周轮换表和还没买的道具花费'
+     : '今週の工房の品、13週の入れ替わり、まだ買っていない品のコストを確認できます',
  })}
 
  <p class="sec-label" id="dashCatLabel">${pickLang('Categories', 'カテゴリ一覧')}</p>

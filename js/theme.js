@@ -415,7 +415,6 @@ const TOOL_MAPS = [
 // アクセント色に揃えるための個別ルール。所持=緑・課金=橙のような意味のある色は触らない。
 const BRAND_RULES = p => [
   // item: 称号バナー・各種の達成率・進捗バー・機能アイコン・称号チップ
-  `.item-view .titp-gauge-card{background:linear-gradient(135deg,${p.accentSolid} 0%,${p.accent} 55%,${p.accentLight} 100%);box-shadow:0 4px 18px ${rgba(p.accent, 0.28)}}`,
   `.item-view :is(.cat-pct,.cv-header-pct,.ms-header-pct){color:${p.accentInk}}`,
   `.item-view .cat-fill:not(.high){background:linear-gradient(90deg,${p.accent},${p.accentLight})}`,
   `.item-view .feature-icon{background:${p.accentBg};color:${p.accentInk}}`,

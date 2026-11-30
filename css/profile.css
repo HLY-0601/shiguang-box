@@ -25,7 +25,7 @@
   --pv-panel: #FFFFFF;
   --pv-panel-alt: #FBFAF7;
   --pv-row: #FFFFFF;
-  --pv-border: rgba(24, 24, 22, 0.10);
+  --pv-border: rgba(24, 24, 22, 0.14);
   --pv-border-strong: rgba(23, 112, 106, 0.45);
   --pv-text: #17181A;
   --pv-text-muted: #6E716C;
@@ -57,8 +57,8 @@
 
 [data-theme="dark"] .profile-view {
   --pv-bg: transparent;
-  --pv-panel: #1A1D1B;
-  --pv-panel-alt: #202421;
+  --pv-panel: #171A18;
+  --pv-panel-alt: #1D211E;
   --pv-row: #222623;
   --pv-border: rgba(255, 255, 255, 0.12);
   --pv-border-strong: rgba(108, 200, 191, 0.45);

@@ -204,4 +204,5 @@ export const ITEMS = [
   { id: 'cape_190', img: '/shiguang-box/assets/feast-2026/red-cape.png', nameEn: "Winter Red Cape", name: 'ウィンターレッドケープ', event: '聖なる星の日々', cost: 'free', dye: false, noReprint: false, color: '赤' },
   { id: 'cape_191', img: '/shiguang-box/assets/kfc/cape.png', nameEn: "KFC Collab Cape", name: 'ケンタッキーコラボ　ケープ', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'cape_192', img: '/shiguang-box/assets/collab/kizuna-cn-cape.png', nameEn: "Kizuna AI China Cape", name: '中国キズナアイ　ケープ', event: '中国キズナアイコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'cape_193', img: '/shiguang-box/assets/collab/qingshan-cape.png', nameEn: "Qingshan Luotuo Cape", name: '青衫落拓　ケープ', event: '絵夢節（国服・限定）', cost: 'premium', dye: true, noReprint: false },
 ];

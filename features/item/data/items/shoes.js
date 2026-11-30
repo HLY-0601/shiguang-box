@@ -32,4 +32,5 @@ export const ITEMS = [
   { id: 'shoes_026b', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/a/a0/Anniversary-Oreo-WFH-Slippers-Shoes-icon.png/revision/latest/scale-to-width-down/51', nameEn: "Oreo WFH Slippers", name: 'オレオスリッパ', event: 'Skyアニバーサリー', cost: 'premium', dye: false, noReprint: false },
   { id: 'shoes_027', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/7/72/Tournament-Sleek-Skating-Shoes-icon.png/revision/latest/scale-to-width-down/51', nameEn: "Tournament Sleek Skating Shoes", name: '大競技会スケートシューズ', event: '凱旋の大競技会', cost: 'premium', dye: true, noReprint: false },
   { id: 'shoes_029', img: '/shiguang-box/assets/kfc/shoes.png', nameEn: "KFC Collab Shoes", name: 'ケンタッキーコラボ　シューズ', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'shoes_030', img: '/shiguang-box/assets/collab/kizuna-cn-shoes.png', nameEn: "Kizuna AI China Shoes", name: '中国キズナアイ　シューズ', event: '中国キズナアイコラボ', cost: 'premium', dye: false, noReprint: true },
 ];

@@ -32,4 +32,5 @@ export const ITEMS = [
   { id: 'head_accessory_026', img: '/shiguang-box/assets/fashion-day/top-hat.png', nameEn: "Style Top Hat", name: 'スタイル　トップハット', event: 'お洒落な日々', cost: 'free', dye: false, noReprint: false },
   // ── 聖なる星の日々 2026（テスト版） ──
   { id: 'head_accessory_027', img: '/shiguang-box/assets/feast-2026/wondrous-snowflake.png', nameEn: "Wondrous Winter Snowflake", name: 'ワンダラスウィンタースノーフレーク', event: '聖なる星の日々', cost: 'premium', dye: false, noReprint: true },
+  { id: 'head_accessory_028', img: '/shiguang-box/assets/collab/cloud-music-headphones.png', nameEn: "Cloud Music Headphones", name: 'クラウドミュージック　ヘッドホン', event: 'NetEase Cloud Musicコラボ', cost: 'premium', dye: false, noReprint: true },
 ];

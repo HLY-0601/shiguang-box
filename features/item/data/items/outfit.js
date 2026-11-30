@@ -130,4 +130,7 @@ export const ITEMS = [
   // ── 聖なる星の日々 2026（テスト版） ──
   { id: 'outfit_120', img: '/shiguang-box/assets/feast-2026/pink-outfit.png', nameEn: "Winter Pink Outfit", name: 'ウィンターピンクアウトフィット', event: '聖なる星の日々', cost: 'free', dye: true, noReprint: false, type: 'onesie' },
   { id: 'outfit_121', img: '/shiguang-box/assets/kfc/outfit-dress.png', nameEn: "KFC Collab Dress", name: 'ケンタッキーコラボ　ドレス', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'outfit_122', img: '/shiguang-box/assets/collab/cinnamoroll-overalls.png', nameEn: "Cinnamoroll Overalls", name: 'シナモロール　オーバーオール', event: 'シナモロールコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'outfit_123', img: '/shiguang-box/assets/collab/pizza-outfit.png', nameEn: "Pizza Hut Outfit", name: 'ピザハット　コスチューム', event: 'ピザハットコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'outfit_124', img: '/shiguang-box/assets/collab/kizuna-cn-dress.png', nameEn: "Kizuna AI China Dress", name: '中国キズナアイ　ドレス', event: '中国キズナアイコラボ', cost: 'premium', dye: false, noReprint: true },
 ];

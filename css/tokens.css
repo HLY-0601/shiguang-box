@@ -5,13 +5,13 @@
    維持する、という今回のスコープ判断）。
    ================================================================ */
 :root {
-  --hub-bg: #F6F5F1;
+  --hub-bg: #EBE9E2;
   --hub-card: #FFFFFF;
   /* 🍎 半透明マテリアル用トークン。backdrop-filterと必ずセットで使う
      （不透明な--hub-cardにbackdrop-filterを重ねてもガラス効果が出ない
      ——tai-hub/CLAUDE.md「UIの設計方針」参照）。 */
-  --hub-card-glass: rgba(255, 255, 255, 0.86);
-  --hub-sep: rgba(24, 24, 22, 0.10);
+  --hub-card-glass: rgba(255, 255, 255, 0.92);
+  --hub-sep: rgba(24, 24, 22, 0.13);
   --hub-accent: #17706A; /* 深青緑（姝青の名に合わせた単一アクセント） */
   --hub-accent-ink: #0E5651; /* アクセント色の文字（淡い背景の上でも読める濃さ。着せ替え中はjs/theme.jsが計算して入れる） */
   --hub-accent-bg: rgba(23, 112, 106, 0.10);
@@ -23,8 +23,8 @@
 }
 
 [data-theme="dark"] {
-  --hub-bg: #121412;
-  --hub-card: #1A1D1B;
+  --hub-bg: #0B0D0C;
+  --hub-card: #171A18;
   --hub-card-glass: rgba(26, 29, 27, 0.82);
   --hub-sep: rgba(255, 255, 255, 0.14);
   --hub-accent: #6CC8BF;

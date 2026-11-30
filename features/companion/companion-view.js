@@ -256,7 +256,7 @@ const TRANSLATIONS = {
  info_2: '・先にポイントを貯めて上の層を開放した後から、スルーしたアイテムを回収してもポイントは反映されます。',
  info_3: '・各アイテムのキャンドルコストは目安です。',
 
- footer_disclaimer: 'このサイトはSky 星を紡ぐ子どもたちの非公式ファンサイトです。thatgamecompanyは一切関与していません。',
+ footer_disclaimer: '',
  footer_credit_pre: '作成・ご意見:', footer_sources: '参考データ・画像引用元:',
  footer_source_season_spirit: '季節精霊 (Sky Wiki 日本語)',
  footer_source_van_gogh_ja: '親愛なるファン・ゴッホへ (Sky Wiki 日本語)',
@@ -404,7 +404,7 @@ const TRANSLATIONS = {
  info_2: '・Points still count even if you collect a skipped item later, after already unlocking a higher tier by earning points first.',
  info_3: "・Each item's candle cost is an estimate.",
 
- footer_disclaimer: 'This site is an unofficial fan site for Sky: Children of the Light. thatgamecompany is not involved in any way.',
+ footer_disclaimer: '',
  footer_credit_pre: 'Made by / feedback:', footer_sources: 'Reference data & image sources:',
  footer_source_season_spirit: 'Season Spirits (Sky Wiki Japanese)',
  footer_source_van_gogh_ja: 'Dear Van Gogh (Sky Wiki Japanese)',

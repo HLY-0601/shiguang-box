@@ -513,8 +513,10 @@ function loadState() {
     const raw = JSON.parse(localStorage.getItem(THEME_KEY));
     if (raw && typeof raw === 'object') {
       const favs = Array.isArray(raw.favs) ? raw.favs : [];
+      // 旧した既定テーマ（インディゴ #3F51B5）だけは引き継がない。新しい既定色に載せ替える。
+      const legacy = raw.active && String(raw.active.accent || '').toUpperCase() === '#3F51B5';
       return {
-        active: raw.active ? normalizeTheme(raw.active) : null,
+        active: raw.active && !legacy ? normalizeTheme(raw.active) : null,
         favs: favs.filter(f => f && typeof f.id === 'string' && /^[a-z0-9_-]{1,40}$/i.test(f.id))
           .slice(0, MAX_FAVORITES)
           .map(f => ({ id: f.id, name: typeof f.name === 'string' ? f.name.slice(0, 24) : '', theme: normalizeTheme(f.theme) })),

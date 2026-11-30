@@ -36,6 +36,6 @@ export const ITEMS = [
   { id: 'face_accessory_033', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/d/df/Migrating-Bellmaker-Face-Accessory-icon.png/revision/latest/scale-to-width-down/51', nameEn: "Migrating Bellmaker Face Accessory", name: '渡りの鐘職人　フェイスアクセサリー', event: '渡りの季節', cost: 'free', dye: true, noReprint: false },
   // ── お洒落な日々（テスト版） ──
   { id: 'face_accessory_034', img: '/shiguang-box/assets/fashion-day/heart-sunglasses.png', nameEn: "Style Heart Sunglasses", name: 'スタイル　ハートサングラス', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: true },
-  { id: 'face_accessory_035', img: '/shiguang-box/assets/fashion-day/flame-sunglasses.png', nameEn: "Style Flame Sunglasses", name: 'スタイル　フレームサングラス', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: true }
+  { id: 'face_accessory_035', img: '/shiguang-box/assets/fashion-day/flame-sunglasses.png', nameEn: "Style Flame Sunglasses", name: 'スタイル　フレームサングラス', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: true },
   { id: 'face_accessory_036', img: '/shiguang-box/assets/kfc/sunglasses.png', nameEn: "KFC Collab Sunglasses", name: 'ケンタッキーコラボ　サングラス', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
 ];

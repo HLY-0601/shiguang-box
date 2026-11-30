@@ -568,53 +568,6 @@ function row(icon, html) {
 
 function buildHtml(data) {
   const dailyRows = [];
-  const shard = shardInfo();
-  if (shard.hasShard) {
-    const icon = shard.isRed
-      ? '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff453a;"></span>'
-      : '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#8e8e93;"></span>';
-    const colorLabel = shard.isRed ? t('赤闇', 'Red Shard') : t('黒闇', 'Black Shard');
-    const realmLabel = srLabel(shard.realm);
-    const locationLabel = t(shard.location.ja, shard.location.en);
-    const now = new Date();
-    // 開始〜終了を1回ずつ1行で出す。終わった回は打ち消し線、出現中の回には「出現中」を付ける
-    const active = shard.occurrences.find(occ => occ.getTime() <= now.getTime() && now.getTime() < shardEnd(occ).getTime());
-    const times = shard.occurrences.map(occ => {
-      const past = shardEnd(occ).getTime() <= now.getTime();
-      const isActive = occ === active;
-      return `<span class="dash-shard-time${past ? ' past' : ''}${isActive ? ' active' : ''}">${formatShardRange(occ)}${isActive ? `<span class="dash-shard-active">${t('出現中', 'Active')}</span>` : ''}</span>`;
-    }).join('');
-    const soon = soonestFuture(shard.occurrences) || nextShardTime();
-    const countdownHtml = active
-      ? `<span class="dash-countdown">${t('終了まで', 'Ends in')} ${countdown(shardEnd(active))}</span>`
-      : (soon ? `<span class="dash-countdown">${t('次まで', 'Next in')} ${countdown(soon)}</span>` : '');
-    const shardLine = t(
-      `${colorLabel}（<b>${realmLabel}・${locationLabel}</b>）が出現：`,
-      `${colorLabel} (<b>${realmLabel} · ${locationLabel}</b>) erupts: `,
-    );
-    dailyRows.push(row(icon, shardLine + `<span class="dash-shard-times">${times}</span>${countdownHtml}`));
-  } else {
-    const nextShard = nextShardTime();
-    const nextHtml = nextShard ? `<span class="dash-countdown">${t('次まで', 'Next in')} ${countdown(nextShard)}</span>` : '';
-    dailyRows.push(row('<svg class="inline-icon" width="16" height="16"><use href="#i-moon"/></svg>', `${t('本日は闇の破片の出現はありません', 'No shard eruptions today')}${nextHtml}`));
-  }
-  // 次のデイリー（太平洋時間0時の切り替わり後）の闇の破片。今日の分と同じ形で、時刻だけを並べる
-  const tomorrowShard = shardInfoForOffset(1);
-  const afterReset = t('デイリー切替後', 'After daily reset');
-  if (tomorrowShard.hasShard) {
-    const icon = `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${tomorrowShard.isRed ? '#ff453a' : '#8e8e93'};opacity:0.55;"></span>`;
-    const colorLabel = tomorrowShard.isRed ? t('赤闇', 'Red Shard') : t('黒闇', 'Black Shard');
-    const realmLabel = srLabel(tomorrowShard.realm);
-    const locationLabel = t(tomorrowShard.location.ja, tomorrowShard.location.en);
-    const times = tomorrowShard.occurrences.map(occ => `<span class="dash-shard-time">${formatShardRange(occ)}</span>`).join('');
-    const line = t(
-      `${afterReset}：${colorLabel}（<b>${realmLabel}・${locationLabel}</b>）が出現：`,
-      `${afterReset}: ${colorLabel} (<b>${realmLabel} · ${locationLabel}</b>) erupts: `,
-    );
-    dailyRows.push(row(icon, line + `<span class="dash-shard-times">${times}</span>`));
-  } else {
-    dailyRows.push(row('<svg class="inline-icon" width="16" height="16"><use href="#i-moon"/></svg>', t(`${afterReset}：闇の破片の出現はありません`, `${afterReset}: no shard eruptions`)));
-  }
   const candleRealm = grandCandleRealm();
   dailyRows.push(row('<svg class="inline-icon" width="16" height="16"><use href="#i-candle"/></svg>', `${t('大キャンドル', 'Grand Candle')}${t('：', ': ')}<b>${srLabel(candleRealm)}</b><span class="dash-countdown">${t('次の変更まで', 'Changes in')} ${countdown(nextPacificMidnight())}</span>`));
   const questCandleRealm = grandCandleRealm(-2, QUEST_CANDLE_ANCHOR_DATE, QUEST_CANDLE_ANCHOR_REALM_IDX);

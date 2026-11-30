@@ -279,9 +279,7 @@ export function itemFooterHtml(key) {
     </span><br>` : '';
   return `
   <footer class="item-footer">
-    ${escapeHtml(tt('このサイトはSky 星を紡ぐ子どもたちの非公式ファンサイトです。thatgamecompanyは一切関与していません。',
-      'This is an unofficial fan site for Sky: Children of the Light. thatgamecompany is not involved in any way.'))}<br>
-    <strong>夜月</strong><br>${refBlock}
+    <strong>姝青</strong><br>${refBlock}
     <span class="item-footer-sub"><a href="#/tai-info">${escapeHtml(tt('設定・クレジット・プライバシーポリシー', 'Settings / Credits / Privacy Policy'))}</a></span>
   </footer>`;
 }

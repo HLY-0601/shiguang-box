@@ -18,9 +18,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Yomogi&display=swap');
 
 .item-view {
-  --bg: #F6F5F1;
+  --bg: #EBE9E2;
   --card: #FFFFFF;
-  --sep: rgba(24, 24, 22, 0.10);
+  --sep: rgba(24, 24, 22, 0.13);
   --orange: #FF9500;
   --orange-d: #FF6200;
   --orange-bg: rgba(255, 149, 0, 0.10);
@@ -49,8 +49,8 @@
 }
 
 [data-theme="dark"] .item-view {
-  --bg: #121412;
-  --card: #1A1D1B;
+  --bg: #0B0D0C;
+  --card: #171A18;
   --sep: rgba(255, 255, 255, 0.14);
   --orange: #FF9F0A;
   --orange-d: #FF8A00;

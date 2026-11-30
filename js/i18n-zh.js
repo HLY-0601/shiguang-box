@@ -12,6 +12,8 @@ import { RUNTIME_PAIRS } from './i18n-zh-runtime.js';
 import { COMPANION_PAIRS } from './i18n-zh-companion.js';
 
 const ZH_ENTRIES = [
+  ["絵夢節（国服・限定）", "绘梦节（国服限定）"],
+  ["青衫落拓　ヘア", "青衫落拓 发型"],
   ["シナモロールコラボ", "大耳狗联动"],
   ["NetEase Cloud Musicコラボ", "网易云音乐联动"],
   ["ピザハットコラボ", "必胜客联动"],

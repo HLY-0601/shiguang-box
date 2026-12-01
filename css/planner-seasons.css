@@ -33,6 +33,10 @@
 }
 .sz-jump-cell:hover { transform: translateY(-2px); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); }
 .sz-jump-cell img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.sz-jump-cell i.sz-badge-art, .sz-badge i.sz-badge-art {
+  display: block; width: 100%; height: 100%;
+  background-repeat: no-repeat; background-size: 1200% auto;
+}
 .sz-jump-n {
   position: absolute; right: 3px; bottom: 2px;
   font-size: 9px; line-height: 1; color: rgba(255,255,255,.42); font-variant-numeric: tabular-nums;

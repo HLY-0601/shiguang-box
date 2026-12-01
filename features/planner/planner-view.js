@@ -83,6 +83,8 @@ async function loadData() {
     seasonOf: sources.ITEM_SEASON,
     layouts: layouts.TREE_LAYOUT,
     sprites: sprites.ITEM_SPRITE,
+    seasonSprite: sprites.SEASON_SPRITE,
+    seasonSpriteRows: sprites.SEASON_SPRITE_ROWS,
   };
   seasonIcon = new Map(DATA.seasons.map(x => [x.g, x.i]));
   itemMap = new Map(DATA.items.map(i => [i.g, i]));
@@ -221,6 +223,18 @@ function tabBtn(id, label) {
   return `<button class="pl-tab${tab === id ? ' is-on' : ''}" data-tab="${id}">${label}</button>`;
 }
 
+/* 季節バッジも1枚のスプライトから */
+function seasonBadge(guid) {
+  const e = DATA.seasonSprite && DATA.seasonSprite[guid];
+  if (!e) return '';
+  const [col, row] = e;
+  const rows = DATA.seasonSpriteRows || 1;
+  const url = new URL('./img/sprite/seasons.webp', import.meta.url).href;
+  const x = col * (100 / 11);
+  const y = rows > 1 ? row * (100 / (rows - 1)) : 0;
+  return `<i class="sz-badge-art" style="background-image:url('${url}');background-position:${x.toFixed(2)}% ${y.toFixed(2)}%"></i>`;
+}
+
 /* アイコンはスプライト1枚から切り出す（1カテゴリ＝1リクエストで済む） */
 function spriteStyle(guid) {
   const e = DATA.sprites && DATA.sprites[guid];
@@ -235,21 +249,21 @@ function spriteStyle(guid) {
 /* 大量アイコンを一度に投げると GitHub Pages が 503 を返すので、少しずつ流し込む */
 const imgQueue = { timer: null, list: [] };
 
-function pumpImages(scope) {
+function pumpImages(scope, size = 6, delay = 110) {
   const imgs = [...scope.querySelectorAll('img[data-src]')];
   const bgs = [...scope.querySelectorAll('[data-bg]')];
   let i = 0;
   const step = () => {
-    imgs.slice(i, i + 8).forEach(im => {
+    imgs.slice(i, i + size).forEach(im => {
       const src = im.getAttribute('data-src');
       if (src) { im.src = src; im.removeAttribute('data-src'); }
     });
-    bgs.slice(i, i + 8).forEach(bx => {
+    bgs.slice(i, i + size).forEach(bx => {
       const bg = bx.getAttribute('data-bg');
       if (bg) { bx.style.setProperty('--sz-img', `url('${bg}')`); bx.removeAttribute('data-bg'); }
     });
-    i += 8;
-    if (i < imgs.length || i < bgs.length) imgQueue.timer = setTimeout(step, 90);
+    i += size;
+    if (i < imgs.length || i < bgs.length) imgQueue.timer = setTimeout(step, delay);
   };
   if (imgQueue.timer) clearTimeout(imgQueue.timer);
   step();
@@ -282,7 +296,7 @@ function renderSeasons() {
         <h2 class="sz-jump-title">跳转至本季</h2>
         <div class="sz-jump-grid">
           ${ordered.map((s, i) => `<button class="sz-jump-cell" data-go="${s.g}" title="${escapeHtml(s.n)}">
-            ${imgUrl(s.i) ? `<img data-src="${escapeHtml(imgUrl(s.i))}" alt="">` : ''}
+            ${seasonBadge(s.g)}
             <span class="sz-jump-n">${i + 1}</span>
           </button>`).join('')}
         </div>
@@ -300,7 +314,7 @@ function renderSeasons() {
             const bg = cov || imgUrl(s.i) || '';
             return `<article class="sz-card${cov ? ' has-cover' : ''}" data-g="${s.g}" id="sz-${s.g}"${bg ? ` data-bg="${escapeHtml(bg)}"` : ''}>
               <div class="sz-cover">
-                <span class="sz-badge">${imgUrl(s.i) ? `<img data-src="${escapeHtml(imgUrl(s.i))}" alt="">` : ''}</span>
+                <span class="sz-badge">${seasonBadge(s.g)}</span>
               </div>
               <div class="sz-meta">
                 <span class="sz-kicker">第${no}季 · ${s.y}年第${['一','二','三','四'][q - 1] || '一'}季度</span>
@@ -314,7 +328,7 @@ function renderSeasons() {
         </div>`).join('')}
     </section>`;
 
-  pumpImages(body);
+  pumpImages(body, 4, 160);
   body.querySelectorAll('.sz-jump-cell').forEach(b => b.addEventListener('click', () => {
     const t = body.querySelector(`#sz-${b.dataset.go}`);
     if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });

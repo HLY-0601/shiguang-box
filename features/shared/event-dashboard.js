@@ -88,6 +88,21 @@ import {
   CURRENT_SEASON, EVENT_SCHEDULE, CANDLE_BONUS_SCHEDULE, NEXT_UPDATE, REVISIT_SPIRIT_SCHEDULES,
   seasonInProgress, scheduleWithUpcomingSeason,
 } from '../item/data/season-data.js';
+import { loadSkyData, nextTravelingStart, formatSkyDate } from '../../js/sky-data.js';
+
+// SkyGame-Data（MIT）のスナップショット。読み込めるまでは null で、
+// 読み込めたら一度だけ再描画する。失敗しても手書きスケジュールで従来通り動く。
+let skyData = null;
+let skyDataRequested = false;
+function ensureSkyData(onReady) {
+  if (skyData || skyDataRequested) return;
+  skyDataRequested = true;
+  loadSkyData().then((data) => {
+    if (!data) return;
+    skyData = data;
+    if (typeof onReady === 'function') onReady();
+  });
+}
 
 function t(ja, en) {
   if (CURRENT_LANG === 'en') return en !== undefined ? en : ja;
@@ -530,6 +545,7 @@ function getData() {
     candleBonusSchedule: CANDLE_BONUS_SCHEDULE,
     revisitSchedules: REVISIT_SPIRIT_SCHEDULES,
     nextUpdate: NEXT_UPDATE,
+    traveling: skyData ? nextTravelingStart(skyData) : null,
   };
 }
 
@@ -604,7 +620,10 @@ function buildHtml(data) {
     const revisitLabel = rv.active
       ? t('再訪精霊が来訪中', 'Revisit Spirit is here now')
       : t('再訪精霊の次回来訪まで', 'Revisit Spirit returns in');
-    bucketRows[bucketFor(rv.target)].push(row('<svg class="inline-icon" width="16" height="16"><use href="#i-wing"/></svg>', `${revisitLabel}<span class="dash-countdown">${countdown(rv.target)}</span>`));
+    const rvNote = (!rv.active && data.traveling)
+      ? `<span class="dash-note">${escapeHtml(formatSkyDate(data.traveling.start))}</span>`
+      : '';
+    bucketRows[bucketFor(rv.target)].push(row('<svg class="inline-icon" width="16" height="16"><use href="#i-wing"/></svg>', `${revisitLabel}<span class="dash-countdown">${countdown(rv.target)}</span>${rvNote}`));
   });
   const edenTarget = nextEdenResetTarget();
   bucketRows[bucketFor(edenTarget)].push(row('<svg class="inline-icon edb-i" width="16" height="16"><use href="#edb-i-bolt"/></svg>', `${t('原罪', 'Eye of Eden')}${t('：', ': ')}${t('週間リセットまで', 'Weekly reset in')}<span class="dash-countdown">${countdown(edenTarget)}</span><span class="dash-note">${t('毎週日曜0時・太平洋時間', 'Every Sunday 00:00 Pacific Time')}</span>`));
@@ -1087,6 +1106,7 @@ export function mount(container, opts) {
     persistentEl = container;
     renderInto(container, withIcs);
     persistentTimer = setInterval(() => tickInto(persistentEl), 1000);
+    ensureSkyData(() => tickInto(persistentEl));
     ensureRemindersInited();
     return;
   }
@@ -1096,6 +1116,7 @@ export function mount(container, opts) {
   containerEl = container;
   renderInto(containerEl, icsExportEnabled);
   tickTimer = setInterval(() => tickInto(containerEl), 1000);
+  ensureSkyData(() => tickInto(containerEl));
 
   ensureRemindersInited();
 }

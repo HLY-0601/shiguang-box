@@ -506,7 +506,8 @@ function renderCloset() {
           const got = hasItem(i.g);
           const seasonGuid = DATA.seasonOf[i.g];
           const icon = seasonGuid ? seasonIcon.get(seasonGuid) : null;
-          return `<button class="wb-cell${got ? ' is-got' : ''}" data-g="${i.g}">
+          const flat = closetCat === 'Music' || closetCat === 'Spell';
+          return `<button class="wb-cell${got ? ' is-got' : ''}${flat ? ' is-flat' : ''}" data-g="${i.g}">
             ${imgUrl(i.i) ? `<img class="wb-art" loading="eager" decoding="async" src="${escapeHtml(imgUrl(i.i))}" alt="" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()">` : ''}
             ${imgUrl(icon) ? `<span class="wb-badge"><img loading="eager" src="${escapeHtml(imgUrl(icon))}" alt=""></span>` : ''}
             ${i.lv ? `<span class="wb-lv">Lv${i.lv}</span>` : ''}

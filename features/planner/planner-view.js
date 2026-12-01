@@ -21,6 +21,8 @@ let closetCat = 'Outfit';
 let openSpirit = null;
 let calcSet = new Set();
 let calcSeason = null;
+let seasonIcon = new Map();
+let wbFilter = 'all';
 
 const T = (zh, en) => zh;
 
@@ -36,16 +38,23 @@ const CAT_LABEL = {
 
 const STYLE_ID = 'planner-styles';
 function injectStyle() {
-  if (document.getElementById(STYLE_ID)) return;
-  const l = document.createElement('link');
-  l.id = STYLE_ID; l.rel = 'stylesheet';
-  l.href = new URL('../../css/planner.css', import.meta.url).href;
-  document.head.appendChild(l);
+  if (!document.getElementById(STYLE_ID)) {
+    const l = document.createElement('link');
+    l.id = STYLE_ID; l.rel = 'stylesheet';
+    l.href = new URL('../../css/planner.css', import.meta.url).href;
+    document.head.appendChild(l);
+  }
+  if (!document.getElementById('planner-wardrobe-styles')) {
+    const l2 = document.createElement('link');
+    l2.id = 'planner-wardrobe-styles'; l2.rel = 'stylesheet';
+    l2.href = new URL('../../css/planner-wardrobe.css', import.meta.url).href;
+    document.head.appendChild(l2);
+  }
 }
 
 async function loadData() {
   if (DATA) return DATA;
-  const [items, trees, spirits, traveling, seasons, names, icons] = await Promise.all([
+  const [items, trees, spirits, traveling, seasons, names, icons, sources, layouts] = await Promise.all([
     import('./data/items.js'),
     import('./data/trees.js'),
     import('./data/spirits.js'),
@@ -53,6 +62,8 @@ async function loadData() {
     import('./data/seasons.js'),
     import('./data/names.js'),
     import('./data/icons.js'),
+    import('./data/sources.js'),
+    import('./data/layouts.js'),
   ]);
   DATA = {
     items: items.CLOSET_ITEMS,
@@ -62,7 +73,10 @@ async function loadData() {
     seasons: seasons.SEASONS,
     names: names.ITEM_NAMES,
     icons: icons.ITEM_ICONS,
+    seasonOf: sources.ITEM_SEASON,
+    layouts: layouts.TREE_LAYOUT,
   };
+  seasonIcon = new Map(DATA.seasons.map(x => [x.g, x.i]));
   itemMap = new Map(DATA.items.map(i => [i.g, i]));
   spiritMap = new Map(DATA.spirits.map(s => [s.g, s]));
   travelBySpirit = new Map();
@@ -142,7 +156,9 @@ const IMG_BASE = new URL('./img/', import.meta.url).href;
 function imgUrl(x) {
   if (!x) return '';
   const v = String(x);
-  return v.startsWith('http') ? v : IMG_BASE + v;
+  if (v.startsWith('http')) return v;
+  // 只认打包进来的 hash 文件名，避免把原始 wikia 文件名当本地路径
+  return /\.webp$/.test(v) ? IMG_BASE + v : '';
 }
 
 const REAL_TYPES = new Set(['Cape','Hair','Mask','Outfit','OutfitShoes','Shoes','HairAccessory',
@@ -244,10 +260,8 @@ function countOwned(tree) { return flatTree(tree).filter(n => hasNode(n.g)).leng
 
 function renderTree(body, spiritGuid) {
   const s = spiritMap.get(spiritGuid);
-  const tree = s && DATA.trees[s.tree];
+  const lay = s && s.tree ? DATA.layouts[s.tree] : null;
   const tr = travelBySpirit.get(spiritGuid);
-  const inner = !tree ? '<p class="pl-empty">这棵树没有数据</p>'
-    : tree.layers ? renderLayers(tree) : `<div class="pl-tree">${treeHtml(tree.root, 0, [])}</div>`;
   body.innerHTML = `
     <div class="pl-tree-head">
       <button class="pl-back" data-act="back">← 返回</button>
@@ -256,27 +270,77 @@ function renderTree(body, spiritGuid) {
         <span>${TYPE_LABEL[s && s.t] || ''}${tr ? ` · 复刻 ${tr.length} 次` : ''}</span>
       </div>
     </div>
-    ${inner}`;
+    ${lay ? treeGrid(lay) : '<p class="pl-empty">这棵树没有数据</p>'}`;
 
   body.querySelector('[data-act="back"]').addEventListener('click', () => {
     openSpirit = null; renderSpirits();
   });
-  body.querySelectorAll('.pl-node-cb').forEach(cb => cb.addEventListener('change', () => {
-    const path = JSON.parse(cb.dataset.path);
-    if (cb.checked) unlockPath(path); else toggleNode(path[path.length - 1]);
-    renderSpirits(); updateStat();
-  }));
-  body.querySelectorAll('.pl-lnode').forEach(b => b.addEventListener('click', () => {
-    const isGot = b.classList.contains('is-got');
-    const rec = flatTree(tree).find(n => n.g === b.dataset.g);
-    if (isGot) toggleNode(rec.g);
-    else unlockPath(rec.prev.concat(rec.g));
+  const trEl = body.querySelector('.tr');
+  if (trEl) requestAnimationFrame(() => drawEdges(trEl, lay));
+  body.querySelectorAll('.tr-node').forEach(b => b.addEventListener('click', () => {
+    const g = b.dataset.g;
+    if (hasNode(g)) toggleNode(g);
+    else unlockPath((b.dataset.prev || '').split(',').filter(Boolean).concat(g));
     renderSpirits(); updateStat();
   }));
   body.querySelectorAll('.pl-add-item').forEach(b => b.addEventListener('click', (e) => {
     e.preventDefault(); e.stopPropagation();
     calcSet.add(b.dataset.g); renderSpirits();
   }));
+}
+
+function drawEdges(container, lay) {
+  const svg = container.querySelector('.tr-lines');
+  if (!svg) return;
+  const W = container.clientWidth, H = container.clientHeight;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const byPos = new Map();
+  container.querySelectorAll('.tr-node').forEach(el => {
+    byPos.set(`${el.style.gridColumn.split(':')[0]}|${el.style.gridRow.split(':')[0]}`, el);
+  });
+  const posOf = (x, y) => {
+    const el = container.querySelector(`.tr-node[data-x="${x}"][data-y="${y}"]`);
+    return el ? { cx: el.offsetLeft + el.offsetWidth / 2, top: el.offsetTop + el.offsetHeight, bottom: el.offsetTop } : null;
+  };
+  svg.innerHTML = lay.e.map(([x1, y1, x2, y2]) => {
+    const a = posOf(x1, y1), b = posOf(x2, y2);
+    if (!a || !b) return '';
+    return `<path d="M${a.cx} ${a.top} L${a.cx} ${a.top + 12} L${b.cx} ${b.bottom - 12} L${b.cx} ${b.bottom}" />`;
+  }).join('');
+}
+
+function treeGrid(lay) {
+  const rows = lay.r;
+  const prevOf = new Map();
+  // 由边反推每个节点的祖先链（近似：父链）
+  lay.e.forEach(([x1, y1, x2, y2]) => {
+    const parent = lay.n.find(n => n.x === x1 && n.y === y1);
+    const child = lay.n.find(n => n.x === x2 && n.y === y2);
+    if (!parent || !child) return;
+    const base = prevOf.get(parent.g) || [];
+    prevOf.set(child.g, base.concat(parent.g));
+  });
+  return `<div class="tr" style="grid-template-rows:repeat(${rows}, auto)">
+    <svg class="tr-lines"></svg>
+    ${lay.n.map(n => {
+      const got = hasNode(n.g);
+      const icon = nodeIcon(n.i);
+      const c = n.cost || {};
+      const real = REAL_TYPES.has(n.t || '');
+      const cost = [
+        c.sc ? `<span class="sc">${c.sc}</span>` : '',
+        c.c ? `<span>${c.c}</span>` : '',
+        c.ac ? `<span class="ac">${c.ac}</span>` : '',
+        c.h ? `<span class="h">${c.h}</span>` : '',
+      ].join('');
+      return `<button class="tr-node${got ? ' is-got' : ''}" data-g="${n.g}" data-prev="${(prevOf.get(n.g) || []).join(',')}"
+        style="grid-column:${n.x + 1};grid-row:${n.y + 1}" data-x="${n.x}" data-y="${n.y}">
+        ${icon ? `<img loading="lazy" src="${escapeHtml(imgUrl(icon))}" alt="">` : ''}
+        ${cost ? `<span class="tr-cost">${cost}</span>` : ''}
+        <span class="tr-name">${escapeHtml(n.n || (n.i ? itemName(n.i) : '节点'))}</span>
+      </button>`;
+    }).join('')}
+  </div>`;
 }
 
 function renderLayers(tree) {
@@ -319,32 +383,71 @@ function treeHtml(node, depth, path) {
 
 /* ---------------- 衣柜 ---------------- */
 
+const WB_ORDER = [
+  ['Hair','发型','i-person'], ['HairAccessory','发饰','i-hanger'], ['HeadAccessory','头饰','i-crown'],
+  ['Mask','面具','i-masks'], ['FaceAccessory','面饰','i-person'], ['Necklace','项链','i-heart'],
+  ['Outfit','衣服','i-hanger'], ['Shoes','鞋子','i-hanger'], ['OutfitShoes','连体服','i-hanger'],
+  ['Cape','斗篷','i-hanger'], ['Music','乐器','i-music-note'], ['Held','手持物','i-candle'],
+  ['Prop','道具','i-gem'], ['Furniture','家具','i-building'], ['Emote','动作','i-person'],
+  ['Stance','站姿','i-person'], ['Call','叫声','i-bell'], ['Spell','魔法','i-gem'],
+];
+
 function renderCloset() {
   const body = el().querySelector('.pl-body');
-  const ORDER = ['Outfit','OutfitShoes','Shoes','Cape','Hair','HairAccessory','Mask','FaceAccessory',
-    'HeadAccessory','Necklace','Held','Prop','Furniture','Music','Emote','Stance'];
   const present = new Set(DATA.items.map(i => i.t));
-  const cats = ORDER.filter(c => present.has(c))
-    .concat([...present].filter(c => !ORDER.includes(c)).sort());
-  const list = DATA.items.filter(i => i.t === closetCat);
-  const owned = list.filter(i => hasItem(i.g)).length;
+  const cats = WB_ORDER.filter(([k]) => present.has(k));
+  const meta = WB_ORDER.find(([k]) => k === closetCat) || ['Outfit', '衣服', 'i-grid'];
+  let list = DATA.items.filter(i => i.t === closetCat);
+  const total = list.length;
+  const ownedAll = list.filter(i => hasItem(i.g)).length;
+  if (wbFilter === 'owned') list = list.filter(i => hasItem(i.g));
+  else if (wbFilter === 'missing') list = list.filter(i => !hasItem(i.g));
 
   body.innerHTML = `
-    <div class="pl-chips pl-cats">${cats.map(c =>
-      `<button class="pl-chip${closetCat === c ? ' is-on' : ''}" data-c="${c}">${CAT_LABEL[c] || c}<em>${DATA.items.filter(i => i.t === c).length}</em></button>`).join('')}</div>
-    <p class="pl-note">${CAT_LABEL[closetCat] || closetCat} · 已拥有 ${owned}/${list.length}</p>
-    <div class="pl-grid pl-items">
-      ${list.map(i => `<button class="pl-item${hasItem(i.g) ? ' is-got' : ''}" data-g="${i.g}">
-        ${i.i ? `<img loading="lazy" src="${escapeHtml(imgUrl(i.i))}" alt="">` : '<span class="pl-noimg"></span>'}
-        <span class="pl-iname">${escapeHtml(i.n || i.g)}</span>
-      </button>`).join('')}
+    <div class="wb-tabs">
+      ${cats.map(([k, label]) => {
+        const n = DATA.items.filter(i => i.t === k).length;
+        return `<button class="wb-tab${closetCat === k ? ' is-on' : ''}" data-c="${k}">${label}<em>${n}</em></button>`;
+      }).join('')}
+    </div>
+    <div class="wb">
+      <header class="wb-head">
+        <span class="wb-cat"><svg><use href="#${meta[2]}"></use></svg>${meta[1]}</span>
+        <span class="wb-spacer"></span>
+        <span class="wb-count">${ownedAll} / ${total} unlocked</span>
+        <button class="wb-filter${wbFilter !== 'all' ? ' is-on' : ''}" data-act="filter">
+          Filter${wbFilter === 'owned' ? ' · 已拥有' : wbFilter === 'missing' ? ' · 未拥有' : ''}
+          <svg><use href="#i-chevron-down"></use></svg>
+        </button>
+      </header>
+      <div class="wb-grid">
+        ${list.map(i => {
+          const got = hasItem(i.g);
+          const seasonGuid = DATA.seasonOf[i.g];
+          const icon = seasonGuid ? seasonIcon.get(seasonGuid) : null;
+          return `<button class="wb-cell${got ? ' is-got' : ''}" data-g="${i.g}">
+            ${imgUrl(i.i) ? `<img class="wb-art" loading="lazy" src="${escapeHtml(imgUrl(i.i))}" alt="">` : ''}
+            ${imgUrl(icon) ? `<span class="wb-badge"><img loading="lazy" src="${escapeHtml(imgUrl(icon))}" alt=""></span>` : ''}
+            <span class="wb-name">${escapeHtml(i.n || i.g)}</span>
+          </button>`;
+        }).join('')}
+      </div>
     </div>`;
 
-  body.querySelectorAll('.pl-cats .pl-chip').forEach(b => b.addEventListener('click', () => {
+  body.querySelectorAll('.wb-tab').forEach(b => b.addEventListener('click', () => {
     closetCat = b.dataset.c; renderCloset();
   }));
-  body.querySelectorAll('.pl-item').forEach(b => b.addEventListener('click', () => {
-    toggleItem(b.dataset.g); renderCloset(); updateStat();
+  body.querySelector('[data-act="filter"]').addEventListener('click', () => {
+    wbFilter = wbFilter === 'all' ? 'owned' : wbFilter === 'owned' ? 'missing' : 'all';
+    renderCloset();
+  });
+  body.querySelectorAll('.wb-cell').forEach(b => b.addEventListener('click', () => {
+    toggleItem(b.dataset.g);
+    b.classList.toggle('is-got');
+    updateStat();
+    const cnt = body.querySelector('.wb-count');
+    const now = DATA.items.filter(i => i.t === closetCat && hasItem(i.g)).length;
+    if (cnt) cnt.textContent = `${now} / ${total} unlocked`;
   }));
 }
 

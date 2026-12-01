@@ -56,6 +56,4 @@ features/             各功能模块（item、emote、wings、spirit-catalog、
                        tai-nomacan、tai-score、share、data-transfer 等）
 ```
 
-## 说明
 
-本项目是《Sky：光遇》的非官方粉丝作品，与 thatgamecompany 无任何关联。游戏内素材版权归其权利方所有。

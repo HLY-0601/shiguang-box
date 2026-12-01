@@ -3,8 +3,6 @@ import { SpiritBrowser } from "@/components/spirit-browser";
 import { getSkyData } from "@/lib/sky-data";
 import { getSpiritsPageData } from "@/lib/sky-selectors";
 
-export const dynamic = "force-dynamic";
-
 export const metadata = {
   title: "先祖图鉴 · Sky Planner",
 };

@@ -11,8 +11,6 @@ import {
 } from "@/lib/sky-date";
 import { shortDate } from "@/lib/sky-date";
 
-export const dynamic = "force-dynamic";
-
 export default function HomePage() {
   const data = getSkyData();
   const today = skyToday();

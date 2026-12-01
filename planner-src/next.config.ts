@@ -1,15 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The dataset is read on the server only; nothing here needs a client bundle.
-  reactStrictMode: true,
+  // 静态导出：产物是纯 HTML/CSS/JS，可直接托管在 GitHub Pages 子路径下。
+  output: "export",
+  trailingSlash: true,
+  basePath: "/shiguang-box/planner",
   images: {
-    // Spirit and item icons come from the SkyGame-Data mirrors.
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "sky-planner.com" },
       { protocol: "https", hostname: "static.wikia.nocookie.net" },
     ],
   },
+  reactStrictMode: true,
 };
 
 export default nextConfig;

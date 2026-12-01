@@ -2,9 +2,13 @@ import { notFound } from "next/navigation";
 
 import { SpiritDetail } from "@/components/spirit-detail";
 import { getAutoUnlockedGuids } from "@/lib/sky-data";
-import { getSpiritDetailData } from "@/lib/sky-selectors";
+import { getSpiritDetailData, getSpiritGuidsWithTrees } from "@/lib/sky-selectors";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  return getSpiritGuidsWithTrees().map((guid) => ({ guid }));
+}
 
 interface PageProps {
   params: Promise<{ guid: string }>;

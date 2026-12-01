@@ -15,7 +15,7 @@
     })();
     (function () {
       try {
-        var c = JSON.parse(localStorage.getItem('sky_hub_theme_css_v1'));
+        var c = JSON.parse(localStorage.getItem('sky_hub_theme_css_v2'));
         if (!c || typeof c !== 'object') return;
         var html = document.documentElement;
         var scheme = (c.fixed === 'light' || c.fixed === 'dark') ? c.fixed : html.getAttribute('data-theme');

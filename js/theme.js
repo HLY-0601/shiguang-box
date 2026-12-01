@@ -29,7 +29,7 @@ import { resolveSkyTheme, getSkyThemeMode } from './state.js';
 import { setFx } from './theme-fx.js';
 
 export const THEME_KEY = 'sky_hub_theme_v1';
-export const THEME_CSS_KEY = 'sky_hub_theme_css_v1';
+export const THEME_CSS_KEY = 'sky_hub_theme_css_v2';
 export const MAX_FAVORITES = 24;
 const STYLE_ID = 'hub-theme-style';
 const FONT_LINK_ID = 'hub-theme-font';

@@ -152,7 +152,7 @@ export const BASE_THEME = Object.freeze({
   v: 1, name: '', base: '',
   accent: '#26428B', // 群青
   hue: null,          // 背景の色合い(0-360)。null＝アクセント色に合わせる
-  tint: 8,            // 背景に乗せる色の濃さ(0-100)
+  tint: 45,           // 背景に乗せる色の濃さ(0-100)
   bg: null,           // 「好きな色」の背景(#RRGGBB)。指定時は明るさもこの色から決まる
   force: null,        // 明るさの固定: null(切替に従う) / 'light' / 'dark'
   grad: { on: false, shift: -30, angle: 160 },

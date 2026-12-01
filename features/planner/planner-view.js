@@ -50,6 +50,12 @@ function injectStyle() {
     l2.href = new URL('../../css/planner-wardrobe.css', import.meta.url).href;
     document.head.appendChild(l2);
   }
+  if (!document.getElementById('planner-seasons-styles')) {
+    const l3 = document.createElement('link');
+    l3.id = 'planner-seasons-styles'; l3.rel = 'stylesheet';
+    l3.href = new URL('../../css/planner-seasons.css', import.meta.url).href;
+    document.head.appendChild(l3);
+  }
 }
 
 async function loadData() {
@@ -192,6 +198,7 @@ function render() {
       </div>
       <nav class="pl-tabs">
         ${tabBtn('spirits', '复刻先祖')}
+        ${tabBtn('seasons', '四季')}
         ${tabBtn('closet', '衣柜图鉴')}
         ${tabBtn('calc', '花费计算')}
         ${tabBtn('backup', '进度备份')}
@@ -202,6 +209,7 @@ function render() {
     tab = b.dataset.tab; openSpirit = null; render();
   }));
   if (tab === 'spirits') renderSpirits();
+  else if (tab === 'seasons') renderSeasons();
   else if (tab === 'closet') renderCloset();
   else if (tab === 'calc') renderCalc();
   else renderBackup();
@@ -209,6 +217,77 @@ function render() {
 
 function tabBtn(id, label) {
   return `<button class="pl-tab${tab === id ? ' is-on' : ''}" data-tab="${id}">${label}</button>`;
+}
+
+/* ---------------- 四季 ---------------- */
+
+function seasonQuarter(s) {
+  const m = parseInt((s.d || '').slice(5, 7), 10);
+  return m ? Math.floor((m - 1) / 3) + 1 : null;
+}
+
+function renderSeasons() {
+  const body = el().querySelector('.pl-body');
+  // 開幕の季節から順に並べる（古い→新しい）
+  const ordered = DATA.seasons.slice().sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+  const years = [...new Set(ordered.map(s => s.y || 0))].sort((a, b) => a - b);
+  const free = s => DATA.spirits.filter(x => (s.sp || []).includes(x.g) && DATA.trees[x.tree]);
+  const prog = s => {
+    let total = 0, got = 0;
+    free(s).forEach(x => { const f = flatTree(DATA.trees[x.tree]); total += f.length; got += f.filter(n => hasNode(n.g)).length; });
+    return { total, got };
+  };
+
+  body.innerHTML = `
+    <section class="sz">
+      <p class="sz-lead">浏览《光遇》的每一个赛季——过去、现在和即将到来的。打开一个赛季，即可查看其精灵树、外观和进度。</p>
+
+      <div class="sz-jump">
+        <h2 class="sz-jump-title">跳转至本季</h2>
+        <div class="sz-jump-grid">
+          ${ordered.map((s, i) => `<button class="sz-jump-cell" data-go="${s.g}" title="${escapeHtml(s.n)}">
+            ${imgUrl(s.i) ? `<img src="${escapeHtml(imgUrl(s.i))}" alt="" loading="eager">` : ''}
+            <span class="sz-jump-n">${i + 1}</span>
+          </button>`).join('')}
+        </div>
+      </div>
+
+      ${years.map(y => `
+        <h2 class="sz-year">${y}</h2>
+        <div class="sz-cards">
+          ${ordered.filter(s => (s.y || 0) === y).map(s => {
+            const no = ordered.indexOf(s) + 1;
+            const q = seasonQuarter(s);
+            const p = prog(s);
+            const pct = p.total ? Math.round(p.got / p.total * 100) : 0;
+            const cov = s.cov ? imgUrl(s.cov) : null;
+            const bg = cov || imgUrl(s.i) || '';
+            return `<article class="sz-card${cov ? ' has-cover' : ''}" data-g="${s.g}" id="sz-${s.g}" style="--sz-img:url('${escapeHtml(bg)}')">
+              <div class="sz-cover">
+                <span class="sz-badge">${imgUrl(s.i) ? `<img src="${escapeHtml(imgUrl(s.i))}" alt="">` : ''}</span>
+              </div>
+              <div class="sz-meta">
+                <span class="sz-kicker">第${no}季 · ${s.y}年第${['一','二','三','四'][q - 1] || '一'}季度</span>
+                <h3 class="sz-name">${escapeHtml(s.n)}</h3>
+                <span class="sz-date">${escapeHtml(s.d || '')} → ${escapeHtml(s.e || '')}</span>
+                <span class="sz-bar"><i style="width:${pct}%"></i></span>
+                <span class="sz-prog">${p.got} / ${p.total} 节点 · ${free(s).length} 先祖</span>
+              </div>
+            </article>`;
+          }).join('')}
+        </div>`).join('')}
+    </section>`;
+
+  body.querySelectorAll('.sz-jump-cell').forEach(b => b.addEventListener('click', () => {
+    const t = body.querySelector(`#sz-${b.dataset.go}`);
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+  body.querySelectorAll('.sz-card').forEach(c => c.addEventListener('click', () => {
+    openSpirit = null; tab = 'spirits';
+    const first = free({ sp: (DATA.seasons.find(x => x.g === c.dataset.g) || {}).sp || [] })[0];
+    if (first) openSpirit = first.g;
+    render();
+  }));
 }
 
 /* ---------------- 先祖 ---------------- */

@@ -372,7 +372,7 @@ function treeHtml(node, depth, path) {
   return `<div class="pl-node${checked ? ' is-got' : ''}${depth > 0 ? ' has-line' : ''}" style="--d:${depth}">
     <label class="pl-node-row">
       <input type="checkbox" class="pl-node-cb" data-path='${JSON.stringify(here)}' ${checked ? 'checked' : ''}>
-      ${item && nodeIcon(node.i) ? `<img class="pl-node-img" loading="lazy" src="${escapeHtml(imgUrl(nodeIcon(node.i)))}" alt="">` : '<span class="pl-node-img"></span>'}
+      ${item && nodeIcon(node.i) ? `<img class="pl-node-img" loading="eager" src="${escapeHtml(imgUrl(nodeIcon(node.i)))}" alt="">` : '<span class="pl-node-img"></span>'}
       <span class="pl-node-name">${escapeHtml(item ? itemName(node.i) : '节点')}${tag}</span>
       <span class="pl-node-cost">${costOf(node)}</span>
       ${real ? `<button class="pl-add-item" data-g="${node.i}" title="加入计算">+</button>` : ''}

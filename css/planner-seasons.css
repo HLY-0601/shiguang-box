@@ -104,3 +104,46 @@
   .sz-jump-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .sz-cards { grid-template-columns: 1fr; }
 }
+
+/* ================= 今日 ================= */
+.td { padding: 4px 0 10px; }
+.td-clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.td-clock {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(24, 36, 52, .96), rgba(16, 24, 36, .96));
+  border: 1px solid rgba(255, 255, 255, .08); color: #eef3f8;
+}
+.td-clock-k { font-size: 12px; color: rgba(255,255,255,.55); letter-spacing: .04em; }
+.td-clock-v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+
+.td-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.td-card {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 14px 16px; border-radius: 14px;
+  background: rgba(20, 30, 44, .92); border: 1px solid rgba(255,255,255,.08);
+  color: #eef3f8;
+}
+.td-card.is-main { background: linear-gradient(160deg, #24405f, #172838); border-color: rgba(120, 190, 255, .28); }
+.td-k { font-size: 11.5px; color: rgba(255,255,255,.58); letter-spacing: .05em; }
+.td-v { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.td-card.is-main .td-v { font-size: 26px; color: #9fd4ff; }
+.td-sub { font-size: 10.5px; color: rgba(255,255,255,.44); line-height: 1.3; }
+
+.td-h2 { margin: 6px 0 10px; font-size: 15px; font-weight: 700; color: var(--hub-text, #222); }
+.td-events { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.td-event {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 13px 14px; border-radius: 13px;
+  background: rgba(20, 30, 44, .88); border: 1px solid rgba(255,255,255,.07); color: #eef3f8;
+}
+.td-event-name { font-size: 12.5px; font-weight: 640; }
+.td-event .td-v { font-size: 18px; color: #ffd48a; }
+.td-note { margin: 14px 0 0; font-size: 11px; line-height: 1.6; color: rgba(0,0,0,.42); }
+
+@media (max-width: 900px) {
+  .td-clocks { grid-template-columns: 1fr; }
+  .td-grid { grid-template-columns: 1fr 1fr; }
+  .td-events { grid-template-columns: 1fr 1fr; }
+  .td-card.is-main .td-v { font-size: 22px; }
+}

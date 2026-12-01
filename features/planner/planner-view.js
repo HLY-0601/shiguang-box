@@ -15,7 +15,7 @@ let DATA = null;
 let itemMap = new Map();
 let spiritMap = new Map();
 let travelBySpirit = new Map();
-let tab = 'spirits';
+let tab = 'today';
 let filter = 'all';
 let closetCat = 'Outfit';
 let openSpirit = null;
@@ -209,6 +209,7 @@ function render() {
         <span class="pl-stat">已解锁 ${c.items} 件 · ${c.nodes} 个节点</span>
       </div>
       <nav class="pl-tabs">
+        ${tabBtn('today', '今日')}
         ${tabBtn('spirits', '复刻先祖')}
         ${tabBtn('seasons', '四季')}
         ${tabBtn('closet', '衣柜图鉴')}
@@ -217,10 +218,12 @@ function render() {
       </nav>
     </header>
     <div class="pl-body"></div>`;
+  clearTodayTimer();
   r.querySelectorAll('.pl-tab').forEach(b => b.addEventListener('click', () => {
     tab = b.dataset.tab; openSpirit = null; render();
   }));
-  if (tab === 'spirits') renderSpirits();
+  if (tab === 'today') renderToday();
+  else if (tab === 'spirits') renderSpirits();
   else if (tab === 'seasons') renderSeasons();
   else if (tab === 'closet') renderCloset();
   else if (tab === 'calc') renderCalc();
@@ -287,6 +290,177 @@ function pumpImages(scope, size = 6, delay = 110) {
   };
   if (imgQueue.timer) clearTimeout(imgQueue.timer);
   step();
+}
+
+/* ---------------- 今日 ---------------- */
+
+const HOUR = 3600e3;
+const DAY_MS = 86400e3;
+let todayTimer = null;
+
+function clearTodayTimer() {
+  if (todayTimer) { clearInterval(todayTimer); todayTimer = null; }
+}
+
+/* 每日重置：UTC 00:00 */
+function nextUtcMidnight(now = Date.now()) {
+  const d = new Date(now);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1, 0, 0, 0);
+}
+
+/* 伊甸重置：每周日 UTC 00:00 */
+function nextEdenReset(now = Date.now()) {
+  const d = new Date(now);
+  let ahead = (7 - d.getUTCDay()) % 7;
+  if (ahead === 0) ahead = 7;
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + ahead, 0, 0, 0);
+}
+
+/* 限时事件统一跑 2 小时一轮，落在 UTC 整两小时 */
+function nextTwoHour(now = Date.now()) {
+  const step = 2 * HOUR;
+  return Math.ceil(now / step) * step;
+}
+
+function fmtSpan(ms) {
+  if (ms <= 0) return '00:00:00';
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  const p = n => String(n).padStart(2, '0');
+  return d > 0 ? `${d}天 ${p(h)}:${p(m)}:${p(sec)}` : `${p(h)}:${p(m)}:${p(sec)}`;
+}
+
+function fmtClock(ms) {
+  const d = new Date(ms);
+  const p = n => String(n).padStart(2, '0');
+  return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+
+function fmtUtcClock(ms) {
+  const d = new Date(ms);
+  const p = n => String(n).padStart(2, '0');
+  return `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}`;
+}
+
+/* 当天在季节内的那个 */
+function currentSeason() {
+  const now = Date.now();
+  return DATA.seasons.find(s => {
+    const a = Date.parse(`${s.d}T00:00:00Z`);
+    const b = Date.parse(`${s.e}T23:59:59Z`);
+    return a <= now && now <= b;
+  }) || null;
+}
+
+/* 复刻先祖：按 14 天一轮往回推下一次 */
+function nextTraveling() {
+  if (!DATA.traveling.length) return null;
+  const list = DATA.traveling.slice().sort((a, b) => (a.d < b.d ? 1 : -1));
+  const last = Date.parse(`${list[0].d}T15:00:00Z`);
+  if (!last) return null;
+  const cycle = 14 * DAY_MS;
+  const now = Date.now();
+  let next = last;
+  while (next < now) next += cycle;
+  const spirit = DATA.spirits.find(x => x.g === list[0].s);
+  return { next, last, spirit };
+}
+
+function renderToday() {
+  clearTodayTimer();
+  const body = el().querySelector('.pl-body');
+  const season = currentSeason();
+  const tv = nextTraveling();
+  const seasonEnd = season ? Date.parse(`${season.e}T23:59:59Z`) : null;
+
+  body.innerHTML = `
+    <section class="td">
+      <div class="td-clocks">
+        <div class="td-clock">
+          <span class="td-clock-k">本地时间</span>
+          <b class="td-clock-v" data-clk="local">--:--:--</b>
+        </div>
+        <div class="td-clock">
+          <span class="td-clock-k">游戏时间 · UTC</span>
+          <b class="td-clock-v" data-clk="utc">--:--:--</b>
+        </div>
+      </div>
+
+      <div class="td-grid">
+        <article class="td-card is-main">
+          <span class="td-k">每日重置</span>
+          <b class="td-v" data-cd="daily">--:--:--</b>
+          <span class="td-sub">每日任务、大蜡烛、季蜡刷新</span>
+        </article>
+        <article class="td-card">
+          <span class="td-k">伊甸重置</span>
+          <b class="td-v" data-cd="eden">--</b>
+          <span class="td-sub">每周日 00:00 UTC</span>
+        </article>
+        <article class="td-card">
+          <span class="td-k">本季剩余</span>
+          <b class="td-v" data-cd="season">--</b>
+          <span class="td-sub">${season ? `${escapeHtml(season.n)} · 至 ${escapeHtml(season.e)}` : '没有进行中的季节'}</span>
+        </article>
+        <article class="td-card">
+          <span class="td-k">复刻先祖</span>
+          <b class="td-v" data-cd="travel">--</b>
+          <span class="td-sub">${tv ? `上次 ${new Date(tv.last).toISOString().slice(0, 10)} · 两周一轮` : '暂无记录'}</span>
+        </article>
+      </div>
+
+      <h2 class="td-h2">限时事件</h2>
+      <div class="td-events">
+        <article class="td-event">
+          <span class="td-event-name">污染间歇泉</span>
+          <b class="td-v" data-cd="cycle">--</b>
+          <span class="td-sub">每 2 小时一轮 · 约 10 分钟</span>
+        </article>
+        <article class="td-event">
+          <span class="td-event-name">奶奶的晚餐</span>
+          <b class="td-v" data-cd="cycle">--</b>
+          <span class="td-sub">每 2 小时一轮</span>
+        </article>
+        <article class="td-event">
+          <span class="td-event-name">圣岛龟</span>
+          <b class="td-v" data-cd="cycle">--</b>
+          <span class="td-sub">每 2 小时一轮</span>
+        </article>
+        <article class="td-event">
+          <span class="td-event-name">梦想滑冰场</span>
+          <b class="td-v" data-cd="cycle">--</b>
+          <span class="td-sub">每 2 小时一轮</span>
+        </article>
+      </div>
+      <p class="td-note">时间是按 UTC 整两小时推算的下一轮，具体开场以游戏内提示为准。每日光点（Daily light）的每日轮换表暂时没有可靠数据源，等拿到再补。</p>
+    </section>`;
+
+  const tick = () => {
+    const now = Date.now();
+    const loc = body.querySelector('[data-clk="local"]');
+    const utc = body.querySelector('[data-clk="utc"]');
+    if (loc) loc.textContent = fmtClock(now);
+    if (utc) utc.textContent = fmtUtcClock(now);
+    const set = (k, ms) => {
+      body.querySelectorAll(`[data-cd="${k}"]`).forEach(x => { x.textContent = fmtSpan(ms); });
+    };
+    set('daily', nextUtcMidnight(now) - now);
+    set('eden', nextEdenReset(now) - now);
+    set('cycle', nextTwoHour(now) - now);
+    if (seasonEnd) set('season', seasonEnd - now);
+    if (tv) set('travel', tv.next - now);
+  };
+  tick();
+  todayTimer = setInterval(tick, 1000);
+
+  if (tv && tv.spirit) {
+    body.querySelectorAll('.td-card')[3].addEventListener('click', () => {
+      openSpirit = tv.spirit.g; tab = 'spirits'; render();
+    });
+  }
 }
 
 /* ---------------- 四季 ---------------- */

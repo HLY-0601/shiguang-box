@@ -222,6 +222,8 @@ function renderSpirits() {
     ['traveling', '有过复刻'],
   ];
   const list = DATA.spirits.filter(s => {
+    // 兑换树の無い精霊（IAPショップ・イベントスタッフ等）は載せない
+    if (!s.tree || !DATA.trees[s.tree]) return false;
     if (filter === 'all') return true;
     if (filter === 'traveling') return travelBySpirit.has(s.g);
     return s.t === filter;
@@ -238,7 +240,7 @@ function renderSpirits() {
         const pct = total ? Math.round(got / total * 100) : 0;
         const tr = travelBySpirit.get(s.g);
         return `<button class="pl-spirit" data-g="${s.g}">
-          <span class="pl-simg">${s.img ? `<img loading="lazy" src="${escapeHtml(imgUrl(s.img))}" alt="">` : ''}</span>
+          <span class="pl-simg">${s.img && imgUrl(s.img) ? `<img loading="lazy" src="${escapeHtml(imgUrl(s.img))}" alt="">` : '<span class="pl-noimg"></span>'}</span>
           <span class="pl-sname">${escapeHtml(s.n || s.g)}</span>
           <span class="pl-smeta">${TYPE_LABEL[s.t] || s.t || ''}${tr ? ` · 复刻 ${tr.length} 次` : ''}</span>
           <span class="pl-bar"><i style="width:${pct}%"></i></span>

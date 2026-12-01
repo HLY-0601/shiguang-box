@@ -92,7 +92,7 @@ const itemEntry = {
     Object.values(itemMods).forEach(mod => mod && mod.unmount && mod.unmount());
   },
   title(sub) {
-    if (!sub || sub.startsWith('coord=')) return pickLang('Item Collection Tracker - tai-hub', 'アイテム所持管理 - tai-hub');
+    if (!sub || sub.startsWith('coord=')) return '枯昼';
     if (sub === 'cost') return pickLang('Cost Calculator - tai-hub', 'コスト集計 - tai-hub');
     if (sub === 'all') return pickLang('All Items - tai-hub', '全アイテム一覧 - tai-hub');
     if (sub === 'nesting') return CURRENT_LANG === 'en' ? 'Nesting Workshop Rotation - 枯昼' : CURRENT_LANG === 'zh' ? '筑巢工房 周替一览 - 枯昼' : '巣づくり工房の週替わり - 枯昼';

@@ -43,6 +43,7 @@ function startRouteOptions() {
   return Object.keys(ROUTES).filter(k => !ROUTES[k].hidden || k === cur).map(k => {
     let name = k;
     try { name = String(ROUTES[k].title('')).replace(/ - 枯昼$/, ''); } catch (e) { /* 表示名が取れなければキー名 */ }
+    if (!name || name === '枯昼') name = t('アイテム所持管理', 'Item Collection Tracker');
     return `<option value="${k}"${cur === k ? ' selected' : ''}>${escapeHtml(name)}</option>`;
   }).join('');
 }

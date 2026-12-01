@@ -237,15 +237,19 @@ const imgQueue = { timer: null, list: [] };
 
 function pumpImages(scope) {
   const imgs = [...scope.querySelectorAll('img[data-src]')];
+  const bgs = [...scope.querySelectorAll('[data-bg]')];
   let i = 0;
   const step = () => {
-    const burst = imgs.slice(i, i + 8);
-    i += 8;
-    burst.forEach(im => {
+    imgs.slice(i, i + 8).forEach(im => {
       const src = im.getAttribute('data-src');
       if (src) { im.src = src; im.removeAttribute('data-src'); }
     });
-    if (i < imgs.length) imgQueue.timer = setTimeout(step, 90);
+    bgs.slice(i, i + 8).forEach(bx => {
+      const bg = bx.getAttribute('data-bg');
+      if (bg) { bx.style.setProperty('--sz-img', `url('${bg}')`); bx.removeAttribute('data-bg'); }
+    });
+    i += 8;
+    if (i < imgs.length || i < bgs.length) imgQueue.timer = setTimeout(step, 90);
   };
   if (imgQueue.timer) clearTimeout(imgQueue.timer);
   step();
@@ -278,7 +282,7 @@ function renderSeasons() {
         <h2 class="sz-jump-title">跳转至本季</h2>
         <div class="sz-jump-grid">
           ${ordered.map((s, i) => `<button class="sz-jump-cell" data-go="${s.g}" title="${escapeHtml(s.n)}">
-            ${imgUrl(s.i) ? `<img src="${escapeHtml(imgUrl(s.i))}" alt="" loading="eager">` : ''}
+            ${imgUrl(s.i) ? `<img data-src="${escapeHtml(imgUrl(s.i))}" alt="">` : ''}
             <span class="sz-jump-n">${i + 1}</span>
           </button>`).join('')}
         </div>
@@ -294,9 +298,9 @@ function renderSeasons() {
             const pct = p.total ? Math.round(p.got / p.total * 100) : 0;
             const cov = s.cov ? imgUrl(s.cov) : null;
             const bg = cov || imgUrl(s.i) || '';
-            return `<article class="sz-card${cov ? ' has-cover' : ''}" data-g="${s.g}" id="sz-${s.g}" style="--sz-img:url('${escapeHtml(bg)}')">
+            return `<article class="sz-card${cov ? ' has-cover' : ''}" data-g="${s.g}" id="sz-${s.g}"${bg ? ` data-bg="${escapeHtml(bg)}"` : ''}>
               <div class="sz-cover">
-                <span class="sz-badge">${imgUrl(s.i) ? `<img src="${escapeHtml(imgUrl(s.i))}" alt="">` : ''}</span>
+                <span class="sz-badge">${imgUrl(s.i) ? `<img data-src="${escapeHtml(imgUrl(s.i))}" alt="">` : ''}</span>
               </div>
               <div class="sz-meta">
                 <span class="sz-kicker">第${no}季 · ${s.y}年第${['一','二','三','四'][q - 1] || '一'}季度</span>
@@ -310,6 +314,7 @@ function renderSeasons() {
         </div>`).join('')}
     </section>`;
 
+  pumpImages(body);
   body.querySelectorAll('.sz-jump-cell').forEach(b => b.addEventListener('click', () => {
     const t = body.querySelector(`#sz-${b.dataset.go}`);
     if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });

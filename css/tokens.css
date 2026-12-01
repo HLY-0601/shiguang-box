@@ -5,34 +5,34 @@
    維持する、という今回のスコープ判断）。
    ================================================================ */
 :root {
-  --hub-bg: #EBE9E2;
+  --hub-bg: #F4F3F8;
   --hub-card: #FFFFFF;
   /* 🍎 半透明マテリアル用トークン。backdrop-filterと必ずセットで使う
      （不透明な--hub-cardにbackdrop-filterを重ねてもガラス効果が出ない
      ——tai-hub/CLAUDE.md「UIの設計方針」参照）。 */
-  --hub-card-glass: rgba(255, 255, 255, 0.92);
-  --hub-sep: rgba(24, 24, 22, 0.13);
-  --hub-accent: #17706A; /* 深青緑（姝青の名に合わせた単一アクセント） */
-  --hub-accent-ink: #0E5651; /* アクセント色の文字（淡い背景の上でも読める濃さ。着せ替え中はjs/theme.jsが計算して入れる） */
-  --hub-accent-bg: rgba(23, 112, 106, 0.10);
-  --hub-text: #17181A;
-  --hub-text-2: #6E716C;
-  --hub-text-3: #A9ABA5;
+  --hub-card-glass: rgba(255, 255, 255, 0.72);
+  --hub-sep: rgba(60, 60, 67, 0.12);
+  --hub-accent: #3F51B5; /* 群青（ウルトラマリン） */
+  --hub-accent-ink: #303F9F; /* アクセント色の文字（淡い背景の上でも読める濃さ。着せ替え中はjs/theme.jsが計算して入れる） */
+  --hub-accent-bg: rgba(63, 81, 181, 0.10);
+  --hub-text: #1C1C1E;
+  --hub-text-2: #8E8E93;
+  --hub-text-3: #C7C7CC;
   --hub-r: 15px;
   --hub-r-sm: 9px;
 }
 
 [data-theme="dark"] {
-  --hub-bg: #0B0D0C;
-  --hub-card: #171A18;
-  --hub-card-glass: rgba(26, 29, 27, 0.82);
+  --hub-bg: #0F0E14;
+  --hub-card: #1C1B22;
+  --hub-card-glass: rgba(28, 27, 34, 0.68);
   --hub-sep: rgba(255, 255, 255, 0.14);
-  --hub-accent: #6CC8BF;
-  --hub-accent-ink: #8ED9D1;
-  --hub-accent-bg: rgba(108, 200, 191, 0.14);
-  --hub-text: #EDEEEA;
-  --hub-text-2: #9B9E98;
-  --hub-text-3: #6A6D67;
+  --hub-accent: #8C9EFF;
+  --hub-accent-ink: #A5B0FF;
+  --hub-accent-bg: rgba(140, 158, 255, 0.16);
+  --hub-text: #F2F2F7;
+  --hub-text-2: #98989D;
+  --hub-text-3: #636366;
 }
 
 body {

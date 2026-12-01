@@ -84,6 +84,8 @@ async function loadData() {
     layouts: layouts.TREE_LAYOUT,
     sprites: sprites.ITEM_SPRITE,
     seasonSprite: sprites.SEASON_SPRITE,
+    spiritSprite: sprites.SPIRIT_SPRITE,
+    spiritSpriteRows: sprites.SPIRIT_SPRITE_ROWS,
     seasonSpriteRows: sprites.SEASON_SPRITE_ROWS,
   };
   seasonIcon = new Map(DATA.seasons.map(x => [x.g, x.i]));
@@ -221,6 +223,18 @@ function render() {
 
 function tabBtn(id, label) {
   return `<button class="pl-tab${tab === id ? ' is-on' : ''}" data-tab="${id}">${label}</button>`;
+}
+
+/* 先祖の顔アイコンも1枚のスプライトから */
+function spiritFace(guid) {
+  const e = DATA.spiritSprite && DATA.spiritSprite[guid];
+  if (!e) return '';
+  const [col, row] = e;
+  const rows = DATA.spiritSpriteRows || 1;
+  const url = new URL('./img/sprite/spirits.webp', import.meta.url).href;
+  const x = col * (100 / 11);
+  const y = rows > 1 ? row * (100 / (rows - 1)) : 0;
+  return `<i class="pl-face" style="background-image:url('${url}');background-position:${x.toFixed(2)}% ${y.toFixed(2)}%"></i>`;
 }
 
 /* 季節バッジも1枚のスプライトから */
@@ -370,7 +384,7 @@ function renderSpirits() {
         const pct = total ? Math.round(got / total * 100) : 0;
         const tr = travelBySpirit.get(s.g);
         return `<button class="pl-spirit" data-g="${s.g}">
-          <span class="pl-simg">${s.img && imgUrl(s.img) ? `<img data-src="${escapeHtml(imgUrl(s.img))}" alt="">` : '<span class="pl-noimg"></span>'}</span>
+          <span class="pl-simg">${spiritFace(s.g) || '<span class="pl-noimg"></span>'}</span>
           <span class="pl-sname">${escapeHtml(s.n || s.g)}</span>
           <span class="pl-smeta">${TYPE_LABEL[s.t] || s.t || ''}${tr ? ` · 复刻 ${tr.length} 次` : ''}</span>
           <span class="pl-bar"><i style="width:${pct}%"></i></span>

@@ -1,0 +1,482 @@
+/* ================================================================
+   planner-view.js — 光遇规划器（#/planner）
+   数据：skygame-data 1.5.3（Silverfeelin/SkyGame-Data，MIT）
+   功能：复刻先祖兑换树 / 衣柜图鉴 / 花费计算 / 进度备份
+   ================================================================ */
+import { escapeHtml } from '../../js/i18n.js';
+import {
+  load, save, hasItem, hasNode, toggleItem, toggleNode, unlockPath,
+  counts, reset, exportJson, importJson, download,
+} from './planner-state.js';
+
+let root = null;
+let token = 0;
+let DATA = null;
+let itemMap = new Map();
+let spiritMap = new Map();
+let travelBySpirit = new Map();
+let tab = 'spirits';
+let filter = 'all';
+let closetCat = 'Outfit';
+let openSpirit = null;
+let calcSet = new Set();
+let calcSeason = null;
+
+const T = (zh, en) => zh;
+
+const TYPE_LABEL = {
+  Regular: '常驻', Season: '季节', Guide: '向导', Elder: '长老', Event: '活动', Special: '特殊',
+};
+
+const CAT_LABEL = {
+  Outfit: '服装', OutfitShoes: '服装+鞋', Shoes: '鞋', Mask: '面具', 'FaceAccessory': '面部饰品',
+  Hair: '发型', HairAccessory: '发饰', HeadAccessory: '头饰', Necklace: '项链', Cape: '斗篷',
+  Prop: '道具', Held: '手持', Furniture: '家具', Music: '乐器', Emote: '动作', Stance: '姿势',
+};
+
+const STYLE_ID = 'planner-styles';
+function injectStyle() {
+  if (document.getElementById(STYLE_ID)) return;
+  const l = document.createElement('link');
+  l.id = STYLE_ID; l.rel = 'stylesheet';
+  l.href = new URL('../../css/planner.css', import.meta.url).href;
+  document.head.appendChild(l);
+}
+
+async function loadData() {
+  if (DATA) return DATA;
+  const [items, trees, spirits, traveling, seasons, names] = await Promise.all([
+    import('./data/items.js'),
+    import('./data/trees.js'),
+    import('./data/spirits.js'),
+    import('./data/traveling.js'),
+    import('./data/seasons.js'),
+    import('./data/names.js'),
+  ]);
+  DATA = {
+    items: items.CLOSET_ITEMS,
+    trees: trees.SPIRIT_TREES,
+    spirits: spirits.SPIRITS,
+    traveling: traveling.TRAVELING,
+    seasons: seasons.SEASONS,
+    names: names.ITEM_NAMES,
+  };
+  itemMap = new Map(DATA.items.map(i => [i.g, i]));
+  spiritMap = new Map(DATA.spirits.map(s => [s.g, s]));
+  travelBySpirit = new Map();
+  DATA.traveling.forEach(t => {
+    if (!travelBySpirit.has(t.s)) travelBySpirit.set(t.s, []);
+    travelBySpirit.get(t.s).push(t);
+  });
+  return DATA;
+}
+
+export function mount(container, sub) {
+  injectStyle();
+  root = container;
+  const my = ++token;
+  container.innerHTML = `<div class="pl-wrap"><div class="pl-loading"><span class="pl-spin"></span>正在读取光遇数据…</div></div>`;
+  loadData().then(() => {
+    if (my !== token || !root) return;
+    if (sub === 'closet') tab = 'closet';
+    else if (sub === 'calc') tab = 'calc';
+    else if (sub === 'backup') tab = 'backup';
+    render();
+  }).catch(err => {
+    if (my !== token || !root) return;
+    root.innerHTML = `<div class="pl-wrap"><p class="pl-err">数据加载失败：${escapeHtml(String(err && err.message || err))}</p></div>`;
+  });
+}
+
+export function unmount() { token++; root = null; }
+
+export function title() { return '规划器'; }
+
+function el() { return root && root.querySelector('.pl-wrap'); }
+
+const flatCache = new Map();
+/** 把两种树形态（嵌套 root / 分层 layers）统一成 [{g,i,cost,t,prev}] */
+function flatTree(tree) {
+  if (!tree) return [];
+  if (flatCache.has(tree)) return flatCache.get(tree);
+  const out = [];
+  if (tree.layers) {
+    let prev = [];
+    tree.layers.forEach(layer => {
+      layer.forEach(n => out.push({ g: n.g, i: n.i, cost: n.cost, t: n.t, prev: prev.slice() }));
+      prev = prev.concat(layer.map(n => n.g));
+    });
+  } else if (tree.root) {
+    const walk = (n, prev) => {
+      out.push({ g: n.g, i: n.i, cost: n.cost, t: n.t, prev });
+      const now = prev.concat(n.g);
+      (n.k || []).forEach(k => walk(k, now));
+    };
+    walk(tree.root, []);
+  }
+  flatCache.set(tree, out);
+  return out;
+}
+const spiritFlat = s => (s && s.tree ? flatTree(DATA.trees[s.tree]) : []);
+
+function costOf(node) {
+  const c = node.cost || {};
+  const parts = [];
+  if (c.c) parts.push(`<span class="pl-c c">${c.c} 蜡烛</span>`);
+  if (c.ac) parts.push(`<span class="pl-c ac">${c.ac} 升华</span>`);
+  if (c.sc) parts.push(`<span class="pl-c ec">${c.sc} 季节蜡烛</span>`);
+  if (c.ec) parts.push(`<span class="pl-c sc">${c.ec} 活动蜡烛</span>`);
+  if (c.h) parts.push(`<span class="pl-c h">${c.h} 爱心</span>`);
+  return parts.join('');
+}
+
+function itemName(g) {
+  const it = itemMap.get(g);
+  if (it) return it.n;
+  const n = DATA && DATA.names ? DATA.names[g] : null;
+  return n || g;
+}
+const REAL_TYPES = new Set(['Cape','Hair','Mask','Outfit','OutfitShoes','Shoes','HairAccessory',
+  'FaceAccessory','Necklace','HeadAccessory','Prop','Held','Music','Furniture','PlaceableProp','Stance']);
+function itemIcon(g) {
+  const it = itemMap.get(g);
+  return it && it.i ? it.i : '';
+}
+
+/* ---------------- 渲染 ---------------- */
+
+function updateStat() {
+  const r = el();
+  const s = r && r.querySelector('.pl-stat');
+  if (!s) return;
+  const c = counts();
+  s.textContent = `已解锁 ${c.items} 件 · ${c.nodes} 个节点`;
+}
+
+function render() {
+  const r = el();
+  if (!r) return;
+  const c = counts();
+  r.innerHTML = `
+    <header class="pl-head">
+      <div class="pl-title-row">
+        <h1 class="pl-h1">规划器</h1>
+        <span class="pl-stat">已解锁 ${c.items} 件 · ${c.nodes} 个节点</span>
+      </div>
+      <nav class="pl-tabs">
+        ${tabBtn('spirits', '复刻先祖')}
+        ${tabBtn('closet', '衣柜图鉴')}
+        ${tabBtn('calc', '花费计算')}
+        ${tabBtn('backup', '进度备份')}
+      </nav>
+    </header>
+    <div class="pl-body"></div>`;
+  r.querySelectorAll('.pl-tab').forEach(b => b.addEventListener('click', () => {
+    tab = b.dataset.tab; openSpirit = null; render();
+  }));
+  if (tab === 'spirits') renderSpirits();
+  else if (tab === 'closet') renderCloset();
+  else if (tab === 'calc') renderCalc();
+  else renderBackup();
+}
+
+function tabBtn(id, label) {
+  return `<button class="pl-tab${tab === id ? ' is-on' : ''}" data-tab="${id}">${label}</button>`;
+}
+
+/* ---------------- 先祖 ---------------- */
+
+function renderSpirits() {
+  const body = el().querySelector('.pl-body');
+  if (openSpirit) return renderTree(body, openSpirit);
+
+  const chips = [
+    ['all', '全部'], ['Regular', '常驻'], ['Season', '季节'], ['Guide', '向导'], ['Elder', '长老'],
+    ['traveling', '有过复刻'],
+  ];
+  const list = DATA.spirits.filter(s => {
+    if (filter === 'all') return true;
+    if (filter === 'traveling') return travelBySpirit.has(s.g);
+    return s.t === filter;
+  });
+
+  body.innerHTML = `
+    <div class="pl-chips">${chips.map(([k, v]) =>
+      `<button class="pl-chip${filter === k ? ' is-on' : ''}" data-f="${k}">${v}</button>`).join('')}</div>
+    <div class="pl-grid pl-spirits">
+      ${list.map(s => {
+        const tree = DATA.trees[s.tree];
+        const total = tree ? countNodes(tree) : 0;
+        const got = tree ? countOwned(tree) : 0;
+        const pct = total ? Math.round(got / total * 100) : 0;
+        const tr = travelBySpirit.get(s.g);
+        return `<button class="pl-spirit" data-g="${s.g}">
+          <span class="pl-simg">${s.img ? `<img loading="lazy" src="${escapeHtml(s.img)}" alt="">` : ''}</span>
+          <span class="pl-sname">${escapeHtml(s.n || s.g)}</span>
+          <span class="pl-smeta">${TYPE_LABEL[s.t] || s.t || ''}${tr ? ` · 复刻 ${tr.length} 次` : ''}</span>
+          <span class="pl-bar"><i style="width:${pct}%"></i></span>
+          <span class="pl-prog">${got}/${total}</span>
+        </button>`;
+      }).join('')}
+    </div>`;
+
+  body.querySelectorAll('.pl-chip').forEach(b => b.addEventListener('click', () => {
+    filter = b.dataset.f; renderSpirits();
+  }));
+  body.querySelectorAll('.pl-spirit').forEach(b => b.addEventListener('click', () => {
+    openSpirit = b.dataset.g; renderSpirits();
+  }));
+}
+
+function countNodes(tree) { return flatTree(tree).length; }
+function countOwned(tree) { return flatTree(tree).filter(n => hasNode(n.g)).length; }
+
+function renderTree(body, spiritGuid) {
+  const s = spiritMap.get(spiritGuid);
+  const tree = s && DATA.trees[s.tree];
+  const tr = travelBySpirit.get(spiritGuid);
+  const inner = !tree ? '<p class="pl-empty">这棵树没有数据</p>'
+    : tree.layers ? renderLayers(tree) : `<div class="pl-tree">${treeHtml(tree.root, 0, [])}</div>`;
+  body.innerHTML = `
+    <div class="pl-tree-head">
+      <button class="pl-back" data-act="back">← 返回</button>
+      <div class="pl-tree-title">
+        <strong>${escapeHtml(s ? s.n : spiritGuid)}</strong>
+        <span>${TYPE_LABEL[s && s.t] || ''}${tr ? ` · 复刻 ${tr.length} 次` : ''}</span>
+      </div>
+    </div>
+    ${inner}`;
+
+  body.querySelector('[data-act="back"]').addEventListener('click', () => {
+    openSpirit = null; renderSpirits();
+  });
+  body.querySelectorAll('.pl-node-cb').forEach(cb => cb.addEventListener('change', () => {
+    const path = JSON.parse(cb.dataset.path);
+    if (cb.checked) unlockPath(path); else toggleNode(path[path.length - 1]);
+    renderSpirits(); updateStat();
+  }));
+  body.querySelectorAll('.pl-lnode').forEach(b => b.addEventListener('click', () => {
+    const isGot = b.classList.contains('is-got');
+    const rec = flatTree(tree).find(n => n.g === b.dataset.g);
+    if (isGot) toggleNode(rec.g);
+    else unlockPath(rec.prev.concat(rec.g));
+    renderSpirits(); updateStat();
+  }));
+  body.querySelectorAll('.pl-add-item').forEach(b => b.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    calcSet.add(b.dataset.g); renderSpirits();
+  }));
+}
+
+function renderLayers(tree) {
+  return `<div class="pl-layers">${tree.layers.map((layer, li) => `
+    <div class="pl-layer">
+      <span class="pl-layer-no">第 ${li + 1} 层</span>
+      <div class="pl-layer-row">
+        ${layer.map(n => {
+          const got = hasNode(n.g);
+          const real = REAL_TYPES.has(n.t || '');
+          return `<div class="pl-lnode${got ? ' is-got' : ''}" data-g="${n.g}">
+            <span class="pl-ln-name">${escapeHtml(n.n || (n.i ? itemName(n.i) : '节点'))}</span>
+            <span class="pl-ln-cost">${costOf(n) || '<em>免费</em>'}</span>
+            ${real ? `<button class="pl-add-item" data-g="${n.i}">+</button>` : ''}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function treeHtml(node, depth, path) {
+  const here = path.concat(node.g);
+  const checked = hasNode(node.g);
+  const hasKids = node.k && node.k.length;
+  const item = node.i && node.i !== 'PLACEHOLDER';
+  const real = item && REAL_TYPES.has(node.t || '');
+  const tag = node.t && !real ? `<em class="pl-ntag">${escapeHtml(node.t)}</em>` : '';
+  return `<div class="pl-node${checked ? ' is-got' : ''}${depth > 0 ? ' has-line' : ''}" style="--d:${depth}">
+    <label class="pl-node-row">
+      <input type="checkbox" class="pl-node-cb" data-path='${JSON.stringify(here)}' ${checked ? 'checked' : ''}>
+      <span class="pl-node-name">${escapeHtml(item ? itemName(node.i) : '节点')}${tag}</span>
+      <span class="pl-node-cost">${costOf(node)}</span>
+      ${real ? `<button class="pl-add-item" data-g="${node.i}" title="加入计算">+</button>` : ''}
+    </label>
+    ${hasKids ? node.k.map(k => treeHtml(k, depth + 1, here)).join('') : ''}
+  </div>`;
+}
+
+/* ---------------- 衣柜 ---------------- */
+
+function renderCloset() {
+  const body = el().querySelector('.pl-body');
+  const ORDER = ['Outfit','OutfitShoes','Shoes','Cape','Hair','HairAccessory','Mask','FaceAccessory',
+    'HeadAccessory','Necklace','Held','Prop','Furniture','Music','Emote','Stance'];
+  const present = new Set(DATA.items.map(i => i.t));
+  const cats = ORDER.filter(c => present.has(c))
+    .concat([...present].filter(c => !ORDER.includes(c)).sort());
+  const list = DATA.items.filter(i => i.t === closetCat);
+  const owned = list.filter(i => hasItem(i.g)).length;
+
+  body.innerHTML = `
+    <div class="pl-chips pl-cats">${cats.map(c =>
+      `<button class="pl-chip${closetCat === c ? ' is-on' : ''}" data-c="${c}">${CAT_LABEL[c] || c}<em>${DATA.items.filter(i => i.t === c).length}</em></button>`).join('')}</div>
+    <p class="pl-note">${CAT_LABEL[closetCat] || closetCat} · 已拥有 ${owned}/${list.length}</p>
+    <div class="pl-grid pl-items">
+      ${list.map(i => `<button class="pl-item${hasItem(i.g) ? ' is-got' : ''}" data-g="${i.g}">
+        ${i.i ? `<img loading="lazy" src="${escapeHtml(i.i)}" alt="">` : '<span class="pl-noimg"></span>'}
+        <span class="pl-iname">${escapeHtml(i.n || i.g)}</span>
+      </button>`).join('')}
+    </div>`;
+
+  body.querySelectorAll('.pl-cats .pl-chip').forEach(b => b.addEventListener('click', () => {
+    closetCat = b.dataset.c; renderCloset();
+  }));
+  body.querySelectorAll('.pl-item').forEach(b => b.addEventListener('click', () => {
+    toggleItem(b.dataset.g); renderCloset(); updateStat();
+  }));
+}
+
+/* ---------------- 计算 ---------------- */
+
+function collectCost(itemGuids) {
+  // 一件物品要算"从根到它的整条路径"——中间节点也必须先买
+  const need = new Set(itemGuids);
+  const picked = new Map();
+  for (const tree of Object.values(DATA.trees)) {
+    for (const n of flatTree(tree)) {
+      if (need.has(n.i) && !hasNode(n.g)) {
+        n.prev.forEach(g => picked.set(g, null));
+        picked.set(n.g, n);
+      }
+    }
+  }
+  // prev 里只有 guid，补回节点对象
+  const all = new Map();
+  for (const tree of Object.values(DATA.trees)) flatTree(tree).forEach(n => all.set(n.g, n));
+  const nodes = [...picked.keys()].map(g => picked.get(g) || all.get(g)).filter(Boolean);
+  const sum = { c: 0, ac: 0, ec: 0, sc: 0, h: 0 };
+  nodes.forEach(n => {
+    const c = n.cost || {};
+    Object.keys(sum).forEach(k => { sum[k] += c[k] || 0; });
+  });
+  return { sum, picked: nodes };
+}
+
+/** 某季节毕业：把该季所有先祖的树全解锁，需要多少 */
+function seasonCost(seasonGuid) {
+  const season = DATA.seasons.find(x => x.g === seasonGuid);
+  if (!season) return null;
+  const spirits = DATA.spirits.filter(x => season.sp.includes(x.g));
+  const sum = { c: 0, ac: 0, ec: 0, sc: 0, h: 0, nodes: 0, got: 0 };
+  const seen = new Set();
+  spirits.forEach(sp => {
+    flatTree(DATA.trees[sp.tree]).forEach(n => {
+      if (seen.has(n.g)) return;
+      seen.add(n.g);
+      sum.nodes++;
+      if (hasNode(n.g)) { sum.got++; return; }
+      const c = n.cost || {};
+      ['c', 'ac', 'ec', 'sc', 'h'].forEach(k => { sum[k] += c[k] || 0; });
+    });
+  });
+  return { season, spirits, sum };
+}
+
+function renderCalc() {
+  const body = el().querySelector('.pl-body');
+  const { sum, picked } = collectCost(calcSet);
+  const seasons = [...DATA.seasons].sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+  if (calcSeason === null && seasons.length) calcSeason = seasons[0].g;
+  const sc = calcSeason ? seasonCost(calcSeason) : null;
+
+  body.innerHTML = `
+    <div class="pl-calc">
+      <div class="pl-calc-main">
+        <h2 class="pl-h2">待解锁花费</h2>
+        <p class="pl-note">已拥有的节点不计；一件物品会连带它前面必须买的节点一起算，共享节点只算一次。</p>
+        <div class="pl-sum">
+          <div><b>${sum.c}</b><span>普通蜡烛</span></div>
+          <div><b>${sum.sc}</b><span>季节蜡烛</span></div>
+          <div><b>${sum.ac}</b><span>升华蜡烛</span></div>
+          <div><b>${sum.h}</b><span>爱心</span></div>
+        </div>
+        <div class="pl-picked">
+          ${picked.length ? picked.map(n => `<span class="pl-pill">${escapeHtml(itemName(n.i))}${costOf(n)}</span>`).join('') : '<p class="pl-empty">从先祖树里点「+」把物品加进来</p>'}
+        </div>
+      </div>
+      <aside class="pl-calc-side">
+        <h3>已选物品</h3>
+        ${[...calcSet].map(g => `<span class="pl-pill">${escapeHtml(itemName(g))}<button data-rm="${g}">×</button></span>`).join('') || '<p class="pl-empty">空</p>'}
+        ${calcSet.size ? '<button class="pl-btn" data-act="clear">清空</button>' : ''}
+      </aside>
+    </div>
+
+    <div class="pl-season">
+      <h2 class="pl-h2">季节毕业计算</h2>
+      <p class="pl-note">选一个季节，看把这季所有先祖的树全部解锁还差多少。</p>
+      <div class="pl-season-row">
+        <select class="pl-select" data-season>
+          ${seasons.map(x => `<option value="${x.g}"${calcSeason === x.g ? ' selected' : ''}>${escapeHtml(x.sn || x.n)}${x.y ? ` · ${x.y}` : ''}</option>`).join('')}
+        </select>
+        ${sc ? `<span class="pl-season-meta">本季 ${sc.spirits.length} 位先祖，共 ${sc.sum.nodes} 个节点</span>` : ''}
+      </div>
+      ${sc ? `<div class="pl-sum pl-sum-5">
+        <div><b>${sc.sum.sc}</b><span>季节蜡烛</span></div>
+        <div><b>${sc.sum.c}</b><span>普通蜡烛</span></div>
+        <div><b>${sc.sum.ac}</b><span>升华蜡烛</span></div>
+        <div><b>${sc.sum.h}</b><span>爱心</span></div>
+        <div><b>${sc.sum.got}/${sc.sum.nodes}</b><span>已解锁节点</span></div>
+      </div>
+      ` : ''}
+    </div>`;
+
+  body.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => {
+    calcSet.delete(b.dataset.rm); renderCalc();
+  }));
+  const clear = body.querySelector('[data-act="clear"]');
+  if (clear) clear.addEventListener('click', () => { calcSet.clear(); renderCalc(); });
+  const sel = body.querySelector('[data-season]');
+  if (sel) sel.addEventListener('change', () => { calcSeason = sel.value; renderCalc(); });
+}
+
+/* ---------------- 备份 ---------------- */
+
+function renderBackup() {
+  const body = el().querySelector('.pl-body');
+  const c = counts();
+  body.innerHTML = `
+    <div class="pl-backup">
+      <h2 class="pl-h2">进度备份</h2>
+      <p class="pl-note">进度保存在这台设备的浏览器里。换设备或清缓存前，先导出。</p>
+      <p class="pl-big">${c.items} 件物品 · ${c.nodes} 个先祖节点</p>
+      <div class="pl-actions">
+        <button class="pl-btn primary" data-act="export">导出 JSON</button>
+        <label class="pl-btn">导入 JSON<input type="file" accept="application/json,.json" hidden data-act="import"></label>
+        <button class="pl-btn danger" data-act="reset">清空进度</button>
+      </div>
+      <p class="pl-status"></p>
+    </div>`;
+
+  const status = body.querySelector('.pl-status');
+  body.querySelector('[data-act="export"]').addEventListener('click', () => {
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    download(`光遇规划-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.json`, exportJson());
+    status.textContent = '已导出。';
+  });
+  body.querySelector('[data-act="import"]').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      const n = importJson(await f.text());
+      status.textContent = `导入成功，新增 ${n} 条。`;
+      render();
+    } catch (err) {
+      status.textContent = `导入失败：${err.message}`;
+    }
+    e.target.value = '';
+  });
+  body.querySelector('[data-act="reset"]').addEventListener('click', () => {
+    if (!confirm('清空全部进度？导出的备份文件不受影响。')) return;
+    reset(); render();
+  });
+}

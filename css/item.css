@@ -18,14 +18,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Yomogi&display=swap');
 
 .item-view {
-  --bg: #EBE9E2;
+  --bg: #F4F3F8;
   --card: #FFFFFF;
   --sep: rgba(24, 24, 22, 0.13);
   --orange: #FF9500;
   --orange-d: #FF6200;
   --orange-bg: rgba(255, 149, 0, 0.10);
-  --blue: #17706A;
-  --blue-bg: rgba(23, 112, 106, 0.08);
+  --blue: #26428B;
+  --blue-bg: rgba(38, 66, 139, 0.08);
   --green: #34C759;
   --green-bg: rgba(52, 199, 89, 0.10);
   --text: #17181A;
@@ -49,14 +49,14 @@
 }
 
 [data-theme="dark"] .item-view {
-  --bg: #0B0D0C;
-  --card: #171A18;
+  --bg: #111528;
+  --card: #1A1F35;
   --sep: rgba(255, 255, 255, 0.14);
   --orange: #FF9F0A;
   --orange-d: #FF8A00;
   --orange-bg: rgba(255, 159, 10, 0.16);
-  --blue: #6CC8BF;
-  --blue-bg: rgba(108, 200, 191, 0.14);
+  --blue: #7C93E8;
+  --blue-bg: rgba(124, 147, 232, 0.16);
   --green: #30D158;
   --green-bg: rgba(48, 209, 88, 0.16);
   --text: #EDEEEA;

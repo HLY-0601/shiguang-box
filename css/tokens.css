@@ -23,9 +23,9 @@
 }
 
 [data-theme="dark"] {
-  --hub-bg: #0F0E14;
-  --hub-card: #1C1B22;
-  --hub-card-glass: rgba(28, 27, 34, 0.68);
+  --hub-bg: #111528;
+  --hub-card: #1A1F35;
+  --hub-card-glass: rgba(26, 31, 53, 0.72);
   --hub-sep: rgba(255, 255, 255, 0.14);
   --hub-accent: #7C93E8;
   --hub-accent-ink: #A3B4F2;

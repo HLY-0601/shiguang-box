@@ -95,7 +95,7 @@ const itemEntry = {
     if (!sub || sub.startsWith('coord=')) return pickLang('Item Collection Tracker - tai-hub', 'アイテム所持管理 - tai-hub');
     if (sub === 'cost') return pickLang('Cost Calculator - tai-hub', 'コスト集計 - tai-hub');
     if (sub === 'all') return pickLang('All Items - tai-hub', '全アイテム一覧 - tai-hub');
-    if (sub === 'nesting') return CURRENT_LANG === 'en' ? 'Nesting Workshop Rotation - 姝青' : CURRENT_LANG === 'zh' ? '筑巢工房 周替一览 - 姝青' : '巣づくり工房の週替わり - 姝青';
+    if (sub === 'nesting') return CURRENT_LANG === 'en' ? 'Nesting Workshop Rotation - 枯昼' : CURRENT_LANG === 'zh' ? '筑巢工房 周替一览 - 枯昼' : '巣づくり工房の週替わり - 枯昼';
     const cat = CATEGORY_REGISTRY.find(c => c.key === sub);
     if (cat) return `${pickLang(cat.nameEn, cat.name)} - tai-hub`;
     return 'tai-hub';
@@ -123,7 +123,7 @@ function lazyToolEntry(importFn, nameJa, nameEn) {
       token++; // 進行中のmount()（動的import待ち）を無効化
       if (mod) mod.unmount();
     },
-    title() { return `${pickLang(nameEn, nameJa)} - 姝青`; },
+    title() { return `${pickLang(nameEn, nameJa)} - 枯昼`; },
   };
 }
 

@@ -62,7 +62,7 @@ function applyRoute() {
   currentEntry = entry;
   currentRoute = { toolKey, sub };
 
-  document.title = entry.title ? entry.title(sub) : '姝青';
+  document.title = entry.title ? entry.title(sub) : '枯昼';
 }
 
 export function getCurrentRoute() {

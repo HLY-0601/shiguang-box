@@ -463,7 +463,7 @@ function render() {
       ${editing ? sheetAdminHtml() : ''}
       ${showLabLinks ? labLinksHtml() : ''}
       ${embedded ? '' : `<footer class="dc-footer">
-        <span>© 2024-2026 姝青 | 京ICP备202414753号</span><br>
+        <span>© 2024-2026 枯昼 | 京ICP备202414753号</span><br>
         <a class="dc-footer-sub" href="#/tai-info">${escapeHtml(t('設定・クレジット・プライバシーポリシー', 'Settings, Credits & Privacy Policy'))}</a>
       </footer>`}
     </div>

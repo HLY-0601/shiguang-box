@@ -279,7 +279,7 @@ export function itemFooterHtml(key) {
     </span><br>` : '';
   return `
   <footer class="item-footer">
-    <strong>姝青</strong><br>${refBlock}
+    <strong>枯昼</strong><br>${refBlock}
     <span class="item-footer-sub"><a href="#/tai-info">${escapeHtml(tt('設定・クレジット・プライバシーポリシー', 'Settings / Credits / Privacy Policy'))}</a></span>
   </footer>`;
 }

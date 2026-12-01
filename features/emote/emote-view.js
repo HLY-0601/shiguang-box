@@ -295,7 +295,7 @@ function buildShell() {
         <div class="em-list" id="emList"></div>
 
         <footer style="text-align:center; padding:24px 16px; color:var(--text-2); font-size:13px; border-top:1px solid var(--sep); margin-top:40px; line-height:1.6;">
-          <strong>姝青</strong><br>
+          <strong>枯昼</strong><br>
           <span style="color:var(--text-2); font-size:12px; margin-top:4px; display:inline-block;">
             ${t('参考・画像引用元:', 'References & image sources:')}
             <a href="https://sky-children-of-the-light.fandom.com/ja/wiki/%E6%84%9F%E6%83%85%E8%A1%A8%E7%8F%BE" target="_blank" rel="noopener noreferrer" style="color:var(--blue); text-decoration:underline;">${t('感情表現 (Sky Wiki 日本語)', 'Expressions (Sky Wiki Japanese)')}</a>

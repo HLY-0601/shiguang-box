@@ -60,7 +60,7 @@ function injectStyle() {
 
 async function loadData() {
   if (DATA) return DATA;
-  const [items, trees, spirits, traveling, seasons, names, icons, sources, layouts] = await Promise.all([
+  const [items, trees, spirits, traveling, seasons, names, icons, sources, layouts, sprites] = await Promise.all([
     import('./data/items.js'),
     import('./data/trees.js'),
     import('./data/spirits.js'),
@@ -70,6 +70,7 @@ async function loadData() {
     import('./data/icons.js'),
     import('./data/sources.js'),
     import('./data/layouts.js'),
+    import('./data/sprites.js'),
   ]);
   DATA = {
     items: items.CLOSET_ITEMS,
@@ -81,6 +82,7 @@ async function loadData() {
     icons: icons.ITEM_ICONS,
     seasonOf: sources.ITEM_SEASON,
     layouts: layouts.TREE_LAYOUT,
+    sprites: sprites.ITEM_SPRITE,
   };
   seasonIcon = new Map(DATA.seasons.map(x => [x.g, x.i]));
   itemMap = new Map(DATA.items.map(i => [i.g, i]));
@@ -217,6 +219,17 @@ function render() {
 
 function tabBtn(id, label) {
   return `<button class="pl-tab${tab === id ? ' is-on' : ''}" data-tab="${id}">${label}</button>`;
+}
+
+/* アイコンはスプライト1枚から切り出す（1カテゴリ＝1リクエストで済む） */
+function spriteStyle(guid) {
+  const e = DATA.sprites && DATA.sprites[guid];
+  if (!e) return '';
+  const [file, col, row, rows] = e;
+  const url = new URL('./img/sprite/' + file, import.meta.url).href;
+  const x = col * (100 / 11);
+  const y = rows > 1 ? row * (100 / (rows - 1)) : 0;
+  return `<i class="wb-art" style="background-image:url('${url}');background-position:${x.toFixed(2)}% ${y.toFixed(2)}%"></i>`;
 }
 
 /* 大量アイコンを一度に投げると GitHub Pages が 503 を返すので、少しずつ流し込む */
@@ -528,7 +541,7 @@ function renderCloset() {
           const icon = seasonGuid ? seasonIcon.get(seasonGuid) : null;
           const flat = closetCat === 'Music' || closetCat === 'Spell';
           return `<button class="wb-cell${got ? ' is-got' : ''}${flat ? ' is-flat' : ''}" data-g="${i.g}">
-            ${imgUrl(i.i) ? `<img class="wb-art" decoding="async" data-src="${escapeHtml(imgUrl(i.i))}" alt="" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()">` : ''}
+            ${spriteStyle(i.g)}
             ${imgUrl(icon) ? `<span class="wb-badge"><img data-src="${escapeHtml(imgUrl(icon))}" alt=""></span>` : ''}
             ${i.lv ? `<span class="wb-lv">Lv${i.lv}</span>` : ''}
             <span class="wb-name">${escapeHtml(i.n || i.g)}</span>

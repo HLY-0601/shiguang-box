@@ -22,7 +22,13 @@ let openSpirit = null;
 let calcSet = new Set();
 let calcSeason = null;
 let seasonIcon = new Map();
-let wbFilter = 'all';
+let wbFilter = { status: 'all', seasons: [] };
+let wbView = 'grid';
+let wbPicked = new Set();
+let wbPickMode = false;
+let wbPop = null;
+let wbOutfitSet = null;
+let wbPopPick = false;
 
 const T = (zh, en) => zh;
 
@@ -539,16 +545,150 @@ const WB_ORDER = [
   ['Stance','站姿','i-person'], ['Call','叫声','i-bell'], ['Spell','魔法','i-gem'],
 ];
 
+const WB_STATUS = [['all', '全部'], ['owned', '已拥有'], ['missing', '未拥有']];
+
+function wbFilterCount() {
+  return (wbFilter.status !== 'all' ? 1 : 0) + wbFilter.seasons.length;
+}
+
+function closetList() {
+  let list = DATA.items.filter(i => i.t === closetCat);
+  if (wbFilter.status === 'owned') list = list.filter(i => hasItem(i.g));
+  else if (wbFilter.status === 'missing') list = list.filter(i => !hasItem(i.g));
+  if (wbFilter.seasons.length) {
+    const set = new Set(wbFilter.seasons);
+    list = list.filter(i => set.has(DATA.seasonOf[i.g]));
+  }
+  return list;
+}
+
+function seasonShort(guid) {
+  const s = guid ? DATA.seasons.find(x => x.g === guid) : null;
+  return s ? (s.sn || s.n || '') : '';
+}
+
+function filterPopHtml(seasonPools) {
+  return `
+    <div class="wb-pop-backdrop" data-act="popclose"></div>
+    <div class="wb-pop">
+      <div class="wb-pop-sec">
+        <span class="wb-pop-t">状态</span>
+        <div class="wb-chips">${WB_STATUS.map(([k, v]) =>
+          `<button class="wb-chip${wbFilter.status === k ? ' is-on' : ''}" data-st="${k}">${v}</button>`).join('')}</div>
+      </div>
+      <div class="wb-pop-sec">
+        <span class="wb-pop-t">季节</span>
+        <div class="wb-chips wb-chips-season">${seasonPools.length ? seasonPools.map(g => {
+          const s = DATA.seasons.find(x => x.g === g) || {};
+          const on = wbFilter.seasons.includes(g);
+          return `<button class="wb-chip${on ? ' is-on' : ''}" data-sea="${escapeHtml(g)}">${escapeHtml(s.sn || s.n || '')}</button>`;
+        }).join('') : '<span class="wb-pop-empty">这个分类没有季节归属</span>'}</div>
+      </div>
+      <div class="wb-pop-foot">
+        <button class="wb-btn" data-act="popclear">清空</button>
+        <button class="wb-btn is-primary" data-act="popclose">完成</button>
+      </div>
+    </div>`;
+}
+
+function outfitRoll() {
+  const pickOne = t => {
+    const pool = DATA.items.filter(i => i.t === t);
+    return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+  };
+  const body = Math.random() < 0.5 ? pickOne('Outfit') : pickOne('OutfitShoes');
+  return ['Hair', 'FaceAccessory'].map(pickOne).concat([body], ['Shoes', 'Cape'].map(pickOne)).filter(Boolean);
+}
+
+function outfitPopHtml() {
+  if (!wbOutfitSet) wbOutfitSet = outfitRoll();
+  return `
+    <div class="wb-pop-backdrop" data-act="popclose"></div>
+    <div class="wb-pop wb-pop-outfit">
+      <span class="wb-pop-t">Find an outfit　随机凑一套</span>
+      <div class="wb-outfit">
+        ${wbOutfitSet.map(i => `
+          <figure class="wb-outfit-item">
+            ${spriteStyle(i.g)}
+            <figcaption>${escapeHtml(i.n || i.g)}</figcaption>
+            <span class="wb-outfit-tag">${escapeHtml(i.t)}</span>
+          </figure>`).join('')}
+      </div>
+      <div class="wb-pop-foot">
+        <button class="wb-btn" data-act="outfitroll">换一套</button>
+        <button class="wb-btn is-primary" data-act="outfitmark">全部标记为已拥有</button>
+      </div>
+    </div>`;
+}
+
+function pickPopHtml() {
+  const items = DATA.items.filter(i => wbPicked.has(i.g));
+  const res = items.length ? collectCost([...wbPicked]) : { sum: { c: 0, h: 0 }, picked: [] };
+  const sum = res.sum || { c: 0, h: 0 };
+  const hasCost = (res.picked || []).length > 0;
+  return `
+    <div class="wb-pop-backdrop" data-act="popclose"></div>
+    <div class="wb-pop wb-pop-pick">
+      <span class="wb-pop-t">已挑 ${items.length} 件</span>
+      <ul class="wb-picklist">${items.map(i => `
+        <li><span>${escapeHtml(i.n || i.g)}</span><em>${escapeHtml(i.t)}</em></li>`).join('') || '<li class="wb-pop-empty">还没挑东西</li>'}</ul>
+      <div class="wb-pickcost">${hasCost
+        ? `合计还需要 <b>${sum.c || 0}</b> 白蜡烛${sum.h ? ` · <b>${sum.h}</b> 心` : ''}`
+        : '这几件不在兑换树里，没有蜡烛成本'}</div>
+      <div class="wb-pop-foot">
+        <button class="wb-btn" data-act="pickclear">清空选择</button>
+        <button class="wb-btn is-primary" data-act="popclose">关闭</button>
+      </div>
+    </div>`;
+}
+
 function renderCloset() {
   const body = el().querySelector('.pl-body');
   const present = new Set(DATA.items.map(i => i.t));
   const cats = WB_ORDER.filter(([k]) => present.has(k));
   const meta = WB_ORDER.find(([k]) => k === closetCat) || ['Outfit', '衣服', 'i-grid'];
-  let list = DATA.items.filter(i => i.t === closetCat);
-  const total = list.length;
-  const ownedAll = list.filter(i => hasItem(i.g)).length;
-  if (wbFilter === 'owned') list = list.filter(i => hasItem(i.g));
-  else if (wbFilter === 'missing') list = list.filter(i => !hasItem(i.g));
+  const all = DATA.items.filter(i => i.t === closetCat);
+  const total = all.length;
+  const ownedAll = all.filter(i => hasItem(i.g)).length;
+  const list = closetList();
+  const seasonPools = [...new Set(all.map(i => DATA.seasonOf[i.g]).filter(Boolean))]
+    .sort((a, b) => {
+      const sa = DATA.seasons.find(x => x.g === a) || {};
+      const sb = DATA.seasons.find(x => x.g === b) || {};
+      return (sa.d || '').localeCompare(sb.d || '');
+    });
+  const flat = closetCat === 'Music' || closetCat === 'Spell';
+
+  const gridHtml = `<div class="wb-grid">
+    ${list.map(i => {
+      const got = hasItem(i.g);
+      const picked = wbPicked.has(i.g);
+      return `<button class="wb-cell${got ? ' is-got' : ''}${flat ? ' is-flat' : ''}${picked ? ' is-picked' : ''}" data-g="${i.g}">
+        ${spriteStyle(i.g)}
+        ${i.lv ? `<span class="wb-lv">Lv${i.lv}</span>` : ''}
+        ${wbPickMode ? `<span class="wb-pickdot">${picked ? '<svg><use href="#i-check"></use></svg>' : ''}</span>` : ''}
+        <span class="wb-name">${escapeHtml(i.n || i.g)}</span>
+      </button>`;
+    }).join('')}
+  </div>`;
+
+  const tableHtml = `<div class="wb-tablewrap"><table class="wb-table">
+    <thead><tr><th class="c-art"></th><th>名称</th><th>季节</th><th>类型</th><th class="c-state">状态</th></tr></thead>
+    <tbody>${list.map(i => {
+      const got = hasItem(i.g);
+      return `<tr class="wb-tr${got ? ' is-got' : ''}" data-g="${i.g}">
+        <td class="c-art">${spriteStyle(i.g)}</td>
+        <td class="c-name">${escapeHtml(i.n || i.g)}${i.lv ? ` <em>Lv${i.lv}</em>` : ''}</td>
+        <td class="c-season">${escapeHtml(seasonShort(DATA.seasonOf[i.g]) || '—')}</td>
+        <td class="c-type">${escapeHtml(i.t)}</td>
+        <td class="c-state">${got ? '已拥有' : '未拥有'}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table></div>`;
+
+  const popHtml = wbPop === 'filter' ? filterPopHtml(seasonPools)
+    : wbPop === 'outfit' ? outfitPopHtml()
+    : wbPop === 'pick' ? pickPopHtml() : '';
 
   body.innerHTML = `
     <div class="wb-tabs">
@@ -557,48 +697,141 @@ function renderCloset() {
         return `<button class="wb-tab${closetCat === k ? ' is-on' : ''}" data-c="${k}">${label}<em>${n}</em></button>`;
       }).join('')}
     </div>
-    <div class="wb">
+    <div class="wb${wbPickMode ? ' is-picking' : ''}">
       <header class="wb-head">
         <span class="wb-cat"><svg><use href="#${meta[2]}"></use></svg>${meta[1]}</span>
         <span class="wb-spacer"></span>
         <span class="wb-count">${ownedAll} / ${total} unlocked</span>
-        <button class="wb-filter${wbFilter !== 'all' ? ' is-on' : ''}" data-act="filter">
-          Filter${wbFilter === 'owned' ? ' · 已拥有' : wbFilter === 'missing' ? ' · 未拥有' : ''}
-          <svg><use href="#i-chevron-down"></use></svg>
-        </button>
+        <div class="wb-tools">
+          <button class="wb-ico${wbView === 'grid' ? ' is-on' : ''}" data-act="view" data-v="grid" title="网格"><svg><use href="#i-grid"></use></svg></button>
+          <button class="wb-ico${wbView === 'table' ? ' is-on' : ''}" data-act="view" data-v="table" title="表格"><svg><use href="#i-table"></use></svg></button>
+          <button class="wb-filter${wbFilterCount() ? ' is-on' : ''}" data-act="filter">
+            Filter${wbFilterCount() ? ` · ${wbFilterCount()}` : ''}
+            <svg><use href="#i-chevron-down"></use></svg>
+          </button>
+        </div>
       </header>
-      <div class="wb-grid">
-        ${list.map(i => {
-          const got = hasItem(i.g);
-          const seasonGuid = DATA.seasonOf[i.g];
-          const icon = seasonGuid ? seasonIcon.get(seasonGuid) : null;
-          const flat = closetCat === 'Music' || closetCat === 'Spell';
-          return `<button class="wb-cell${got ? ' is-got' : ''}${flat ? ' is-flat' : ''}" data-g="${i.g}">
-            ${spriteStyle(i.g)}
-            ${imgUrl(icon) ? `<span class="wb-badge"><img data-src="${escapeHtml(imgUrl(icon))}" alt=""></span>` : ''}
-            ${i.lv ? `<span class="wb-lv">Lv${i.lv}</span>` : ''}
-            <span class="wb-name">${escapeHtml(i.n || i.g)}</span>
-          </button>`;
-        }).join('')}
+      <div class="wb-actions">
+        <button class="wb-btn${wbPickMode ? ' is-on' : ''}" data-act="pick"><svg><use href="#i-check"></use></svg>Pick items</button>
+        <button class="wb-btn" data-act="outfit"><svg><use href="#i-hanger"></use></svg>Find an outfit</button>
+        <button class="wb-btn" data-act="import"><svg><use href="#i-upload"></use></svg>Import a file</button>
+        <span class="wb-actions-note">${list.length} / ${total} 件</span>
+        <input type="file" id="wbImportFile" accept=".json,application/json" hidden>
       </div>
+      ${wbView === 'grid' ? gridHtml : tableHtml}
+      ${wbPickMode ? `<div class="wb-pickbar">
+        <span>已选 <b>${wbPicked.size}</b> 件</span>
+        <button class="wb-btn is-primary" data-act="picklist">查看清单</button>
+      </div>` : ''}
+      ${popHtml}
     </div>`;
 
   pumpImages(body);
+
   body.querySelectorAll('.wb-tab').forEach(b => b.addEventListener('click', () => {
-    closetCat = b.dataset.c; renderCloset();
+    closetCat = b.dataset.c; wbPop = null; wbPicked = new Set();
+    renderCloset();
   }));
+
+  body.querySelectorAll('[data-act="view"]').forEach(b => b.addEventListener('click', () => {
+    wbView = b.dataset.v; renderCloset();
+  }));
+
   body.querySelector('[data-act="filter"]').addEventListener('click', () => {
-    wbFilter = wbFilter === 'all' ? 'owned' : wbFilter === 'owned' ? 'missing' : 'all';
+    wbPop = wbPop === 'filter' ? null : 'filter';
     renderCloset();
   });
-  body.querySelectorAll('.wb-cell').forEach(b => b.addEventListener('click', () => {
-    toggleItem(b.dataset.g);
+
+  body.querySelector('[data-act="pick"]').addEventListener('click', () => {
+    wbPickMode = !wbPickMode; wbPop = null;
+    if (!wbPickMode) wbPicked = new Set();
+    renderCloset();
+  });
+
+  body.querySelector('[data-act="outfit"]').addEventListener('click', () => {
+    wbPop = 'outfit'; wbOutfitSet = null; renderCloset();
+  });
+
+  body.querySelector('[data-act="import"]').addEventListener('click', () => {
+    body.querySelector('#wbImportFile').click();
+  });
+  const fileInput = body.querySelector('#wbImportFile');
+  if (fileInput) fileInput.addEventListener('change', async () => {
+    const f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    try {
+      const text = await f.text();
+      importJson(text);
+      updateStat();
+      renderCloset();
+    } catch (_) {
+      alert('这个文件读不了，确认是「进度备份」里导出的 JSON。');
+    }
+  });
+
+  body.querySelectorAll('[data-act="popclose"]').forEach(x => x.addEventListener('click', () => {
+    wbPop = null; renderCloset();
+  }));
+  body.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => {
+    wbFilter.status = b.dataset.st; renderCloset();
+  }));
+  body.querySelectorAll('[data-sea]').forEach(b => b.addEventListener('click', () => {
+    const g = b.dataset.sea;
+    const i = wbFilter.seasons.indexOf(g);
+    if (i >= 0) wbFilter.seasons.splice(i, 1); else wbFilter.seasons.push(g);
+    renderCloset();
+  }));
+  const clearBtn = body.querySelector('[data-act="popclear"]');
+  if (clearBtn) clearBtn.addEventListener('click', () => {
+    wbFilter = { status: 'all', seasons: [] }; renderCloset();
+  });
+  const rollBtn = body.querySelector('[data-act="outfitroll"]');
+  if (rollBtn) rollBtn.addEventListener('click', () => { wbOutfitSet = null; renderCloset(); });
+  const markBtn = body.querySelector('[data-act="outfitmark"]');
+  if (markBtn) markBtn.addEventListener('click', () => {
+    (wbOutfitSet || []).forEach(i => { if (!hasItem(i.g)) toggleItem(i.g); });
+    updateStat(); wbPop = null; renderCloset();
+  });
+  const pickClear = body.querySelector('[data-act="pickclear"]');
+  if (pickClear) pickClear.addEventListener('click', () => {
+    wbPicked = new Set(); renderCloset();
+  });
+
+  const onCell = b => {
+    const g = b.dataset.g;
+    if (wbPickMode) {
+      if (wbPicked.has(g)) wbPicked.delete(g); else wbPicked.add(g);
+      renderCloset();
+      return;
+    }
+    toggleItem(g);
     b.classList.toggle('is-got');
     updateStat();
     const cnt = body.querySelector('.wb-count');
     const now = DATA.items.filter(i => i.t === closetCat && hasItem(i.g)).length;
-    if (cnt) cnt.textContent = `${now} / ${total} unlocked`;
+    if (cnt) cnt.textContent = `${now} / ${all.length} unlocked`;
+  };
+  body.querySelectorAll('.wb-cell, .wb-tr').forEach(b => b.addEventListener('click', () => {
+    if (b.classList.contains('wb-tr')) {
+      toggleItem(b.dataset.g);
+      b.classList.toggle('is-got');
+      const cell = b.querySelector('.c-state');
+      if (cell) cell.textContent = b.classList.contains('is-got') ? '已拥有' : '未拥有';
+      updateStat();
+      const cnt = body.querySelector('.wb-count');
+      const now = DATA.items.filter(i => i.t === closetCat && hasItem(i.g)).length;
+      if (cnt) cnt.textContent = `${now} / ${all.length} unlocked`;
+      return;
+    }
+    onCell(b);
   }));
+
+  const pickBar = body.querySelector('.wb-pickbar');
+  if (pickBar) {
+    pickBar.querySelector('[data-act="picklist"]').addEventListener('click', () => {
+      wbPop = 'pick'; renderCloset();
+    });
+  }
 }
 
 /* ---------------- 计算 ---------------- */

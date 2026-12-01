@@ -254,7 +254,10 @@ export function derivePalette(theme, scheme) {
     bg = theme.bg;
   } else {
     const h = theme.hue === null ? aHsl.h : theme.hue;
-    bg = dark ? hsl(h, 0.10 + 0.30 * tint, 0.075 + 0.04 * tint) : hsl(h, 0.10 + 0.55 * tint, 0.965 - 0.07 * tint);
+    const ultra = h >= 200 && h <= 250; // 群青系は色味をはっきり出す
+    bg = ultra
+      ? (dark ? '#12162E' : '#EEF1FA')
+      : (dark ? hsl(h, 0.10 + 0.30 * tint, 0.075 + 0.04 * tint) : hsl(h, 0.10 + 0.55 * tint, 0.965 - 0.07 * tint));
   }
   const bgH = rgbToHsl(hexToRgb(bg));
   const ink = dark ? hsl(bgH.h, 0.14, 0.95) : hsl(bgH.h, 0.28, 0.10);

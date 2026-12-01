@@ -45,13 +45,14 @@ function injectStyle() {
 
 async function loadData() {
   if (DATA) return DATA;
-  const [items, trees, spirits, traveling, seasons, names] = await Promise.all([
+  const [items, trees, spirits, traveling, seasons, names, icons] = await Promise.all([
     import('./data/items.js'),
     import('./data/trees.js'),
     import('./data/spirits.js'),
     import('./data/traveling.js'),
     import('./data/seasons.js'),
     import('./data/names.js'),
+    import('./data/icons.js'),
   ]);
   DATA = {
     items: items.CLOSET_ITEMS,
@@ -60,6 +61,7 @@ async function loadData() {
     traveling: traveling.TRAVELING,
     seasons: seasons.SEASONS,
     names: names.ITEM_NAMES,
+    icons: icons.ITEM_ICONS,
   };
   itemMap = new Map(DATA.items.map(i => [i.g, i]));
   spiritMap = new Map(DATA.spirits.map(s => [s.g, s]));
@@ -136,11 +138,20 @@ function itemName(g) {
   const n = DATA && DATA.names ? DATA.names[g] : null;
   return n || g;
 }
+const IMG_BASE = new URL('./img/', import.meta.url).href;
+function imgUrl(x) {
+  if (!x) return '';
+  const v = String(x);
+  return v.startsWith('http') ? v : IMG_BASE + v;
+}
+
 const REAL_TYPES = new Set(['Cape','Hair','Mask','Outfit','OutfitShoes','Shoes','HairAccessory',
   'FaceAccessory','Necklace','HeadAccessory','Prop','Held','Music','Furniture','PlaceableProp','Stance']);
-function itemIcon(g) {
+function nodeIcon(g) {
+  if (!g) return '';
   const it = itemMap.get(g);
-  return it && it.i ? it.i : '';
+  if (it && it.i) return it.i;
+  return (DATA && DATA.icons && DATA.icons[g]) || '';
 }
 
 /* ---------------- 渲染 ---------------- */
@@ -211,7 +222,7 @@ function renderSpirits() {
         const pct = total ? Math.round(got / total * 100) : 0;
         const tr = travelBySpirit.get(s.g);
         return `<button class="pl-spirit" data-g="${s.g}">
-          <span class="pl-simg">${s.img ? `<img loading="lazy" src="${escapeHtml(s.img)}" alt="">` : ''}</span>
+          <span class="pl-simg">${s.img ? `<img loading="lazy" src="${escapeHtml(imgUrl(s.img))}" alt="">` : ''}</span>
           <span class="pl-sname">${escapeHtml(s.n || s.g)}</span>
           <span class="pl-smeta">${TYPE_LABEL[s.t] || s.t || ''}${tr ? ` · 复刻 ${tr.length} 次` : ''}</span>
           <span class="pl-bar"><i style="width:${pct}%"></i></span>
@@ -277,6 +288,7 @@ function renderLayers(tree) {
           const got = hasNode(n.g);
           const real = REAL_TYPES.has(n.t || '');
           return `<div class="pl-lnode${got ? ' is-got' : ''}" data-g="${n.g}">
+            ${nodeIcon(n.i) ? `<img class="pl-ln-img" loading="lazy" src="${escapeHtml(imgUrl(nodeIcon(n.i)))}" alt="">` : ''}
             <span class="pl-ln-name">${escapeHtml(n.n || (n.i ? itemName(n.i) : '节点'))}</span>
             <span class="pl-ln-cost">${costOf(n) || '<em>免费</em>'}</span>
             ${real ? `<button class="pl-add-item" data-g="${n.i}">+</button>` : ''}
@@ -296,6 +308,7 @@ function treeHtml(node, depth, path) {
   return `<div class="pl-node${checked ? ' is-got' : ''}${depth > 0 ? ' has-line' : ''}" style="--d:${depth}">
     <label class="pl-node-row">
       <input type="checkbox" class="pl-node-cb" data-path='${JSON.stringify(here)}' ${checked ? 'checked' : ''}>
+      ${item && nodeIcon(node.i) ? `<img class="pl-node-img" loading="lazy" src="${escapeHtml(imgUrl(nodeIcon(node.i)))}" alt="">` : '<span class="pl-node-img"></span>'}
       <span class="pl-node-name">${escapeHtml(item ? itemName(node.i) : '节点')}${tag}</span>
       <span class="pl-node-cost">${costOf(node)}</span>
       ${real ? `<button class="pl-add-item" data-g="${node.i}" title="加入计算">+</button>` : ''}
@@ -322,7 +335,7 @@ function renderCloset() {
     <p class="pl-note">${CAT_LABEL[closetCat] || closetCat} · 已拥有 ${owned}/${list.length}</p>
     <div class="pl-grid pl-items">
       ${list.map(i => `<button class="pl-item${hasItem(i.g) ? ' is-got' : ''}" data-g="${i.g}">
-        ${i.i ? `<img loading="lazy" src="${escapeHtml(i.i)}" alt="">` : '<span class="pl-noimg"></span>'}
+        ${i.i ? `<img loading="lazy" src="${escapeHtml(imgUrl(i.i))}" alt="">` : '<span class="pl-noimg"></span>'}
         <span class="pl-iname">${escapeHtml(i.n || i.g)}</span>
       </button>`).join('')}
     </div>`;

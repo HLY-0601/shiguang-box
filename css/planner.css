@@ -230,3 +230,8 @@
   border-left: 1px dashed var(--hub-line, #d8d8e0);
 }
 .pl-layer-row { position: relative; }
+
+/* 节点小图 */
+.pl-node-img { width: 26px; height: 26px; object-fit: contain; flex: 0 0 26px; border-radius: 6px; background: var(--hub-accent-bg, rgba(38,66,139,.06)); }
+.pl-ln-img { width: 22px; height: 22px; object-fit: contain; flex: 0 0 22px; border-radius: 5px; background: rgba(38,66,139,.07); }
+.pl-lnode.is-got .pl-ln-img { background: rgba(255,255,255,.2); }

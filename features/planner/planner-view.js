@@ -428,7 +428,7 @@ function renderCloset() {
           const seasonGuid = DATA.seasonOf[i.g];
           const icon = seasonGuid ? seasonIcon.get(seasonGuid) : null;
           return `<button class="wb-cell${got ? ' is-got' : ''}" data-g="${i.g}">
-            ${imgUrl(i.i) ? `<img class="wb-art" loading="eager" src="${escapeHtml(imgUrl(i.i))}" alt="">` : ''}
+            ${imgUrl(i.i) ? `<img class="wb-art" loading="eager" decoding="async" src="${escapeHtml(imgUrl(i.i))}" alt="" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()">` : ''}
             ${imgUrl(icon) ? `<span class="wb-badge"><img loading="eager" src="${escapeHtml(imgUrl(icon))}" alt=""></span>` : ''}
             <span class="wb-name">${escapeHtml(i.n || i.g)}</span>
           </button>`;

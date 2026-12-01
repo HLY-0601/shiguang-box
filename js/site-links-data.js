@@ -32,6 +32,5 @@ export const SITE_LINK_TOOLS = [
   { id: 'tai-score',      path: 'tai-score',        icon: 'i-music-note',  ja: '楽譜づくり',             en: 'Sheet Music Maker',        zh: '乐谱制作',         'zh-TW': '樂譜製作工具',     ko: '악보 제작 도구', badgeTest: true },
   { id: 'tai-card',       path: 'tai-card',         icon: 'i-card',        ja: '星紡ぎカード',           en: 'Self-Intro Card Maker',    zh: '星纺卡片',         'zh-TW': '星紡卡片',         ko: '별잣기 카드' },
   { id: 'data-transfer',  path: 'tai-transfer',     icon: 'i-sync',        ja: 'データ引継ぎ',           en: 'Data Transfer',            zh: '数据迁移',         'zh-TW': '資料轉移',         ko: '데이터 이전' },
-  { id: 'planner',       url: 'https://hly-0601.github.io/shiguang-box/planner/', icon: 'i-compass', ja: 'スカイプランナー', en: 'Sky Planner', zh: '规划器', 'zh-TW': '規劃器', ko: '스카이 플래너' },
   { id: 'tai-info',       path: 'tai-info',         icon: 'i-settings',    ja: '設定・クレジット',       en: 'Settings & Credits',       zh: '设置・制作名单',   'zh-TW': '設定・製作名單',   ko: '설정・크레딧' },
 ];

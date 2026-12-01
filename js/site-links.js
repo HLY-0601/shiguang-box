@@ -54,7 +54,6 @@ export function getSiteLinks() {
 
 /** リンク先: ハブ内ルートがあれば #/<id>、無ければ外部URL */
 export function siteLinkHref(tool) {
-  if (tool.url) return { href: tool.url, hubRoute: '' };
   if (ROUTES[tool.id]) return { href: `#/${tool.id}`, hubRoute: `#/${tool.id}` };
   return { href: `https://taipak5000.github.io/${tool.path}/`, hubRoute: '' };
 }

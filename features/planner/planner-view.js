@@ -219,6 +219,25 @@ function tabBtn(id, label) {
   return `<button class="pl-tab${tab === id ? ' is-on' : ''}" data-tab="${id}">${label}</button>`;
 }
 
+/* 大量アイコンを一度に投げると GitHub Pages が 503 を返すので、少しずつ流し込む */
+const imgQueue = { timer: null, list: [] };
+
+function pumpImages(scope) {
+  const imgs = [...scope.querySelectorAll('img[data-src]')];
+  let i = 0;
+  const step = () => {
+    const burst = imgs.slice(i, i + 8);
+    i += 8;
+    burst.forEach(im => {
+      const src = im.getAttribute('data-src');
+      if (src) { im.src = src; im.removeAttribute('data-src'); }
+    });
+    if (i < imgs.length) imgQueue.timer = setTimeout(step, 90);
+  };
+  if (imgQueue.timer) clearTimeout(imgQueue.timer);
+  step();
+}
+
 /* ---------------- 四季 ---------------- */
 
 function seasonQuarter(s) {
@@ -319,7 +338,7 @@ function renderSpirits() {
         const pct = total ? Math.round(got / total * 100) : 0;
         const tr = travelBySpirit.get(s.g);
         return `<button class="pl-spirit" data-g="${s.g}">
-          <span class="pl-simg">${s.img && imgUrl(s.img) ? `<img loading="lazy" src="${escapeHtml(imgUrl(s.img))}" alt="">` : '<span class="pl-noimg"></span>'}</span>
+          <span class="pl-simg">${s.img && imgUrl(s.img) ? `<img data-src="${escapeHtml(imgUrl(s.img))}" alt="">` : '<span class="pl-noimg"></span>'}</span>
           <span class="pl-sname">${escapeHtml(s.n || s.g)}</span>
           <span class="pl-smeta">${TYPE_LABEL[s.t] || s.t || ''}${tr ? ` · 复刻 ${tr.length} 次` : ''}</span>
           <span class="pl-bar"><i style="width:${pct}%"></i></span>
@@ -328,6 +347,7 @@ function renderSpirits() {
       }).join('')}
     </div>`;
 
+  pumpImages(body);
   body.querySelectorAll('.pl-chip').forEach(b => b.addEventListener('click', () => {
     filter = b.dataset.f; renderSpirits();
   }));
@@ -508,8 +528,8 @@ function renderCloset() {
           const icon = seasonGuid ? seasonIcon.get(seasonGuid) : null;
           const flat = closetCat === 'Music' || closetCat === 'Spell';
           return `<button class="wb-cell${got ? ' is-got' : ''}${flat ? ' is-flat' : ''}" data-g="${i.g}">
-            ${imgUrl(i.i) ? `<img class="wb-art" loading="eager" decoding="async" src="${escapeHtml(imgUrl(i.i))}" alt="" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()">` : ''}
-            ${imgUrl(icon) ? `<span class="wb-badge"><img loading="eager" src="${escapeHtml(imgUrl(icon))}" alt=""></span>` : ''}
+            ${imgUrl(i.i) ? `<img class="wb-art" decoding="async" data-src="${escapeHtml(imgUrl(i.i))}" alt="" onload="this.parentNode.classList.add('is-loaded')" onerror="this.remove()">` : ''}
+            ${imgUrl(icon) ? `<span class="wb-badge"><img data-src="${escapeHtml(imgUrl(icon))}" alt=""></span>` : ''}
             ${i.lv ? `<span class="wb-lv">Lv${i.lv}</span>` : ''}
             <span class="wb-name">${escapeHtml(i.n || i.g)}</span>
           </button>`;
@@ -517,6 +537,7 @@ function renderCloset() {
       </div>
     </div>`;
 
+  pumpImages(body);
   body.querySelectorAll('.wb-tab').forEach(b => b.addEventListener('click', () => {
     closetCat = b.dataset.c; renderCloset();
   }));

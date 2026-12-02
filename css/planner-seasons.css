@@ -147,3 +147,4 @@
   .td-events { grid-template-columns: 1fr 1fr; }
   .td-card.is-main .td-v { font-size: 22px; }
 }
+.td-v.td-v-none { opacity: .45; font-weight: 600; }

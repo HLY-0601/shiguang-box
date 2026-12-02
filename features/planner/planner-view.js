@@ -316,10 +316,12 @@ function nextEdenReset(now = Date.now()) {
   return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + ahead, 0, 0, 0);
 }
 
-/* 限时事件统一跑 2 小时一轮，落在 UTC 整两小时 */
-function nextTwoHour(now = Date.now()) {
-  const step = 2 * HOUR;
-  return Math.ceil(now / step) * step;
+/* 限时事件：相位取自游戏事件表（base_time + when），每 2 小时一轮 */
+function nextAtPhase(phaseMin, periodMin = 120, now = Date.now()) {
+  const period = periodMin * 60 * 1000;
+  const off = ((now % period) + period) % period;
+  const t = now - off + phaseMin * 60 * 1000;
+  return t < now ? t + period : t;
 }
 
 function fmtSpan(ms) {
@@ -416,26 +418,26 @@ function renderToday() {
       <div class="td-events">
         <article class="td-event">
           <span class="td-event-name">污染间歇泉</span>
-          <b class="td-v" data-cd="cycle">--</b>
-          <span class="td-sub">每 2 小时一轮 · 约 10 分钟</span>
+          <b class="td-v" data-cd="geyser">--</b>
+          <span class="td-sub">UTC 每 2 小时整点 · 约 15 分钟</span>
         </article>
         <article class="td-event">
           <span class="td-event-name">奶奶的晚餐</span>
-          <b class="td-v" data-cd="cycle">--</b>
-          <span class="td-sub">每 2 小时一轮</span>
+          <b class="td-v" data-cd="grandma">--</b>
+          <span class="td-sub">UTC 每 2 小时 30 分 · 约 15 分钟</span>
         </article>
         <article class="td-event">
           <span class="td-event-name">圣岛龟</span>
-          <b class="td-v" data-cd="cycle">--</b>
-          <span class="td-sub">每 2 小时一轮</span>
+          <b class="td-v" data-cd="turtle">--</b>
+          <span class="td-sub">UTC 奇数小时整点 · 约 15 分钟</span>
         </article>
         <article class="td-event">
           <span class="td-event-name">梦想滑冰场</span>
-          <b class="td-v" data-cd="cycle">--</b>
-          <span class="td-sub">每 2 小时一轮</span>
+          <b class="td-v td-v-none">—</b>
+          <span class="td-sub">事件表里没有这一项，暂无排期</span>
         </article>
       </div>
-      <p class="td-note">时间是按 UTC 整两小时推算的下一轮，具体开场以游戏内提示为准。每日光点（Daily light）的每日轮换表暂时没有可靠数据源，等拿到再补。</p>
+      <p class="td-note">相位取自游戏事件表：间歇泉 UTC 整点、奶奶 30 分、圣岛龟奇数整点，每 2 小时一轮、持续约 15 分钟。滑冰场与每日光点（Daily light）的轮换表暂时没有可靠数据源，等拿到再补。</p>
     </section>`;
 
   const tick = () => {
@@ -449,7 +451,9 @@ function renderToday() {
     };
     set('daily', nextUtcMidnight(now) - now);
     set('eden', nextEdenReset(now) - now);
-    set('cycle', nextTwoHour(now) - now);
+    set('geyser', nextAtPhase(0, 120, now) - now);
+    set('grandma', nextAtPhase(30, 120, now) - now);
+    set('turtle', nextAtPhase(60, 120, now) - now);
     if (seasonEnd) set('season', seasonEnd - now);
     if (tv) set('travel', tv.next - now);
   };

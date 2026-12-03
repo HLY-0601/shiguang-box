@@ -637,13 +637,15 @@ function renderGrid() {
  if (q) {
  const nameJa = S.normalizeSearchText(s.nameJa || '');
  const nameEn = S.normalizeSearchText(s.name);
+ const nameZh = S.normalizeSearchText(s.nameZh || '');
  const yomi = S.normalizeSearchText(S.spiritYomi(s));
  const itemMatch = s.nodes.some((n) => {
  const itemJa = S.normalizeSearchText(n.itemNameJa || '');
  const itemEn = S.normalizeSearchText(n.itemName || '');
- return itemJa.includes(q) || itemEn.includes(q);
+ const itemZh = S.normalizeSearchText(n.itemNameZh || '');
+ return itemJa.includes(q) || itemEn.includes(q) || itemZh.includes(q);
  });
- if (!nameJa.includes(q) && !nameEn.includes(q) && !yomi.includes(q) && !itemMatch) return false;
+ if (!nameJa.includes(q) && !nameEn.includes(q) && !nameZh.includes(q) && !yomi.includes(q) && !itemMatch) return false;
  }
  if (progressF !== 'all') {
  const { done, total } = S.spiritProgress(s);

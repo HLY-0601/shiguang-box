@@ -252,4 +252,6 @@ export const GENERIC_ITEM_IMG = {
   'Vase with Blue Flowers': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/0/0a/Dear-Van-Gogh-Dutch-Memory-Vase-Prop-icon.png',
   'Accompany Joyful Memory': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/3/35/Spirit-relationship-follow-icon.png',
   'Accompany Rustic Memory': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/3/35/Spirit-relationship-follow-icon.png',
+  'Drone Camera': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/e/ea/Moment-Camera-upgraded-icon.png/revision/latest/scale-to-width-down/51',
+  'Small Birthday Cake': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/0/08/Days_of_Sky_-_Small_cake-spell-icon-Morybel-0146.png/revision/latest/scale-to-width-down/51',
 };

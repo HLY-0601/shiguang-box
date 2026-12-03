@@ -41146,152 +41146,203 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_style_2026.webp",
-    "treeGuid": "event_style_2026",
-    "treeSource": "user-provided",
+    "treeGuid": "rFRhlt30Mj",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_s_root",
+    "rootNodeGuid": "IJylxZM3n3",
     "nodes": [
       {
-        "guid": "ev_s_root",
+        "guid": "IJylxZM3n3",
         "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "n": "ev_s_n1"
-      },
-      {
-        "guid": "ev_s_n1",
-        "cost": {
-          "c": 5
-        },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "ezStax3xvn",
+        "itemName": "Cutscene",
+        "itemNameJa": "カットシーン",
         "itemType": "Special",
-        "nw": "ev_s_nw1",
-        "n": "ev_s_n2",
-        "ne": "ev_s_ne1"
+        "nw": "CCfaYKv0DM",
+        "n": "1QmDUB5DRd",
+        "ne": "rDXTqX8q18",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "过场"
       },
       {
-        "guid": "ev_s_nw1",
+        "guid": "CCfaYKv0DM",
         "cost": {
-          "t": 29
+          "ec": 29
         },
-        "itemName": "Style Bob Hair",
-        "itemNameJa": "スタイルボブヘア",
+        "itemGuid": "Aj5x6s5Gxb",
+        "itemName": "Style Hairstyle",
+        "itemNameJa": "スタイル　ヘアスタイル",
         "itemType": "Hair",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "hairstyle",
-        "itemCostId": "hairstyle_188"
+        "itemCostId": "hairstyle_188",
+        "itemNameZh": "时尚发型"
       },
       {
-        "guid": "ev_s_ne1",
-        "cost": {
-          "t": 23
-        },
-        "itemName": "Style Heart Necklace",
-        "itemNameJa": "スタイルハートネックレス",
-        "itemType": "Necklace",
-        "itemCatKey": "necklace",
-        "itemCostId": "necklace_063"
-      },
-      {
-        "guid": "ev_s_n2",
+        "guid": "1QmDUB5DRd",
         "cost": {
           "c": 5
         },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
-        "itemType": "Special",
-        "nw": "ev_s_nw2",
-        "n": "ev_s_n3",
-        "ne": "ev_s_ne2"
-      },
-      {
-        "guid": "ev_s_nw2",
-        "cost": {
-          "c": 74
-        },
-        "itemName": "Style Dress",
-        "itemNameJa": "スタイルドレス",
-        "itemType": "Outfit",
-        "itemCatKey": "outfit",
-        "itemCostId": "outfit_058"
-      },
-      {
-        "guid": "ev_s_ne2",
-        "cost": {
-          "c": 47
-        },
-        "itemName": "Style Headphones",
-        "itemNameJa": "スタイルヘッドホン",
-        "itemType": "HeadAccessory",
-        "itemCatKey": "hair_accessory",
-        "itemCostId": "hair_accessory_053"
-      },
-      {
-        "guid": "ev_s_n3",
-        "cost": {
-          "c": 5
-        },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
-        "itemType": "Special",
-        "nw": "ev_s_nw3",
-        "n": "ev_s_n4",
-        "ne": "ev_s_ne3"
-      },
-      {
-        "guid": "ev_s_nw3",
-        "cost": {
-          "h": 13
-        },
-        "itemName": "Style Music",
-        "itemNameJa": "スタイル楽譜",
-        "itemType": "Music"
-      },
-      {
-        "guid": "ev_s_ne3",
-        "cost": {
-          "c": 30
-        },
-        "itemName": "Style Mask",
-        "itemNameJa": "スタイルマスク",
-        "itemType": "Mask",
-        "itemCatKey": "mask",
-        "itemCostId": "mask_119"
-      },
-      {
-        "guid": "ev_s_n4",
-        "cost": {},
+        "itemGuid": "TalOg0V1he",
         "itemName": "Blessing",
         "itemNameJa": "祝福",
         "itemType": "Special",
-        "nw": "ev_s_nw4",
-        "n": "ev_s_n5"
+        "nw": "unZG6cTPQe",
+        "n": "OpemLs3Sqf",
+        "ne": "8VXgbHeCk8",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_s_nw4",
+        "guid": "unZG6cTPQe",
+        "cost": {
+          "c": 74
+        },
+        "itemGuid": "WEGS4Ul0qq",
+        "itemName": "Style Dazzling Dress",
+        "itemNameJa": "お洒落キラメキドレス",
+        "itemType": "Outfit",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "outfit",
+        "itemCostId": "outfit_058",
+        "itemNameZh": "时尚闪耀礼服"
+      },
+      {
+        "guid": "OpemLs3Sqf",
+        "cost": {
+          "c": 5
+        },
+        "itemGuid": "KHEaIkjXoV",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
+        "itemType": "Special",
+        "nw": "r3asa09cQM",
+        "n": "OmMjoftRaU",
+        "ne": "jdwh10cSmz",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
+      },
+      {
+        "guid": "r3asa09cQM",
+        "cost": {
+          "h": 13
+        },
+        "itemGuid": "d_p_flDgEV",
+        "itemName": "Style Silk Ballet Slippers",
+        "itemNameJa": "お洒落シルクトゥシューズ",
+        "itemType": "Shoes",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "shoes",
+        "itemCostId": "shoes_019",
+        "itemNameZh": "时尚绸缎平底鞋"
+      },
+      {
+        "guid": "OmMjoftRaU",
+        "cost": {
+          "c": 5
+        },
+        "itemGuid": "0ckPw0PfdC",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
+        "itemType": "Special",
+        "nw": "1ndsYCEGpx",
+        "n": "lXMLnIKBxg",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
+      },
+      {
+        "guid": "1ndsYCEGpx",
         "cost": {
           "c": 72
         },
-        "itemName": "Style Bowtie",
-        "itemNameJa": "スタイル蝶ネクタイ",
-        "itemType": "Necklace",
-        "itemCatKey": "necklace",
-        "itemCostId": "necklace_062"
+        "itemGuid": "qscApTevys",
+        "itemName": "Style Star Sunglasses",
+        "itemNameJa": "お洒落スターサングラス",
+        "itemType": "FaceAccessory",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "face_accessory",
+        "itemCostId": "face_accessory_022",
+        "itemNameZh": "时尚星形墨镜"
       },
       {
-        "guid": "ev_s_n5",
+        "guid": "lXMLnIKBxg",
         "cost": {
           "ac": 12
         },
+        "itemGuid": "o4cIshT_hD",
         "itemName": "Style Top Hat",
-        "itemNameJa": "スタイルトップハット",
-        "itemType": "HeadAccessory",
-        "itemCatKey": "head_accessory",
-        "itemCostId": "head_accessory_026"
+        "itemNameJa": "お洒落シルクハット",
+        "itemType": "HairAccessory",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hair_accessory",
+        "itemCostId": "hair_accessory_052",
+        "itemNameZh": "时尚高礼帽"
+      },
+      {
+        "guid": "jdwh10cSmz",
+        "cost": {
+          "c": 30
+        },
+        "itemGuid": "TbSEPp5DAI",
+        "itemName": "Style Runway Makeup Mask",
+        "itemNameJa": "お洒落ランウェイマスク",
+        "itemType": "Mask",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "mask",
+        "itemCostId": "mask_103",
+        "itemNameZh": "时尚秀场面具"
+      },
+      {
+        "guid": "8VXgbHeCk8",
+        "cost": {
+          "c": 47
+        },
+        "itemGuid": "DJBQZOapq3",
+        "itemName": "Style Darkness Fascinator",
+        "itemNameJa": "お洒落ダークファシネーターハット",
+        "itemType": "HairAccessory",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hair_accessory",
+        "itemCostId": "hair_accessory_053",
+        "itemNameZh": "时尚暗色礼帽"
+      },
+      {
+        "guid": "rDXTqX8q18",
+        "cost": {
+          "ec": 23
+        },
+        "itemGuid": "2WZuxKEWSn",
+        "itemName": "Style Blush Accessory",
+        "itemNameJa": "お洒落ハートのフェイスペイントアクセサリー",
+        "itemType": "FaceAccessory",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "face_accessory",
+        "itemCostId": "face_accessory_040",
+        "itemNameZh": "腮红面饰"
       }
     ],
-    "nodeCount": 13
+    "nodeCount": 12
   },
   {
     "guid": "event_feast_top",
@@ -41302,90 +41353,125 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_feast_top.webp",
-    "treeGuid": "event_feast_top",
-    "treeSource": "user-provided",
+    "treeGuid": "StL5eWMWkl",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_f_root1",
+    "rootNodeGuid": "gszI-cAWaq",
     "nodes": [
       {
-        "guid": "ev_f_root1",
-        "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "n": "ev_f_n1_1",
-        "nw": "ev_f_nw1_1"
-      },
-      {
-        "guid": "ev_f_nw1_1",
-        "cost": {
-          "t": 12
-        },
-        "itemName": "Feast Wreath Necklace",
-        "itemNameJa": "フェストリースネックレス",
-        "itemType": "Necklace",
-        "itemCatKey": "necklace",
-        "itemCostId": "necklace_051"
-      },
-      {
-        "guid": "ev_f_n1_1",
+        "guid": "gszI-cAWaq",
         "cost": {
           "c": 5
         },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "NLHC0F_Oc3",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
         "itemType": "Special",
-        "nw": "ev_f_nw2_1",
-        "n": "ev_f_n2_1"
+        "nw": "FeXcBgfvQJ",
+        "n": "FNTynM5qCX",
+        "ne": "d6yTiw76xx",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_f_nw2_1",
+        "guid": "FeXcBgfvQJ",
         "cost": {
-          "t": 27
+          "ec": 45
         },
-        "itemName": "Feast Overalls",
-        "itemNameJa": "フェスオーバーオール",
-        "itemType": "Outfit",
-        "itemCatKey": "outfit",
-        "itemCostId": "outfit_052"
-      },
-      {
-        "guid": "ev_f_n2_1",
-        "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "nw": "ev_f_nw3_1",
-        "n": "ev_f_n3_1"
-      },
-      {
-        "guid": "ev_f_nw3_1",
-        "cost": {
-          "t": 39
-        },
-        "itemName": "Feast Red Cape",
-        "itemNameJa": "フェス赤マント",
+        "itemGuid": "hkbIvMBqyD",
+        "itemName": "Fluffy Winter Pompoms Shawl Cape",
+        "itemNameJa": "聖なるふわふわショールケープ",
         "itemType": "Cape",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "cape",
-        "itemCostId": "cape_162"
+        "itemCostId": "cape_167",
+        "itemNameZh": "宴会毛球披肩斗篷"
       },
       {
-        "guid": "ev_f_n3_1",
-        "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "n": "ev_f_n4_1"
+        "guid": "FNTynM5qCX",
+        "cost": {
+          "c": 5
+        },
+        "itemGuid": "IyKQz1CMsf",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
+        "itemType": "Special",
+        "nw": "_wovth8zG5",
+        "n": "GkjQgBvpMi",
+        "ne": "Txji0PNLu8",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_f_n4_1",
-        "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest"
+        "guid": "_wovth8zG5",
+        "cost": {
+          "c": 42
+        },
+        "itemGuid": "oelvOczEPw",
+        "itemName": "Wonderland Frantic Hair",
+        "itemNameJa": "不思議の無造作ヘア",
+        "itemType": "Hair",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hairstyle",
+        "itemCostId": "hairstyle_169",
+        "itemNameZh": "仙境凌乱发型"
+      },
+      {
+        "guid": "GkjQgBvpMi",
+        "cost": {
+          "c": 36
+        },
+        "itemGuid": "1UilFmOfGk",
+        "itemName": "Wonderland Stacked Hat",
+        "itemNameJa": "不思議の重なり帽子",
+        "itemType": "HairAccessory",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hair_accessory",
+        "itemCostId": "hair_accessory_047",
+        "itemNameZh": "仙境叠帽"
+      },
+      {
+        "guid": "Txji0PNLu8",
+        "cost": {
+          "c": 75
+        },
+        "itemGuid": "1KuqlnQtX3",
+        "itemName": "Wonderland Teacup Bath",
+        "itemNameJa": "不思議のティーカップバス",
+        "itemType": "Furniture",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "large_placeable",
+        "itemCostId": "large_placeable_105",
+        "itemNameZh": "仙境茶杯浴缸"
+      },
+      {
+        "guid": "d6yTiw76xx",
+        "cost": {
+          "ec": 39
+        },
+        "itemGuid": "Ll_Y3fvyyd",
+        "itemName": "Days of Feast Coat Outfit",
+        "itemNameJa": "聖なるふわふわアウトフィット",
+        "itemType": "Outfit",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "outfit",
+        "itemCostId": "outfit_052",
+        "itemNameZh": "宴会蓬松外套"
       }
     ],
-    "nodeCount": 8
+    "nodeCount": 7
   },
   {
     "guid": "event_feast_bottom",
@@ -41396,75 +41482,106 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_feast_bottom.webp",
-    "treeGuid": "event_feast_bottom",
-    "treeSource": "user-provided",
+    "treeGuid": "BBv3xwg87L",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_f_root2",
+    "rootNodeGuid": "t0ssDtYtLs",
     "nodes": [
       {
-        "guid": "ev_f_root2",
+        "guid": "t0ssDtYtLs",
         "cost": {
-          "c": 5
+          "c": 2
         },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "FG23AJzDOD",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
         "itemType": "Special",
-        "nw": "ev_f_nw1_2",
-        "n": "ev_f_n1_2",
-        "ne": "ev_f_ne1_2"
+        "nw": "UivKtVnP5i",
+        "n": "uX7h_g8Tyo",
+        "ne": "MtdiYzIaTN",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_f_nw1_2",
+        "guid": "UivKtVnP5i",
         "cost": {
           "c": 3
         },
+        "itemGuid": "jbcKW_vibd",
         "itemName": "Heart",
         "itemNameJa": "ハート",
-        "itemType": "Special"
-      },
-      {
-        "guid": "ev_f_ne1_2",
-        "cost": {
-          "h": 15
-        },
-        "itemName": "Feast Bowtie",
-        "itemNameJa": "フェス蝶ネクタイ",
-        "itemType": "Necklace",
-        "itemCatKey": "necklace",
-        "itemCostId": "necklace_051"
-      },
-      {
-        "guid": "ev_f_n1_2",
-        "cost": {
-          "c": 5
-        },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
         "itemType": "Special",
-        "nw": "ev_f_nw2_2",
-        "ne": "ev_f_ne2_2"
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "爱心"
       },
       {
-        "guid": "ev_f_nw2_2",
+        "guid": "uX7h_g8Tyo",
+        "cost": {
+          "c": 2
+        },
+        "itemGuid": "7lrenJRCtn",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
+        "itemType": "Special",
+        "nw": "AIyDZ4aAzI",
+        "n": "Ve15OB_XIi",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
+      },
+      {
+        "guid": "AIyDZ4aAzI",
         "cost": {
           "c": 65
         },
-        "itemName": "Feast Red Cape",
-        "itemNameJa": "フェス赤ケープ",
+        "itemGuid": "GoESQXsRjl",
+        "itemName": "Days of Feast Cape",
+        "itemNameJa": "聖なるふわふわケープ",
         "itemType": "Cape",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "cape",
-        "itemCostId": "cape_162"
+        "itemCostId": "cape_162",
+        "itemNameZh": "宴会蓬松斗篷"
       },
       {
-        "guid": "ev_f_ne2_2",
+        "guid": "Ve15OB_XIi",
         "cost": {
           "c": 150
         },
-        "itemName": "Feast Chair",
-        "itemNameJa": "フェス椅子",
+        "itemGuid": "oHChsGl8AZ",
+        "itemName": "Days of Feast Table",
+        "itemNameJa": "聖なるお祝いテーブル",
         "itemType": "Furniture",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "large_placeable",
-        "itemCostId": "large_placeable_047"
+        "itemCostId": "large_placeable_047",
+        "itemNameZh": "宴会庆祝长桌"
+      },
+      {
+        "guid": "MtdiYzIaTN",
+        "cost": {
+          "h": 15
+        },
+        "itemGuid": "RFMVpbZOil",
+        "itemName": "Feast Necktie",
+        "itemNameJa": "聖なる木の葉タイ",
+        "itemType": "Necklace",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "necklace",
+        "itemCostId": "necklace_051",
+        "itemNameZh": "宴会叶纹领带"
       }
     ],
     "nodeCount": 6
@@ -41478,99 +41595,146 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_mischief.webp",
-    "treeGuid": "event_mischief",
-    "treeSource": "user-provided",
+    "treeGuid": "sRlybwfnRD",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_m_root",
+    "rootNodeGuid": "76ZWs1_fl8",
     "nodes": [
       {
-        "guid": "ev_m_root",
-        "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "n": "ev_m_n1",
-        "nw": "ev_m_nw1"
-      },
-      {
-        "guid": "ev_m_nw1",
+        "guid": "76ZWs1_fl8",
         "cost": {
-          "t": 32
+          "ec": 2
         },
-        "itemName": "Mischief Broom",
-        "itemNameJa": "悪戯ほうき",
-        "itemType": "Held",
-        "itemCatKey": "portable_item",
-        "itemCostId": "portable_item_059"
-      },
-      {
-        "guid": "ev_m_n1",
-        "cost": {
-          "t": 2
-        },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "t3KeoseE7n",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
         "itemType": "Special",
-        "nw": "ev_m_nw2",
-        "n": "ev_m_n2"
+        "nw": "S82d818SRn",
+        "n": "281o8l2Hdw",
+        "ne": "zrGFKwu9NS",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_m_nw2",
+        "guid": "S82d818SRn",
         "cost": {
-          "t": 19
+          "ec": 32
         },
-        "itemName": "Mischief Hair",
-        "itemNameJa": "悪戯ヘア",
-        "itemType": "Hair",
-        "itemCatKey": "hairstyle",
-        "itemCostId": "hairstyle_163"
-      },
-      {
-        "guid": "ev_m_n2",
-        "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "nw": "ev_m_nw3",
-        "n": "ev_m_n3"
-      },
-      {
-        "guid": "ev_m_nw3",
-        "cost": {
-          "t": 27
-        },
-        "itemName": "Mischief Dress",
-        "itemNameJa": "悪戯ワンピース",
-        "itemType": "Outfit",
-        "itemCatKey": "outfit",
-        "itemCostId": "outfit_060"
-      },
-      {
-        "guid": "ev_m_n3",
-        "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "nw": "ev_m_nw4",
-        "n": "ev_m_n4"
-      },
-      {
-        "guid": "ev_m_nw4",
-        "cost": {
-          "t": 15
-        },
-        "itemName": "Mischief Ghost",
-        "itemNameJa": "悪戯ゴースト",
+        "itemGuid": "bNC1olXC8f",
+        "itemName": "Mischief Wand",
+        "itemNameJa": "いたずら魔法杖",
         "itemType": "Held",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "portable_item",
-        "itemCostId": "portable_item_062"
+        "itemCostId": "portable_item_061c",
+        "itemNameZh": "顽皮魔法杖"
       },
       {
-        "guid": "ev_m_n4",
+        "guid": "281o8l2Hdw",
+        "cost": {
+          "ec": 2
+        },
+        "itemGuid": "1zFWHTEt15",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
+        "itemType": "Special",
+        "nw": "hoxqzW_3dV",
+        "n": "I8lPlZqTHV",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
+      },
+      {
+        "guid": "hoxqzW_3dV",
+        "cost": {
+          "ec": 19
+        },
+        "itemGuid": "3jPP5k0nLB",
+        "itemName": "Mischief Fluffy Pigtails",
+        "itemNameJa": "いたずらふわふわおさげ",
+        "itemType": "Hair",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hairstyle",
+        "itemCostId": "hairstyle_166b",
+        "itemNameZh": "顽皮蓬松双辫"
+      },
+      {
+        "guid": "I8lPlZqTHV",
+        "cost": {
+          "ec": 27
+        },
+        "itemGuid": "qK5YvqtgNs",
+        "itemName": "Mischief Magic Studious Dress",
+        "itemNameJa": "いたずらマジカルドレス",
+        "itemType": "Outfit",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "outfit",
+        "itemCostId": "outfit_061b",
+        "itemNameZh": "顽皮魔法礼服"
+      },
+      {
+        "guid": "zrGFKwu9NS",
         "cost": {},
-        "itemName": "Quest",
+        "itemGuid": "hM-iiSYd8o",
+        "itemName": "Quest 1",
         "itemNameJa": "クエスト",
-        "itemType": "Quest"
+        "itemType": "Quest",
+        "nw": null,
+        "n": "VB9ACeGILx",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "任务"
+      },
+      {
+        "guid": "VB9ACeGILx",
+        "cost": {},
+        "itemGuid": "6Z-Z9H6rKl",
+        "itemName": "Quest 2",
+        "itemNameJa": "クエスト",
+        "itemType": "Quest",
+        "nw": null,
+        "n": "KY4NOTnx51",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "任务"
+      },
+      {
+        "guid": "KY4NOTnx51",
+        "cost": {},
+        "itemGuid": "_VbniBpcFE",
+        "itemName": "Quest 3",
+        "itemNameJa": "クエスト",
+        "itemType": "Quest",
+        "nw": null,
+        "n": "2-VsXxuMfL",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "任务"
+      },
+      {
+        "guid": "2-VsXxuMfL",
+        "cost": {},
+        "itemGuid": "FsFxRBYgYV",
+        "itemName": "15 event currency",
+        "itemNameJa": "",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": ""
       }
     ],
     "nodeCount": 9
@@ -41584,67 +41748,104 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_camping.webp",
-    "treeGuid": "event_camping",
-    "treeSource": "user-provided",
+    "treeGuid": "Eyq6NkN9-u",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_c_root",
+    "rootNodeGuid": "E1EM7q4unF",
     "nodes": [
       {
-        "guid": "ev_c_root",
+        "guid": "E1EM7q4unF",
         "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "n": "ev_c_n1",
-        "nw": "ev_c_nw1",
-        "ne": "ev_c_ne1"
-      },
-      {
-        "guid": "ev_c_nw1",
-        "cost": {
-          "t": 10
-        },
-        "itemName": "Camping Tent",
-        "itemNameJa": "キャンプテント",
-        "itemType": "Furniture"
-      },
-      {
-        "guid": "ev_c_ne1",
-        "cost": {
-          "t": 12
-        },
-        "itemName": "Camping Curtain",
-        "itemNameJa": "キャンプカーテン",
-        "itemType": "Furniture"
-      },
-      {
-        "guid": "ev_c_n1",
-        "cost": {
-          "t": 2
-        },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "UDK1UEXKdq",
+        "itemName": "Cutscene",
+        "itemNameJa": "カットシーン",
         "itemType": "Special",
-        "nw": "ev_c_nw2",
-        "n": "ev_c_n2"
+        "nw": "0iTjE15bgv",
+        "n": "oExT9Jot4X",
+        "ne": "BopjL_wC-Y",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "过场"
       },
       {
-        "guid": "ev_c_nw2",
+        "guid": "0iTjE15bgv",
         "cost": {
-          "t": 12
+          "ec": 10
         },
-        "itemName": "Camping Stand",
-        "itemNameJa": "キャンプスタンド",
-        "itemType": "Furniture"
+        "itemGuid": "0ymZWXcz6Z",
+        "itemName": "Tent Wall",
+        "itemNameJa": "黄色テントの壁",
+        "itemType": "Furniture",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "large_placeable",
+        "itemCostId": "large_placeable_124",
+        "itemNameZh": "黄帐篷墙"
       },
       {
-        "guid": "ev_c_n2",
+        "guid": "oExT9Jot4X",
         "cost": {
-          "t": 12
+          "ec": 2
         },
-        "itemName": "Camping Chair",
-        "itemNameJa": "キャンプチェア",
-        "itemType": "Furniture"
+        "itemGuid": "zBMQsKfMDz",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
+        "itemType": "Spell",
+        "nw": "rG9K8ojZNs",
+        "n": "HphwtP9sYG",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
+      },
+      {
+        "guid": "rG9K8ojZNs",
+        "cost": {
+          "ec": 12
+        },
+        "itemGuid": "8KuMwTpL5V",
+        "itemName": "Windowed Tent Wall",
+        "itemNameJa": "窓付き黄色テントの壁",
+        "itemType": "Furniture",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "large_placeable",
+        "itemCostId": "large_placeable_126",
+        "itemNameZh": "黄帐篷开窗墙"
+      },
+      {
+        "guid": "HphwtP9sYG",
+        "cost": {
+          "ec": 12
+        },
+        "itemGuid": "PR2IFFsW_m",
+        "itemName": "Tent Cover",
+        "itemNameJa": "黄色テントのキャノピー",
+        "itemType": "Furniture",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "large_placeable",
+        "itemCostId": "large_placeable_127",
+        "itemNameZh": "黄帐篷顶棚"
+      },
+      {
+        "guid": "BopjL_wC-Y",
+        "cost": {
+          "ec": 12
+        },
+        "itemGuid": "jIwqjwvKnG",
+        "itemName": "Tent Wall Entrance",
+        "itemNameJa": "黄色テントの入り口",
+        "itemType": "Furniture",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "large_placeable",
+        "itemCostId": "large_placeable_125",
+        "itemNameZh": "黄帐篷入口"
       }
     ],
     "nodeCount": 6
@@ -41658,87 +41859,120 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_sunlight.webp",
-    "treeGuid": "event_sunlight",
-    "treeSource": "user-provided",
+    "treeGuid": "ZP02m0C-E4",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_su_root",
+    "rootNodeGuid": "cyM5d-Vdg-",
     "nodes": [
       {
-        "guid": "ev_su_root",
+        "guid": "cyM5d-Vdg-",
         "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "n": "ev_su_n1",
-        "nw": "ev_su_nw1",
-        "ne": "ev_su_ne1"
-      },
-      {
-        "guid": "ev_su_nw1",
-        "cost": {
-          "t": 38
-        },
-        "itemName": "Sunlight Board",
-        "itemNameJa": "日光ボード",
-        "itemType": "Held",
-        "itemCatKey": "small_placeable",
-        "itemCostId": "small_placeable_067"
-      },
-      {
-        "guid": "ev_su_ne1",
-        "cost": {
-          "t": 21
-        },
-        "itemName": "Sunlight Hair",
-        "itemNameJa": "日光ヘア",
-        "itemType": "Hair",
-        "itemCatKey": "hairstyle",
-        "itemCostId": "hairstyle_184"
-      },
-      {
-        "guid": "ev_su_n1",
-        "cost": {
-          "t": 2
-        },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "jEpC3PXdht",
+        "itemName": "Cutscene",
+        "itemNameJa": "カットシーン",
         "itemType": "Special",
-        "nw": "ev_su_nw2",
-        "n": "ev_su_n2",
-        "ne": "ev_su_ne2"
+        "nw": "CMwIh9Sx02",
+        "n": "jfF2pnD5VO",
+        "ne": "9EvrRYT0G8",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "过场"
       },
       {
-        "guid": "ev_su_nw2",
+        "guid": "CMwIh9Sx02",
         "cost": {
-          "t": 23
+          "ec": 38
         },
-        "itemName": "Sunlight Diver",
-        "itemNameJa": "日光ダイバー",
-        "itemType": "Outfit",
-        "itemCatKey": "outfit",
-        "itemCostId": "outfit_111"
+        "itemGuid": "amo581C-E4",
+        "itemName": "Sunlight Sport Surfboard",
+        "itemNameJa": "陽光スポーツサーフボード",
+        "itemType": "Prop",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "small_placeable",
+        "itemCostId": "small_placeable_133",
+        "itemNameZh": "阳光运动冲浪板"
       },
       {
-        "guid": "ev_su_ne2",
+        "guid": "jfF2pnD5VO",
         "cost": {
-          "c": 75
+          "ec": 2
         },
-        "itemName": "Sunlight Cape",
-        "itemNameJa": "日光ケープ",
-        "itemType": "Cape",
-        "itemCatKey": "cape",
-        "itemCostId": "cape_151"
+        "itemGuid": "03n8xOK3J3",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
+        "itemType": "Special",
+        "nw": "gxNjZQfMl-",
+        "n": "jX5-ak9NSz",
+        "ne": "1YxQiq5aVL",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_su_n2",
+        "guid": "gxNjZQfMl-",
+        "cost": {
+          "ec": 23
+        },
+        "itemGuid": "h84BHjVPVU",
+        "itemName": "Sunlight Snorkel Mask",
+        "itemNameJa": "陽光シュノーケルマスク",
+        "itemType": "Mask",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "mask",
+        "itemCostId": "mask_114",
+        "itemNameZh": "阳光浮潜面罩"
+      },
+      {
+        "guid": "jX5-ak9NSz",
         "cost": {
           "c": 98
         },
-        "itemName": "Sunlight Mask",
-        "itemNameJa": "日光マスク",
-        "itemType": "Mask",
-        "itemCatKey": "mask",
-        "itemCostId": "mask_114"
+        "itemGuid": "T5PJETWmC-",
+        "itemName": "Sunlight Wave Projector",
+        "itemNameJa": "陽光さざ波映写機",
+        "itemType": "Prop",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "small_placeable",
+        "itemCostId": "small_placeable_031",
+        "itemNameZh": "阳光涟漪放映机"
+      },
+      {
+        "guid": "1YxQiq5aVL",
+        "cost": {
+          "c": 75
+        },
+        "itemGuid": "iPnHAbmuQr",
+        "itemName": "Sunlight Shawl Cape",
+        "itemNameJa": "陽光ショール",
+        "itemType": "Cape",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "cape",
+        "itemCostId": "cape_151",
+        "itemNameZh": "阳光披肩"
+      },
+      {
+        "guid": "9EvrRYT0G8",
+        "cost": {
+          "ec": 21
+        },
+        "itemGuid": "jaI5b86En7",
+        "itemName": "Sunlight Surfer Hair",
+        "itemNameJa": "陽光サーファーヘア",
+        "itemType": "Hair",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hairstyle",
+        "itemCostId": "hairstyle_184",
+        "itemNameZh": "阳光冲浪发型"
       }
     ],
     "nodeCount": 7
@@ -41752,121 +41986,168 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_anniv7.webp",
-    "treeGuid": "event_anniv7",
-    "treeSource": "user-provided",
+    "treeGuid": "MxMrzzsl4o",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_a_root",
+    "rootNodeGuid": "coW1RUglku",
     "nodes": [
       {
-        "guid": "ev_a_root",
+        "guid": "coW1RUglku",
         "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "n": "ev_a_n1",
-        "nw": "ev_a_nw1",
-        "ne": "ev_a_ne1"
-      },
-      {
-        "guid": "ev_a_nw1",
-        "cost": {
-          "t": 25
-        },
-        "itemName": "Anniversary TV",
-        "itemNameJa": "記念テレビ",
-        "itemType": "Furniture",
-        "itemCatKey": "large_placeable",
-        "itemCostId": "large_placeable_028"
-      },
-      {
-        "guid": "ev_a_ne1",
-        "cost": {
-          "t": 18
-        },
-        "itemName": "Anniversary Cap",
-        "itemNameJa": "記念キャップ",
-        "itemType": "HeadAccessory",
-        "itemCatKey": "hair_accessory",
-        "itemCostId": "hair_accessory_045"
-      },
-      {
-        "guid": "ev_a_n1",
-        "cost": {
-          "t": 2
-        },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "avN500gyNA",
+        "itemName": "Cutscene",
+        "itemNameJa": "カットシーン",
         "itemType": "Special",
-        "nw": "ev_a_nw2",
-        "n": "ev_a_n2",
-        "ne": "ev_a_ne2"
+        "nw": "mlDSaukIM5",
+        "n": "kzGKV18TJ5",
+        "ne": "u3-bTDXg9f",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "过场"
       },
       {
-        "guid": "ev_a_nw2",
+        "guid": "mlDSaukIM5",
         "cost": {
-          "c": 29
+          "ec": 25
         },
-        "itemName": "Anniversary Laptop",
-        "itemNameJa": "記念ラップトップ",
-        "itemType": "Furniture",
-        "itemCatKey": "large_placeable",
-        "itemCostId": "large_placeable_028"
+        "itemGuid": "kXLOaiW5sq",
+        "itemName": "Drone Camera",
+        "itemNameJa": "ドローンカメラ",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "无人机相机"
       },
       {
-        "guid": "ev_a_ne2",
+        "guid": "kzGKV18TJ5",
         "cost": {
-          "c": 45
+          "ec": 2
         },
-        "itemName": "Anniversary Clapper",
-        "itemNameJa": "記念クラッパー",
+        "itemGuid": "FjtQU-Da97",
+        "itemName": "Small Birthday Cake",
+        "itemNameJa": "小さなバースデーケーキ",
+        "itemType": "Spell",
+        "nw": "JCt3V6F9Qz",
+        "n": "6InUQZFVvX",
+        "ne": "i2drp4deRF",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "小生日蛋糕"
+      },
+      {
+        "guid": "JCt3V6F9Qz",
+        "cost": {
+          "ec": 29
+        },
+        "itemGuid": "cTvlz4Z8-3",
+        "itemName": "Company-Issued Laptop",
+        "itemNameJa": "TGCノートパソコン",
         "itemType": "Held",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "portable_item",
-        "itemCostId": "portable_item_054"
+        "itemCostId": "portable_item_061b",
+        "itemNameZh": "TGC 笔记本电脑"
       },
       {
-        "guid": "ev_a_n2",
+        "guid": "6InUQZFVvX",
         "cost": {
           "c": 2
         },
-        "itemName": "Cake",
-        "itemNameJa": "ケーキ",
-        "itemType": "Special",
-        "nw": "ev_a_nw3",
-        "n": "ev_a_n3",
-        "ne": "ev_a_ne3"
+        "itemGuid": "0hJ9DXTWh2",
+        "itemName": "Small Birthday Cake",
+        "itemNameJa": "小さなバースデーケーキ",
+        "itemType": "Spell",
+        "nw": "Gi-LoOyvs8",
+        "n": "gwp6IVLV4M",
+        "ne": "xCPnntr4c1",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "小生日蛋糕"
       },
       {
-        "guid": "ev_a_nw3",
+        "guid": "Gi-LoOyvs8",
         "cost": {
           "c": 52
         },
-        "itemName": "Anniversary Sofa",
-        "itemNameJa": "記念ソファ",
+        "itemGuid": "P09UDA73qQ",
+        "itemName": "Anniversary Movie Seats",
+        "itemNameJa": "アニバーサリーシアターシート",
         "itemType": "Furniture",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "large_placeable",
-        "itemCostId": "large_placeable_028"
+        "itemCostId": "large_placeable_028",
+        "itemNameZh": "周年影院座椅"
       },
       {
-        "guid": "ev_a_ne3",
-        "cost": {
-          "c": 22
-        },
-        "itemName": "Anniversary Balloons",
-        "itemNameJa": "記念バルーン",
-        "itemType": "Held",
-        "itemCatKey": "small_placeable",
-        "itemCostId": "small_placeable_051"
-      },
-      {
-        "guid": "ev_a_n3",
+        "guid": "gwp6IVLV4M",
         "cost": {
           "c": 72
         },
-        "itemName": "Anniversary Tuxedo",
-        "itemNameJa": "記念タキシード",
-        "itemType": "Outfit",
+        "itemGuid": "gOGjcPJJok",
+        "itemName": "Anniversary Suit",
+        "itemNameJa": "アニバーサリースーツ",
+        "itemType": "OutfitShoes",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "outfit",
-        "itemCostId": "outfit_109"
+        "itemCostId": "outfit_109",
+        "itemNameZh": "周年西装"
+      },
+      {
+        "guid": "xCPnntr4c1",
+        "cost": {
+          "c": 22
+        },
+        "itemGuid": "IKHiSSA9oN",
+        "itemName": "Sky Balloon Prop",
+        "itemNameJa": "Skyバルーン",
+        "itemType": "Furniture",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "large_placeable",
+        "itemCostId": "large_placeable_029",
+        "itemNameZh": "Sky 气球"
+      },
+      {
+        "guid": "i2drp4deRF",
+        "cost": {
+          "c": 45
+        },
+        "itemGuid": "y54CllfiMA",
+        "itemName": "Anniversary Clapboard",
+        "itemNameJa": "アニバーサリーカチンコ",
+        "itemType": "Held",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "portable_item",
+        "itemCostId": "portable_item_054",
+        "itemNameZh": "周年场记板"
+      },
+      {
+        "guid": "u3-bTDXg9f",
+        "cost": {
+          "ec": 18
+        },
+        "itemGuid": "Yy7tRZUNEY",
+        "itemName": "Swag Cap",
+        "itemNameJa": "7周年記念キャップ",
+        "itemType": "HairAccessory",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hair_accessory",
+        "itemCostId": "hair_accessory_045b",
+        "itemNameZh": "七周年棒球帽"
       }
     ],
     "nodeCount": 10
@@ -41880,87 +42161,120 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_treasure.webp",
-    "treeGuid": "event_treasure",
-    "treeSource": "user-provided",
+    "treeGuid": "VLzcvhQrHP",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_t_root",
+    "rootNodeGuid": "OJ2rtvChyp",
     "nodes": [
       {
-        "guid": "ev_t_root",
+        "guid": "OJ2rtvChyp",
         "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "n": "ev_t_n1",
-        "nw": "ev_t_nw1",
-        "ne": "ev_t_ne1"
-      },
-      {
-        "guid": "ev_t_nw1",
-        "cost": {
-          "t": 25
-        },
-        "itemName": "Treasure Outfit",
-        "itemNameJa": "宝探し衣装",
-        "itemType": "Outfit",
-        "itemCatKey": "outfit",
-        "itemCostId": "outfit_053"
-      },
-      {
-        "guid": "ev_t_ne1",
-        "cost": {
-          "t": 14
-        },
-        "itemName": "Treasure Hair",
-        "itemNameJa": "宝探しヘア",
-        "itemType": "Hair",
-        "itemCatKey": "hairstyle",
-        "itemCostId": "hairstyle_176"
-      },
-      {
-        "guid": "ev_t_n1",
-        "cost": {
-          "c": 5
-        },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "2TW_W4bbLe",
+        "itemName": "Cutscene",
+        "itemNameJa": "カットシーン",
         "itemType": "Special",
-        "nw": "ev_t_nw2",
-        "n": "ev_t_n2",
-        "ne": "ev_t_ne2"
+        "nw": "3lX_DY_VkY",
+        "n": "iC7FbwVDTD",
+        "ne": "0WxfS34MH1",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "过场"
       },
       {
-        "guid": "ev_t_nw2",
+        "guid": "3lX_DY_VkY",
         "cost": {
-          "t": 19
+          "ec": 25
         },
-        "itemName": "Treasure X",
-        "itemNameJa": "宝探しX",
-        "itemType": "Held",
-        "itemCatKey": "portable_item",
-        "itemCostId": "portable_item_060"
+        "itemGuid": "RIhIuaVYSL",
+        "itemName": "Adventurer's Garb",
+        "itemNameJa": "宝探しの装い",
+        "itemType": "Outfit",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "outfit",
+        "itemCostId": "outfit_066",
+        "itemNameZh": "冒险者装束"
       },
       {
-        "guid": "ev_t_ne2",
+        "guid": "iC7FbwVDTD",
         "cost": {
-          "c": 32
+          "ec": 2
         },
-        "itemName": "Treasure Boots",
-        "itemNameJa": "宝探しブーツ",
-        "itemType": "Shoes",
-        "itemCatKey": "shoes",
-        "itemCostId": "shoes_024"
+        "itemGuid": "bVYsvLNaaX",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
+        "itemType": "Special",
+        "nw": "BIj9HZm6Ml",
+        "n": "u90XB4bKGy",
+        "ne": "YhAyT9oN3c",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_t_n2",
+        "guid": "BIj9HZm6Ml",
+        "cost": {
+          "ec": 19
+        },
+        "itemGuid": "Vo5Sew0Ql4",
+        "itemName": "Treasure Seeker's Banner",
+        "itemNameJa": "宝探しの旗",
+        "itemType": "Furniture",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "large_placeable",
+        "itemCostId": "large_placeable_118",
+        "itemNameZh": "寻宝旗帜"
+      },
+      {
+        "guid": "u90XB4bKGy",
         "cost": {
           "c": 35
         },
+        "itemGuid": "aU_ZGHomyy",
         "itemName": "Treasure Shovel",
         "itemNameJa": "宝探しシャベル",
         "itemType": "Held",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "portable_item",
-        "itemCostId": "portable_item_060"
+        "itemCostId": "portable_item_060",
+        "itemNameZh": "寻宝铲"
+      },
+      {
+        "guid": "YhAyT9oN3c",
+        "cost": {
+          "c": 32
+        },
+        "itemGuid": "iMG2NRQ96n",
+        "itemName": "Treasure Cavalier Boots",
+        "itemNameJa": "宝探しキャバリエブーツ",
+        "itemType": "Shoes",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "shoes",
+        "itemCostId": "shoes_024",
+        "itemNameZh": "寻宝骑士靴"
+      },
+      {
+        "guid": "0WxfS34MH1",
+        "cost": {
+          "ec": 14
+        },
+        "itemGuid": "iWBlE2ByGK",
+        "itemName": "Treasure Seeker's Bandana",
+        "itemNameJa": "宝探しバンダナ",
+        "itemType": "Hair",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hairstyle",
+        "itemCostId": "hairstyle_176",
+        "itemNameZh": "寻宝头巾"
       }
     ],
     "nodeCount": 7
@@ -41974,90 +42288,139 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_nature.webp",
-    "treeGuid": "event_nature",
-    "treeSource": "user-provided",
+    "treeGuid": "MGpP5-jevR",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_na_root",
+    "rootNodeGuid": "8JwCq61yj1",
     "nodes": [
       {
-        "guid": "ev_na_root",
+        "guid": "8JwCq61yj1",
         "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "n": "ev_na_n1",
-        "nw": "ev_na_nw1",
-        "ne": "ev_na_ne1"
+        "itemGuid": "sGfbOLONB6",
+        "itemName": "Cutscene",
+        "itemNameJa": "カットシーン",
+        "itemType": "Special",
+        "nw": null,
+        "n": "5P8LICh9Zz",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "过场"
       },
       {
-        "guid": "ev_na_nw1",
-        "cost": {
-          "t": 22
-        },
-        "itemName": "Nature Hair",
-        "itemNameJa": "自然ヘア",
-        "itemType": "Hair",
-        "itemCatKey": "hairstyle",
-        "itemCostId": "hairstyle_152"
-      },
-      {
-        "guid": "ev_na_ne1",
-        "cost": {
-          "t": 21
-        },
-        "itemName": "Nature Flippers",
-        "itemNameJa": "自然足ヒレ",
-        "itemType": "Shoes",
-        "itemCatKey": "shoes",
-        "itemCostId": "shoes_028"
-      },
-      {
-        "guid": "ev_na_n1",
+        "guid": "5P8LICh9Zz",
         "cost": {
           "c": 5
         },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "J3SQU_2koY",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
         "itemType": "Special",
-        "nw": "ev_na_nw2",
-        "n": "ev_na_n2",
-        "ne": "ev_na_ne2"
+        "nw": "JSDBJOOzzE",
+        "n": "Ink4ZjHUHK",
+        "ne": "5rnbsqw4lY",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_na_nw2",
+        "guid": "JSDBJOOzzE",
         "cost": {
-          "t": 17
+          "ec": 22
         },
-        "itemName": "Nature Shell",
-        "itemNameJa": "自然貝殻",
-        "itemType": "Held",
+        "itemGuid": "57_e_eF6Ek",
+        "itemName": "Nature Underwater Hair",
+        "itemNameJa": "自然の海中ヘア",
+        "itemType": "Hair",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hairstyle",
+        "itemCostId": "hairstyle_177",
+        "itemNameZh": "自然水下发型"
+      },
+      {
+        "guid": "Ink4ZjHUHK",
+        "cost": {
+          "c": 5
+        },
+        "itemGuid": "-Tb65IaCRm",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
+        "itemType": "Special",
+        "nw": "poBhv1-2gb",
+        "n": "f95RIT0wnu",
+        "ne": "Hhmk0w73L5",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
+      },
+      {
+        "guid": "poBhv1-2gb",
+        "cost": {
+          "ec": 17
+        },
+        "itemGuid": "-p1MlW49el",
+        "itemName": "Shiny Clamshell Prop",
+        "itemNameJa": "輝く貝殻",
+        "itemType": "Prop",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "small_placeable",
-        "itemCostId": "small_placeable_061"
+        "itemCostId": "small_placeable_126",
+        "itemNameZh": "闪亮贝壳"
       },
       {
-        "guid": "ev_na_ne2",
-        "cost": {
-          "c": 45
-        },
-        "itemName": "Nature Antlers",
-        "itemNameJa": "自然角",
-        "itemType": "HairAccessory",
-        "itemCatKey": "hair_accessory",
-        "itemCostId": "hair_accessory_036"
-      },
-      {
-        "guid": "ev_na_n2",
+        "guid": "f95RIT0wnu",
         "cost": {
           "c": 70
         },
-        "itemName": "Nature Outfit",
-        "itemNameJa": "自然衣装",
+        "itemGuid": "O-9eA-N9si",
+        "itemName": "Ocean Waves Outfit",
+        "itemNameJa": "海波の装い",
         "itemType": "Outfit",
-        "itemCatKey": "cape",
-        "itemCostId": "cape_137"
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "outfit",
+        "itemCostId": "outfit_047",
+        "itemNameZh": "海浪服装"
+      },
+      {
+        "guid": "Hhmk0w73L5",
+        "cost": {
+          "c": 34
+        },
+        "itemGuid": "B57ZJ9lCAE",
+        "itemName": "Ocean Manta Hair",
+        "itemNameJa": "オーシャン・マンタヘア",
+        "itemType": "Hair",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hairstyle",
+        "itemCostId": "hairstyle_153",
+        "itemNameZh": "海洋鳐鱼发型"
+      },
+      {
+        "guid": "5rnbsqw4lY",
+        "cost": {
+          "ec": 21
+        },
+        "itemGuid": "asVBCLu2vH",
+        "itemName": "Blue Flag Prop",
+        "itemNameJa": "ブルーセイル",
+        "itemType": "Furniture",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "large_placeable",
+        "itemCostId": "large_placeable_112",
+        "itemNameZh": "蓝色旗帜"
       }
     ],
-    "nodeCount": 7
+    "nodeCount": 8
   },
   {
     "guid": "event_bloom",
@@ -42068,109 +42431,152 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_bloom.webp",
-    "treeGuid": "event_bloom",
-    "treeSource": "user-provided",
+    "treeGuid": "YNB5mtqooR",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_b_root",
+    "rootNodeGuid": "eQYkfedaTG",
     "nodes": [
       {
-        "guid": "ev_b_root",
+        "guid": "eQYkfedaTG",
         "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "n": "ev_b_n1",
-        "nw": "ev_b_nw1",
-        "ne": "ev_b_ne1"
+        "itemGuid": "I3mcpyU4uj",
+        "itemName": "Cutscene",
+        "itemNameJa": "カットシーン",
+        "itemType": "Special",
+        "nw": "ymQCEbQTJM",
+        "n": "ODDCeZyj4u",
+        "ne": "vBysVJVJOX",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "过场"
       },
       {
-        "guid": "ev_b_nw1",
+        "guid": "ymQCEbQTJM",
         "cost": {
-          "t": 26
+          "ec": 26
         },
-        "itemName": "Bloom Outfit",
-        "itemNameJa": "花衣装",
+        "itemGuid": "4BV-8GfVBR",
+        "itemName": "Bloom Green Tunic Body",
+        "itemNameJa": "花笑む緑のチュニック",
         "itemType": "Outfit",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "outfit",
-        "itemCostId": "outfit_045"
+        "itemCostId": "outfit_046",
+        "itemNameZh": "花开绿束腰衣"
       },
       {
-        "guid": "ev_b_ne1",
-        "cost": {
-          "t": 18
-        },
-        "itemName": "Bloom Hair",
-        "itemNameJa": "花ヘア",
-        "itemType": "Hair",
-        "itemCatKey": "hairstyle",
-        "itemCostId": "hairstyle_147"
-      },
-      {
-        "guid": "ev_b_n1",
+        "guid": "ODDCeZyj4u",
         "cost": {
           "c": 5
         },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "WMaNVcyuGD",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
         "itemType": "Special",
-        "nw": "ev_b_nw2",
-        "n": "ev_b_n2",
-        "ne": "ev_b_ne2"
+        "nw": "NP8bPVD2fC",
+        "n": "yy311TOr2z",
+        "ne": "XWx2R-u2i4",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_b_nw2",
+        "guid": "NP8bPVD2fC",
         "cost": {
-          "t": 30
+          "ec": 30
         },
-        "itemName": "Bloom Skirt",
-        "itemNameJa": "花スカート",
+        "itemGuid": "7wvN3itGoK",
+        "itemName": "Bloom Sunflower Cape",
+        "itemNameJa": "花笑むひまわりケープ",
         "itemType": "Cape",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "cape",
-        "itemCostId": "cape_126"
+        "itemCostId": "cape_131",
+        "itemNameZh": "花开向日葵斗篷"
       },
       {
-        "guid": "ev_b_ne2",
-        "cost": {
-          "c": 32
-        },
-        "itemName": "Bloom Mask",
-        "itemNameJa": "花マスク",
-        "itemType": "Mask",
-        "itemCatKey": "mask",
-        "itemCostId": "mask_107"
-      },
-      {
-        "guid": "ev_b_n2",
+        "guid": "yy311TOr2z",
         "cost": {
           "c": 5
         },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "MzWv4Qp2S7",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
         "itemType": "Special",
-        "nw": "ev_b_nw3",
-        "n": "ev_b_n3"
+        "nw": "GUu4gusCAM",
+        "n": "Ea23ALjnm_",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_b_nw3",
+        "guid": "GUu4gusCAM",
         "cost": {
           "c": 38
         },
-        "itemName": "Bloom Rose",
-        "itemNameJa": "花バラ",
-        "itemType": "Held",
-        "itemCatKey": "portable_item",
-        "itemCostId": "portable_item_051"
+        "itemGuid": "gSmFBHmzx7",
+        "itemName": "Bloom Rose Jar Prop",
+        "itemNameJa": "花笑むバラの一輪挿し",
+        "itemType": "Prop",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "small_placeable",
+        "itemCostId": "small_placeable_122",
+        "itemNameZh": "花开玫瑰花瓶"
       },
       {
-        "guid": "ev_b_n3",
+        "guid": "Ea23ALjnm_",
         "cost": {
           "c": 48
         },
-        "itemName": "Bloom Hairpin",
-        "itemNameJa": "花ヘアピン",
-        "itemType": "HairAccessory",
-        "itemCatKey": "hair_accessory",
-        "itemCostId": "head_accessory_022b"
+        "itemGuid": "Rrhk8jKU4u",
+        "itemName": "Bloom Rose Braided Hair",
+        "itemNameJa": "花笑むバラの編み込みヘア",
+        "itemType": "Hair",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hairstyle",
+        "itemCostId": "hairstyle_150",
+        "itemNameZh": "花开玫瑰编发"
+      },
+      {
+        "guid": "XWx2R-u2i4",
+        "cost": {
+          "c": 32
+        },
+        "itemGuid": "rFyanmj7uL",
+        "itemName": "Bloom Rose Petal Mask",
+        "itemNameJa": "花笑むバラの花びらマスク",
+        "itemType": "Mask",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "mask",
+        "itemCostId": "mask_107",
+        "itemNameZh": "花开玫瑰花瓣面具"
+      },
+      {
+        "guid": "vBysVJVJOX",
+        "cost": {
+          "ec": 18
+        },
+        "itemGuid": "1XyFlfFPPJ",
+        "itemName": "Sunflower Bandana Hair",
+        "itemNameJa": "花笑むひまわりバンダナヘア",
+        "itemType": "Hair",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hairstyle",
+        "itemCostId": "hairstyle_151",
+        "itemNameZh": "向日葵头巾发型"
       }
     ],
     "nodeCount": 9
@@ -42184,85 +42590,120 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_love.webp",
-    "treeGuid": "event_love",
-    "treeSource": "user-provided",
+    "treeGuid": "Eb-ABJZy5K",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_l_root",
+    "rootNodeGuid": "k64EiII5vG",
     "nodes": [
       {
-        "guid": "ev_l_root",
+        "guid": "k64EiII5vG",
         "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "n": "ev_l_n1",
-        "nw": "ev_l_nw1",
-        "ne": "ev_l_ne1"
+        "itemGuid": "58yKu4ZySi",
+        "itemName": "Cutscene",
+        "itemNameJa": "カットシーン",
+        "itemType": "Special",
+        "nw": "Spst4vgehy",
+        "n": "1yWAPA_6Sm",
+        "ne": "3J_c9JJGfh",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "过场"
       },
       {
-        "guid": "ev_l_nw1",
+        "guid": "Spst4vgehy",
         "cost": {
           "c": 52
         },
-        "itemName": "Love Hair",
-        "itemNameJa": "愛ヘア",
+        "itemGuid": "V0Y7dn2l4H",
+        "itemName": "Days of Love Braids",
+        "itemNameJa": "愛しみのブレイズヘア",
         "itemType": "Hair",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "hairstyle",
-        "itemCostId": "hairstyle_171"
+        "itemCostId": "hairstyle_172",
+        "itemNameZh": "爱怜编发"
       },
       {
-        "guid": "ev_l_ne1",
-        "cost": {
-          "h": 15
-        },
-        "itemName": "Love Cake",
-        "itemNameJa": "愛ケーキ",
-        "itemType": "Furniture",
-        "itemCatKey": "small_placeable",
-        "itemCostId": "small_placeable_066"
-      },
-      {
-        "guid": "ev_l_n1",
+        "guid": "1yWAPA_6Sm",
         "cost": {
           "c": 5
         },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "8Sq7OcgTBZ",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
         "itemType": "Special",
-        "nw": "ev_l_nw2",
-        "n": "ev_l_n2",
-        "ne": "ev_l_ne2"
+        "nw": "s5KCgX_AIi",
+        "n": "825eN_i9wl",
+        "ne": "SDoc8kw3m6",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_l_nw2",
+        "guid": "s5KCgX_AIi",
         "cost": {
           "h": 12
         },
-        "itemName": "Heart",
-        "itemNameJa": "ハート",
-        "itemType": "Special"
+        "itemGuid": "jHkHsvOnaU",
+        "itemName": "Love Heart Plushie",
+        "itemNameJa": "愛しみハートぬいぐるみ",
+        "itemType": "Prop",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "small_placeable",
+        "itemCostId": "small_placeable_066",
+        "itemNameZh": "爱心玩偶"
       },
       {
-        "guid": "ev_l_ne2",
-        "cost": {
-          "c": 45
-        },
-        "itemName": "Love Beret",
-        "itemNameJa": "愛ベレー",
-        "itemType": "HeadAccessory",
-        "itemCatKey": "hair_accessory",
-        "itemCostId": "hair_accessory_035"
-      },
-      {
-        "guid": "ev_l_n2",
+        "guid": "825eN_i9wl",
         "cost": {
           "c": 5
         },
-        "itemName": "Love Potion",
-        "itemNameJa": "愛の薬",
-        "itemType": "Held",
-        "itemCatKey": "necklace",
-        "itemCostId": "necklace_045"
+        "itemGuid": "mq7485-flU",
+        "itemName": "Purple dye",
+        "itemNameJa": "紫色染料",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "紫色染料"
+      },
+      {
+        "guid": "SDoc8kw3m6",
+        "cost": {
+          "c": 45
+        },
+        "itemGuid": "adF6BE3T7-",
+        "itemName": "Love Heart Beret",
+        "itemNameJa": "愛しみハートベレー",
+        "itemType": "HairAccessory",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hair_accessory",
+        "itemCostId": "hair_accessory_035",
+        "itemNameZh": "爱怜心形贝雷帽"
+      },
+      {
+        "guid": "3J_c9JJGfh",
+        "cost": {
+          "h": 15
+        },
+        "itemGuid": "MV5iUIEMMH",
+        "itemName": "Days of Love Violet Crystal Prop",
+        "itemNameJa": "愛しみの紫水晶の置物",
+        "itemType": "Prop",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "small_placeable",
+        "itemCostId": "small_placeable_121",
+        "itemNameZh": "爱怜紫晶摆件"
       }
     ],
     "nodeCount": 7
@@ -42276,111 +42717,154 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_fortune.webp",
-    "treeGuid": "event_fortune",
-    "treeSource": "user-provided",
+    "treeGuid": "5Hg-9mBlgT",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_f_root",
+    "rootNodeGuid": "JrEDPMezU4",
     "nodes": [
       {
-        "guid": "ev_f_root",
+        "guid": "JrEDPMezU4",
         "cost": {
           "c": 5
         },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "t6nJrp1wWD",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
         "itemType": "Special",
-        "nw": "ev_f_nw1",
-        "n": "ev_f_n1",
-        "ne": "ev_f_ne1"
+        "nw": "UeN3cfvgB_",
+        "n": "SpgqfsDvEz",
+        "ne": "XG2dM7yn7S",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_f_nw1",
+        "guid": "UeN3cfvgB_",
         "cost": {
-          "t": 12
+          "ec": 12
         },
-        "itemName": "Fortune Horse",
-        "itemNameJa": "幸運馬",
-        "itemType": "Held",
-        "itemCatKey": "cape",
-        "itemCostId": "cape_174"
+        "itemGuid": "hZb7w1uo8r",
+        "itemName": "Fortune Horse Mask",
+        "itemNameJa": "来福の午マスク",
+        "itemType": "Mask",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "mask",
+        "itemCostId": "mask_109",
+        "itemNameZh": "福运午马面具"
       },
       {
-        "guid": "ev_f_ne1",
-        "cost": {
-          "h": 22
-        },
-        "itemName": "Fortune Lantern",
-        "itemNameJa": "幸運ランタン",
-        "itemType": "Furniture",
-        "itemCatKey": "large_placeable",
-        "itemCostId": "large_placeable_033"
-      },
-      {
-        "guid": "ev_f_n1",
+        "guid": "SpgqfsDvEz",
         "cost": {
           "c": 5
         },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "QB-SWz3oTJ",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
         "itemType": "Special",
-        "nw": "ev_f_nw2",
-        "n": "ev_f_n2",
-        "ne": "ev_f_ne2"
+        "nw": "CPJBj6GrR4",
+        "n": "F9nu7Fr6pX",
+        "ne": "5d76tKPmX1",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_f_nw2",
+        "guid": "CPJBj6GrR4",
         "cost": {
-          "t": 48
+          "ec": 48
         },
-        "itemName": "Fortune Cape",
-        "itemNameJa": "幸運ケープ",
+        "itemGuid": "ypho6Kltp2",
+        "itemName": "Fortune Horse Cape",
+        "itemNameJa": "来福の午ケープ",
         "itemType": "Cape",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "cape",
-        "itemCostId": "cape_122"
+        "itemCostId": "cape_174",
+        "itemNameZh": "福运马斗篷"
       },
       {
-        "guid": "ev_f_ne2",
-        "cost": {
-          "c": 15
-        },
-        "itemName": "Fortune Scroll",
-        "itemNameJa": "幸運巻物",
-        "itemType": "Music",
-        "itemCatKey": "face_accessory",
-        "itemCostId": "face_accessory_032"
-      },
-      {
-        "guid": "ev_f_n2",
+        "guid": "F9nu7Fr6pX",
         "cost": {
           "c": 5
         },
-        "itemName": "Fortune Bottle",
-        "itemNameJa": "幸運ボトル",
+        "itemGuid": "bFJ_OQoA3b",
+        "itemName": "Red dye",
+        "itemNameJa": "赤色染料",
         "itemType": "Special",
-        "nw": "ev_f_nw3",
-        "n": "ev_f_n3"
+        "nw": "D8GFGO5A2f",
+        "n": "JM89aez_SM",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "红色染料"
       },
       {
-        "guid": "ev_f_nw3",
+        "guid": "D8GFGO5A2f",
         "cost": {
           "c": 56
         },
-        "itemName": "Fortune Mask",
-        "itemNameJa": "幸運マスク",
+        "itemGuid": "OVAIVV5-Q6",
+        "itemName": "Fortune Snake Mask",
+        "itemNameJa": "来福の日々巳マスク",
         "itemType": "Mask",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "mask",
-        "itemCostId": "mask_109"
+        "itemCostId": "mask_096",
+        "itemNameZh": "福运巳蛇面具"
       },
       {
-        "guid": "ev_f_n3",
+        "guid": "JM89aez_SM",
         "cost": {
           "c": 65
         },
-        "itemName": "Fortune Outfit",
-        "itemNameJa": "幸運衣装",
+        "itemGuid": "ZmPfYe6tPD",
+        "itemName": "Fortune Snake Pants",
+        "itemNameJa": "来福スネークパンツ",
         "itemType": "Outfit",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "outfit",
-        "itemCostId": "outfit_110"
+        "itemCostId": "outfit_063",
+        "itemNameZh": "福运蛇纹裤"
+      },
+      {
+        "guid": "5d76tKPmX1",
+        "cost": {
+          "c": 15
+        },
+        "itemGuid": "kWvg1ATKfE",
+        "itemName": "Dragon Dance",
+        "itemNameJa": "竜の舞",
+        "itemType": "Music",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "龙舞"
+      },
+      {
+        "guid": "XG2dM7yn7S",
+        "cost": {
+          "h": 22
+        },
+        "itemGuid": "BxcM9aaV_8",
+        "itemName": "Fortune Carousel Music Box",
+        "itemNameJa": "来福オルゴール",
+        "itemType": "Furniture",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "large_placeable",
+        "itemCostId": "large_placeable_033",
+        "itemNameZh": "福运旋转音乐盒"
       }
     ],
     "nodeCount": 9
@@ -42394,74 +42878,104 @@ export const SPIRIT_TREE_DATA = [
     "season": null,
     "area": "Home",
     "imageUrl": "features/spirit-catalog/img/events/event_tournament.webp",
-    "treeGuid": "event_tournament",
-    "treeSource": "user-provided",
+    "treeGuid": "WY5VEPEJ8C",
+    "treeSource": "skygame-data",
     "isTiered": false,
-    "rootNodeGuid": "ev_to_root",
+    "rootNodeGuid": "dKNSLGcj_I",
     "nodes": [
       {
-        "guid": "ev_to_root",
+        "guid": "dKNSLGcj_I",
         "cost": {},
-        "itemName": "Quest",
-        "itemNameJa": "クエスト",
-        "itemType": "Quest",
-        "n": "ev_to_n1",
-        "nw": "ev_to_nw1",
-        "ne": "ev_to_ne1"
+        "itemGuid": "0GUGpJRuHV",
+        "itemName": "Cutscene",
+        "itemNameJa": "カットシーン",
+        "itemType": "Special",
+        "nw": "sirDC7l-ik",
+        "n": "ZNtbEQOpKN",
+        "ne": "gk880g03yt",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "过场"
       },
       {
-        "guid": "ev_to_nw1",
+        "guid": "sirDC7l-ik",
         "cost": {
-          "t": 48
+          "ec": 48
         },
-        "itemName": "Tournament Snowboard",
-        "itemNameJa": "大会スノーボード",
+        "itemGuid": "oWEDCHWjbr",
+        "itemName": "Tournament Ice Snowboard",
+        "itemNameJa": "大競技会スノーボード",
         "itemType": "Held",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "portable_item",
-        "itemCostId": "portable_item_056"
+        "itemCostId": "portable_item_056",
+        "itemNameZh": "大竞技会滑雪板"
       },
       {
-        "guid": "ev_to_ne1",
-        "cost": {
-          "t": 12
-        },
-        "itemName": "Tournament Hair",
-        "itemNameJa": "大会ヘア",
-        "itemType": "Hair",
-        "itemCatKey": "hairstyle",
-        "itemCostId": "hairstyle_174"
-      },
-      {
-        "guid": "ev_to_n1",
+        "guid": "ZNtbEQOpKN",
         "cost": {
           "c": 5
         },
-        "itemName": "Small Blessing",
-        "itemNameJa": "小さな祝福",
+        "itemGuid": "ToJLow6n9C",
+        "itemName": "Blessing",
+        "itemNameJa": "祝福",
         "itemType": "Special",
-        "n": "ev_to_n2"
+        "nw": "pvaYXw6nqd",
+        "n": "q6HMl206Tj",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "itemNameZh": "祝福"
       },
       {
-        "guid": "ev_to_n2",
-        "cost": {
-          "c": 36
-        },
-        "itemName": "Tournament Torch",
-        "itemNameJa": "大会たいまつ",
-        "itemType": "Held",
-        "itemCatKey": "portable_item",
-        "itemCostId": "portable_item_055"
-      },
-      {
-        "guid": "ev_to_nw2",
+        "guid": "pvaYXw6nqd",
         "cost": {
           "c": 42
         },
-        "itemName": "Tournament Wig",
-        "itemNameJa": "大会ウィッグ",
+        "itemGuid": "JXXQvwug8B",
+        "itemName": "Tournament Curls",
+        "itemNameJa": "大競技会カールヘア",
         "itemType": "Hair",
+        "nw": null,
+        "n": null,
+        "ne": null,
         "itemCatKey": "hairstyle",
-        "itemCostId": "hairstyle_173"
+        "itemCostId": "hairstyle_173",
+        "itemNameZh": "大竞技会卷发"
+      },
+      {
+        "guid": "q6HMl206Tj",
+        "cost": {
+          "ac": 36
+        },
+        "itemGuid": "TdAUrYLequ",
+        "itemName": "Tournament Torch",
+        "itemNameJa": "大競技会トーチ",
+        "itemType": "Held",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "portable_item",
+        "itemCostId": "portable_item_055",
+        "itemNameZh": "大竞技会火炬"
+      },
+      {
+        "guid": "gk880g03yt",
+        "cost": {
+          "ec": 12
+        },
+        "itemGuid": "PwIov7bp-r",
+        "itemName": "Tournament Sleek Skating Hair",
+        "itemNameJa": "大競技会スケートヘア",
+        "itemType": "Hair",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hairstyle",
+        "itemCostId": "hairstyle_174",
+        "itemNameZh": "大竞技会滑冰发型"
       }
     ],
     "nodeCount": 6

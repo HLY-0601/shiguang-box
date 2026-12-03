@@ -134,4 +134,5 @@ export const ITEMS = [
   { id: 'outfit_127', img: '/shiguang-box/assets/collab/langjun-dress.png', nameEn: "Langjun New Year Dress", name: '琅駿啓歳　ドレス', nameZh: '琅骏启岁礼服', event: '来福の日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'outfit_128', img: 'assets/items-extra/feast-attire-trousers.webp', nameEn: "Feast Attire Trousers", name: '聖なる正装ズボン', nameZh: '盛宴礼服长裤', event: '聖なる星の日々' },
   { id: 'outfit_145', img: 'assets/items-extra/sunflower-dress.webp', nameEn: "Sunflower Dress", name: 'ひまわりドレス', nameZh: '向日葵连衣裙', event: 'ロイヤリティクラブ', cost: 'premium', dye: true, noReprint: false },
+  { id: 'outfit_146', img: 'assets/items-extra/feast-coat.webp', nameEn: "Feast Coat", name: '聖なるコート', nameZh: '盛宴外套', event: '聖なる星の日々' },
 ];

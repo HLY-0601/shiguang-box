@@ -34,4 +34,5 @@ export const ITEMS = [
   { id: 'head_accessory_027', img: '/shiguang-box/assets/feast-2026/wondrous-snowflake.png', nameEn: "Wondrous Winter Snowflake", name: 'ワンダラスウィンタースノーフレーク', event: '聖なる星の日々', cost: 'premium', dye: false, noReprint: true },
   { id: 'head_accessory_028', img: '/shiguang-box/assets/collab/cloud-music-headphones.png', nameEn: "Cloud Music Headphones", name: 'クラウドミュージック　ヘッドホン', event: 'NetEase Cloud Musicコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'head_accessory_029', img: '/shiguang-box/assets/collab/hailing-earrings.png', nameEn: "Hai Ling Earrings", name: '海霊の耳飾り', event: '海洋節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
+  { id: 'head_accessory_030', img: 'assets/items-extra/yeti-ear-muffs.webp', nameEn: "Yeti Ear Muffs", name: '雪男の耳当て', nameZh: '雪人耳罩', event: '聖なる星の日々' },
 ];

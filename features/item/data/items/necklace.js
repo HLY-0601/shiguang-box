@@ -72,4 +72,5 @@ export const ITEMS = [
   { id: 'necklace_064', img: '/shiguang-box/assets/feast-2026/wreath-necklace.png', nameEn: "Winter Wreath Necklace", name: 'ウィンターリースネックレス', event: '聖なる星の日々', cost: 'free', dye: false, noReprint: false },
   { id: 'necklace_065', img: '/shiguang-box/assets/kfc/necklace.png', nameEn: "KFC Collab Bow Tie", name: 'ケンタッキーコラボ　タイ', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'necklace_066', img: '/shiguang-box/assets/collab/bird-shoulder-strap.png', nameEn: "Bird Shoulder Strap", name: '飛鳥の肩帯', event: '七夕節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
+  { id: 'necklace_067', img: 'assets/items-extra/feast-wreath.webp', nameEn: "Feast Wreath", name: '聖なる花の輪', nameZh: '盛宴花环', event: '聖なる星の日々' },
 ];

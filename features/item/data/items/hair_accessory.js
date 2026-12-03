@@ -97,4 +97,5 @@ export const ITEMS = [
   // ── 国服限定イベント ──
   { id: 'hair_accessory_086', img: '/shiguang-box/assets/collab/gilded-hat.png', nameEn: "Gilded Magic Hat", name: '金鍍金の魔法帽', event: 'かくれんぼ（国服・限定）', cost: 'premium', dye: true, noReprint: false },
   { id: 'hair_accessory_087', img: '/shiguang-box/assets/collab/black-duckling-accessory.png', nameEn: "Black Duckling Accessory", name: '黒いひよこ　ヘアアクセサリー', event: '有友節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
+  { id: 'hair_accessory_088', img: 'assets/items-extra/feast-snowflake.webp', nameEn: "Feast Snowflake", name: '聖なる雪花', nameZh: '盛宴雪花', event: '聖なる星の日々' },
 ];

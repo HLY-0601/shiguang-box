@@ -215,4 +215,6 @@ export const ITEMS = [
   { id: 'cape_199', img: '/shiguang-box/assets/collab/tidal-cape.png', nameEn: "Tidal Cape", name: '潮汐　ケープ', event: '海洋節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
   { id: 'cape_200', img: '/shiguang-box/assets/collab/zongzi-cape.png', nameEn: "Zongzi Leaf Cape", name: 'ちまきの葉　ケープ', event: '端午節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
   { id: 'cape_201', img: '/shiguang-box/assets/collab/slender-clouds-cape.png', nameEn: "Slender Clouds Cape", name: '繊雲弄巧　ケープ', event: '秋宵節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
+  { id: 'cape_202', img: 'assets/items-extra/feast-attire-cape.webp', nameEn: "Feast Attire Cape", name: '聖なる正装ケープ', nameZh: '盛宴礼服斗篷', event: '聖なる星の日々' },
+  { id: 'cape_203', img: 'assets/items-extra/feast-fur-shawl.webp', nameEn: "Feast Fur Shawl", name: '聖なる毛皮のショール', nameZh: '盛宴毛皮披肩', event: '聖なる星の日々' },
 ];

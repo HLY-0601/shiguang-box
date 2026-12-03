@@ -35,4 +35,5 @@ export const ITEMS = [
   { id: 'shoes_030', img: '/shiguang-box/assets/collab/kizuna-cn-shoes.png', nameEn: "Kizuna AI China Shoes", name: '中国キズナアイ　シューズ', event: '中国キズナアイコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'shoes_031', img: '/shiguang-box/assets/collab/duck-raincoat-shoes.png', nameEn: "Duckling Raincoat Shoes", name: 'ひよこレインコート　シューズ', event: '有友節（国服・限定）', cost: 'premium', dye: false, noReprint: true },
   { id: 'shoes_032', img: '/shiguang-box/assets/collab/tidal-shoes.png', nameEn: "Tidal Shoes", name: '潮汐　シューズ', event: '海洋節（国服・限定）', cost: 'premium', dye: false, noReprint: true },
+  { id: 'shoes_033', img: 'assets/items-extra/fluffy-moth-shoes.webp', nameEn: "Fluffy Moth Shoes", name: 'ふわふわ蛾の靴', nameZh: '毛绒蛾鞋', event: '聖なる星の日々' },
 ];

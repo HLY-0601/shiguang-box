@@ -93,12 +93,12 @@ const itemEntry = {
   },
   title(sub) {
     if (!sub || sub.startsWith('coord=')) return '枯昼';
-    if (sub === 'cost') return pickLang('Cost Calculator - tai-hub', 'コスト集計 - tai-hub');
-    if (sub === 'all') return pickLang('All Items - tai-hub', '全アイテム一覧 - tai-hub');
+    if (sub === 'cost') return pickLang('Cost Calculator - 枯昼', 'コスト集計 - 枯昼');
+    if (sub === 'all') return pickLang('All Items - 枯昼', '全アイテム一覧 - 枯昼');
     if (sub === 'nesting') return CURRENT_LANG === 'en' ? 'Nesting Workshop Rotation - 枯昼' : CURRENT_LANG === 'zh' ? '筑巢工房 周替一览 - 枯昼' : '巣づくり工房の週替わり - 枯昼';
     const cat = CATEGORY_REGISTRY.find(c => c.key === sub);
-    if (cat) return `${pickLang(cat.nameEn, cat.name)} - tai-hub`;
-    return 'tai-hub';
+    if (cat) return `${pickLang(cat.nameEn, cat.name)} - 枯昼`;
+    return '枯昼';
   },
 };
 

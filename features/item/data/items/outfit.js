@@ -136,4 +136,5 @@ export const ITEMS = [
   { id: 'outfit_125', img: '/shiguang-box/assets/collab/magpie-pants.png', nameEn: "Magpie Bridge Meeting Pants", name: '鵲橋相会　パンツ', event: '七夕節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
   { id: 'outfit_126', img: '/shiguang-box/assets/collab/hailing-outfit.png', nameEn: "Hai Ling Outfit", name: '海霊　ドレス', event: '海洋節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
   { id: 'outfit_127', img: '/shiguang-box/assets/collab/langjun-dress.png', nameEn: "Langjun New Year Dress", name: '琅駿啓歳　ドレス', event: '来福の日々', cost: 'premium', dye: false, noReprint: false },
+  { id: 'outfit_128', img: 'assets/items-extra/feast-attire-trousers.webp', nameEn: "Feast Attire Trousers", name: '聖なる正装ズボン', nameZh: '盛宴礼服长裤', event: '聖なる星の日々' },
 ];

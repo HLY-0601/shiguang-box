@@ -43,6 +43,7 @@ import { SPIRIT_YOMI } from './data/spirit-yomi-data.js';
 import { REVISIT_SPIRIT_SCHEDULES } from '../item/data/season-data.js';
 import { ITEM_COST_DATA } from '../item/data/cost-data.js';
 import { GENERIC_ITEM_IMG } from './data/node-image-map.js';
+import { EVENT_NODE_IMG } from './data/event-node-images.js';
 import { EMOTES } from '../emote/data/emotes.js';
 import { MUSIC_SHEETS } from '../item/data/music-sheets-data.js';
 import { cycleIndexAt, cycleBounds } from '../../js/pacific-time.js';
@@ -918,6 +919,7 @@ function resolveNodeImgByName(n) {
 }
 const QUEST_IMG = 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/8/8b/Exclamation-mark-Ray.png/revision/latest/scale-to-width-down/51';
 export function resolveNodeImg(n) {
+  if (n.itemGuid && EVENT_NODE_IMG[n.itemGuid]) return EVENT_NODE_IMG[n.itemGuid];
   if (n.itemCatKey && n.itemCostId && itemImgMapByCat) {
     const img = itemImgMapByCat[n.itemCatKey]?.[n.itemCostId];
     if (img) return img;

@@ -41727,14 +41727,14 @@ export const SPIRIT_TREE_DATA = [
         "cost": {},
         "itemGuid": "FsFxRBYgYV",
         "itemName": "15 event currency",
-        "itemNameJa": "",
+        "itemNameJa": "15イベント通貨",
         "itemType": "Special",
         "nw": null,
         "n": null,
         "ne": null,
         "itemCatKey": null,
         "itemCostId": null,
-        "itemNameZh": ""
+        "itemNameZh": "15 活动货币"
       }
     ],
     "nodeCount": 9

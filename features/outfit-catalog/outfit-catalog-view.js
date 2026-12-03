@@ -71,21 +71,10 @@ function localIconUrl(it) {
   return localIcons.has(f) ? LOCAL_ICON_BASE + encodeURIComponent(f) : '';
 }
 
-// 空白/通用占位图标：CDN 上对应的是纯白图或通用菜单图标，不是该服饰的专属图标
-const BLANK_ICONS = new Set([
-  'UiMenuSpellVoid', 'UiMenuBuffBoat', 'UiSocialJoinDragonDance',
-  'UiMenuSpellWater', 'UiMenuSpellEarth', 'UiMenuSpellWind',
-  'UiMenuSpellFire', 'UiMenuSpellMind',
-]);
-
-// 占位 / 无图标 / 圆圈占位条目：不进入图鉴列表
+// 只过滤「无」类型占位项；其余真实物品一律显示（缺图时显示占位块，不能凭空消失）
 function isPlaceholder(it) {
-  const icon = it.icon || '';
-  if (it.none) return true;                 // 标记为“无”的占位项
-  if (!icon) return true;                   // 没有任何图标
-  if (icon === 'UiWip') return true;       // WIP 圆圈占位
-  if (/None|Default/.test(icon)) return true; // None / 默认圆圈占位
-  if (BLANK_ICONS.has(icon)) return true;   // 空白或通用占位图标
+  if (it.none === true) return true;
+  if (/_None$/.test(it.name || '')) return true;
   return false;
 }
 

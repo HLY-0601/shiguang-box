@@ -46,7 +46,11 @@ async function fetchData() {
 }
 
 function cdnIconUrl(it) {
-  if (it.iconFile) return ICON_BASE + encodeURIComponent(it.iconFile);
+  if (it.iconFile) {
+    const f = String(it.iconFile);
+    if (/^(https?:)?\/\//.test(f) || f.startsWith('/') || f.startsWith('assets/')) return f;
+    return ICON_BASE + encodeURIComponent(f);
+  }
   const icon = it.icon;
   if (!icon || icon === 'UiWip') return '';
   return ICON_BASE + encodeURIComponent(icon + '_100.png');
@@ -69,6 +73,20 @@ function localIconUrl(it) {
   if (!localIcons || !it.name) return '';
   const f = it.name + '.png';
   return localIcons.has(f) ? LOCAL_ICON_BASE + encodeURIComponent(f) : '';
+}
+
+// 珍珠季（Season of Pearl）补充数据：上游 outfit-preview 只做到「致亲爱的梵高」季，没有珍珠季。
+// 数据直接取本站物品管理里 event=遥かなる真珠の季節 的条目（名称/图片与物品管理一致）。
+const PEARL_EXTRA = [{"slot":"wing","name":"Pearl Ultimate Cape","label":"遥远珍珠终极斗篷","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/9/90/Pearl-Ultimate-Cape-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"wing","name":"Wrestling Sailor Cape","label":"力大无穷的船员斗篷","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/e/ef/Wrestling-Sailor-Cape-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"wing","name":"Cuddly Rolling Child Cape","label":"翻滚幼童斗篷","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/a/a6/Cuddly-Rolling-Child-Cape-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"wing","name":"Showy Merchant Cape","label":"爱炫耀的商人斗篷","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/d/df/Showy-Merchant-Cape-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"body","name":"Old Angler Outfit","label":"老渔夫服装","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/b/b6/Old-Angler-Outfit-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"body","name":"Cuddly Rolling Child Outfit","label":"翻滚幼童服装","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/5/59/Cuddly-Rolling-Child-Outfit-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"body","name":"Showy Merchant Outfit","label":"爱炫耀的商人服装","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/0/0a/Showy-Merchant-Outfit-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"body","name":"Wrestling Sailor Outfit","label":"力大无穷的船员服装","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/6/6d/Wrestling-Sailor-Outfit-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"mask","name":"Old Angler Mask","label":"老渔夫面具","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/4/47/Old-Angler-Mask-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"mask","name":"Cuddly Rolling Child Mask","label":"翻滚幼童面具","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/0/00/Cuddly-Rolling-Child-Mask-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"neck","name":"Pearl Ultimate Pendant","label":"遥远珍珠吊坠","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/6/6e/Season-of-Pearl-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"hair","name":"Showy Merchant Hair","label":"爱炫耀的商人发型","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/c/c2/Showy-Merchant-Hair-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"hair","name":"Wrestling Sailor Hair","label":"力大无穷的船员发型","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/d/dc/Wrestling-Sailor-Hair-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"hair","name":"Cuddly Rolling Child Hair","label":"翻滚幼童发型","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/5/55/Cuddly-Rolling-Child-Hair-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"hat","name":"Pearl Ultimate Hair Accessory","label":"遥远珍珠终极发饰","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/8/8e/Pearl-Ultimate-Hair-Accessory-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"hat","name":"Old Angler Hair Accessory","label":"老渔夫发饰","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/7/73/Old-Angler-Hair-Accessory-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"prop","name":"Bottled Ship Prop","label":"瓶中船","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/6/67/Pearl-Bottled-Ship-Prop-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"prop","name":"Pearl Ultimate Couch Prop","label":"珍珠终极沙发","img":"https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/4/49/Pearl-Ultimate-Prop-icon.png/revision/latest/scale-to-width-down/256"},{"slot":"prop","name":"The Pearl","label":"珍珠","img":"/shiguang-box/assets/fashion-day/the-pearl.png"}];
+
+function mergeExtra(slots) {
+  const byKey = new Map(slots.map(s => [s.key, s]));
+  for (const e of PEARL_EXTRA) {
+    const s = byKey.get(e.slot);
+    if (!s) continue;
+    s.items.push({ name: e.name, label: e.label, iconFile: e.img, season: 'pearl_26', seasonLabel: '珍珠季', __extra: true });
+  }
+  return slots;
 }
 
 // 手动排除的条目（来源数据里有、但站上不要）
@@ -115,7 +133,7 @@ function render() {
     return;
   }
 
-  const slots = (data.slots || []).map(s => ({ ...s, items: (s.items || []).filter(it => !isPlaceholder(it)) }));
+  const slots = mergeExtra((data.slots || []).map(s => ({ ...s, items: (s.items || []).filter(it => !isPlaceholder(it)) })));
   const total = slots.reduce((n, s) => n + s.items.length, 0);
   const q = query.trim().toLowerCase();
 
@@ -129,7 +147,7 @@ function render() {
     if (activeCat && s.key !== activeCat) continue;
     for (const it of s.items) {
       if (q) {
-        const hay = [it.label, it.name, it.season || ''].join(' ').toLowerCase();
+        const hay = [it.label, it.name, it.season || '', it.seasonLabel || ''].join(' ').toLowerCase();
         if (!hay.includes(q)) continue;
       }
       visible.push({ ...it, slotLabel: s.label, slotKey: s.key });
@@ -139,7 +157,8 @@ function render() {
   const grid = visible.map(it => {
     const local = localIconUrl(it);
     const cdn = cdnIconUrl(it);
-    const season = it.season ? `<span class="oc-season">${escapeHtml(it.season)}</span>` : '';
+    const seasonTag = it.seasonLabel || it.season;
+    const season = seasonTag ? `<span class="oc-season">${escapeHtml(seasonTag)}</span>` : '';
     const iconHtml = local
       ? `<img class="oc-icon" src="${local}" data-cdn="${escapeHtml(cdn)}" alt="" loading="lazy">`
       : (cdn

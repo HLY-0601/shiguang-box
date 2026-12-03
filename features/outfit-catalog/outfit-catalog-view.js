@@ -45,11 +45,30 @@ async function fetchData() {
   }
 }
 
-function iconUrl(it) {
+function cdnIconUrl(it) {
   if (it.iconFile) return ICON_BASE + encodeURIComponent(it.iconFile);
   const icon = it.icon;
   if (!icon || icon === 'UiWip') return '';
   return ICON_BASE + encodeURIComponent(icon + '_100.png');
+}
+
+// 自托管图标：assets/sky-icons/CharSkyKid_xxx.png，与 item.name 一一对应
+const LOCAL_ICON_BASE = 'assets/sky-icons/';
+let localIcons = null;
+async function loadLocalIcons() {
+  if (localIcons) return localIcons;
+  try {
+    const files = await fetch(LOCAL_ICON_BASE + 'manifest.json', { cache: 'force-cache' }).then(r => r.json());
+    localIcons = new Set(files);
+  } catch {
+    localIcons = new Set();
+  }
+  return localIcons;
+}
+function localIconUrl(it) {
+  if (!localIcons || !it.name) return '';
+  const f = it.name + '.png';
+  return localIcons.has(f) ? LOCAL_ICON_BASE + encodeURIComponent(f) : '';
 }
 
 // 空白/通用占位图标：CDN 上对应的是纯白图或通用菜单图标，不是该服饰的专属图标
@@ -68,6 +87,32 @@ function isPlaceholder(it) {
   if (/None|Default/.test(icon)) return true; // None / 默认圆圈占位
   if (BLANK_ICONS.has(icon)) return true;   // 空白或通用占位图标
   return false;
+}
+
+// 展示名去掉与分类重复的槽位前缀：Wing AP11Scarf 01 -> AP11Scarf 01
+const SLOT_PREFIX = new Set(['Body', 'Wing', 'Prop', 'Hair', 'Mask', 'Hat', 'Horn', 'Neck', 'Foot', 'Feet', 'Face', 'Shoes', 'Outfit']);
+function displayLabel(it) {
+  const s = it.label || it.name || '—';
+  const sp = s.indexOf(' ');
+  if (sp > 0 && SLOT_PREFIX.has(s.slice(0, sp))) return s.slice(sp + 1);
+  return s;
+}
+
+// 图标加载失败时：先退到 CDN，再退到灰块，绝不显示浏览器破图
+function bindIconFallback() {
+  container.querySelectorAll('img.oc-icon').forEach(img => {
+    img.addEventListener('error', () => {
+      const cdn = img.dataset.cdn;
+      if (cdn) {
+        img.dataset.cdn = '';
+        img.src = cdn;
+      } else {
+        const d = document.createElement('div');
+        d.className = 'oc-icon oc-icon-empty';
+        img.replaceWith(d);
+      }
+    });
+  });
 }
 
 function render() {
@@ -99,14 +144,17 @@ function render() {
   }
 
   const grid = visible.map(it => {
-    const src = iconUrl(it);
+    const local = localIconUrl(it);
+    const cdn = cdnIconUrl(it);
     const season = it.season ? `<span class="oc-season">${escapeHtml(it.season)}</span>` : '';
-    const iconHtml = src
-      ? `<img class="oc-icon" src="${src}" alt="" loading="lazy">`
-      : `<div class="oc-icon oc-icon-empty"></div>`;
+    const iconHtml = local
+      ? `<img class="oc-icon" src="${local}" data-cdn="${escapeHtml(cdn)}" alt="" loading="lazy">`
+      : (cdn
+        ? `<img class="oc-icon" src="${cdn}" data-cdn="" alt="" loading="lazy">`
+        : `<div class="oc-icon oc-icon-empty"></div>`);
     return `<div class="oc-cell">
       <div class="oc-icon-wrap">${iconHtml}</div>
-      <div class="oc-label" title="${escapeHtml(it.name || '')}">${escapeHtml(it.label || it.name || '—')}</div>
+      <div class="oc-label" title="${escapeHtml(it.name || '')}">${escapeHtml(displayLabel(it))}</div>
       <div class="oc-meta"><span class="oc-slot">${escapeHtml(it.slotLabel)}</span>${season}</div>
     </div>`;
   }).join('');
@@ -124,6 +172,7 @@ function render() {
   container.querySelectorAll('[data-cat]').forEach(btn => {
     btn.onclick = () => { activeCat = btn.dataset.cat; render(); };
   });
+  bindIconFallback();
   const search = container.querySelector('#ocSearch');
   if (search) {
     search.oninput = () => { query = search.value; render(); const s = container.querySelector('#ocSearch'); if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } };
@@ -137,7 +186,8 @@ export async function mount(containerEl) {
   query = '';
   render();
   try {
-    data = await fetchData();
+    const [d] = await Promise.all([fetchData(), loadLocalIcons()]);
+    data = d;
   } catch {
     data = null;
   }

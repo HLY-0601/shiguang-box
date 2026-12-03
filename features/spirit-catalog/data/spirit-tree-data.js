@@ -41140,8 +41140,8 @@ export const SPIRIT_TREE_DATA = [
   {
     "guid": "event_style_2026",
     "name": "Days of Style",
-    "nameJa": "スタイルの日々",
-    "nameZh": "时尚日",
+    "nameJa": "お洒落な日々",
+    "nameZh": "时尚节",
     "type": "Event",
     "season": null,
     "area": "Home",
@@ -41347,8 +41347,8 @@ export const SPIRIT_TREE_DATA = [
   {
     "guid": "event_feast_top",
     "name": "Days of Feast: Red Outfit",
-    "nameJa": "フェスティバルの日々：赤い衣装",
-    "nameZh": "圣诞节：红衣先祖",
+    "nameJa": "聖なる星の日々：赤い衣装",
+    "nameZh": "盛宴节：红衣先祖",
     "type": "Event",
     "season": null,
     "area": "Home",
@@ -41476,8 +41476,8 @@ export const SPIRIT_TREE_DATA = [
   {
     "guid": "event_feast_bottom",
     "name": "Days of Feast: Red Cape",
-    "nameJa": "フェスティバルの日々：赤いケープ",
-    "nameZh": "圣诞节：红斗篷先祖",
+    "nameJa": "聖なる星の日々：赤いケープ",
+    "nameZh": "盛宴节：红斗篷先祖",
     "type": "Event",
     "season": null,
     "area": "Home",
@@ -41589,8 +41589,8 @@ export const SPIRIT_TREE_DATA = [
   {
     "guid": "event_mischief",
     "name": "Days of Mischief",
-    "nameJa": "悪戯の日々",
-    "nameZh": "万圣节",
+    "nameJa": "いたずらな日々",
+    "nameZh": "捣蛋节",
     "type": "Event",
     "season": null,
     "area": "Home",
@@ -41742,7 +41742,7 @@ export const SPIRIT_TREE_DATA = [
   {
     "guid": "event_camping",
     "name": "Summer Camping",
-    "nameJa": "サマーキャンピング",
+    "nameJa": "夏のキャンプ",
     "nameZh": "夏日露营",
     "type": "Event",
     "season": null,
@@ -41853,8 +41853,8 @@ export const SPIRIT_TREE_DATA = [
   {
     "guid": "event_sunlight",
     "name": "Days of Sunlight",
-    "nameJa": "日光の日々",
-    "nameZh": "日光节",
+    "nameJa": "陽光の日々",
+    "nameZh": "阳光节",
     "type": "Event",
     "season": null,
     "area": "Home",
@@ -41980,8 +41980,8 @@ export const SPIRIT_TREE_DATA = [
   {
     "guid": "event_anniv7",
     "name": "Sky 7th Anniversary",
-    "nameJa": "スカイ7周年",
-    "nameZh": "7周年",
+    "nameJa": "7周年記念イベント",
+    "nameZh": "七周年庆",
     "type": "Event",
     "season": null,
     "area": "Home",
@@ -42156,7 +42156,7 @@ export const SPIRIT_TREE_DATA = [
     "guid": "event_treasure",
     "name": "Days of Treasure",
     "nameJa": "宝探しの日々",
-    "nameZh": "宝藏节",
+    "nameZh": "寻宝节",
     "type": "Event",
     "season": null,
     "area": "Home",
@@ -42283,7 +42283,7 @@ export const SPIRIT_TREE_DATA = [
     "guid": "event_nature",
     "name": "Days of Nature",
     "nameJa": "自然の日々",
-    "nameZh": "自然日",
+    "nameZh": "自然节",
     "type": "Event",
     "season": null,
     "area": "Home",
@@ -42425,8 +42425,8 @@ export const SPIRIT_TREE_DATA = [
   {
     "guid": "event_bloom",
     "name": "Days of Bloom",
-    "nameJa": "花の日々",
-    "nameZh": "花节",
+    "nameJa": "花笑む日々",
+    "nameZh": "花憩节",
     "type": "Event",
     "season": null,
     "area": "Home",
@@ -42464,7 +42464,7 @@ export const SPIRIT_TREE_DATA = [
         "ne": null,
         "itemCatKey": "outfit",
         "itemCostId": "outfit_046",
-        "itemNameZh": "花开绿束腰衣"
+        "itemNameZh": "绿叶短衫"
       },
       {
         "guid": "ODDCeZyj4u",
@@ -42496,7 +42496,7 @@ export const SPIRIT_TREE_DATA = [
         "ne": null,
         "itemCatKey": "cape",
         "itemCostId": "cape_131",
-        "itemNameZh": "花开向日葵斗篷"
+        "itemNameZh": "向日葵斗篷"
       },
       {
         "guid": "yy311TOr2z",
@@ -42528,7 +42528,7 @@ export const SPIRIT_TREE_DATA = [
         "ne": null,
         "itemCatKey": "small_placeable",
         "itemCostId": "small_placeable_122",
-        "itemNameZh": "花开玫瑰花瓶"
+        "itemNameZh": "玫瑰花瓶"
       },
       {
         "guid": "Ea23ALjnm_",
@@ -42544,7 +42544,7 @@ export const SPIRIT_TREE_DATA = [
         "ne": null,
         "itemCatKey": "hairstyle",
         "itemCostId": "hairstyle_150",
-        "itemNameZh": "花开玫瑰编发"
+        "itemNameZh": "玫瑰编发"
       },
       {
         "guid": "XWx2R-u2i4",
@@ -42560,7 +42560,7 @@ export const SPIRIT_TREE_DATA = [
         "ne": null,
         "itemCatKey": "mask",
         "itemCostId": "mask_107",
-        "itemNameZh": "花开玫瑰花瓣面具"
+        "itemNameZh": "玫瑰花瓣面具"
       },
       {
         "guid": "vBysVJVJOX",
@@ -42584,8 +42584,8 @@ export const SPIRIT_TREE_DATA = [
   {
     "guid": "event_love",
     "name": "Days of Love",
-    "nameJa": "愛の日々",
-    "nameZh": "情人节",
+    "nameJa": "愛しみの日々",
+    "nameZh": "爱之庆典节",
     "type": "Event",
     "season": null,
     "area": "Home",
@@ -42711,8 +42711,8 @@ export const SPIRIT_TREE_DATA = [
   {
     "guid": "event_fortune",
     "name": "Days of Fortune",
-    "nameJa": "幸運の日々",
-    "nameZh": "春节",
+    "nameJa": "来福の日々",
+    "nameZh": "来福之日",
     "type": "Event",
     "season": null,
     "area": "Home",
@@ -42872,8 +42872,8 @@ export const SPIRIT_TREE_DATA = [
   {
     "guid": "event_tournament",
     "name": "Tournament of Triumph",
-    "nameJa": "勝利の祭典",
-    "nameZh": "竞技节",
+    "nameJa": "凱旋の大競技会",
+    "nameZh": "凯旋锦标赛",
     "type": "Event",
     "season": null,
     "area": "Home",

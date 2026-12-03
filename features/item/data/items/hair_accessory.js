@@ -93,7 +93,6 @@ export const ITEMS = [
   // ── お洒落な日々（テスト版） ──
   { id: 'hair_accessory_084', img: '/shiguang-box/assets/fashion-day/butterfly-clips.png', nameEn: "Style Butterfly Clips", name: 'スタイル　蝶々クリップ', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: true },
   // ── 聖なる星の日々 2026（テスト版） ──
-  { id: 'hair_accessory_085', img: '/shiguang-box/assets/feast-2026/wondrous-adornment.png', nameEn: "Wondrous Winter Adornment", name: 'ワンダラスウィンターアドーネメント', event: '聖なる星の日々', cost: 'premium', dye: false, noReprint: true },
   // ── 国服限定イベント ──
   { id: 'hair_accessory_086', img: '/shiguang-box/assets/collab/gilded-hat.png', nameEn: "Gilded Magic Hat", name: '金鍍金の魔法帽', event: 'かくれんぼ（国服・限定）', cost: 'premium', dye: true, noReprint: false },
   { id: 'hair_accessory_087', img: '/shiguang-box/assets/collab/black-duckling-accessory.png', nameEn: "Black Duckling Accessory", name: '黒いひよこ　ヘアアクセサリー', event: '有友節（国服・限定）', cost: 'premium', dye: false, noReprint: false },

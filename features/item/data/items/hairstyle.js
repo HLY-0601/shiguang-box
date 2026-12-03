@@ -200,5 +200,4 @@ export const ITEMS = [
   { id: 'hairstyle_191', img: '/shiguang-box/assets/collab/duck-costume-hair.png', nameEn: "Duckling Costume Hair", name: 'ひよこ着ぐるみ　ヘア', event: '有友節（国服・限定）', cost: 'premium', dye: false, noReprint: true },
   { id: 'hairstyle_192', img: '/shiguang-box/assets/collab/magpie-bridge-hair.png', nameEn: "Magpie Bridge Meeting Hair", name: '鵲橋相会　ヘア', event: '七夕節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
   { id: 'hairstyle_193', img: '/shiguang-box/assets/collab/raven-hood-hair.png', nameEn: "Raven Feathered Hood Hair", name: 'カラスの羽フード　ヘア', event: 'いたずらな日々', cost: 'premium', dye: false, noReprint: false },
-  { id: 'hairstyle_208', img: 'assets/items-extra/style-curtained-hair.webp', nameEn: "Style Curtained Hair", name: 'お洒落カーテンヘア', nameZh: '帘式发型', event: 'お洒落な日々', cost: 'free', dye: false, noReprint: false },
 ];

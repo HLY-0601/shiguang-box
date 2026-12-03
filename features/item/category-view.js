@@ -453,7 +453,7 @@ function filterAndRender() {
     const isOwned = !!userStates.owned[item.id];
     const isFav = !!userStates.fav[item.id];
 
-    if (fName && !item.name.toLowerCase().includes(fName) && !(item.nameEn && item.nameEn.toLowerCase().includes(fName))) return false;
+    if (fName && !item.name.toLowerCase().includes(fName) && !(item.nameEn && item.nameEn.toLowerCase().includes(fName)) && !(item.nameZh && item.nameZh.toLowerCase().includes(fName))) return false;
     if (fStatus === 'owned' && !isOwned) return false;
     if (fStatus === 'notOwned' && isOwned) return false;
     if (fFav === 'fav' && !isFav) return false;

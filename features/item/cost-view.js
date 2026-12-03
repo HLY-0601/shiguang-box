@@ -706,7 +706,7 @@ function renderGiftItemPicker() {
   if (!picker) return;
   const catKey = hostEl.querySelector('#costGiftCat').value;
   const q = (hostEl.querySelector('#costGiftFilter').value || '').trim().toLowerCase();
-  const match = it => !q || it.name.toLowerCase().includes(q) || (it.nameEn && it.nameEn.toLowerCase().includes(q));
+  const match = it => !q || it.name.toLowerCase().includes(q) || (it.nameEn && it.nameEn.toLowerCase().includes(q)) || (it.nameZh && it.nameZh.toLowerCase().includes(q));
 
   let entries;
   if (catKey) {

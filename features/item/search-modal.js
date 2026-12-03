@@ -477,6 +477,7 @@ function getFilteredItems(stateCache) {
     if (fName
       && !normalizeSearchText(item.name).includes(fName)
       && !(item.nameEn && normalizeSearchText(item.nameEn).includes(fName))
+      && !(item.nameZh && normalizeSearchText(item.nameZh).includes(fName))
       && !normalizeSearchText(item.event).includes(fName)
       && !normalizeSearchText(trEvent(item.event)).includes(fName)
       && !(ITEM_YOMI[item.id] && normalizeSearchText(ITEM_YOMI[item.id]).includes(fName))) return false;

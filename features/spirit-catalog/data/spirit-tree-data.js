@@ -42579,7 +42579,34 @@ export const SPIRIT_TREE_DATA = [
         "itemNameZh": "向日葵头巾发型"
       }
     ],
-    "nodeCount": 9
+    "nodeCount": 9,
+    "planterGroups": [
+      {
+        "title": "花盆兑换 ・ 家具",
+        "note": "云野神庙门口右侧花盆",
+        "items": [
+          { "itemCatKey": "large_placeable", "itemCostId": "large_placeable_109", "itemType": "Placeable", "itemNameZh": "向日葵圆桌", "cost": { "c": 26 } },
+          { "itemCatKey": "large_placeable", "itemCostId": "large_placeable_110", "itemType": "Placeable", "itemNameZh": "向日葵梯凳", "cost": { "c": 28 } },
+          { "itemCatKey": "small_placeable", "itemCostId": "small_placeable_123", "itemType": "Placeable", "itemNameZh": "向日葵小抱枕", "cost": { "c": 15 } },
+          { "itemCatKey": "small_placeable", "itemCostId": "small_placeable_124", "itemType": "Placeable", "itemNameZh": "向日葵半圆地毯", "cost": { "h": 8 } },
+          { "itemCatKey": "small_placeable", "itemCostId": "small_placeable_125", "itemType": "Placeable", "itemNameZh": "向日葵墙架", "cost": { "c": 18 } },
+          { "itemCatKey": "small_placeable", "itemCostId": "small_placeable_060", "itemType": "Placeable", "itemNameZh": "蝴蝶喷泉", "cost": { "c": 80 } }
+        ]
+      },
+      {
+        "title": "花盆兑换 ・ 返场装扮",
+        "note": "往年花憩节",
+        "items": [
+          { "itemCatKey": "hairstyle", "itemCostId": "hairstyle_148", "itemType": "Hair", "itemNameZh": "海芋花瓣发型", "cost": { "h": 25 } },
+          { "itemCatKey": "cape", "itemCostId": "cape_129", "itemType": "Cape", "itemNameZh": "马蹄莲斗篷", "cost": { "c": 118 } },
+          { "itemCatKey": "cape", "itemCostId": "cape_128", "itemType": "Cape", "itemNameZh": "郁金香斗篷", "cost": { "c": 110 } },
+          { "itemCatKey": "cape", "itemCostId": "cape_127", "itemType": "Cape", "itemNameZh": "落紫斗篷", "cost": { "c": 105 } },
+          { "itemCatKey": "hairstyle", "itemCostId": "hairstyle_147", "itemType": "Hair", "itemNameZh": "樱花双马尾", "cost": { "h": 20 } },
+          { "itemCatKey": "cape", "itemCostId": "cape_126", "itemType": "Cape", "itemNameZh": "花羽斗篷", "cost": { "c": 70 } },
+          { "itemCatKey": "hairstyle", "itemCostId": "hairstyle_149", "itemType": "Hair", "itemNameZh": "尖叶枝发型", "cost": { "c": 24 } }
+        ]
+      }
+    ]
   },
   {
     "guid": "event_love",

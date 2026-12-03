@@ -951,21 +951,28 @@ function renderTieredTree(spirit) {
  }).join('');
 }
 
-/** 活动兑换总览海报：目前只有花憩节做了「先祖树 + 花盆 + 礼包」的一整张图 */
-const EVENT_POSTER = {
- event_bloom: {
-  src: 'assets/event-trees/bloom-2026-all.webp',
-  title: '全部兑换总览',
-  note: '先祖树 74 代币 / 128 蜡烛 ＋ 花盆 594 蜡烛・53 爱心 ＋ 礼包',
- },
-};
-function eventPosterHtml(s) {
- const poster = EVENT_POSTER[s.guid];
- if (!poster) return '';
- return `<div class="detail-poster">
- <div class="dp-head"><b>${escapeHtml(poster.title)}</b><span>${escapeHtml(poster.note)}</span></div>
- <a href="${poster.src}" target="_blank" rel="noopener"><img src="${poster.src}" alt="${escapeHtml(poster.title)}" loading="lazy"></a>
- </div>`;
+/** 花盆兑换（家具 + 返场装扮）：不属于先祖树节点，单独成组展示图标与价格 */
+function renderPlanterGroups(s) {
+ if (!s.planterGroups || !s.planterGroups.length) return '';
+ return s.planterGroups.map((g) => {
+  const items = g.items.map((n) => {
+   const name = S.itemDisplayName(n, s);
+   const costChips = Object.keys(n.cost || {}).map((k) => `<span class="cost-chip cost-${k}">${icon(S.COST_ICON[k], 10)}${n.cost[k]}</span>`).join('');
+   return `<div class="planter-item">
+    <div class="tree-node-circle-holder">
+     <div class="tree-node tree-node-planter" title="${escapeHtml(name)}">
+      <span class="tree-node-icon">${treeNodeIconHtml(n, s, false)}</span>
+     </div>
+    </div>
+    <div class="tree-node-label">${escapeHtml(name)}</div>
+    <div class="tree-node-cost">${costChips}</div>
+   </div>`;
+  }).join('');
+  return `<div class="detail-planter">
+   <div class="dp-head"><b>${escapeHtml(g.title)}</b><span>${escapeHtml(g.note || '')}</span></div>
+   <div class="planter-grid">${items}</div>
+  </div>`;
+ }).join('');
 }
 
 function renderDetail(guid) {
@@ -978,7 +985,7 @@ function renderDetail(guid) {
  : icon('i-sparkle', 26);
 
  const bodyHtml = s.isTiered ? renderTieredTree(s) : renderTreeDiagram(s);
- const posterHtml = eventPosterHtml(s);
+ const planterHtml = renderPlanterGroups(s);
  const revisitNote = s.treeSource === 'revisit'
  ? `<span>${t('detail.revisitTemplate', { name: escapeHtml(s.revisitName || ''), date: escapeHtml(s.revisitDate || '') })}</span>` : '';
 
@@ -1002,7 +1009,7 @@ function renderDetail(guid) {
  ${markQuestsArea(guid, S.spiritNodesRemaining(s, S.isQuestNode))}
  ${markHeartsArea(guid, S.spiritNodesRemaining(s, S.isHeartNode))}
  ${resetTreeArea(guid, done)}
- ${posterHtml}
+ ${planterHtml}
  ${bodyHtml}
  </div>`;
 }

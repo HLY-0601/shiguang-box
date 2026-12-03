@@ -951,6 +951,23 @@ function renderTieredTree(spirit) {
  }).join('');
 }
 
+/** 活动兑换总览海报：目前只有花憩节做了「先祖树 + 花盆 + 礼包」的一整张图 */
+const EVENT_POSTER = {
+ event_bloom: {
+  src: 'assets/event-trees/bloom-2026-all.webp',
+  title: '全部兑换总览',
+  note: '先祖树 74 代币 / 128 蜡烛 ＋ 花盆 594 蜡烛・53 爱心 ＋ 礼包',
+ },
+};
+function eventPosterHtml(s) {
+ const poster = EVENT_POSTER[s.guid];
+ if (!poster) return '';
+ return `<div class="detail-poster">
+ <div class="dp-head"><b>${escapeHtml(poster.title)}</b><span>${escapeHtml(poster.note)}</span></div>
+ <a href="${poster.src}" target="_blank" rel="noopener"><img src="${poster.src}" alt="${escapeHtml(poster.title)}" loading="lazy"></a>
+ </div>`;
+}
+
 function renderDetail(guid) {
  const s = S.spiritByGuid[guid];
  if (!s) return;
@@ -961,6 +978,7 @@ function renderDetail(guid) {
  : icon('i-sparkle', 26);
 
  const bodyHtml = s.isTiered ? renderTieredTree(s) : renderTreeDiagram(s);
+ const posterHtml = eventPosterHtml(s);
  const revisitNote = s.treeSource === 'revisit'
  ? `<span>${t('detail.revisitTemplate', { name: escapeHtml(s.revisitName || ''), date: escapeHtml(s.revisitDate || '') })}</span>` : '';
 
@@ -984,6 +1002,7 @@ function renderDetail(guid) {
  ${markQuestsArea(guid, S.spiritNodesRemaining(s, S.isQuestNode))}
  ${markHeartsArea(guid, S.spiritNodesRemaining(s, S.isHeartNode))}
  ${resetTreeArea(guid, done)}
+ ${posterHtml}
  ${bodyHtml}
  </div>`;
 }

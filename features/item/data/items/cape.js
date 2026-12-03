@@ -217,4 +217,5 @@ export const ITEMS = [
   { id: 'cape_202', img: 'assets/items-extra/feast-attire-cape.webp', nameEn: "Feast Attire Cape", name: '聖なる正装ケープ', nameZh: '盛宴礼服斗篷', event: '聖なる星の日々' },
   { id: 'cape_203', img: 'assets/items-extra/feast-fur-shawl.webp', nameEn: "Feast Fur Shawl", name: '聖なる毛皮のショール', nameZh: '盛宴毛皮披肩', event: '聖なる星の日々' },
   { id: 'cape_204', img: 'assets/items-extra/feast-fluffy-shawl.webp', nameEn: "Feast Fluffy Shawl", name: '聖なるふわふわショール', nameZh: '盛宴毛领披肩', event: '聖なる星の日々' },
+  { id: 'cape_205', img: 'assets/items-extra/ivory-bow.webp', nameEn: "Ivory Bow", name: 'アイボリーのリボン', nameZh: '象牙白蝴蝶结', event: 'パティスリーカフェの日々' },
 ];

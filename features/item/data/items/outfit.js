@@ -135,4 +135,5 @@ export const ITEMS = [
   { id: 'outfit_128', img: 'assets/items-extra/feast-attire-trousers.webp', nameEn: "Feast Attire Trousers", name: '聖なる正装ズボン', nameZh: '盛宴礼服长裤', event: '聖なる星の日々' },
   { id: 'outfit_145', img: 'assets/items-extra/sunflower-dress.webp', nameEn: "Sunflower Dress", name: 'ひまわりドレス', nameZh: '向日葵连衣裙', event: 'ロイヤリティクラブ', cost: 'premium', dye: true, noReprint: false },
   { id: 'outfit_146', img: 'assets/items-extra/feast-coat.webp', nameEn: "Feast Coat", name: '聖なるコート', nameZh: '盛宴外套', event: '聖なる星の日々' },
+  { id: 'outfit_147', img: 'assets/sky-icons/CharSkyKid_Body_IvoryOveralls.png', nameEn: "Ivory Overalls", name: 'アイボリーのオーバーオール', nameZh: '象牙白背带裤', event: 'パティスリーカフェの日々' },
 ];

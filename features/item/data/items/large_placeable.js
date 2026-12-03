@@ -146,4 +146,5 @@ export const ITEMS = [
   { id: 'large_placeable_137', img: '/shiguang-box/assets/collab/cinnamoroll-cloud-swing.png', nameEn: "Cinnamoroll Cloud Swing", name: 'シナモロール　雲のブランコ', nameZh: '玉桂狗云秋千', event: 'シナモロールコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'large_placeable_138', img: '/shiguang-box/assets/collab/classic-music-set.png', nameEn: "Classic Music Set", name: 'クラシック音楽のセット', nameZh: '古典音乐套装', event: 'NetEase Cloud Musicコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'large_placeable_139', img: '/shiguang-box/assets/collab/pizza-share.png', nameEn: "Pizza Hut Share Pizza", name: 'ピザハット　シェアピザ', nameZh: '必胜客分享披萨', event: 'ピザハットコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'large_placeable_140', img: 'assets/sky-icons/CharSkyKid_Prop_BlueSwing.png', nameEn: "Blue Swing", name: '青いブランコ', nameZh: '蓝色秋千', event: '' },
 ];

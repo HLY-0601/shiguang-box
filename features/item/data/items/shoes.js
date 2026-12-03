@@ -36,4 +36,6 @@ export const ITEMS = [
   { id: 'shoes_031', img: '/shiguang-box/assets/collab/duck-raincoat-shoes.png', nameEn: "Duckling Raincoat Shoes", name: 'ひよこレインコート　シューズ', nameZh: '小鸡雨衣鞋', event: '有友節（国服・限定）', cost: 'premium', dye: false, noReprint: true },
   { id: 'shoes_032', img: '/shiguang-box/assets/collab/tidal-shoes.png', nameEn: "Tidal Shoes", name: '潮汐　シューズ', nameZh: '潮汐鞋', event: '海洋節（国服・限定）', cost: 'premium', dye: false, noReprint: true },
   { id: 'shoes_033', img: 'assets/items-extra/fluffy-moth-shoes.webp', nameEn: "Fluffy Moth Shoes", name: 'ふわふわ蛾の靴', nameZh: '毛绒蛾鞋', event: '聖なる星の日々' },
+  { id: 'shoes_034', img: 'assets/sky-icons/CharSkyKid_Feet_AP32Derby.png', nameEn: "Pearl Derby Shoes", name: '真珠のダービーシューズ', nameZh: '珍珠德比鞋', event: '遥かなる真珠の季節' },
+  { id: 'shoes_035', img: 'assets/sky-icons/CharSkyKid_Feet_AP32PearlShoes.png', nameEn: "Pearl Shoes", name: '真珠の靴', nameZh: '珍珠鞋', event: '遥かなる真珠の季節' },
 ];

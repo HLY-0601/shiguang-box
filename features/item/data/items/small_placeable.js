@@ -149,4 +149,6 @@ export const ITEMS = [
   { id: 'small_placeable_137', img: 'images/small_placeable/small_placeable_137.png', nameEn: "Arles Oil Lamp", name: 'アルルのオイルランプ', nameZh: '阿尔勒油灯', event: '巣づくり工房', cost: 'free', dye: false, noReprint: false, type: '装飾/光源' },
   { id: 'small_placeable_138', img: '/shiguang-box/assets/collab/wonderland-tea-door.png', nameEn: "Wonderland Tea Party Door", name: '仙境茶会の扉', nameZh: '仙境茶会之门', event: '聖なる星の日々', cost: 'premium', dye: false, noReprint: true },
   { id: 'small_placeable_139', img: '/shiguang-box/assets/collab/kizuna-cn-iron-head.png', nameEn: "Kizuna AI China Iron Head", name: '中国キズナアイ　大鉄頭', nameZh: '中国绊爱大头', event: '中国キズナアイコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'small_placeable_140', img: 'assets/sky-icons/CharSkyKid_Prop_MoonlightMural_Moon.png', nameEn: "Moonlight Mural", name: '月光の壁画', nameZh: '月光壁画', event: '月灯りの日々', type: '壁掛け' },
+  { id: 'small_placeable_141', img: 'assets/sky-icons/CharSkyKid_Prop_SkyArtBookBlueNE_Closed.png', nameEn: "Sky Art Book (Blue, Closed)", name: 'Sky アートブック（青・閉）', nameZh: 'Sky 画册（蓝色・合起）', event: '' },
 ];

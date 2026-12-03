@@ -92,12 +92,19 @@ function mergeExtra(slots) {
 // 手动排除的条目（来源数据里有、但站上不要）
 const EXCLUDED = new Set(['CharSkyKid_Neck_ShoulderButterfly']);
 
-// 只过滤「无」类型占位项；其余真实物品一律显示（缺图时显示占位块，不能凭空消失）
+// 只过滤「无」类型占位项
 function isPlaceholder(it) {
   if (EXCLUDED.has(it.name || '')) return true;
   if (it.none === true) return true;
   if (/_None$/.test(it.name || '')) return true;
   return false;
+}
+
+// 没有图的一律不显示（不留「暂无图」占位块）
+function hasIcon(it) {
+  if (it.__extra) return true;                 // 珍珠季补入项，img 是绝对地址
+  if (!localIcons || localIcons.size === 0) return true; // manifest 没加载成功就不做删减
+  return localIconUrl(it) !== '';
 }
 
 // 展示名去掉与分类重复的槽位前缀：Wing AP11Scarf 01 -> AP11Scarf 01
@@ -133,7 +140,7 @@ function render() {
     return;
   }
 
-  const slots = mergeExtra((data.slots || []).map(s => ({ ...s, items: (s.items || []).filter(it => !isPlaceholder(it)) })));
+  const slots = mergeExtra((data.slots || []).map(s => ({ ...s, items: (s.items || []).filter(it => !isPlaceholder(it) && hasIcon(it)) })));
   const total = slots.reduce((n, s) => n + s.items.length, 0);
   const q = query.trim().toLowerCase();
 

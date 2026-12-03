@@ -36,8 +36,8 @@ export const ITEMS = [
   { id: 'shoes_031', img: '/shiguang-box/assets/collab/duck-raincoat-shoes.png', nameEn: "Duckling Raincoat Shoes", name: 'ひよこレインコート　シューズ', event: '有友節（国服・限定）', cost: 'premium', dye: false, noReprint: true },
   { id: 'shoes_032', img: '/shiguang-box/assets/collab/tidal-shoes.png', nameEn: "Tidal Shoes", name: '潮汐　シューズ', event: '海洋節（国服・限定）', cost: 'premium', dye: false, noReprint: true },
   { id: 'shoes_033', img: 'assets/items-extra/fluffy-moth-shoes.webp', nameEn: "Fluffy Moth Shoes", name: 'ふわふわ蛾の靴', nameZh: '毛绒蛾鞋', event: '聖なる星の日々' },
-  { id: 'shoes_034', img: 'assets/items-extra/feet-fluffy-boots.webp', nameEn: "Fluffy Boots", name: "Fluffy Boots", event: '渡りの季節' },
-  { id: 'shoes_035', img: 'assets/items-extra/feet-clogs.webp', nameEn: "Clogs", name: "Clogs", event: '親愛なるファン・ゴッホへ' },
-  { id: 'shoes_036', img: 'assets/items-extra/feet-derby.webp', nameEn: "Derby", name: "Derby", event: '遥かなる真珠の季節' },
+  { id: 'shoes_034', img: 'assets/items-extra/feet-fluffy-boots.webp', nameEn: "Fluffy Boots Shoes", name: "Fluffy Boots Shoes", event: '渡りの季節' },
+  { id: 'shoes_035', img: 'assets/items-extra/feet-clogs.webp', nameEn: "Clogs Shoes", name: "Clogs Shoes", event: '親愛なるファン・ゴッホへ' },
+  { id: 'shoes_036', img: 'assets/items-extra/feet-derby.webp', nameEn: "Derby Shoes", name: "Derby Shoes", event: '遥かなる真珠の季節' },
   { id: 'shoes_037', img: 'assets/items-extra/feet-pearl-shoes.webp', nameEn: "Pearl Shoes", name: "Pearl Shoes", event: '遥かなる真珠の季節' },
 ];

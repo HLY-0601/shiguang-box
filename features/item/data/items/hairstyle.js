@@ -215,4 +215,5 @@ export const ITEMS = [
   { id: 'hairstyle_205', img: 'assets/items-extra/hair-coral.webp', nameEn: "Coral", name: "Coral", event: '遥かなる真珠の季節' },
   { id: 'hairstyle_206', img: 'assets/items-extra/hair-hair-band.webp', nameEn: "Hair Band", name: "Hair Band", event: '遥かなる真珠の季節' },
   { id: 'hairstyle_207', img: 'assets/items-extra/hair-messy-curly.webp', nameEn: "Messy Curly", name: "Messy Curly", event: '遥かなる真珠の季節' },
+  { id: 'hairstyle_208', img: 'assets/items-extra/style-curtained-hair.webp', nameEn: "Style Curtained Hair", name: 'お洒落カーテンヘア', nameZh: '帘式发型', event: 'お洒落な日々', cost: 'free', dye: false, noReprint: false },
 ];

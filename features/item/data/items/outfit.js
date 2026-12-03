@@ -153,4 +153,5 @@ export const ITEMS = [
   { id: 'outfit_142', img: 'assets/items-extra/body-gown.webp', nameEn: "Gown", name: "Gown", event: '遥かなる真珠の季節' },
   { id: 'outfit_143', img: 'assets/items-extra/body-sailor.webp', nameEn: "Sailor", name: "Sailor", event: '遥かなる真珠の季節' },
   { id: 'outfit_144', img: 'assets/items-extra/body-waist-scarf-shorts.webp', nameEn: "Waist Scarf Shorts", name: "Waist Scarf Shorts", event: '遥かなる真珠の季節' },
+  { id: 'outfit_145', img: 'assets/items-extra/sunflower-dress.webp', nameEn: "Sunflower Dress", name: 'ひまわりドレス', nameZh: '向日葵连衣裙', event: 'ロイヤリティクラブ', cost: 'premium', dye: true, noReprint: false },
 ];

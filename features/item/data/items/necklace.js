@@ -81,4 +81,5 @@ export const ITEMS = [
   { id: 'necklace_073', img: 'assets/items-extra/neck-carnival-pendant.webp', nameEn: "Carnival Pendant", name: "Carnival Pendant", event: 'カーニバルの季節' },
   { id: 'necklace_074', img: 'assets/items-extra/neck-van-gogh-pendant.webp', nameEn: "Van Gogh Pendant", name: "Van Gogh Pendant", event: '親愛なるファン・ゴッホへ' },
   { id: 'necklace_075', img: 'assets/items-extra/neck-pearl-pendant.webp', nameEn: "Pearl Pendant", name: "Pearl Pendant", event: '遥かなる真珠の季節' },
+  { id: 'necklace_076', img: 'assets/items-extra/sunflower-neck-tie.webp', nameEn: "Sunflower Neck Tie", name: 'ひまわりクロスタイ', nameZh: '向日葵领结', event: 'ロイヤリティクラブ', cost: 'premium', dye: true, noReprint: false },
 ];

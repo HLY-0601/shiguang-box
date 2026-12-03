@@ -107,4 +107,6 @@ export const ITEMS = [
   { id: 'hair_accessory_095', img: 'assets/items-extra/hat-postman.webp', nameEn: "Postman", name: "Postman", event: '親愛なるファン・ゴッホへ' },
   { id: 'hair_accessory_096', img: 'assets/items-extra/hat-pearl.webp', nameEn: "Pearl", name: "Pearl", event: '遥かなる真珠の季節' },
   { id: 'hair_accessory_097', img: 'assets/items-extra/hat-ship-hat-broken.webp', nameEn: "Ship Hat Broken", name: "Ship Hat Broken", event: '遥かなる真珠の季節' },
+  { id: 'hair_accessory_098', img: 'assets/items-extra/sunflower-headband.webp', nameEn: "Sunflower Headband", name: 'ひまわりカチューシャ', nameZh: '向日葵发箍', event: 'ロイヤリティクラブ', cost: 'premium', dye: true, noReprint: false },
+  { id: 'hair_accessory_099', img: 'assets/items-extra/spring-clover-sprout.webp', nameEn: "Spring Clover Sprout", name: '春めくクローバー飾り', nameZh: '四叶草发饰', event: 'ロイヤリティクラブ', cost: 'premium', dye: true, noReprint: false },
 ];

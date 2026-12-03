@@ -35,9 +35,4 @@ export const ITEMS = [
   { id: 'head_accessory_028', img: '/shiguang-box/assets/collab/cloud-music-headphones.png', nameEn: "Cloud Music Headphones", name: 'クラウドミュージック　ヘッドホン', event: 'NetEase Cloud Musicコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'head_accessory_029', img: '/shiguang-box/assets/collab/hailing-earrings.png', nameEn: "Hai Ling Earrings", name: '海霊の耳飾り', event: '海洋節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
   { id: 'head_accessory_030', img: 'assets/items-extra/yeti-ear-muffs.webp', nameEn: "Yeti Ear Muffs", name: '雪男の耳当て', nameZh: '雪人耳罩', event: '聖なる星の日々' },
-  { id: 'head_accessory_031', img: 'assets/items-extra/horn-butterfly-antennae.webp', nameEn: "Butterfly Antennae Head Accessory", name: "Butterfly Antennae Head Accessory", event: '渡りの季節' },
-  { id: 'head_accessory_032', img: 'assets/items-extra/horn-orb-earring.webp', nameEn: "Orb Earring Head Accessory", name: "Orb Earring Head Accessory", event: '光の修繕者の季節' },
-  { id: 'head_accessory_033', img: 'assets/items-extra/horn-bandage.webp', nameEn: "Bandage Head Accessory", name: "Bandage Head Accessory", event: '親愛なるファン・ゴッホへ' },
-  { id: 'head_accessory_034', img: 'assets/items-extra/horn-starry-earring.webp', nameEn: "Starry Earring Head Accessory", name: "Starry Earring Head Accessory", event: '親愛なるファン・ゴッホへ' },
-  { id: 'head_accessory_035', img: 'assets/items-extra/horn-seastar.webp', nameEn: "Seastar Head Accessory", name: "Seastar Head Accessory", event: '遥かなる真珠の季節' },
 ];

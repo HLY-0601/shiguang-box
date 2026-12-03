@@ -36,4 +36,6 @@ export const ITEMS = [
   { id: 'head_accessory_030', img: 'assets/items-extra/yeti-ear-muffs.webp', nameEn: "Yeti Ear Muffs", name: '雪男の耳当て', nameZh: '雪人耳罩', event: '聖なる星の日々' },
   { id: 'head_accessory_031', img: 'assets/sky-icons/CharSkyKid_Hat_AP32Pearl.png', nameEn: "Pearl Hat", name: '真珠の帽子', nameZh: '珍珠帽', event: '遥かなる真珠の季節' },
   { id: 'head_accessory_032', img: 'assets/sky-icons/CharSkyKid_Horn_AP32Seastar.png', nameEn: "Seastar Hair Accessory", name: '海星の髪飾り', nameZh: '海星头饰', event: '遥かなる真珠の季節' },
+  { id: 'head_accessory_033', img: 'assets/sky-icons/CharSkyKid_Horn_TuneBandMic_Silver.png', nameEn: "Tune Band Mic (Silver)", name: 'チューンバンド マイク　シルバー', nameZh: '音律乐团麦克风·银', event: '' },
+  { id: 'head_accessory_034', img: 'assets/sky-icons/CharSkyKid_Horn_TuneBandMic_Gold.png', nameEn: "Tune Band Mic (Gold)", name: 'チューンバンド マイク　ゴールド', nameZh: '音律乐团麦克风·金', event: '' },
 ];

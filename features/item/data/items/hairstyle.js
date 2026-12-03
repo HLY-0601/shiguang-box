@@ -201,4 +201,18 @@ export const ITEMS = [
 
   { id: 'hairstyle_192', img: '/shiguang-box/assets/collab/magpie-bridge-hair.png', nameEn: "Magpie Bridge Meeting Hair", name: '鵲橋相会　ヘア', event: '七夕節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
   { id: 'hairstyle_193', img: '/shiguang-box/assets/collab/raven-hood-hair.png', nameEn: "Raven Feathered Hood Hair", name: 'カラスの羽フード　ヘア', event: 'いたずらな日々', cost: 'premium', dye: false, noReprint: false },
+  { id: 'hairstyle_194', img: 'assets/items-extra/hair-father.webp', nameEn: "Father", name: "Father", event: '渡りの季節' },
+  { id: 'hairstyle_195', img: 'assets/items-extra/hair-manta-whisperer.webp', nameEn: "Manta Whisperer", name: "Manta Whisperer", event: '渡りの季節' },
+  { id: 'hairstyle_196', img: 'assets/items-extra/hair-highlights.webp', nameEn: "Highlights", name: "Highlights", event: '光の修繕者の季節' },
+  { id: 'hairstyle_197', img: 'assets/items-extra/hair-knot-bun.webp', nameEn: "Knot Bun", name: "Knot Bun", event: '光の修繕者の季節' },
+  { id: 'hairstyle_198', img: 'assets/items-extra/hair-long-hood.webp', nameEn: "Long Hood", name: "Long Hood", event: '光の修繕者の季節' },
+  { id: 'hairstyle_199', img: 'assets/items-extra/hair-aviator-hat.webp', nameEn: "Aviator Hat", name: "Aviator Hat", event: 'カーニバルの季節' },
+  { id: 'hairstyle_200', img: 'assets/items-extra/hair-high-ponytail.webp', nameEn: "High Ponytail", name: "High Ponytail", event: 'カーニバルの季節' },
+  { id: 'hairstyle_201', img: 'assets/items-extra/hair-taper-director.webp', nameEn: "Taper Director", name: "Taper Director", event: 'カーニバルの季節' },
+  { id: 'hairstyle_202', img: 'assets/items-extra/hair-almond-blossom.webp', nameEn: "Almond Blossom", name: "Almond Blossom", event: '親愛なるファン・ゴッホへ' },
+  { id: 'hairstyle_203', img: 'assets/items-extra/hair-bonnet.webp', nameEn: "Bonnet", name: "Bonnet", event: '親愛なるファン・ゴッホへ' },
+  { id: 'hairstyle_204', img: 'assets/items-extra/hair-starry.webp', nameEn: "Starry", name: "Starry", event: '親愛なるファン・ゴッホへ' },
+  { id: 'hairstyle_205', img: 'assets/items-extra/hair-coral.webp', nameEn: "Coral", name: "Coral", event: '遥かなる真珠の季節' },
+  { id: 'hairstyle_206', img: 'assets/items-extra/hair-hair-band.webp', nameEn: "Hair Band", name: "Hair Band", event: '遥かなる真珠の季節' },
+  { id: 'hairstyle_207', img: 'assets/items-extra/hair-messy-curly.webp', nameEn: "Messy Curly", name: "Messy Curly", event: '遥かなる真珠の季節' },
 ];

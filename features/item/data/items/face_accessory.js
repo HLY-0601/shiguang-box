@@ -39,4 +39,6 @@ export const ITEMS = [
   { id: 'face_accessory_035', img: '/shiguang-box/assets/fashion-day/flame-sunglasses.png', nameEn: "Style Flame Sunglasses", name: 'スタイル　フレームサングラス', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: true },
   { id: 'face_accessory_036', img: '/shiguang-box/assets/kfc/sunglasses.png', nameEn: "KFC Collab Sunglasses", name: 'ケンタッキーコラボ　サングラス', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'face_accessory_037', img: 'assets/items-extra/aviator-moth-face.webp', nameEn: "Aviator Moth Face", name: '飛行士蛾の顔飾り', nameZh: '飞行员蛾面饰', event: '聖なる星の日々' },
+  { id: 'face_accessory_038', img: 'assets/items-extra/face-antler-helm.webp', nameEn: "Antler Helm", name: "Antler Helm", event: '渡りの季節' },
+  { id: 'face_accessory_039', img: 'assets/items-extra/face-round-glasses.webp', nameEn: "Round Glasses", name: "Round Glasses", event: '渡りの季節' },
 ];

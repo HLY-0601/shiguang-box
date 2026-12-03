@@ -73,4 +73,12 @@ export const ITEMS = [
   { id: 'necklace_065', img: '/shiguang-box/assets/kfc/necklace.png', nameEn: "KFC Collab Bow Tie", name: 'ケンタッキーコラボ　タイ', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'necklace_066', img: '/shiguang-box/assets/collab/bird-shoulder-strap.png', nameEn: "Bird Shoulder Strap", name: '飛鳥の肩帯', event: '七夕節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
   { id: 'necklace_067', img: 'assets/items-extra/feast-wreath.webp', nameEn: "Feast Wreath", name: '聖なる花の輪', nameZh: '盛宴花环', event: '聖なる星の日々' },
+  { id: 'necklace_068', img: 'assets/items-extra/neck-ruffled-collar.webp', nameEn: "Ruffled Collar", name: "Ruffled Collar", event: 'カーニバルの季節' },
+  { id: 'necklace_069', img: 'assets/items-extra/neck-starry.webp', nameEn: "Starry", name: "Starry", event: '親愛なるファン・ゴッホへ' },
+  { id: 'necklace_070', img: 'assets/items-extra/neck-straw-hat.webp', nameEn: "Straw Hat", name: "Straw Hat", event: '親愛なるファン・ゴッホへ' },
+  { id: 'necklace_071', img: 'assets/items-extra/neck-migration-pendant.webp', nameEn: "Migration Pendant", name: "Migration Pendant", event: '渡りの季節' },
+  { id: 'necklace_072', img: 'assets/items-extra/neck-lightmending-pendant.webp', nameEn: "Lightmending Pendant", name: "Lightmending Pendant", event: '光の修繕者の季節' },
+  { id: 'necklace_073', img: 'assets/items-extra/neck-carnival-pendant.webp', nameEn: "Carnival Pendant", name: "Carnival Pendant", event: 'カーニバルの季節' },
+  { id: 'necklace_074', img: 'assets/items-extra/neck-van-gogh-pendant.webp', nameEn: "Van Gogh Pendant", name: "Van Gogh Pendant", event: '親愛なるファン・ゴッホへ' },
+  { id: 'necklace_075', img: 'assets/items-extra/neck-pearl-pendant.webp', nameEn: "Pearl Pendant", name: "Pearl Pendant", event: '遥かなる真珠の季節' },
 ];

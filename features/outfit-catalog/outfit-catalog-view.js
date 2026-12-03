@@ -71,8 +71,12 @@ function localIconUrl(it) {
   return localIcons.has(f) ? LOCAL_ICON_BASE + encodeURIComponent(f) : '';
 }
 
+// 手动排除的条目（来源数据里有、但站上不要）
+const EXCLUDED = new Set(['CharSkyKid_Neck_ShoulderButterfly']);
+
 // 只过滤「无」类型占位项；其余真实物品一律显示（缺图时显示占位块，不能凭空消失）
 function isPlaceholder(it) {
+  if (EXCLUDED.has(it.name || '')) return true;
   if (it.none === true) return true;
   if (/_None$/.test(it.name || '')) return true;
   return false;

@@ -167,7 +167,7 @@
 .tcg.sc { color: #a8e6bd; }
 
 .tr-lv {
-  position: absolute; left: 50%; top: -15px; transform: translateX(-50%);
+  position: absolute; right: calc(100% + 5px); top: 50%; transform: translateY(-50%);
   font-size: 10px; line-height: 1; color: #f0b35a; font-weight: 600; white-space: nowrap;
 }
 

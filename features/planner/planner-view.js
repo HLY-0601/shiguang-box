@@ -639,6 +639,7 @@ function renderTree(body, spiritGuid) {
   const travels = (tr || []).slice().sort((a, b) => (a.d < b.d ? 1 : -1));
   const pick = openTreeKey && DATA.layouts[openTreeKey] ? openTreeKey : baseKey;
   const lay = pick ? DATA.layouts[pick] : null;
+  const treeObj = pick ? DATA.trees[pick] : null;
   const pickDate = travels.find(t => t.t === pick);
   const treeChips = travels.length ? `
       <div class="pl-tree-switch">
@@ -654,7 +655,7 @@ function renderTree(body, spiritGuid) {
       </div>
     </div>
     ${treeChips}
-    ${lay ? treeGrid(lay) : '<p class="pl-empty">这棵树没有数据</p>'}`;
+    ${lay ? treeGrid(lay, layoutLevels(lay)) : '<p class="pl-empty">这棵树没有数据</p>'}`;
 
   body.querySelector('[data-act="back"]').addEventListener('click', () => {
     openSpirit = null; openTreeKey = null; renderSpirits();
@@ -664,7 +665,7 @@ function renderTree(body, spiritGuid) {
     renderSpirits();
   }));
   const trEl = body.querySelector('.tr');
-  if (trEl) requestAnimationFrame(() => drawEdges(trEl, lay));
+  if (trEl) { trEl.dataset.treeReady = '1'; }
   body.querySelectorAll('.tr-node').forEach(b => b.addEventListener('click', () => {
     const g = b.dataset.g;
     if (hasNode(g)) toggleNode(g);
@@ -679,9 +680,43 @@ function renderTree(body, spiritGuid) {
 
 const TREE_CELL = { w: 112, h: 92, box: 56 };
 
-function treeGrid(lay) {
+/* 动作节点等级：按连线从根往下数，季节里 1 级已拿，树上从 2 级起 */
+function layoutLevels(lay) {
+  const m = new Map();
+  const parentOf = new Map();
+  lay.e.forEach(([x1, y1, x2, y2]) => {
+    const p = lay.n.find(n => n.x === x1 && n.y === y1);
+    const c = lay.n.find(n => n.x === x2 && n.y === y2);
+    if (p && c) parentOf.set(c.g, p);
+  });
+  lay.n.forEach(n => {
+    if (n.t !== 'Emote') return;
+    let lv = 0, cur = n;
+    while (cur) { if (cur.t === 'Emote') lv += 1; cur = parentOf.get(cur.g); }
+    m.set(n.g, lv + 1);
+  });
+  return m;
+}
+
+function emoteLevelMap(tree) {
+  const m = new Map();
+  if (!tree) return m;
+  const walk = (n, lv) => {
+    if (!n) return;
+    const next = n.t === 'Emote' ? lv + 1 : lv;
+    if (n.t === 'Emote') m.set(n.g, next + 1);
+    (n.k || []).forEach(c => walk(c, next));
+  };
+  walk(tree.root || tree, 0);
+  return m;
+}
+
+function treeGrid(lay, levels) {
   const cols = Math.max(...lay.n.map(n => n.x)) + 1;
   const rows = lay.r || (Math.max(...lay.n.map(n => n.y)) + 1);
+  // 和游戏里一致：动作在树根（屏幕底部），越往上越贵
+  lay = { ...lay, n: lay.n.map(n => ({ ...n, y: rows - 1 - n.y })),
+    e: lay.e.map(([x1, y1, x2, y2]) => [x1, rows - 1 - y1, x2, rows - 1 - y2]) };
   const { w: CW, h: CH, box: BOX } = TREE_CELL;
   const PAD = 30, PADY = 30;
   const W = cols * CW + PAD * 2;
@@ -697,15 +732,7 @@ function treeGrid(lay) {
     parentOf.set(child.g, parent);
     prevOf.set(child.g, (prevOf.get(parent.g) || []).concat(parent.g));
   });
-  const emoteLevel = new Map();
-  lay.n.forEach(n => {
-    let lv = 0, cur = n;
-    while (cur) {
-      if (cur.t === 'Emote') lv += 1;
-      cur = parentOf.get(cur.g);
-    }
-    if (lv) emoteLevel.set(n.g, lv);
-  });
+  const levelOf = g => (levels && levels.get(g)) || 0;
 
   const total = { c: 0, h: 0, ac: 0 };
   lay.n.forEach(n => { const c = n.cost || {}; total.c += c.c || 0; total.h += c.h || 0; total.ac += c.ac || 0; });
@@ -721,12 +748,12 @@ function treeGrid(lay) {
     const got = hasNode(n.g);
     const icon = nodeIcon(n.i);
     const c = n.cost || {};
-    const lv = n.t === 'Emote' ? emoteLevel.get(n.g) : 0;
+    const lv = n.t === 'Emote' ? levelOf(n.g) : 0;
     const left = PAD + n.x * CW + (CW - BOX) / 2;
     const top = PADY + n.y * CH;
     return `<button class="tr-node${got ? ' is-got' : ''}" data-g="${escapeHtml(n.g)}" data-prev="${(prevOf.get(n.g) || []).join(',')}"
       style="left:${left}px;top:${top}px" data-x="${n.x}" data-y="${n.y}">
-      ${lv ? `<span class="tr-lv">等级${lv}</span>` : ''}
+      ${lv ? `<span class="tr-lv">${lv}级</span>` : ''}
       <span class="tr-art">${icon ? `<img loading="lazy" src="${escapeHtml(imgUrl(icon))}" alt="">` : ''}</span>
       ${Object.keys(c).length ? `<span class="tr-cost">${costIcons(c)}</span>` : ''}
       <span class="tr-name">${escapeHtml(n.n || (n.i ? itemName(n.i) : '节点'))}</span>
@@ -739,9 +766,18 @@ function treeGrid(lay) {
     total.ac ? `<span class="tcg ac"><svg><use href="#i-flame"></use></svg>${total.ac}</span>` : '',
   ].join('');
 
+  const edgePaths = lay.e.map(([x1, y1, x2, y2]) => {
+    const ax = PAD + x1 * CW + CW / 2, bx = PAD + x2 * CW + CW / 2;
+    const aTop = PADY + y1 * CH, aBottom = aTop + BOX;
+    const bTop = PADY + y2 * CH, bBottom = bTop + BOX;
+    return bTop < aTop
+      ? `<path d="M${ax} ${aTop - 4} L${bx} ${bBottom + 3}" />`
+      : `<path d="M${ax} ${aBottom + 3} L${bx} ${bTop - 4}" />`;
+  }).join('');
+
   return `<div class="tr-wrap">
     <div class="tr" style="width:${W}px;height:${H}px">
-      <svg class="tr-lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"></svg>
+      <svg class="tr-lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${edgePaths}</svg>
       ${nodes}
     </div>
     ${sum ? `<div class="tr-sum">总计 ${sum}</div>` : ''}
@@ -754,9 +790,14 @@ function drawEdges(container, lay) {
   const { w: CW, h: CH, box: BOX } = TREE_CELL;
   const PAD = 30, PADY = 30;
   const at = (x, y) => ({ cx: PAD + x * CW + CW / 2, top: PADY + y * CH, bottom: PADY + y * CH + BOX });
+  const rows = lay.r || (Math.max(...lay.n.map(n => n.y)) + 1);
+  const fy = y => rows - 1 - y;
   svg.innerHTML = lay.e.map(([x1, y1, x2, y2]) => {
-    const a = at(x1, y1), b = at(x2, y2);
-    return `<path d="M${a.cx} ${a.bottom + 3} L${b.cx} ${b.top - 4}" />`;
+    const a = at(x1, fy(y1)), b = at(x2, fy(y2));
+    // 子节点在上：从父节点顶边连到子节点底边；子节点在下则相反
+    return b.cx === a.cx && b.top < a.top
+      ? `<path d="M${a.cx} ${a.top - 4} L${b.cx} ${b.bottom + 3}" />`
+      : `<path d="M${a.cx} ${a.bottom + 3} L${b.cx} ${b.top - 4}" />`;
   }).join('');
 }
 

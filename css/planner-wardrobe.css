@@ -298,3 +298,6 @@
 .wb-table .c-season, .wb-table .c-type { color: var(--wb-dim); font-size: 11.5px; }
 .wb-table .c-state { text-align: right; color: var(--wb-dim); }
 .wb-table .c-name em { font-style: normal; font-size: 10px; color: #f0b35a; }
+
+/* 先祖详情：本季树 / 复刻树 切换 */
+.pl-tree-switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }

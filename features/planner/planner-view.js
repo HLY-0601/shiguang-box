@@ -19,6 +19,7 @@ let tab = 'spirits';
 let filter = 'all';
 let closetCat = 'Outfit';
 let openSpirit = null;
+let openTreeKey = null;   // 先祖详情里选的是哪棵树（null＝本季树）
 let calcSet = new Set();
 let calcSeason = null;
 let seasonIcon = new Map();
@@ -417,7 +418,7 @@ function renderToday() {
         <article class="td-card">
           <span class="td-k">复刻先祖</span>
           <b class="td-v" data-cd="travel">--</b>
-          <span class="td-sub">${tv ? `上次 ${new Date(tv.last).toISOString().slice(0, 10)} · 两周一轮` : '暂无记录'}</span>
+          <span class="td-sub">${tv ? `${tv.last > Date.now() ? '下次' : '上次'} ${new Date(tv.last).toISOString().slice(0, 10)}${tv.spirit && tv.spirit.n ? ` · ${escapeHtml(tv.spirit.n)}` : ''} · 两周一轮` : '暂无记录'}</span>
         </article>
       </div>
 
@@ -612,7 +613,7 @@ function renderSpirits() {
     filter = b.dataset.f; renderSpirits();
   }));
   body.querySelectorAll('.pl-spirit').forEach(b => b.addEventListener('click', () => {
-    openSpirit = b.dataset.g; renderSpirits();
+    openSpirit = b.dataset.g; openTreeKey = null; renderSpirits();
   }));
 }
 
@@ -621,21 +622,35 @@ function countOwned(tree) { return flatTree(tree).filter(n => hasNode(n.g)).leng
 
 function renderTree(body, spiritGuid) {
   const s = spiritMap.get(spiritGuid);
-  const lay = s && s.tree ? DATA.layouts[s.tree] : null;
   const tr = travelBySpirit.get(spiritGuid);
+  const baseKey = s && s.tree;
+  const travels = (tr || []).slice().sort((a, b) => (a.d < b.d ? 1 : -1));
+  const pick = openTreeKey && DATA.layouts[openTreeKey] ? openTreeKey : baseKey;
+  const lay = pick ? DATA.layouts[pick] : null;
+  const pickDate = travels.find(t => t.t === pick);
+  const treeChips = travels.length ? `
+      <div class="pl-tree-switch">
+        <button class="pl-chip${pick === baseKey ? ' is-on' : ''}" data-tree="${baseKey}">本季树</button>
+        ${travels.slice(0, 3).map(t => `<button class="pl-chip${pick === t.t ? ' is-on' : ''}" data-tree="${t.t}">复刻树 ${escapeHtml(t.d)}</button>`).join('')}
+      </div>` : '';
   body.innerHTML = `
     <div class="pl-tree-head">
       <button class="pl-back" data-act="back">← 返回</button>
       <div class="pl-tree-title">
         <strong>${escapeHtml(s ? s.n : spiritGuid)}</strong>
-        <span>${TYPE_LABEL[s && s.t] || ''}${tr ? ` · 复刻 ${tr.length} 次` : ''}</span>
+        <span>${TYPE_LABEL[s && s.t] || ''}${tr ? ` · 复刻 ${tr.length} 次` : ''}${pickDate ? ` · 复刻 ${escapeHtml(pickDate.d)}` : ''}</span>
       </div>
     </div>
+    ${treeChips}
     ${lay ? treeGrid(lay) : '<p class="pl-empty">这棵树没有数据</p>'}`;
 
   body.querySelector('[data-act="back"]').addEventListener('click', () => {
-    openSpirit = null; renderSpirits();
+    openSpirit = null; openTreeKey = null; renderSpirits();
   });
+  body.querySelectorAll('[data-tree]').forEach(b => b.addEventListener('click', () => {
+    openTreeKey = b.dataset.tree === baseKey ? null : b.dataset.tree;
+    renderSpirits();
+  }));
   const trEl = body.querySelector('.tr');
   if (trEl) requestAnimationFrame(() => drawEdges(trEl, lay));
   body.querySelectorAll('.tr-node').forEach(b => b.addEventListener('click', () => {

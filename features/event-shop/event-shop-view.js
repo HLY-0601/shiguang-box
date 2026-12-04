@@ -23,6 +23,28 @@ import { escapeHtml } from '../../js/i18n.js';
 import { todaySky } from '../../js/sky-data.js';
 
 const DATA_URL = 'assets/data/event-shops.json';
+/** 活动代币票券图标（assets/iconpack/tickets/ 下的 18 张 webp + manifest.json） */
+const TICKETS_URL = 'assets/iconpack/tickets/manifest.json';
+const TICKET_NAME_ZH = {
+  'Anniversary ticket Ray': '周年庆票券',
+  'Aurora ticket Ray': '极光票券',
+  'Bloom ticket': '花憩节票券',
+  'Camping ticket': '露营票券',
+  'Cinnamoroll ticket': '玉桂狗票券',
+  'Color ticket Ray': '色彩票券',
+  'Days of Nature ticket': '自然节票券',
+  'Days of Treasure Ticket': '宝藏票券',
+  'Feast ticket Ray': '宴会票券',
+  'Firework festival ticket Ray': '烟花节票券',
+  'Fortune ticket': '福运票券',
+  'Love ticket': '爱之票券',
+  'Moonlight ticket': '月光票券',
+  'music ticket Ray': '音乐票券',
+  'SkyFest ticket Ray': '天空节票券',
+  'Style ticket Ray': '时尚票券',
+  'Sunlight ticket Ray': '阳光票券',
+  'Tournament ticket': '锦标赛票券',
+};
 const WESERV = 'https://images.weserv.nl/?url=';
 const ICON_HOST = 'static.wikia.nocookie.net/';
 
@@ -40,6 +62,7 @@ function thumbUrl(url) {
 
 let container = null;
 let data = null;
+let tickets = null;
 let loadError = false;
 const state = {
   tab: 'now',
@@ -212,6 +235,40 @@ function renderCard(inst, today) {
     </details>`;
 }
 
+/* ── 活动代币票券（assets/iconpack/tickets/ 的 manifest） ── */
+async function loadTickets() {
+  try {
+    const res = await fetch(TICKETS_URL);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const list = await res.json();
+    if (!Array.isArray(list)) throw new Error('bad manifest');
+    return list
+      .filter(t => t && t.file && t.kind === 'currency')
+      .map(t => ({
+        name: TICKET_NAME_ZH[t.name] || t.name || t.file,
+        nameEn: t.name || '',
+        src: `assets/iconpack/tickets/${t.file}`,
+      }));
+  } catch (e) {
+    console.warn('[event-shop] 票券图标清单加载失败', e);
+    return [];
+  }
+}
+
+function ticketsHtml() {
+  if (!tickets || !tickets.length) return '';
+  const cells = tickets.map(t => `
+    <figure class="es-ticket" title="${escapeHtml(t.nameEn || t.name)}">
+      <img src="${t.src}" alt="" loading="lazy" decoding="async">
+      <figcaption>${escapeHtml(t.name)}</figcaption>
+    </figure>`).join('');
+  return `
+    <div class="es-tickets">
+      <div class="es-tickets-h">活动代币票券<span class="es-tickets-n">${tickets.length}</span></div>
+      <div class="es-tickets-grid">${cells}</div>
+    </div>`;
+}
+
 /* ── 渲染：整页 ── */
 function render() {
   if (!container) return;
@@ -310,6 +367,15 @@ function render() {
       .es-item-price { font-size: 12px; font-weight: 600; color: var(--hub-accent-ink);
         font-variant-numeric: tabular-nums; flex: 0 0 auto; }
 
+      .es-tickets { margin: 0 0 16px; }
+      .es-tickets-h { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--hub-text-2); margin: 0 0 8px 2px; }
+      .es-tickets-n { font-size: 11px; color: var(--hub-text-3); font-variant-numeric: tabular-nums; }
+      .es-tickets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+      .es-ticket { margin: 0; padding: 8px 6px 7px; border: 1px solid var(--hub-sep); border-radius: var(--hub-r-sm);
+        background: var(--hub-card); display: flex; flex-direction: column; align-items: center; gap: 5px; }
+      .es-ticket img { width: 34px; height: 34px; object-fit: contain; }
+      .es-ticket figcaption { font-size: 11px; line-height: 1.3; color: var(--hub-text-2); text-align: center;
+        overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
       .es-empty { padding: 26px 4px; text-align: center; font-size: 13px; color: var(--hub-text-3); }
       .es-empty--sm { padding: 8px 2px; text-align: left; font-size: 12px; }
       @media (max-width: 480px) {
@@ -321,6 +387,7 @@ function render() {
       <h1 class="es-title">活动与商店</h1>
       <p class="es-sub">历次活动开放记录与当时的商店条目。价格是上架时的美元标价（各区间定价不同，仅供参考）。数据来自 SkyGame-Data（MIT）。</p>
       <div class="es-seg" role="tablist">${tabs}</div>
+      ${ticketsHtml()}
       <div class="es-h">${escapeHtml(title)}</div>
       <div class="es-list">${list}</div>
     </div>`;
@@ -355,6 +422,15 @@ export function mount(cont) {
   container = cont;
   state.tab = 'now';
   loadError = false;
+
+  if (!tickets) {
+    tickets = [];
+    loadTickets().then(list => {
+      if (!list || !list.length) return;
+      tickets = list;
+      render();
+    });
+  }
 
   if (data) { render(); return; }
 

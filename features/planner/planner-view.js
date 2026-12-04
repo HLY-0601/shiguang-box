@@ -258,6 +258,13 @@ function seasonBadge(guid) {
   return `<i class="sz-badge-art" style="background-image:url('${url}');background-position:${x.toFixed(2)}% ${y.toFixed(2)}%"></i>`;
 }
 
+/* スプライトに無い新シーズン（例：Gathering）は単体アイコンをそのまま使う */
+function seasonBadgeImg(x) {
+  const u = imgUrl(x);
+  return u ? `<img class="sz-badge-img" src="${u}" alt="">` : '';
+}
+function seasonBadgeOr(x, guid) { return seasonBadge(guid) || seasonBadgeImg(x); }
+
 /* アイコンはスプライト1枚から切り出す（1カテゴリ＝1リクエストで済む） */
 function spriteStyle(guid) {
   const e = DATA.sprites && DATA.sprites[guid];
@@ -477,8 +484,14 @@ function seasonQuarter(s) {
 function renderSeasons() {
   const body = el().querySelector('.pl-body');
   // 開幕の季節から順に並べる（古い→新しい）
-  const ordered = DATA.seasons.slice().sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
-  const years = [...new Set(ordered.map(s => s.y || 0))].sort((a, b) => a - b);
+  const ordered = DATA.seasons.slice().sort((a, b) => {
+    if (!a.d) return 1;               // 日期还没公布的新赛季放最后
+    if (!b.d) return -1;
+    return a.d < b.d ? -1 : a.d > b.d ? 1 : 0;
+  });
+  const dated = ordered.filter(s => s.d);
+  const undated = ordered.filter(s => !s.d);
+  const years = [...new Set(dated.map(s => s.y || 0))].sort((a, b) => a - b);
   const free = s => DATA.spirits.filter(x => (s.sp || []).includes(x.g) && DATA.trees[x.tree]);
   const prog = s => {
     let total = 0, got = 0;
@@ -494,7 +507,7 @@ function renderSeasons() {
         <h2 class="sz-jump-title">跳转至本季</h2>
         <div class="sz-jump-grid">
           ${ordered.map((s, i) => `<button class="sz-jump-cell" data-go="${s.g}" title="${escapeHtml(s.n)}">
-            ${seasonBadge(s.g)}
+            ${seasonBadgeOr(s.i, s.g)}
             <span class="sz-jump-n">${i + 1}</span>
           </button>`).join('')}
         </div>
@@ -503,7 +516,7 @@ function renderSeasons() {
       ${years.map(y => `
         <h2 class="sz-year">${y}</h2>
         <div class="sz-cards">
-          ${ordered.filter(s => (s.y || 0) === y).map(s => {
+          ${dated.filter(s => (s.y || 0) === y).map(s => {
             const no = ordered.indexOf(s) + 1;
             const q = seasonQuarter(s);
             const p = prog(s);
@@ -512,18 +525,35 @@ function renderSeasons() {
             const bg = cov || imgUrl(s.i) || '';
             return `<article class="sz-card${cov ? ' has-cover' : ''}" data-g="${s.g}" id="sz-${s.g}"${bg ? ` data-bg="${escapeHtml(bg)}"` : ''}>
               <div class="sz-cover">
-                <span class="sz-badge">${seasonBadge(s.g)}</span>
+                <span class="sz-badge">${seasonBadgeOr(s.i, s.g)}</span>
               </div>
               <div class="sz-meta">
-                <span class="sz-kicker">第${no}季 · ${s.y}年第${['一','二','三','四'][q - 1] || '一'}季度</span>
+                <span class="sz-kicker">第${no}季${s.y ? ` · ${s.y}年第${['一','二','三','四'][q - 1] || '一'}季度` : ''}</span>
                 <h3 class="sz-name">${escapeHtml(s.n)}</h3>
-                <span class="sz-date">${escapeHtml(s.d || '')} → ${escapeHtml(s.e || '')}</span>
+                <span class="sz-date">${s.d ? `${escapeHtml(s.d)} → ${escapeHtml(s.e || '')}` : '日期未公布 · 官方还没发'}</span>
                 <span class="sz-bar"><i style="width:${pct}%"></i></span>
                 <span class="sz-prog">${p.got} / ${p.total} 节点 · ${free(s).length} 先祖</span>
               </div>
             </article>`;
           }).join('')}
         </div>`).join('')}
+      ${undated.length ? `
+        <h2 class="sz-year">待公布</h2>
+        <div class="sz-cards">
+          ${undated.map(s => {
+            const no = ordered.indexOf(s) + 1;
+            const cover = s.cov ? imgUrl(s.cov) : '';
+            return `<article class="sz-card${cover ? ' has-cover' : ''}" data-g="${s.g}" id="sz-${s.g}"${cover ? ` data-bg="${escapeHtml(cover)}"` : ` data-bg="${escapeHtml(imgUrl(s.i) || '')}"`}>
+              <div class="sz-cover"><span class="sz-badge">${seasonBadgeOr(s.i, s.g)}</span></div>
+              <div class="sz-meta">
+                <span class="sz-kicker">第${no}季 · 新赛季</span>
+                <h3 class="sz-name">${escapeHtml(s.n)}</h3>
+                <span class="sz-date">日期未公布 · 官方还没发</span>
+                <span class="sz-prog">先祖与兑换树待公开</span>
+              </div>
+            </article>`;
+          }).join('')}
+        </div>` : ''}
     </section>`;
 
   pumpImages(body, 4, 160);
@@ -756,7 +786,9 @@ function filterPopHtml(seasonPools) {
       </div>
       <div class="wb-pop-sec">
         <span class="wb-pop-t">季节</span>
-        <div class="wb-chips wb-chips-season">${seasonPools.length ? seasonPools.map(g => {
+        <div class="wb-chips wb-chips-season">${seasonPools.length ? `
+          <button class="wb-chip wb-chip-all" data-act="seaall">全选 ${seasonPools.length}</button>
+          <button class="wb-chip wb-chip-all" data-act="seanone">清空</button>` : ''}${seasonPools.length ? seasonPools.map(g => {
           const s = DATA.seasons.find(x => x.g === g) || {};
           const on = wbFilter.seasons.includes(g);
           return `<button class="wb-chip${on ? ' is-on' : ''}" data-sea="${escapeHtml(g)}">${escapeHtml(s.sn || s.n || '')}</button>`;
@@ -899,6 +931,9 @@ function renderCloset() {
       ${wbView === 'grid' ? gridHtml : tableHtml}
       ${wbPickMode ? `<div class="wb-pickbar">
         <span>已选 <b>${wbPicked.size}</b> 件</span>
+        <span class="wb-spacer"></span>
+        <button class="wb-btn" data-act="pickall">全选这 ${list.length} 件</button>
+        <button class="wb-btn" data-act="picknone">取消全选</button>
         <button class="wb-btn is-primary" data-act="picklist">查看清单</button>
       </div>` : ''}
       ${popHtml}
@@ -924,6 +959,16 @@ function renderCloset() {
     wbPickMode = !wbPickMode; wbPop = null;
     if (!wbPickMode) wbPicked = new Set();
     renderCloset();
+  });
+
+  const pickAll = body.querySelector('[data-act="pickall"]');
+  if (pickAll) pickAll.addEventListener('click', () => {
+    wbPicked = new Set(list.map(i => i.g));
+    renderCloset();
+  });
+  const pickNone = body.querySelector('[data-act="picknone"]');
+  if (pickNone) pickNone.addEventListener('click', () => {
+    wbPicked = new Set(); renderCloset();
   });
 
   body.querySelector('[data-act="outfit"]').addEventListener('click', () => {
@@ -953,6 +998,14 @@ function renderCloset() {
   body.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => {
     wbFilter.status = b.dataset.st; renderCloset();
   }));
+  const seaAll = body.querySelector('[data-act="seaall"]');
+  if (seaAll) seaAll.addEventListener('click', () => {
+    wbFilter.seasons = seasonPools.slice(); renderCloset();
+  });
+  const seaNone = body.querySelector('[data-act="seanone"]');
+  if (seaNone) seaNone.addEventListener('click', () => {
+    wbFilter.seasons = []; renderCloset();
+  });
   body.querySelectorAll('[data-sea]').forEach(b => b.addEventListener('click', () => {
     const g = b.dataset.sea;
     const i = wbFilter.seasons.indexOf(g);

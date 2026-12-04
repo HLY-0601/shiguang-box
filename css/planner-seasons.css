@@ -148,3 +148,7 @@
   .td-card.is-main .td-v { font-size: 22px; }
 }
 .td-v.td-v-none { opacity: .45; font-weight: 600; }
+
+/* 衣柜筛选浮层里的「全选 / 清空」快捷 chip */
+.wb-chip-all { border-color: rgba(120, 190, 255, .42); color: #9fd4ff; }
+.wb-chip-all:hover { background: rgba(120, 190, 255, .14); }

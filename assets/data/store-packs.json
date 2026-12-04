@@ -1,0 +1,177 @@
+{
+ "meta": {
+  "source": "store.thatskygame.com (Xsolla project 207830)",
+  "currency": "CNY",
+  "generated": "2026-12-04"
+ },
+ "items": [
+  {
+   "name": "Style Wide-Leg Jeans",
+   "price": "68.00",
+   "cur": "CNY",
+   "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/d46cafe8f360a9d44acde33daf0bf3e5.gif",
+   "sku": "xsolla.sky.snc91"
+  },
+  {
+   "name": "Style Flame Sunglasses",
+   "price": "22.00",
+   "cur": "CNY",
+   "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/368a8220089319f184acac239d394852.gif",
+   "sku": "xsolla.sky.snc92"
+  },
+  {
+   "name": "Style Heart Sunglasses",
+   "price": "38.00",
+   "cur": "CNY",
+   "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/309ab55451201aebcab2efb2f2969f92.gif",
+   "sku": "xsolla.sky.snc93"
+  },
+  {
+   "name": "Gift Season Pass",
+   "price": "68.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/spassg-dd743d864f9e5572d28d87030ed6f2b9.png",
+   "sku": "xsolla.sky.spassg"
+  },
+  {
+   "name": "Season Pass Pack",
+   "price": "148.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/spassp3-ff71d2db8bc643d15063c8d331780a96.png",
+   "sku": "xsolla.sky.spassp3"
+  },
+  {
+   "name": "Season Pass Regular",
+   "price": "68.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/spassr-e595920f56354f2e9d4e63175134e56c.png",
+   "sku": "xsolla.sky.spassr"
+  },
+  {
+   "name": "Sparrow Appreciation Pack",
+   "price": "68.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc100-1f863ef4f93c47b21ae57de74b56a380.png",
+   "sku": "xsolla.sky.snc100"
+  },
+  {
+   "name": "Moth Appreciation Pack",
+   "price": "68.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc99-4a3ed3810cffe481967dd08c325209ab.png",
+   "sku": "xsolla.sky.snc99"
+  },
+  {
+   "name": "Journey Pack",
+   "price": "168.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc70-6c329a772fb68d9d4dffe7726b8ff41d.png",
+   "sku": "xsolla.sky.snc70"
+  },
+  {
+   "name": "Style Dapper Trio",
+   "price": "98.00",
+   "cur": "CNY",
+   "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/96d516804020f2d73b93e21d0c3917b2.gif",
+   "sku": "xsolla.sky.snc125"
+  },
+  {
+   "name": "Projector of Memories",
+   "price": "168.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc159-3f7c4b6c9c71433b3a17f4215591e666.png",
+   "sku": "xsolla.sky.snc159"
+  },
+  {
+   "name": "Flower + FlOw Pack",
+   "price": "98.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc72-25480f5e72905e7ab352fdf7045dfd1f.png",
+   "sku": "xsolla.sky.snc72"
+  },
+  {
+   "name": "Starry Night's Visage",
+   "price": "22.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc206-62dfef640dcbda6ef60796cd81f9854b.png",
+   "sku": "xsolla.sky.snc206"
+  },
+  {
+   "name": "Starry Night's Kiss",
+   "price": "38.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc207-dd8c447f08d8a2df6add3c726bb8b06c.png",
+   "sku": "xsolla.sky.snc207"
+  },
+  {
+   "name": "Wheatfield Cape",
+   "price": "98.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc208-209da1ee5681843d19ba110b000734f0.png",
+   "sku": "xsolla.sky.snc208"
+  },
+  {
+   "name": "Starry Night's Mantle",
+   "price": "168.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc209-5d842a53ff1fce42f4285375a2dffdfa.png",
+   "sku": "xsolla.sky.snc209"
+  },
+  {
+   "name": "Starry Night's Canopy",
+   "price": "98.00",
+   "cur": "CNY",
+   "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/834e896103b4b65d3f800366ee9cc7aa.gif",
+   "sku": "xsolla.sky.snc210"
+  },
+  {
+   "name": "Sunflower Headband",
+   "price": "698.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/xsnc01-a59d8e21a6ccd4887e591bfff282bfda.png",
+   "sku": "xsolla.sky.xsnc01"
+  },
+  {
+   "name": "Spring Clover Sprout",
+   "price": "698.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/xsnc02-db748b92ffd97c84137317aad0309cae.png",
+   "sku": "xsolla.sky.xsnc02"
+  },
+  {
+   "name": "Sunflower Neck Tie",
+   "price": "698.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/xsnc03-4ebf52476eba04317e97fbabf880144f.png",
+   "sku": "xsolla.sky.xsnc03"
+  },
+  {
+   "name": "Sunflower Dress",
+   "price": "698.00",
+   "cur": "CNY",
+   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/xsnc04-eb281998f8f54e1a1304764e4860c709.png",
+   "sku": "xsolla.sky.xsnc04"
+  },
+  {
+   "name": "The Pearl",
+   "price": "98.00",
+   "cur": "CNY",
+   "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/2c1b1f62a12496df09433d9861209feb.gif",
+   "sku": "xsolla.sky.snc220"
+  },
+  {
+   "name": "Style Fluffy Coat",
+   "price": "88.00",
+   "cur": "CNY",
+   "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/cc57d4086f64fab13e423ffde66d440b.gif",
+   "sku": "xsolla.sky.snc221"
+  },
+  {
+   "name": "Style Butterfly Clips ",
+   "price": "38.00",
+   "cur": "CNY",
+   "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/b729f29f5f2a15802f5d13b9d639131b.gif",
+   "sku": "xsolla.sky.snc222"
+  }
+ ]
+}

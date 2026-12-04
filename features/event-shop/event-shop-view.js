@@ -25,6 +25,10 @@ import { todaySky } from '../../js/sky-data.js';
 const DATA_URL = 'assets/data/event-shops.json';
 /** 活动代币票券图标（assets/iconpack/tickets/ 下的 18 张 webp + manifest.json） */
 const TICKETS_URL = 'assets/iconpack/tickets/manifest.json';
+/** 国服官方网页商店在售礼包快照（Xsolla catalog，人民币价） */
+const CN_PACKS_URL = 'assets/data/store-packs.json';
+/** 国际服季节表（含起止日期，用来显示当前季节） */
+const SKY_DATA_URL = 'assets/data/sky-data.json';
 const TICKET_NAME_ZH = {
   'Anniversary ticket Ray': '周年庆票券',
   'Aurora ticket Ray': '极光票券',
@@ -63,10 +67,14 @@ function thumbUrl(url) {
 let container = null;
 let data = null;
 let tickets = null;
+let seasons = null;
+let cnPacks = null;
+let packs = [];
 let loadError = false;
 const state = {
   tab: 'now',
   open: new Set(),
+  packServer: 'global',
 };
 
 /* ── 日期工具 ── */
@@ -138,6 +146,29 @@ async function loadData() {
       .filter(Boolean)
       .sort((a, b) => a.start.localeCompare(b.start)),
   }));
+
+  // 礼包索引：从每次开放里的商店 IAP 摊平，同名同价只留最早一次
+  const seen = new Set();
+  for (const inst of instances) {
+    const year = (inst.start || '').slice(0, 4);
+    for (const shop of inst.shops) {
+      for (const iap of shop.iaps) {
+        if (/^(\d+\s*)?(Regular|Season)?\s*Candles?$/i.test(iap.name || '') || /Hearts$/i.test(iap.name || '')) continue; // 纯蜡烛/爱心包不算礼包
+        const key = `${iap.name}|${iap.price}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const lead = iap.lead;
+        packs.push({
+          name: iap.name,
+          price: iap.price,
+          icon: lead ? lead.icon : '',
+          year,
+          event: inst.eventName || inst.name,
+        });
+      }
+    }
+  }
+  packs.sort((a, b) => (b.year - a.year) || a.name.localeCompare(b.name));
 
   return { events, instances };
 }
@@ -235,6 +266,70 @@ function renderCard(inst, today) {
     </details>`;
 }
 
+/* ── 当前季节（国际服季节表） ── */
+async function loadSeasons() {
+  try {
+    const res = await fetch(SKY_DATA_URL);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const raw = await res.json();
+    return raw.seasons || [];
+  } catch (e) {
+    console.warn('[event-shop] 季节数据加载失败', e);
+    return [];
+  }
+}
+
+/* ── 国服在售礼包快照 ── */
+async function loadCnPacks() {
+  try {
+    const res = await fetch(CN_PACKS_URL);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const raw = await res.json();
+    return raw.items || [];
+  } catch (e) {
+    console.warn('[event-shop] 国服礼包快照加载失败', e);
+    return [];
+  }
+}
+
+/** 今天正在开的季节（没开季节时给最近一次已结束的） */
+function seasonNow() {
+  if (!seasons || !seasons.length) return null;
+  const today = todaySky();
+  for (let i = seasons.length - 1; i >= 0; i -= 1) {
+    const s = seasons[i];
+    if (s.d <= today && (!s.e || s.e >= today)) return { s, ongoing: true };
+  }
+  const last = seasons[seasons.length - 1];
+  return { s: last, ongoing: false };
+}
+
+function renderSeasonBanner(nowList) {
+  const cur = seasonNow();
+  if (!cur) return '';
+  const { s, ongoing } = cur;
+  const today = todaySky();
+  const left = ongoing ? daysBetween(today, s.e) + 1 : daysBetween(today, s.d);
+  const seasonLine = ongoing
+    ? `${fmtDate(s.d)} – ${fmtDate(s.e)} · 还剩 ${left} 天`
+    : `已于 ${fmtDate(s.e)} 结束`;
+  const events = nowList.length
+    ? nowList.map(i => `<span class="es-now-ev">${escapeHtml(i.name)}<i>剩 ${daysBetween(today, i.end)} 天</i></span>`).join('')
+    : '<span class="es-now-ev es-now-none">当前没有进行中的活动</span>';
+  return `
+    <div class="es-now">
+      <div class="es-now-line">
+        <span class="es-now-k">当前季节</span>
+        <span class="es-now-v">${escapeHtml(s.n)}</span>
+        <span class="es-now-d">${seasonLine}</span>
+      </div>
+      <div class="es-now-line">
+        <span class="es-now-k">当前活动</span>
+        <span class="es-now-evs">${events}</span>
+      </div>
+    </div>`;
+}
+
 /* ── 活动代币票券（assets/iconpack/tickets/ 的 manifest） ── */
 async function loadTickets() {
   try {
@@ -269,6 +364,36 @@ function ticketsHtml() {
     </div>`;
 }
 
+/* ── 礼包（国际服：SkyGame-Data IAP / 国服：官方商店快照） ── */
+function packsHtml() {
+  const isCn = state.packServer === 'cn';
+  const list = isCn ? (cnPacks || []) : packs;
+  if (isCn && !cnPacks) return '<div class="es-empty">国服礼包载入中…</div>';
+  if (!list.length) return '<div class="es-empty">没有礼包数据</div>';
+  const cells = list.map(p => {
+    const price = isCn
+      ? `¥${p.price}`
+      : (p.price != null ? `$${p.price}` : '—');
+    const sub = isCn ? '' : `${p.year || ''} · ${p.event || ''}`;
+    const icon = p.img || p.icon;
+    const ph = icon ? `<img src="${icon}" alt="" loading="lazy" decoding="async">` : `<span class="es-pack-ph">🎁</span>`;
+    return `
+      <figure class="es-pack" title="${escapeHtml(p.name)}">
+        <div class="es-pack-img">${ph}</div>
+        <figcaption>
+          <span class="es-pack-name">${escapeHtml(p.name)}</span>
+          <span class="es-pack-sub">${escapeHtml(sub)}</span>
+          <span class="es-pack-price">${price}</span>
+        </figcaption>
+      </figure>`;
+  }).join('');
+  return `
+    <div class="es-pack-note">${isCn
+      ? '国服：官方网页商店（store.thatskygame.com）在售礼包，人民币价，共 ' + list.length + ' 个。'
+      : '国际服：SkyGame-Data 收录的全部付费礼包（美元价，含历史），共 ' + list.length + ' 个。'}</div>
+    <div class="es-pack-grid">${cells}</div>`;
+}
+
 /* ── 渲染：整页 ── */
 function render() {
   if (!container) return;
@@ -294,6 +419,12 @@ function render() {
   } else if (state.tab === 'soon') {
     title = soon.length ? '即将开始' : '暂未排到后续活动';
     list = soon.map(i => renderCard(i, today)).join('');
+  } else if (state.tab === 'packs') {
+    title = '付费礼包';
+    list = `<div class="es-sub2" role="tablist">
+      <button class="es-sub2-btn${state.packServer === 'global' ? ' is-on' : ''}" data-server="global">国际服</button>
+      <button class="es-sub2-btn${state.packServer === 'cn' ? ' is-on' : ''}" data-server="cn">国服</button>
+    </div>` + packsHtml();
   } else {
     title = '全部开放记录';
     list = [...now, ...soon, ...past].map(i => renderCard(i, today)).join('');
@@ -302,6 +433,7 @@ function render() {
   const tabs = [
     ['now', '进行中', now.length],
     ['soon', '即将开始', soon.length],
+    ['packs', '礼包', packs.length],
     ['all', '全部', data.instances.length],
   ].map(([key, label, n]) => `
     <button class="es-seg-btn${state.tab === key ? ' is-on' : ''}" data-tab="${key}" role="tab" aria-selected="${state.tab === key}">
@@ -376,6 +508,40 @@ function render() {
       .es-ticket img { width: 34px; height: 34px; object-fit: contain; }
       .es-ticket figcaption { font-size: 11px; line-height: 1.3; color: var(--hub-text-2); text-align: center;
         overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+      .es-now { border: 1px solid var(--hub-sep); border-radius: var(--hub-r); background: var(--hub-card);
+        padding: 11px 13px; margin: 0 0 14px; display: flex; flex-direction: column; gap: 7px; }
+      .es-now-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .es-now-k { font-size: 11px; color: var(--hub-text-3); flex: 0 0 auto; }
+      .es-now-v { font-size: 14px; font-weight: 700; }
+      .es-now-d { font-size: 11px; color: var(--hub-text-3); font-variant-numeric: tabular-nums; }
+      .es-now-evs { display: flex; flex-wrap: wrap; gap: 6px; }
+      .es-now-ev { display: inline-flex; align-items: baseline; gap: 5px; font-size: 12.5px;
+        background: var(--hub-accent-bg); color: var(--hub-accent-ink); padding: 3px 8px; border-radius: 8px; }
+      .es-now-ev i { font-style: normal; font-size: 10.5px; color: var(--hub-text-3); }
+      .es-now-none { background: transparent; color: var(--hub-text-3); padding: 0; }
+
+      .es-sub2 { display: inline-flex; gap: 3px; padding: 3px; border-radius: 10px;
+        background: var(--hub-accent-bg); margin: 0 0 10px; }
+      .es-sub2-btn { appearance: none; border: 0; background: transparent; color: var(--hub-text-2);
+        font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+      .es-sub2-btn.is-on { background: var(--hub-card); color: var(--hub-text); font-weight: 600; }
+
+      .es-pack-note { font-size: 11.5px; color: var(--hub-text-3); margin: 0 0 9px 2px; line-height: 1.5; }
+      .es-pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 8px; }
+      .es-pack { margin: 0; border: 1px solid var(--hub-sep); border-radius: var(--hub-r); background: var(--hub-card);
+        overflow: hidden; display: flex; flex-direction: column; }
+      .es-pack-img { aspect-ratio: 4 / 3; background: var(--hub-accent-bg); display: flex; align-items: center;
+        justify-content: center; overflow: hidden; }
+      .es-pack-img img { width: 100%; height: 100%; object-fit: cover; }
+      .es-pack-ph { font-size: 24px; }
+      .es-pack figcaption { padding: 7px 9px 9px; display: flex; flex-direction: column; gap: 2px; }
+      .es-pack-name { font-size: 12px; font-weight: 600; line-height: 1.3; overflow: hidden;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+      .es-pack-sub { font-size: 10px; color: var(--hub-text-3); overflow: hidden; white-space: nowrap;
+        text-overflow: ellipsis; }
+      .es-pack-price { font-size: 12.5px; font-weight: 700; color: var(--hub-accent-ink); margin-top: 2px;
+        font-variant-numeric: tabular-nums; }
+
       .es-empty { padding: 26px 4px; text-align: center; font-size: 13px; color: var(--hub-text-3); }
       .es-empty--sm { padding: 8px 2px; text-align: left; font-size: 12px; }
       @media (max-width: 480px) {
@@ -387,6 +553,7 @@ function render() {
       <h1 class="es-title">活动与商店</h1>
       <p class="es-sub">历次活动开放记录与当时的商店条目。价格是上架时的美元标价（各区间定价不同，仅供参考）。数据来自 SkyGame-Data（MIT）。</p>
       <div class="es-seg" role="tablist">${tabs}</div>
+      ${renderSeasonBanner(now)}
       ${ticketsHtml()}
       <div class="es-h">${escapeHtml(title)}</div>
       <div class="es-list">${list}</div>
@@ -404,6 +571,15 @@ function bind() {
       const tab = btn.dataset.tab;
       if (tab === state.tab) return;
       state.tab = tab;
+      render();
+    });
+  });
+
+  container.querySelectorAll('.es-sub2-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const server = btn.dataset.server;
+      if (server === state.packServer) return;
+      state.packServer = server;
       render();
     });
   });
@@ -430,6 +606,15 @@ export function mount(cont) {
       tickets = list;
       render();
     });
+  }
+
+  if (!seasons) {
+    seasons = [];
+    loadSeasons().then(list => { seasons = list; if (seasons.length) render(); });
+  }
+  if (!cnPacks) {
+    cnPacks = null;
+    loadCnPacks().then(list => { cnPacks = list; if (state.tab === 'packs') render(); });
   }
 
   if (data) { render(); return; }

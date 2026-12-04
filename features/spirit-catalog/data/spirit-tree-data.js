@@ -11945,7 +11945,7 @@ export const SPIRIT_TREE_DATA = [
       {
         "guid": "FZkpaBqCMz",
         "cost": {
-          "h": 3
+          "c": 3
         },
         "itemGuid": "WNhK6M9xLz",
         "itemName": "Cough",
@@ -12029,7 +12029,7 @@ export const SPIRIT_TREE_DATA = [
       {
         "guid": "T7L-qU_idA",
         "cost": {
-          "h": 5
+          "c": 5
         },
         "itemGuid": "aJaAlY6zrA",
         "itemName": "Cough",
@@ -12046,7 +12046,7 @@ export const SPIRIT_TREE_DATA = [
       {
         "guid": "MGtepwSaTg",
         "cost": {
-          "h": 3
+          "c": 3
         },
         "itemGuid": "UNzV5t0pyZ",
         "itemName": "Despondent Stance",
@@ -12087,7 +12087,7 @@ export const SPIRIT_TREE_DATA = [
       {
         "guid": "xRKncXxnCs",
         "cost": {
-          "h": 3
+          "c": 3
         },
         "itemGuid": "Mra78XxrKT",
         "itemName": "Blue Bird Call",
@@ -12102,7 +12102,7 @@ export const SPIRIT_TREE_DATA = [
       {
         "guid": "REgNC3sJAq",
         "cost": {
-          "h": 18
+          "c": 18
         },
         "itemGuid": "nEc3TKQJST",
         "itemName": "Perch Tree",

@@ -63,7 +63,7 @@ export const GENERIC_ITEM_IMG = {
   'Hair Tousle': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/2/24/Hair_tousle.png/revision/latest/scale-to-width-down/51',
   'Bearhug': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/9/9e/Season_of_Dreams_-_Bearhug_hermit.png/revision/latest/scale-to-width-down/51',
   'Handshake': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/4/4a/SoPerformance_-_Frantic_Stagehand-emote-icon-Morybel-0146.png/revision/latest/scale-to-width-down/51',
-  'Duet Dance': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/1/11/Morybel-0146-SOPerformance-Modest-Dancer-emote-icon.png/revision/latest/scale-to-width-down/51',
+  'Duet Dance': 'assets/sky-icons/perf-duet-dance.webp',
   'Duet Bow': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/b/b4/Duets-Guide-Action-icon.png',
   'Side Hug': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/9/9b/Reassuring-Ranger-Action-icon-Credit-Morybel.png/revision/latest/scale-to-width-down/51',
   'Cradle Carry': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/d/d5/Feudal-Lord-Action-icon.png/revision/latest/scale-to-width-down/51',
@@ -80,7 +80,7 @@ export const GENERIC_ITEM_IMG = {
   // 「Cutscene」のみ本家に対応アイコンが存在せず、SkyGame-Data側もFandom外の汎用
   // プレースホルダーだったため対象外とし、従来通り絵文字アイコンのままにしている）。
   'Belonging Ultimate Fireplace': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/f/f1/Icon_prop_belonging_bonfire.png',
-  'Sanctuary Ultimate Handpan': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/e/e4/Icon_instrument_sanctuary_hand_pan.png',
+  'Sanctuary Ultimate Handpan': 'assets/sky-icons/sanctuary-handpan.webp',
   'Prophecy Ultimate Drum': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/1/1c/Icon_instrument_prophecy_drum.png',
   'Assembly Ultimate Bugle': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/8/83/Icon_instrument_assembly_bugle.png',
   'Assembly Jar': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/c/cb/Icon_prop_pot.png',
@@ -104,7 +104,7 @@ export const GENERIC_ITEM_IMG = {
   'Duets Ultimate Instrument': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/5/57/Duets-Ultimate-Grand-Piano-Prop-icon.png',
   'Radiance Star Cape': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/f/fd/Season-of-Radiance-additional-Cape-icon.png',
   'Perch Tree': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/c/c9/Blue-Bird-Guide-Additional-Prop-icon.png',
-  'Blue Bird Call': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/1/12/Blue-Bird-Call.png',
+  'Blue Bird Call': 'assets/sky-icons/bluebird-call.webp',
   'Despondent Stance': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/d/da/Blue-Bird-Sad-Stance-icon.png',
   'Challenge Ball Dispenser': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/2/26/Challenge-Ball-Dispenser-Prop-icon.png',
   'Challenge Target': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/4/40/Challenge-Target-Prop-icon.png',

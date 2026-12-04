@@ -371,25 +371,27 @@ function packsHtml() {
   if (isCn && !cnPacks) return '<div class="es-empty">国服礼包载入中…</div>';
   if (!list.length) return '<div class="es-empty">没有礼包数据</div>';
   const cells = list.map(p => {
-    const price = isCn
-      ? `¥${p.price}`
+    const cny = isCn
+      ? (p.price != null ? '¥' + (Number(p.price) % 1 ? Number(p.price).toFixed(2) : Number(p.price)) : '—')
       : (p.price != null ? `$${p.price}` : '—');
-    const sub = isCn ? '' : `${p.year || ''} · ${p.event || ''}`;
+    const sub = `${p.year || ''}${p.event ? ' · ' + p.event : ''}`;
     const icon = p.img || p.icon;
     const ph = icon ? `<img src="${icon}" alt="" loading="lazy" decoding="async">` : `<span class="es-pack-ph">🎁</span>`;
+    const badge = isCn && p.live ? '<span class="es-pack-live">在售</span>' : '';
     return `
       <figure class="es-pack" title="${escapeHtml(p.name)}">
-        <div class="es-pack-img">${ph}</div>
+        <div class="es-pack-img">${ph}${badge}</div>
         <figcaption>
           <span class="es-pack-name">${escapeHtml(p.name)}</span>
           <span class="es-pack-sub">${escapeHtml(sub)}</span>
-          <span class="es-pack-price">${price}</span>
+          <span class="es-pack-price">${cny}</span>
         </figcaption>
       </figure>`;
   }).join('');
+  const liveN = list.filter(p => p.live).length;
   return `
     <div class="es-pack-note">${isCn
-      ? '国服：官方网页商店（store.thatskygame.com）在售礼包，人民币价，共 ' + list.length + ' 个。'
+      ? '国服：bwiki 礼包图鉴全量 ' + list.length + ' 个（￥价 + 所属活动 + 首次上架），其中 ' + liveN + ' 个官方商店在售（标「在售」）。'
       : '国际服：SkyGame-Data 收录的全部付费礼包（美元价，含历史），共 ' + list.length + ' 个。'}</div>
     <div class="es-pack-grid">${cells}</div>`;
 }
@@ -531,9 +533,12 @@ function render() {
       .es-pack { margin: 0; border: 1px solid var(--hub-sep); border-radius: var(--hub-r); background: var(--hub-card);
         overflow: hidden; display: flex; flex-direction: column; }
       .es-pack-img { aspect-ratio: 4 / 3; background: var(--hub-accent-bg); display: flex; align-items: center;
-        justify-content: center; overflow: hidden; }
-      .es-pack-img img { width: 100%; height: 100%; object-fit: cover; }
+        justify-content: center; overflow: hidden; position: relative; }
+      .es-pack-img img { width: 100%; height: 100%; object-fit: contain; }
       .es-pack-ph { font-size: 24px; }
+      .es-pack-live { position: absolute; top: 5px; right: 5px; font-size: 9.5px; font-weight: 700;
+        padding: 2px 6px; border-radius: 999px; background: var(--hub-accent-ink); color: #fff;
+        letter-spacing: .02em; }
       .es-pack figcaption { padding: 7px 9px 9px; display: flex; flex-direction: column; gap: 2px; }
       .es-pack-name { font-size: 12px; font-weight: 600; line-height: 1.3; overflow: hidden;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -551,7 +556,7 @@ function render() {
     </style>
     <div class="es-wrap">
       <h1 class="es-title">活动与商店</h1>
-      <p class="es-sub">历次活动开放记录与当时的商店条目。价格是上架时的美元标价（各区间定价不同，仅供参考）。数据来自 SkyGame-Data（MIT）。</p>
+      <p class="es-sub">历次活动开放记录与商店礼包。国际服价格是上架时的美元标价，国服是人民币标价（各区间定价不同，仅供参考）。数据来自 SkyGame-Data（MIT）与 bwiki 礼包图鉴。</p>
       <div class="es-seg" role="tablist">${tabs}</div>
       ${renderSeasonBanner(now)}
       ${ticketsHtml()}

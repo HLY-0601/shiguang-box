@@ -302,6 +302,11 @@
 .spirit-catalog-view .tier-block + .tier-block { border-top: 1px solid var(--sc-sep); padding-top: 4px; }
 .spirit-catalog-view .tier-grid-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
 .spirit-catalog-view .tier-grid-row .tree-node-wrap { position: static; }
+/* 向导的三列树：空列也占位，列位才对得齐 */
+.spirit-catalog-view .tier-grid-row.is-cols { display: grid; grid-template-columns: repeat(var(--tier-cols, 3), minmax(0, 96px)); justify-content: center; justify-items: center; gap: 10px; }
+.spirit-catalog-view .tier-grid-empty { min-height: 1px; }
+/* 段階ツリーでは価格を丸の下に普通の流れで置く（絶対配置だと段の外にはみ出す） */
+.spirit-catalog-view .tier-grid-row .tree-node-cost { position: static; right: auto; bottom: auto; margin-top: 3px; max-width: none; }
 
 /* ── トースト通知 ── */
 .spirit-catalog-view .sc-toast {

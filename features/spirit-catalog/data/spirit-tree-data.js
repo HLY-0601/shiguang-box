@@ -7068,11 +7068,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -8254,11 +8256,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -9850,15 +9854,18 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "0": {
         "ja": "季節の間だけの品",
-        "en": "Season-only items"
+        "en": "Season-only items",
+        "zh": "当季限定物品"
       },
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -12165,11 +12172,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -13205,11 +13214,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -14332,11 +14343,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -15398,11 +15411,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -16427,11 +16442,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -17402,11 +17419,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -18771,11 +18790,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -21038,11 +21059,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -23300,11 +23323,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -24548,11 +24573,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -25605,11 +25632,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -26458,11 +26487,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -27270,15 +27301,18 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "0": {
         "ja": "季節の間だけの品",
-        "en": "Season-only items"
+        "en": "Season-only items",
+        "zh": "当季限定物品"
       },
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -28301,11 +28335,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -29452,11 +29488,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -30617,11 +30655,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -31869,11 +31909,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -33006,11 +33048,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -34050,11 +34094,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -36074,11 +36120,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -37471,11 +37519,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -38356,15 +38406,18 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "0": {
         "ja": "季節の間だけの品",
-        "en": "Season-only items"
+        "en": "Season-only items",
+        "zh": "当季限定物品"
       },
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -39683,11 +39736,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },
@@ -40601,11 +40656,13 @@ export const SPIRIT_TREE_DATA = [
     "tierLabels": {
       "1": {
         "ja": "シーズンパスのツリー",
-        "en": "Season Pass tree"
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
       },
       "2": {
         "ja": "クエストツリー",
-        "en": "Quest Tree"
+        "en": "Quest Tree",
+        "zh": "任务树"
       }
     }
   },

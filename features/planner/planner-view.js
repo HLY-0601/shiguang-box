@@ -365,18 +365,28 @@ function currentSeason() {
   }) || null;
 }
 
-/* 复刻先祖：按 14 天一轮往回推下一次 */
+/* 复刻先祖：周四 16:00（UTC+8）来、周一 16:00 走，两周一轮 */
 function nextTraveling() {
   if (!DATA.traveling.length) return null;
-  const list = DATA.traveling.slice().sort((a, b) => (a.d < b.d ? 1 : -1));
-  const last = Date.parse(`${list[0].d}T15:00:00Z`);
-  if (!last) return null;
-  const cycle = 14 * DAY_MS;
   const now = Date.now();
-  let next = last;
-  while (next < now) next += cycle;
-  const spirit = DATA.spirits.find(x => x.g === list[0].s);
-  return { next, last, spirit };
+  const cycle = 14 * DAY_MS;
+  const stay = 4 * DAY_MS;
+  const list = DATA.traveling.slice().sort((a, b) => (a.d < b.d ? 1 : -1));
+  const starts = list.map(t => ({ t, ms: Date.parse(`${t.d}T15:00:00Z`) })).filter(x => !Number.isNaN(x.ms));
+
+  // 正在复刻中（周四到周一这四天）
+  const on = starts.find(x => x.ms <= now && now < x.ms + stay);
+  const spiritOf = x => DATA.spirits.find(v => v.g === x.t.s);
+
+  if (on) return { ongoing: true, start: on.ms, end: on.ms + stay, target: on.ms + stay, spirit: spiritOf(on) };
+
+  // 下一次：从最后一期起按 14 天往后推
+  const first = starts[0];
+  if (!first) return null;
+  let next = first.ms;
+  while (next <= now) next += cycle;
+  const rt = { ...first.t, d: new Date(next).toISOString().slice(0, 10) };
+  return { ongoing: false, start: next, end: next + stay, target: next, spirit: spiritOf(first), nextEntry: rt };
 }
 
 function renderToday() {
@@ -418,7 +428,9 @@ function renderToday() {
         <article class="td-card">
           <span class="td-k">复刻先祖</span>
           <b class="td-v" data-cd="travel">--</b>
-          <span class="td-sub">${tv ? `${tv.last > Date.now() ? '下次' : '上次'} ${new Date(tv.last).toISOString().slice(0, 10)}${tv.spirit && tv.spirit.n ? ` · ${escapeHtml(tv.spirit.n)}` : ''} · 两周一轮` : '暂无记录'}</span>
+          <span class="td-sub">${tv ? (tv.ongoing
+            ? `进行中 · ${tv.spirit && tv.spirit.n ? escapeHtml(tv.spirit.n) : ''} · ${new Date(tv.start).toISOString().slice(0, 10)} 起到 ${new Date(tv.end).toISOString().slice(5, 10)}`
+            : `下次 ${new Date(tv.start).toISOString().slice(0, 10)}${tv.spirit && tv.spirit.n ? ` · ${escapeHtml(tv.spirit.n)}（预估）` : ''} · 两周一轮`) : '暂无记录'}</span>
         </article>
       </div>
 
@@ -463,7 +475,7 @@ function renderToday() {
     set('grandma', nextAtPhase(30, 120, now) - now);
     set('turtle', nextAtPhase(60, 120, now) - now);
     if (seasonEnd) set('season', seasonEnd - now);
-    if (tv) set('travel', tv.next - now);
+    if (tv) set('travel', tv.target - now);
   };
   tick();
   todayTimer = setInterval(tick, 1000);

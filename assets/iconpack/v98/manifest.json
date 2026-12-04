@@ -1,23 +1,13 @@
 [
 {
-"file": "Anniversary-Black-and-Blue-Swag-Hoodie-Cape-icon.webp",
-"name": "Black and Blue Swag Hoodie",
-"set": "Sky Anniversary",
-"year": "2026",
-"tag": "NEW",
-"path": "Anniversary-Black-and-Blue-Swag-Hoodie-Cape-icon.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/Anniversary-Black-and-Blue-Swag-Hoodie-Cape-icon.webp"
-},
-{
 "file": "Anniversary-ticket-Ray.webp",
 "name": "Anniversary ticket Ray",
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Anniversary-ticket-Ray.webp",
+"path": "Anniversary-ticket-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Anniversary-ticket-Ray.webp"
+"url": "assets/iconpack/v98/Anniversary-ticket-Ray.webp"
 },
 {
 "file": "Assembly-candle-Ray.webp",
@@ -25,9 +15,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Assembly-candle-Ray.webp",
+"path": "Assembly-candle-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Assembly-candle-Ray.webp"
+"url": "assets/iconpack/v98/Assembly-candle-Ray.webp"
 },
 {
 "file": "Assembly Heart.webp",
@@ -35,9 +25,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Assembly Heart.webp",
+"path": "Assembly Heart.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Assembly Heart.webp"
+"url": "assets/iconpack/v98/Assembly Heart.webp"
 },
 {
 "file": "AURORA-event-symbol-Ray.webp",
@@ -45,9 +35,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/AURORA-event-symbol-Ray.webp",
+"path": "AURORA-event-symbol-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/AURORA-event-symbol-Ray.webp"
+"url": "assets/iconpack/v98/AURORA-event-symbol-Ray.webp"
 },
 {
 "file": "Aurora-ticket-Ray.webp",
@@ -55,9 +45,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Aurora-ticket-Ray.webp",
+"path": "Aurora-ticket-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Aurora-ticket-Ray.webp"
+"url": "assets/iconpack/v98/Aurora-ticket-Ray.webp"
 },
 {
 "file": "Belonging-candle-Ray.webp",
@@ -65,9 +55,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Belonging-candle-Ray.webp",
+"path": "Belonging-candle-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Belonging-candle-Ray.webp"
+"url": "assets/iconpack/v98/Belonging-candle-Ray.webp"
 },
 {
 "file": "Belonging-heart-Ray.webp",
@@ -75,29 +65,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Belonging-heart-Ray.webp",
+"path": "Belonging-heart-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Belonging-heart-Ray.webp"
-},
-{
-"file": "Bloom-Rose-Cape-icon.webp",
-"name": "Bloom Rose-Embroidered Cape",
-"set": "Days of Bloom",
-"year": "2025",
-"tag": "",
-"path": "Bloom-Rose-Cape-icon.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/Bloom-Rose-Cape-icon.webp"
-},
-{
-"file": "Bloom-Sunflower-Stud-Earrings-Head-Accessory-icon.webp",
-"name": "Bloom Sunflower Studs",
-"set": "Days of Bloom",
-"year": "2026",
-"tag": "NEW",
-"path": "Bloom-Sunflower-Stud-Earrings-Head-Accessory-icon.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/Bloom-Sunflower-Stud-Earrings-Head-Accessory-icon.webp"
+"url": "assets/iconpack/v98/Belonging-heart-Ray.webp"
 },
 {
 "file": "Bloom-ticket.webp",
@@ -105,9 +75,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Bloom-ticket.webp",
+"path": "Bloom-ticket.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Bloom-ticket.webp"
+"url": "assets/iconpack/v98/Bloom-ticket.webp"
 },
 {
 "file": "Blue-Bird-seasonal-candle-icon.webp",
@@ -115,9 +85,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Blue-Bird-seasonal-candle-icon.webp",
+"path": "Blue-Bird-seasonal-candle-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Blue-Bird-seasonal-candle-icon.webp"
+"url": "assets/iconpack/v98/Blue-Bird-seasonal-candle-icon.webp"
 },
 {
 "file": "Blue-Bird-seasonal-heart-icon.webp",
@@ -125,9 +95,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Blue-Bird-seasonal-heart-icon.webp",
+"path": "Blue-Bird-seasonal-heart-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Blue-Bird-seasonal-heart-icon.webp"
+"url": "assets/iconpack/v98/Blue-Bird-seasonal-heart-icon.webp"
 },
 {
 "file": "Camping-event-symbol.webp",
@@ -135,9 +105,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Camping-event-symbol.webp",
+"path": "Camping-event-symbol.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Camping-event-symbol.webp"
+"url": "assets/iconpack/v98/Camping-event-symbol.webp"
 },
 {
 "file": "Camping-ticket-icon.webp",
@@ -145,29 +115,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Camping-ticket-icon.webp",
+"path": "Camping-ticket-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Camping-ticket-icon.webp"
-},
-{
-"file": "CheerfulSpectator-2.webp",
-"name": "Cheerful Spectator Hair",
-"set": "",
-"year": "",
-"tag": "",
-"path": "CheerfulSpectator-2.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/CheerfulSpectator-2.webp"
-},
-{
-"file": "CheerfulSpectator-3.webp",
-"name": "Piano",
-"set": "",
-"year": "",
-"tag": "",
-"path": "CheerfulSpectator-3.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/CheerfulSpectator-3.webp"
+"url": "assets/iconpack/v98/Camping-ticket-icon.webp"
 },
 {
 "file": "Cinnamoroll-event-symbol.webp",
@@ -175,9 +125,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Cinnamoroll-event-symbol.webp",
+"path": "Cinnamoroll-event-symbol.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Cinnamoroll-event-symbol.webp"
+"url": "assets/iconpack/v98/Cinnamoroll-event-symbol.webp"
 },
 {
 "file": "Cinnamoroll-ticket-icon.webp",
@@ -185,9 +135,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Cinnamoroll-ticket-icon.webp",
+"path": "Cinnamoroll-ticket-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Cinnamoroll-ticket-icon.webp"
+"url": "assets/iconpack/v98/Cinnamoroll-ticket-icon.webp"
 },
 {
 "file": "Color-ticket-Ray.webp",
@@ -195,9 +145,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Color-ticket-Ray.webp",
+"path": "Color-ticket-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Color-ticket-Ray.webp"
+"url": "assets/iconpack/v98/Color-ticket-Ray.webp"
 },
 {
 "file": "Constellation-forest-icon-Ray.webp",
@@ -205,9 +155,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Constellation-forest-icon-Ray.webp",
+"path": "Constellation-forest-icon-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Constellation-forest-icon-Ray.webp"
+"url": "assets/iconpack/v98/Constellation-forest-icon-Ray.webp"
 },
 {
 "file": "Constellation-isle-icon-Ray.webp",
@@ -215,9 +165,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Constellation-isle-icon-Ray.webp",
+"path": "Constellation-isle-icon-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Constellation-isle-icon-Ray.webp"
+"url": "assets/iconpack/v98/Constellation-isle-icon-Ray.webp"
 },
 {
 "file": "Constellation-prairie-icon-Ray.webp",
@@ -225,9 +175,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Constellation-prairie-icon-Ray.webp",
+"path": "Constellation-prairie-icon-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Constellation-prairie-icon-Ray.webp"
+"url": "assets/iconpack/v98/Constellation-prairie-icon-Ray.webp"
 },
 {
 "file": "Constellation-valley-icon-Ray.webp",
@@ -235,9 +185,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Constellation-valley-icon-Ray.webp",
+"path": "Constellation-valley-icon-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Constellation-valley-icon-Ray.webp"
+"url": "assets/iconpack/v98/Constellation-valley-icon-Ray.webp"
 },
 {
 "file": "Constellation-vault-icon-Ray.webp",
@@ -245,9 +195,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Constellation-vault-icon-Ray.webp",
+"path": "Constellation-vault-icon-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Constellation-vault-icon-Ray.webp"
+"url": "assets/iconpack/v98/Constellation-vault-icon-Ray.webp"
 },
 {
 "file": "Constellation-wasteland-icon-Ray.webp",
@@ -255,9 +205,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Constellation-wasteland-icon-Ray.webp",
+"path": "Constellation-wasteland-icon-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Constellation-wasteland-icon-Ray.webp"
+"url": "assets/iconpack/v98/Constellation-wasteland-icon-Ray.webp"
 },
 {
 "file": "Day-of-Color-event-symbol-Ray.webp",
@@ -265,9 +215,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Day-of-Color-event-symbol-Ray.webp",
+"path": "Day-of-Color-event-symbol-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Day-of-Color-event-symbol-Ray.webp"
+"url": "assets/iconpack/v98/Day-of-Color-event-symbol-Ray.webp"
 },
 {
 "file": "Day-of-Music-event-symbol-Ray.webp",
@@ -275,9 +225,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Day-of-Music-event-symbol-Ray.webp",
+"path": "Day-of-Music-event-symbol-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Day-of-Music-event-symbol-Ray.webp"
+"url": "assets/iconpack/v98/Day-of-Music-event-symbol-Ray.webp"
 },
 {
 "file": "Days-of-Bloom-event-symbol.webp",
@@ -285,19 +235,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Days-of-Bloom-event-symbol.webp",
+"path": "Days-of-Bloom-event-symbol.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Days-of-Bloom-event-symbol.webp"
-},
-{
-"file": "Days_of_Feast_Elder_Cape_icon.webp",
-"name": "Winter Ancestor Cape",
-"set": "Days of Feast",
-"year": "2021",
-"tag": "",
-"path": "Days_of_Feast_Elder_Cape_icon.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/Days_of_Feast_Elder_Cape_icon.webp"
+"url": "assets/iconpack/v98/Days-of-Bloom-event-symbol.webp"
 },
 {
 "file": "Days-of-Feast-event-symbol-Ray.webp",
@@ -305,9 +245,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Days-of-Feast-event-symbol-Ray.webp",
+"path": "Days-of-Feast-event-symbol-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Days-of-Feast-event-symbol-Ray.webp"
+"url": "assets/iconpack/v98/Days-of-Feast-event-symbol-Ray.webp"
 },
 {
 "file": "Days-of-Fortune-event-symbol-777-Ed.webp",
@@ -315,9 +255,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Days-of-Fortune-event-symbol-777-Ed.webp",
+"path": "Days-of-Fortune-event-symbol-777-Ed.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Days-of-Fortune-event-symbol-777-Ed.webp"
+"url": "assets/iconpack/v98/Days-of-Fortune-event-symbol-777-Ed.webp"
 },
 {
 "file": "Days-of-Love-event-symbol.webp",
@@ -325,9 +265,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Days-of-Love-event-symbol.webp",
+"path": "Days-of-Love-event-symbol.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Days-of-Love-event-symbol.webp"
+"url": "assets/iconpack/v98/Days-of-Love-event-symbol.webp"
 },
 {
 "file": "Days-of-Mischief-event-symbol.webp",
@@ -335,9 +275,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Days-of-Mischief-event-symbol.webp",
+"path": "Days-of-Mischief-event-symbol.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Days-of-Mischief-event-symbol.webp"
+"url": "assets/iconpack/v98/Days-of-Mischief-event-symbol.webp"
 },
 {
 "file": "Days-of-Mischief-event-symbol-Ray.webp",
@@ -345,9 +285,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Days-of-Mischief-event-symbol-Ray.webp",
+"path": "Days-of-Mischief-event-symbol-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Days-of-Mischief-event-symbol-Ray.webp"
+"url": "assets/iconpack/v98/Days-of-Mischief-event-symbol-Ray.webp"
 },
 {
 "file": "Days-of-Nature-event-symbol.webp",
@@ -355,9 +295,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Days-of-Nature-event-symbol.webp",
+"path": "Days-of-Nature-event-symbol.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Days-of-Nature-event-symbol.webp"
+"url": "assets/iconpack/v98/Days-of-Nature-event-symbol.webp"
 },
 {
 "file": "Days-of-Nature-ticket-icon.webp",
@@ -365,9 +305,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Days-of-Nature-ticket-icon.webp",
+"path": "Days-of-Nature-ticket-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Days-of-Nature-ticket-icon.webp"
+"url": "assets/iconpack/v98/Days-of-Nature-ticket-icon.webp"
 },
 {
 "file": "Days-of-Style-event-symbol-Ray.webp",
@@ -375,9 +315,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Days-of-Style-event-symbol-Ray.webp",
+"path": "Days-of-Style-event-symbol-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Days-of-Style-event-symbol-Ray.webp"
+"url": "assets/iconpack/v98/Days-of-Style-event-symbol-Ray.webp"
 },
 {
 "file": "Days-of-Sunlight-event-symbol-Ray.webp",
@@ -385,9 +325,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Days-of-Sunlight-event-symbol-Ray.webp",
+"path": "Days-of-Sunlight-event-symbol-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Days-of-Sunlight-event-symbol-Ray.webp"
+"url": "assets/iconpack/v98/Days-of-Sunlight-event-symbol-Ray.webp"
 },
 {
 "file": "Days-of-Treasure-Ticket.webp",
@@ -395,9 +335,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Days-of-Treasure-Ticket.webp",
+"path": "Days-of-Treasure-Ticket.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Days-of-Treasure-Ticket.webp"
+"url": "assets/iconpack/v98/Days-of-Treasure-Ticket.webp"
 },
 {
 "file": "Dear-Van-Gogh-Candle-icon.webp",
@@ -405,9 +345,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Dear-Van-Gogh-Candle-icon.webp",
+"path": "Dear-Van-Gogh-Candle-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Dear-Van-Gogh-Candle-icon.webp"
+"url": "assets/iconpack/v98/Dear-Van-Gogh-Candle-icon.webp"
 },
 {
 "file": "Dear-Van-Gogh-Heart-icon.webp",
@@ -415,9 +355,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Dear-Van-Gogh-Heart-icon.webp",
+"path": "Dear-Van-Gogh-Heart-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Dear-Van-Gogh-Heart-icon.webp"
+"url": "assets/iconpack/v98/Dear-Van-Gogh-Heart-icon.webp"
 },
 {
 "file": "Dreams-candle-Ray.webp",
@@ -425,9 +365,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Dreams-candle-Ray.webp",
+"path": "Dreams-candle-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Dreams-candle-Ray.webp"
+"url": "assets/iconpack/v98/Dreams-candle-Ray.webp"
 },
 {
 "file": "Dreams-heart-Ray.webp",
@@ -435,9 +375,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Dreams-heart-Ray.webp",
+"path": "Dreams-heart-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Dreams-heart-Ray.webp"
+"url": "assets/iconpack/v98/Dreams-heart-Ray.webp"
 },
 {
 "file": "Enchantment-candle-Ray.webp",
@@ -445,9 +385,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Enchantment-candle-Ray.webp",
+"path": "Enchantment-candle-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Enchantment-candle-Ray.webp"
+"url": "assets/iconpack/v98/Enchantment-candle-Ray.webp"
 },
 {
 "file": "Enchantment-heart-Ray.webp",
@@ -455,9 +395,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Enchantment-heart-Ray.webp",
+"path": "Enchantment-heart-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Enchantment-heart-Ray.webp"
+"url": "assets/iconpack/v98/Enchantment-heart-Ray.webp"
 },
 {
 "file": "Feast-ticket-Ray.webp",
@@ -465,9 +405,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Feast-ticket-Ray.webp",
+"path": "Feast-ticket-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Feast-ticket-Ray.webp"
+"url": "assets/iconpack/v98/Feast-ticket-Ray.webp"
 },
 {
 "file": "Firework-Festival-event-symbol-Ray.webp",
@@ -475,9 +415,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Firework-Festival-event-symbol-Ray.webp",
+"path": "Firework-Festival-event-symbol-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Firework-Festival-event-symbol-Ray.webp"
+"url": "assets/iconpack/v98/Firework-Festival-event-symbol-Ray.webp"
 },
 {
 "file": "Firework-festival-ticket-Ray.webp",
@@ -485,9 +425,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Firework-festival-ticket-Ray.webp",
+"path": "Firework-festival-ticket-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Firework-festival-ticket-Ray.webp"
+"url": "assets/iconpack/v98/Firework-festival-ticket-Ray.webp"
 },
 {
 "file": "Fortune-ticket.webp",
@@ -495,9 +435,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Fortune-ticket.webp",
+"path": "Fortune-ticket.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Fortune-ticket.webp"
+"url": "assets/iconpack/v98/Fortune-ticket.webp"
 },
 {
 "file": "Gratitude-candle-Ray.webp",
@@ -505,9 +445,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Gratitude-candle-Ray.webp",
+"path": "Gratitude-candle-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Gratitude-candle-Ray.webp"
+"url": "assets/iconpack/v98/Gratitude-candle-Ray.webp"
 },
 {
 "file": "Gratitude-heart-Ray.webp",
@@ -515,39 +455,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Gratitude-heart-Ray.webp",
+"path": "Gratitude-heart-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Gratitude-heart-Ray.webp"
-},
-{
-"file": "Icon_2021_mischief_leaf_cape.webp",
-"name": "Mischief Withered Cape",
-"set": "Days of Mischief",
-"year": "2021",
-"tag": "",
-"path": "Icon_2021_mischief_leaf_cape.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/Icon_2021_mischief_leaf_cape.webp"
-},
-{
-"file": "Icon_cape santa.webp",
-"name": "Days of Feast Cape",
-"set": "Days of Feast",
-"year": "2020",
-"tag": "",
-"path": "Icon_cape santa.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/Icon_cape santa.webp"
-},
-{
-"file": "Icon_cape_snowflake.webp",
-"name": "Snowflake Cape",
-"set": "Days of Feast",
-"year": "2020",
-"tag": "",
-"path": "Icon_cape_snowflake.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/Icon_cape_snowflake.webp"
+"url": "assets/iconpack/v98/Gratitude-heart-Ray.webp"
 },
 {
 "file": "Lightseekers-candle-Ray.webp",
@@ -555,9 +465,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Lightseekers-candle-Ray.webp",
+"path": "Lightseekers-candle-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Lightseekers-candle-Ray.webp"
+"url": "assets/iconpack/v98/Lightseekers-candle-Ray.webp"
 },
 {
 "file": "Lightseekers-heart-Ray.webp",
@@ -565,9 +475,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Lightseekers-heart-Ray.webp",
+"path": "Lightseekers-heart-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Lightseekers-heart-Ray.webp"
+"url": "assets/iconpack/v98/Lightseekers-heart-Ray.webp"
 },
 {
 "file": "Little-prince-candle-Ray.webp",
@@ -575,9 +485,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Little-prince-candle-Ray.webp",
+"path": "Little-prince-candle-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Little-prince-candle-Ray.webp"
+"url": "assets/iconpack/v98/Little-prince-candle-Ray.webp"
 },
 {
 "file": "Little Prince Heart.webp",
@@ -585,9 +495,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Little Prince Heart.webp",
+"path": "Little Prince Heart.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Little Prince Heart.webp"
+"url": "assets/iconpack/v98/Little Prince Heart.webp"
 },
 {
 "file": "Love-ticket.webp",
@@ -595,19 +505,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Love-ticket.webp",
+"path": "Love-ticket.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Love-ticket.webp"
-},
-{
-"file": "Moments-Guide-Prop-Ultimate-Hair-accessory-icon-Credit-Morybel.webp",
-"name": "Moments Ultimate Hat",
-"set": "Season of Moments",
-"year": "",
-"tag": "",
-"path": "Moments-Guide-Prop-Ultimate-Hair-accessory-icon-Credit-Morybel.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/Moments-Guide-Prop-Ultimate-Hair-accessory-icon-Credit-Morybel.webp"
+"url": "assets/iconpack/v98/Love-ticket.webp"
 },
 {
 "file": "Moonlight-event-symbol.webp",
@@ -615,9 +515,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Moonlight-event-symbol.webp",
+"path": "Moonlight-event-symbol.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Moonlight-event-symbol.webp"
+"url": "assets/iconpack/v98/Moonlight-event-symbol.webp"
 },
 {
 "file": "Moonlight-ticket-icon.webp",
@@ -625,9 +525,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Moonlight-ticket-icon.webp",
+"path": "Moonlight-ticket-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Moonlight-ticket-icon.webp"
+"url": "assets/iconpack/v98/Moonlight-ticket-icon.webp"
 },
 {
 "file": "music-ticket-Ray.webp",
@@ -635,9 +535,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/music-ticket-Ray.webp",
+"path": "music-ticket-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/music-ticket-Ray.webp"
+"url": "assets/iconpack/v98/music-ticket-Ray.webp"
 },
 {
 "file": "Nine-Colored-Deer-seasonal-candle-icon.webp",
@@ -645,9 +545,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Nine-Colored-Deer-seasonal-candle-icon.webp",
+"path": "Nine-Colored-Deer-seasonal-candle-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Nine-Colored-Deer-seasonal-candle-icon.webp"
+"url": "assets/iconpack/v98/Nine-Colored-Deer-seasonal-candle-icon.webp"
 },
 {
 "file": "Nine-Colored-Deer-seasonal-heart-icon.webp",
@@ -655,19 +555,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Nine-Colored-Deer-seasonal-heart-icon.webp",
+"path": "Nine-Colored-Deer-seasonal-heart-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Nine-Colored-Deer-seasonal-heart-icon.webp"
-},
-{
-"file": "No-cosmetic.webp",
-"name": "Base Shoes",
-"set": "",
-"year": "",
-"tag": "",
-"path": "No-cosmetic.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/No-cosmetic.webp"
+"url": "assets/iconpack/v98/Nine-Colored-Deer-seasonal-heart-icon.webp"
 },
 {
 "file": "Performance-candle-Ray.webp",
@@ -675,9 +565,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Performance-candle-Ray.webp",
+"path": "Performance-candle-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Performance-candle-Ray.webp"
+"url": "assets/iconpack/v98/Performance-candle-Ray.webp"
 },
 {
 "file": "Personality-Quiz-Event-symbol.webp",
@@ -685,9 +575,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Personality-Quiz-Event-symbol.webp",
+"path": "Personality-Quiz-Event-symbol.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Personality-Quiz-Event-symbol.webp"
+"url": "assets/iconpack/v98/Personality-Quiz-Event-symbol.webp"
 },
 {
 "file": "Prophecy-candle-Ray.webp",
@@ -695,9 +585,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Prophecy-candle-Ray.webp",
+"path": "Prophecy-candle-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Prophecy-candle-Ray.webp"
+"url": "assets/iconpack/v98/Prophecy-candle-Ray.webp"
 },
 {
 "file": "Prophecy-heart-Ray.webp",
@@ -705,19 +595,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Prophecy-heart-Ray.webp",
+"path": "Prophecy-heart-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Prophecy-heart-Ray.webp"
-},
-{
-"file": "Race-Ramp-Icon.webp",
-"name": "Race Ramp",
-"set": "Days of Sunlight",
-"year": "2026",
-"tag": "NEW",
-"path": "Race-Ramp-Icon.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/Race-Ramp-Icon.webp"
+"url": "assets/iconpack/v98/Prophecy-heart-Ray.webp"
 },
 {
 "file": "Revival-seasonal-candle-icon.webp",
@@ -725,9 +605,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Revival-seasonal-candle-icon.webp",
+"path": "Revival-seasonal-candle-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Revival-seasonal-candle-icon.webp"
+"url": "assets/iconpack/v98/Revival-seasonal-candle-icon.webp"
 },
 {
 "file": "Revival-seasonal-heart-icon.webp",
@@ -735,9 +615,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Revival-seasonal-heart-icon.webp",
+"path": "Revival-seasonal-heart-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Revival-seasonal-heart-icon.webp"
+"url": "assets/iconpack/v98/Revival-seasonal-heart-icon.webp"
 },
 {
 "file": "Rhythm-candle-Ray.webp",
@@ -745,9 +625,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Rhythm-candle-Ray.webp",
+"path": "Rhythm-candle-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Rhythm-candle-Ray.webp"
+"url": "assets/iconpack/v98/Rhythm-candle-Ray.webp"
 },
 {
 "file": "Rhythm-heart-Ray.webp",
@@ -755,9 +635,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Rhythm-heart-Ray.webp",
+"path": "Rhythm-heart-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Rhythm-heart-Ray.webp"
+"url": "assets/iconpack/v98/Rhythm-heart-Ray.webp"
 },
 {
 "file": "Sanctuary-heart-Ray.webp",
@@ -765,9 +645,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Sanctuary-heart-Ray.webp",
+"path": "Sanctuary-heart-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Sanctuary-heart-Ray.webp"
+"url": "assets/iconpack/v98/Sanctuary-heart-Ray.webp"
 },
 {
 "file": "Sanctuary-Seasonal-candle-icon-Morybel-0146.webp",
@@ -775,9 +655,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Sanctuary-Seasonal-candle-icon-Morybel-0146.webp",
+"path": "Sanctuary-Seasonal-candle-icon-Morybel-0146.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Sanctuary-Seasonal-candle-icon-Morybel-0146.webp"
+"url": "assets/iconpack/v98/Sanctuary-Seasonal-candle-icon-Morybel-0146.webp"
 },
 {
 "file": "Season-of-Carnival-Candle-icon.webp",
@@ -785,9 +665,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Carnival-Candle-icon.webp",
+"path": "Season-of-Carnival-Candle-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Carnival-Candle-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Carnival-Candle-icon.webp"
 },
 {
 "file": "Season-of-Carnival-Heart-icon.webp",
@@ -795,9 +675,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Carnival-Heart-icon.webp",
+"path": "Season-of-Carnival-Heart-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Carnival-Heart-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Carnival-Heart-icon.webp"
 },
 {
 "file": "Season-of-Duets-Seasonal-Candle-icon.webp",
@@ -805,9 +685,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Duets-Seasonal-Candle-icon.webp",
+"path": "Season-of-Duets-Seasonal-Candle-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Duets-Seasonal-Candle-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Duets-Seasonal-Candle-icon.webp"
 },
 {
 "file": "Season-of-Duets-Seasonal-Heart-icon.webp",
@@ -815,9 +695,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Duets-Seasonal-Heart-icon.webp",
+"path": "Season-of-Duets-Seasonal-Heart-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Duets-Seasonal-Heart-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Duets-Seasonal-Heart-icon.webp"
 },
 {
 "file": "Season Of Flight Heart.webp",
@@ -825,9 +705,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season Of Flight Heart.webp",
+"path": "Season Of Flight Heart.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season Of Flight Heart.webp"
+"url": "assets/iconpack/v98/Season Of Flight Heart.webp"
 },
 {
 "file": "Season-of-Lightmending-Candle.webp",
@@ -835,9 +715,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Lightmending-Candle.webp",
+"path": "Season-of-Lightmending-Candle.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Lightmending-Candle.webp"
+"url": "assets/iconpack/v98/Season-of-Lightmending-Candle.webp"
 },
 {
 "file": "Season-of-Lightmending-Heart.webp",
@@ -845,9 +725,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Lightmending-Heart.webp",
+"path": "Season-of-Lightmending-Heart.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Lightmending-Heart.webp"
+"url": "assets/iconpack/v98/Season-of-Lightmending-Heart.webp"
 },
 {
 "file": "Season-of-Migration-Candle.webp",
@@ -855,9 +735,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Migration-Candle.webp",
+"path": "Season-of-Migration-Candle.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Migration-Candle.webp"
+"url": "assets/iconpack/v98/Season-of-Migration-Candle.webp"
 },
 {
 "file": "Season-of-Migration-Heart.webp",
@@ -865,9 +745,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Migration-Heart.webp",
+"path": "Season-of-Migration-Heart.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Migration-Heart.webp"
+"url": "assets/iconpack/v98/Season-of-Migration-Heart.webp"
 },
 {
 "file": "Season-of-Moomin-Seasonal-Candle-icon.webp",
@@ -875,9 +755,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Moomin-Seasonal-Candle-icon.webp",
+"path": "Season-of-Moomin-Seasonal-Candle-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Moomin-Seasonal-Candle-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Moomin-Seasonal-Candle-icon.webp"
 },
 {
 "file": "Season-of-Moomin-Seasonal-Heart-icon.webp",
@@ -885,9 +765,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Moomin-Seasonal-Heart-icon.webp",
+"path": "Season-of-Moomin-Seasonal-Heart-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Moomin-Seasonal-Heart-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Moomin-Seasonal-Heart-icon.webp"
 },
 {
 "file": "Season-of-Nesting-Seasonal-Candle-icon.webp",
@@ -895,9 +775,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Nesting-Seasonal-Candle-icon.webp",
+"path": "Season-of-Nesting-Seasonal-Candle-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Nesting-Seasonal-Candle-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Nesting-Seasonal-Candle-icon.webp"
 },
 {
 "file": "Season-of-Nesting-Seasonal-Heart-icon.webp",
@@ -905,9 +785,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Nesting-Seasonal-Heart-icon.webp",
+"path": "Season-of-Nesting-Seasonal-Heart-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Nesting-Seasonal-Heart-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Nesting-Seasonal-Heart-icon.webp"
 },
 {
 "file": "Season-of-Pearl-Candle-icon.webp",
@@ -915,9 +795,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Pearl-Candle-icon.webp",
+"path": "Season-of-Pearl-Candle-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Pearl-Candle-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Pearl-Candle-icon.webp"
 },
 {
 "file": "Season-of-Pearl-Heart-icon.webp",
@@ -925,9 +805,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Pearl-Heart-icon.webp",
+"path": "Season-of-Pearl-Heart-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Pearl-Heart-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Pearl-Heart-icon.webp"
 },
 {
 "file": "Season-of-Radiance-Seasonal-Candle-icon.webp",
@@ -935,9 +815,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Radiance-Seasonal-Candle-icon.webp",
+"path": "Season-of-Radiance-Seasonal-Candle-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Radiance-Seasonal-Candle-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Radiance-Seasonal-Candle-icon.webp"
 },
 {
 "file": "Season-of-Radiance-Seasonal-Heart-icon.webp",
@@ -945,9 +825,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Radiance-Seasonal-Heart-icon.webp",
+"path": "Season-of-Radiance-Seasonal-Heart-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Radiance-Seasonal-Heart-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Radiance-Seasonal-Heart-icon.webp"
 },
 {
 "file": "Season-of-Two-Embers-P1-Seasonal-Candle-icon.webp",
@@ -955,9 +835,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Two-Embers-P1-Seasonal-Candle-icon.webp",
+"path": "Season-of-Two-Embers-P1-Seasonal-Candle-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Two-Embers-P1-Seasonal-Candle-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Two-Embers-P1-Seasonal-Candle-icon.webp"
 },
 {
 "file": "Season-of-Two-Embers-P1-Seasonal-Heart-icon.webp",
@@ -965,9 +845,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Season-of-Two-Embers-P1-Seasonal-Heart-icon.webp",
+"path": "Season-of-Two-Embers-P1-Seasonal-Heart-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Season-of-Two-Embers-P1-Seasonal-Heart-icon.webp"
+"url": "assets/iconpack/v98/Season-of-Two-Embers-P1-Seasonal-Heart-icon.webp"
 },
 {
 "file": "Sky-Anniversary-event-symbol-Ray.webp",
@@ -975,9 +855,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Sky-Anniversary-event-symbol-Ray.webp",
+"path": "Sky-Anniversary-event-symbol-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Sky-Anniversary-event-symbol-Ray.webp"
+"url": "assets/iconpack/v98/Sky-Anniversary-event-symbol-Ray.webp"
 },
 {
 "file": "SkyFest-ticket-Ray.webp",
@@ -985,9 +865,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SkyFest-ticket-Ray.webp",
+"path": "SkyFest-ticket-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SkyFest-ticket-Ray.webp"
+"url": "assets/iconpack/v98/SkyFest-ticket-Ray.webp"
 },
 {
 "file": "SOAbyss-seasonal-heart.webp",
@@ -995,19 +875,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SOAbyss-seasonal-heart.webp",
+"path": "SOAbyss-seasonal-heart.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SOAbyss-seasonal-heart.webp"
-},
-{
-"file": "SOAbyss-Ultime-gift-Cape-vector.webp",
-"name": "Abyss Ultimate Cape",
-"set": "Season of Abyss",
-"year": "",
-"tag": "",
-"path": "SOAbyss-Ultime-gift-Cape-vector.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/SOAbyss-Ultime-gift-Cape-vector.webp"
+"url": "assets/iconpack/v98/SOAbyss-seasonal-heart.webp"
 },
 {
 "file": "SoAurora-Seasonal-Candle-Morybel-0146.webp",
@@ -1015,9 +885,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SoAurora-Seasonal-Candle-Morybel-0146.webp",
+"path": "SoAurora-Seasonal-Candle-Morybel-0146.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SoAurora-Seasonal-Candle-Morybel-0146.webp"
+"url": "assets/iconpack/v98/SoAurora-Seasonal-Candle-Morybel-0146.webp"
 },
 {
 "file": "SoAurora-Seasonal-Heart-Morybel-0146.webp",
@@ -1025,9 +895,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SoAurora-Seasonal-Heart-Morybel-0146.webp",
+"path": "SoAurora-Seasonal-Heart-Morybel-0146.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SoAurora-Seasonal-Heart-Morybel-0146.webp"
+"url": "assets/iconpack/v98/SoAurora-Seasonal-Heart-Morybel-0146.webp"
 },
 {
 "file": "SOMoments-seasonal-candle-icon-Credit-Morybel.webp",
@@ -1035,9 +905,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SOMoments-seasonal-candle-icon-Credit-Morybel.webp",
+"path": "SOMoments-seasonal-candle-icon-Credit-Morybel.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SOMoments-seasonal-candle-icon-Credit-Morybel.webp"
+"url": "assets/iconpack/v98/SOMoments-seasonal-candle-icon-Credit-Morybel.webp"
 },
 {
 "file": "SOMoments-seasonal-heart-icon-Credit-Morybel.webp",
@@ -1045,9 +915,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SOMoments-seasonal-heart-icon-Credit-Morybel.webp",
+"path": "SOMoments-seasonal-heart-icon-Credit-Morybel.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SOMoments-seasonal-heart-icon-Credit-Morybel.webp"
+"url": "assets/iconpack/v98/SOMoments-seasonal-heart-icon-Credit-Morybel.webp"
 },
 {
 "file": "SOPassage-seasonal-candle-icon-Morybel-0146.webp",
@@ -1055,9 +925,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SOPassage-seasonal-candle-icon-Morybel-0146.webp",
+"path": "SOPassage-seasonal-candle-icon-Morybel-0146.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SOPassage-seasonal-candle-icon-Morybel-0146.webp"
+"url": "assets/iconpack/v98/SOPassage-seasonal-candle-icon-Morybel-0146.webp"
 },
 {
 "file": "SOPassage-seasonal-heart-icon-Morybel-0146.webp",
@@ -1065,29 +935,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SOPassage-seasonal-heart-icon-Morybel-0146.webp",
+"path": "SOPassage-seasonal-heart-icon-Morybel-0146.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SOPassage-seasonal-heart-icon-Morybel-0146.webp"
-},
-{
-"file": "SOPerformance-Fledgling-harp-icon-Morybel-0146.webp",
-"name": "Fledgling Harp",
-"set": "Days of Music",
-"year": "2022",
-"tag": "",
-"path": "SOPerformance-Fledgling-harp-icon-Morybel-0146.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/SOPerformance-Fledgling-harp-icon-Morybel-0146.webp"
-},
-{
-"file": "SOPerformance-Rhythm-Guitar-icon-Morybel-0146.webp",
-"name": "Rhythm Guitar",
-"set": "Days of Music",
-"year": "2022",
-"tag": "",
-"path": "SOPerformance-Rhythm-Guitar-icon-Morybel-0146.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/SOPerformance-Rhythm-Guitar-icon-Morybel-0146.webp"
+"url": "assets/iconpack/v98/SOPassage-seasonal-heart-icon-Morybel-0146.webp"
 },
 {
 "file": "SOPerformance-seasonal-heart-icon-Morybel-0146.webp",
@@ -1095,9 +945,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SOPerformance-seasonal-heart-icon-Morybel-0146.webp",
+"path": "SOPerformance-seasonal-heart-icon-Morybel-0146.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SOPerformance-seasonal-heart-icon-Morybel-0146.webp"
+"url": "assets/iconpack/v98/SOPerformance-seasonal-heart-icon-Morybel-0146.webp"
 },
 {
 "file": "SORemembrance-seasonal-candle-icon-Morybel-0146.webp",
@@ -1105,9 +955,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SORemembrance-seasonal-candle-icon-Morybel-0146.webp",
+"path": "SORemembrance-seasonal-candle-icon-Morybel-0146.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SORemembrance-seasonal-candle-icon-Morybel-0146.webp"
+"url": "assets/iconpack/v98/SORemembrance-seasonal-candle-icon-Morybel-0146.webp"
 },
 {
 "file": "SORemembrance-seasonal-heart-icon-Morybel-0146.webp",
@@ -1115,9 +965,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SORemembrance-seasonal-heart-icon-Morybel-0146.webp",
+"path": "SORemembrance-seasonal-heart-icon-Morybel-0146.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SORemembrance-seasonal-heart-icon-Morybel-0146.webp"
+"url": "assets/iconpack/v98/SORemembrance-seasonal-heart-icon-Morybel-0146.webp"
 },
 {
 "file": "SOShattering-Seasonal-candle-Morybel-0146.webp",
@@ -1125,9 +975,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SOShattering-Seasonal-candle-Morybel-0146.webp",
+"path": "SOShattering-Seasonal-candle-Morybel-0146.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SOShattering-Seasonal-candle-Morybel-0146.webp"
+"url": "assets/iconpack/v98/SOShattering-Seasonal-candle-Morybel-0146.webp"
 },
 {
 "file": "SOShattering-Seasonal-heart-Morybel-0146.webp",
@@ -1135,19 +985,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/SOShattering-Seasonal-heart-Morybel-0146.webp",
+"path": "SOShattering-Seasonal-heart-Morybel-0146.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/SOShattering-Seasonal-heart-Morybel-0146.webp"
-},
-{
-"file": "Style-Curtained-Hair-icon.webp",
-"name": "Style Curtained Hair",
-"set": "Days of Style",
-"year": "2026",
-"tag": "NEW",
-"path": "Style-Curtained-Hair-icon.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/Style-Curtained-Hair-icon.webp"
+"url": "assets/iconpack/v98/SOShattering-Seasonal-heart-Morybel-0146.webp"
 },
 {
 "file": "Style-ticket-Ray.webp",
@@ -1155,19 +995,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Style-ticket-Ray.webp",
+"path": "Style-ticket-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Style-ticket-Ray.webp"
-},
-{
-"file": "Sunlight-Sporty-Sunglasses-Icon.webp",
-"name": "Sunlight Sporty Sunglasses",
-"set": "Days of Sunlight",
-"year": "2026",
-"tag": "NEW",
-"path": "Sunlight-Sporty-Sunglasses-Icon.webp",
-"kind": "item",
-"url": "assets/iconpack/v98/Sunlight-Sporty-Sunglasses-Icon.webp"
+"url": "assets/iconpack/v98/Style-ticket-Ray.webp"
 },
 {
 "file": "Sunlight-ticket-Ray.webp",
@@ -1175,9 +1005,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Sunlight-ticket-Ray.webp",
+"path": "Sunlight-ticket-Ray.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Sunlight-ticket-Ray.webp"
+"url": "assets/iconpack/v98/Sunlight-ticket-Ray.webp"
 },
 {
 "file": "The-Little-Prince-Encore-event-symbol.webp",
@@ -1185,9 +1015,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/The-Little-Prince-Encore-event-symbol.webp",
+"path": "The-Little-Prince-Encore-event-symbol.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/The-Little-Prince-Encore-event-symbol.webp"
+"url": "assets/iconpack/v98/The-Little-Prince-Encore-event-symbol.webp"
 },
 {
 "file": "Tournament-event-symbol.webp",
@@ -1195,9 +1025,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Tournament-event-symbol.webp",
+"path": "Tournament-event-symbol.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Tournament-event-symbol.webp"
+"url": "assets/iconpack/v98/Tournament-event-symbol.webp"
 },
 {
 "file": "Tournament-ticket-icon.webp",
@@ -1205,9 +1035,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Tournament-ticket-icon.webp",
+"path": "Tournament-ticket-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Tournament-ticket-icon.webp"
+"url": "assets/iconpack/v98/Tournament-ticket-icon.webp"
 },
 {
 "file": "Treasure-ticket-icon.webp",
@@ -1215,9 +1045,9 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Treasure-ticket-icon.webp",
+"path": "Treasure-ticket-icon.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Treasure-ticket-icon.webp"
+"url": "assets/iconpack/v98/Treasure-ticket-icon.webp"
 },
 {
 "file": "Workshop-Show-&-Tell-event-symbol.webp",
@@ -1225,8 +1055,8 @@
 "set": "",
 "year": "",
 "tag": "",
-"path": "currency/Workshop-Show-&-Tell-event-symbol.webp",
+"path": "Workshop-Show-&-Tell-event-symbol.webp",
 "kind": "currency",
-"url": "assets/iconpack/v98/currency/Workshop-Show-&-Tell-event-symbol.webp"
+"url": "assets/iconpack/v98/Workshop-Show-&-Tell-event-symbol.webp"
 }
 ]

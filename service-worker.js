@@ -16,7 +16,7 @@
    ・ナビゲーション（ページを開く操作）は、オフラインなら保存済みの index.html を返す
      （ルートは#以降なのでページ自体は常に ./ 1枚）。
    ================================================================ */
-const CACHE_VERSION = 'v98';
+const CACHE_VERSION = 'v99';
 const CACHE_NAME = 'tai-hub-' + CACHE_VERSION;
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 const SHELL = ['./', 'index.html', 'manifest.json', 'icons/app-icon-192.png', 'icons/app-icon-512.png'];
@@ -42,6 +42,8 @@ self.addEventListener('fetch', (event) => {
   if (!sameOrigin && !CDN_HOSTS.includes(url.hostname)) return;
   // プランナーの大量アイテム画像は SW を通さずブラウザのHTTPキャッシュに任せる
   if (url.pathname.includes('/features/planner/img/')) return;
+  // 图标包（节日/代币图标）は常に最新を取りたいので SW のキャッシュを通さない
+  if (url.pathname.includes('/assets/iconpack/') || url.pathname.includes('/assets/event-tree-icons/')) return;
 
   event.respondWith((async () => {
     const isNav = req.mode === 'navigate';

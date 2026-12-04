@@ -178,15 +178,5 @@
 "path": "Tournament-ticket-icon.webp",
 "kind": "currency",
 "url": "assets/iconpack/tickets/Tournament-ticket-icon.webp"
-},
-{
-"file": "Treasure-ticket-icon.webp",
-"name": "Treasure ticket",
-"set": "",
-"year": "",
-"tag": "",
-"path": "Treasure-ticket-icon.webp",
-"kind": "currency",
-"url": "assets/iconpack/tickets/Treasure-ticket-icon.webp"
 }
 ]

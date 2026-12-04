@@ -146,6 +146,7 @@ export const ROUTES = {
   'music': lazyToolEntry(() => import('../features/music/music-view.js'), '琴窓', 'Music Piano'),
   'calendar': lazyToolEntry(() => import('../features/calendar/calendar-view.js'), 'イベントカレンダー', 'Event Calendar'),
   'event-shop': lazyToolEntry(() => import('../features/event-shop/event-shop-view.js'), 'イベントとショップ', 'Events & Shops'),
+  shards: lazyToolEntry(() => import('../features/shards/shard-view.js'), '隕石予測', 'Shard (Red/Black) Schedule'),
   'tai-revisit': lazyToolEntry(() => import('../features/tai-revisit/tai-revisit-view.js'), '再訪精霊データベース', 'Revisit Spirit Database'),
   'tai-score': lazyToolEntry(() => import('../features/tai-score/tai-score-view.js'), '楽譜づくり', 'Sheet Music Maker'),
   'tai-card': lazyToolEntry(() => import('../features/tai-card/tai-card-view.js'), '星紡ぎカード', 'Self-Intro Card Maker'),

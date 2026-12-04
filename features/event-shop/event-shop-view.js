@@ -27,6 +27,8 @@ const DATA_URL = 'assets/data/event-shops.json';
 const TICKETS_URL = 'assets/iconpack/tickets/manifest.json';
 /** 国服官方网页商店在售礼包快照（Xsolla catalog，人民币价） */
 const CN_PACKS_URL = 'assets/data/store-packs.json';
+/** 合并后的礼包总表：国服图鉴全量 + 国际服独有，同一礼包只出现一次 */
+const PACKS_ALL_URL = 'assets/data/packs-all.json';
 /** 国际服季节表（含起止日期，用来显示当前季节） */
 const SKY_DATA_URL = 'assets/data/sky-data.json';
 const TICKET_NAME_ZH = {
@@ -68,13 +70,14 @@ let container = null;
 let data = null;
 let tickets = null;
 let seasons = null;
+let nextSeason = null;
 let cnPacks = null;
+let packsAll = null;
 let packs = [];
 let loadError = false;
 const state = {
   tab: 'now',
   open: new Set(),
-  packServer: 'global',
 };
 
 /* ── 日期工具 ── */
@@ -272,9 +275,23 @@ async function loadSeasons() {
     const res = await fetch(SKY_DATA_URL);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const raw = await res.json();
+    nextSeason = raw.nextSeason || null;
     return raw.seasons || [];
   } catch (e) {
     console.warn('[event-shop] 季节数据加载失败', e);
+    return [];
+  }
+}
+
+/* ── 合并礼包总表 ── */
+async function loadPacksAll() {
+  try {
+    const res = await fetch(PACKS_ALL_URL);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const raw = await res.json();
+    return raw.items || [];
+  } catch (e) {
+    console.warn('[event-shop] 礼包总表加载失败', e);
     return [];
   }
 }
@@ -313,6 +330,12 @@ function renderSeasonBanner(nowList) {
   const seasonLine = ongoing
     ? `${fmtDate(s.d)} – ${fmtDate(s.e)} · 还剩 ${left} 天`
     : `已于 ${fmtDate(s.e)} 结束`;
+  const nsLine = nextSeason ? `
+      <div class="es-now-line">
+        <span class="es-now-k">下一季节</span>
+        <span class="es-now-v">${escapeHtml(nextSeason.n)}</span>
+        <span class="es-now-d">日期未公布 · 官方还没发</span>
+      </div>` : '';
   const events = nowList.length
     ? nowList.map(i => `<span class="es-now-ev">${escapeHtml(i.name)}<i>剩 ${daysBetween(today, i.end)} 天</i></span>`).join('')
     : '<span class="es-now-ev es-now-none">当前没有进行中的活动</span>';
@@ -326,7 +349,7 @@ function renderSeasonBanner(nowList) {
       <div class="es-now-line">
         <span class="es-now-k">当前活动</span>
         <span class="es-now-evs">${events}</span>
-      </div>
+      </div>${nsLine}
     </div>`;
 }
 
@@ -364,38 +387,35 @@ function ticketsHtml() {
     </div>`;
 }
 
-/* ── 礼包（国际服：SkyGame-Data IAP / 国服：官方商店快照） ── */
+/* ── 礼包（国服图鉴 + 国际服独有，同一礼包只列一次） ── */
+function fmtCny(v) {
+  if (v == null) return '';
+  const n = Number(v);
+  return '¥' + (n % 1 ? n.toFixed(2) : n);
+}
 function packsHtml() {
-  const isCn = state.packServer === 'cn';
-  const list = isCn ? (cnPacks || []) : packs;
-  if (isCn && !cnPacks) return '<div class="es-empty">国服礼包载入中…</div>';
+  const list = packsAll || [];
+  if (!packsAll) return '<div class="es-empty">礼包载入中…</div>';
   if (!list.length) return '<div class="es-empty">没有礼包数据</div>';
   const cells = list.map(p => {
-    const cny = isCn
-      ? (p.price != null ? '¥' + (Number(p.price) % 1 ? Number(p.price).toFixed(2) : Number(p.price)) : '—')
-      : (p.price != null ? `$${p.price}` : '—');
-    const sub = isCn
-      ? `${p.year ? p.year + ' · ' : ''}${p.event && p.event !== '官方商店常售' ? p.event + ' · ' : ''}${p.type || ''}`
-      : `${p.year || ''}${p.event ? ' · ' + p.event : ''}`;
+    const price = [fmtCny(p.cny), p.usd != null ? '$' + p.usd : ''].filter(Boolean).join(' / ') || '—';
+    const sub = [p.year, p.event, p.type].filter(Boolean).join(' · ');
     const icon = p.img || p.icon;
     const ph = icon ? `<img src="${icon}" alt="" loading="lazy" decoding="async">` : `<span class="es-pack-ph">🎁</span>`;
-    const badge = (isCn && p.cnOnly ? '<span class="es-pack-cn">国服独有</span>' : '')
-      + (isCn && p.live ? '<span class="es-pack-live">在售</span>' : '');
+    const badge = p.live ? '<span class="es-pack-live">在售</span>' : '';
     return `
       <figure class="es-pack" title="${escapeHtml(p.name)}">
         <div class="es-pack-img">${ph}${badge}</div>
         <figcaption>
           <span class="es-pack-name">${escapeHtml(p.name)}</span>
           <span class="es-pack-sub">${escapeHtml(sub)}</span>
-          <span class="es-pack-price">${cny}</span>
+          <span class="es-pack-price">${price}</span>
         </figcaption>
       </figure>`;
   }).join('');
   const liveN = list.filter(p => p.live).length;
   return `
-    <div class="es-pack-note">${isCn
-      ? '国服：bwiki 礼包图鉴全量 ' + list.length + ' 个（￥价 + 所属活动 + 首次上架），其中 ' + liveN + ' 个官方商店在售（标「在售」）。'
-      : '国际服：SkyGame-Data 收录的全部付费礼包（美元价，含历史），共 ' + list.length + ' 个。'}</div>
+    <div class="es-pack-note">全部付费礼包 ${list.length} 个，同一礼包只列一次：国服 ${list.filter(p => p.src === 'cn').length} 个，国际服独有 ${list.filter(p => p.src === 'global').length} 个。价格统一写成「国服 ￥ / 国际服 $」，按官方档位换算。标「在售」的 ${liveN} 个是官方商店当前在卖。</div>
     <div class="es-pack-grid">${cells}</div>`;
 }
 
@@ -426,10 +446,7 @@ function render() {
     list = soon.map(i => renderCard(i, today)).join('');
   } else if (state.tab === 'packs') {
     title = '付费礼包';
-    list = `<div class="es-sub2" role="tablist">
-      <button class="es-sub2-btn${state.packServer === 'global' ? ' is-on' : ''}" data-server="global">国际服</button>
-      <button class="es-sub2-btn${state.packServer === 'cn' ? ' is-on' : ''}" data-server="cn">国服</button>
-    </div>` + packsHtml();
+    list = packsHtml();
   } else {
     title = '全部开放记录';
     list = [...now, ...soon, ...past].map(i => renderCard(i, today)).join('');
@@ -438,7 +455,7 @@ function render() {
   const tabs = [
     ['now', '进行中', now.length],
     ['soon', '即将开始', soon.length],
-    ['packs', '礼包', packs.length],
+    ['packs', '礼包', (packsAll || []).length],
     ['all', '全部', data.instances.length],
   ].map(([key, label, n]) => `
     <button class="es-seg-btn${state.tab === key ? ' is-on' : ''}" data-tab="${key}" role="tab" aria-selected="${state.tab === key}">
@@ -535,9 +552,9 @@ function render() {
       .es-pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 8px; }
       .es-pack { margin: 0; border: 1px solid var(--hub-sep); border-radius: var(--hub-r); background: var(--hub-card);
         overflow: hidden; display: flex; flex-direction: column; }
-      .es-pack-img { aspect-ratio: 4 / 3; background: var(--hub-accent-bg); display: flex; align-items: center;
+      .es-pack-img { aspect-ratio: 1 / 1; background: var(--hub-accent-bg); display: flex; align-items: center;
         justify-content: center; overflow: hidden; position: relative; }
-      .es-pack-img img { width: 100%; height: 100%; object-fit: contain; }
+      .es-pack-img img { width: 84%; height: 84%; object-fit: contain; }
       .es-pack-ph { font-size: 24px; }
       .es-pack-live { position: absolute; top: 5px; right: 5px; font-size: 9.5px; font-weight: 700;
         padding: 2px 6px; border-radius: 999px; background: var(--hub-accent-ink); color: #fff;
@@ -562,7 +579,7 @@ function render() {
     </style>
     <div class="es-wrap">
       <h1 class="es-title">活动与商店</h1>
-      <p class="es-sub">历次活动开放记录与商店礼包。国际服价格是上架时的美元标价，国服是人民币标价（各区间定价不同，仅供参考）。数据来自 SkyGame-Data（MIT）与 bwiki 礼包图鉴。</p>
+      <p class="es-sub">历次活动开放记录与商店礼包。价格统一写成「国服 ￥ / 国际服 $」，美元按官方档位换算（0.99↔6、1.99↔12、2.99↔18、3.99↔25、4.99↔30/38、6.99↔45、9.99↔68、11.99↔78、12.99↔85/88、14.99↔98、19.99↔128/148、24.99↔168、29.99↔198）。数据来自 SkyGame-Data（MIT）与 bwiki 礼包图鉴。</p>
       <div class="es-seg" role="tablist">${tabs}</div>
       ${renderSeasonBanner(now)}
       ${ticketsHtml()}
@@ -582,15 +599,6 @@ function bind() {
       const tab = btn.dataset.tab;
       if (tab === state.tab) return;
       state.tab = tab;
-      render();
-    });
-  });
-
-  container.querySelectorAll('.es-sub2-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const server = btn.dataset.server;
-      if (server === state.packServer) return;
-      state.packServer = server;
       render();
     });
   });
@@ -623,9 +631,8 @@ export function mount(cont) {
     seasons = [];
     loadSeasons().then(list => { seasons = list; if (seasons.length) render(); });
   }
-  if (!cnPacks) {
-    cnPacks = null;
-    loadCnPacks().then(list => { cnPacks = list; if (state.tab === 'packs') render(); });
+  if (!packsAll) {
+    loadPacksAll().then(list => { packsAll = list; if (state.tab === 'packs') render(); });
   }
 
   if (data) { render(); return; }

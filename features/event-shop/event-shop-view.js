@@ -374,10 +374,13 @@ function packsHtml() {
     const cny = isCn
       ? (p.price != null ? '¥' + (Number(p.price) % 1 ? Number(p.price).toFixed(2) : Number(p.price)) : '—')
       : (p.price != null ? `$${p.price}` : '—');
-    const sub = `${p.year || ''}${p.event ? ' · ' + p.event : ''}`;
+    const sub = isCn
+      ? `${p.year ? p.year + ' · ' : ''}${p.event && p.event !== '官方商店常售' ? p.event + ' · ' : ''}${p.type || ''}`
+      : `${p.year || ''}${p.event ? ' · ' + p.event : ''}`;
     const icon = p.img || p.icon;
     const ph = icon ? `<img src="${icon}" alt="" loading="lazy" decoding="async">` : `<span class="es-pack-ph">🎁</span>`;
-    const badge = isCn && p.live ? '<span class="es-pack-live">在售</span>' : '';
+    const badge = (isCn && p.cnOnly ? '<span class="es-pack-cn">国服独有</span>' : '')
+      + (isCn && p.live ? '<span class="es-pack-live">在售</span>' : '');
     return `
       <figure class="es-pack" title="${escapeHtml(p.name)}">
         <div class="es-pack-img">${ph}${badge}</div>
@@ -538,6 +541,9 @@ function render() {
       .es-pack-ph { font-size: 24px; }
       .es-pack-live { position: absolute; top: 5px; right: 5px; font-size: 9.5px; font-weight: 700;
         padding: 2px 6px; border-radius: 999px; background: var(--hub-accent-ink); color: #fff;
+        letter-spacing: .02em; }
+      .es-pack-cn { position: absolute; top: 5px; left: 5px; font-size: 9.5px; font-weight: 700;
+        padding: 2px 6px; border-radius: 999px; background: var(--hub-sep); color: var(--hub-text-2);
         letter-spacing: .02em; }
       .es-pack figcaption { padding: 7px 9px 9px; display: flex; flex-direction: column; gap: 2px; }
       .es-pack-name { font-size: 12px; font-weight: 600; line-height: 1.3; overflow: hidden;

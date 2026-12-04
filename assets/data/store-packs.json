@@ -1937,187 +1937,204 @@
 "price": 98.0,
 "usd": null,
 "event": "官方商店常售",
-"type": "商店",
+"type": "常驻",
 "date": "",
 "year": null,
 "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc72-25480f5e72905e7ab352fdf7045dfd1f.png",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Gift Season Pass",
 "price": 68.0,
 "usd": null,
 "event": "官方商店常售",
-"type": "商店",
+"type": "常驻",
 "date": "",
 "year": null,
 "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/spassg-dd743d864f9e5572d28d87030ed6f2b9.png",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Season Pass Pack",
 "price": 148.0,
 "usd": null,
 "event": "官方商店常售",
-"type": "商店",
+"type": "常驻",
 "date": "",
 "year": null,
 "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/spassp3-ff71d2db8bc643d15063c8d331780a96.png",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Season Pass Regular",
 "price": 68.0,
 "usd": null,
 "event": "官方商店常售",
-"type": "商店",
+"type": "常驻",
 "date": "",
 "year": null,
 "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/spassr-e595920f56354f2e9d4e63175134e56c.png",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Sparrow Appreciation Pack",
 "price": 68.0,
 "usd": null,
 "event": "官方商店常售",
-"type": "商店",
+"type": "常驻",
 "date": "",
 "year": null,
 "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc100-1f863ef4f93c47b21ae57de74b56a380.png",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Spring Clover Sprout",
 "price": 698.0,
 "usd": null,
-"event": "官方商店常售",
-"type": "商店",
+"event": "花憩节",
+"type": "限时",
 "date": "",
 "year": null,
 "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/xsnc02-db748b92ffd97c84137317aad0309cae.png",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Starry Night's Kiss",
 "price": 38.0,
 "usd": null,
-"event": "官方商店常售",
-"type": "商店",
+"event": "致梵高季",
+"type": "限时",
 "date": "",
 "year": null,
 "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc207-dd8c447f08d8a2df6add3c726bb8b06c.png",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Starry Night's Visage",
 "price": 22.0,
 "usd": null,
-"event": "官方商店常售",
-"type": "商店",
+"event": "致梵高季",
+"type": "限时",
 "date": "",
 "year": null,
 "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc206-62dfef640dcbda6ef60796cd81f9854b.png",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Style Butterfly Clips ",
 "price": 38.0,
 "usd": null,
-"event": "官方商店常售",
-"type": "商店",
+"event": "时装节",
+"type": "限时",
 "date": "",
 "year": null,
 "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/b729f29f5f2a15802f5d13b9d639131b.gif",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Style Dapper Trio",
 "price": 98.0,
 "usd": null,
-"event": "官方商店常售",
-"type": "商店",
+"event": "时装节",
+"type": "限时",
 "date": "",
 "year": null,
 "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/96d516804020f2d73b93e21d0c3917b2.gif",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Style Flame Sunglasses",
 "price": 22.0,
 "usd": null,
-"event": "官方商店常售",
-"type": "商店",
+"event": "时装节",
+"type": "限时",
 "date": "",
 "year": null,
 "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/368a8220089319f184acac239d394852.gif",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Style Fluffy Coat",
 "price": 88.0,
 "usd": null,
-"event": "官方商店常售",
-"type": "商店",
+"event": "时装节",
+"type": "限时",
 "date": "",
 "year": null,
 "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/cc57d4086f64fab13e423ffde66d440b.gif",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Style Heart Sunglasses",
 "price": 38.0,
 "usd": null,
-"event": "官方商店常售",
-"type": "商店",
+"event": "时装节",
+"type": "限时",
 "date": "",
 "year": null,
 "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/309ab55451201aebcab2efb2f2969f92.gif",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Style Wide-Leg Jeans",
 "price": 68.0,
 "usd": null,
-"event": "官方商店常售",
-"type": "商店",
+"event": "时装节",
+"type": "限时",
 "date": "",
 "year": null,
 "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/d46cafe8f360a9d44acde33daf0bf3e5.gif",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Sunflower Dress",
 "price": 698.0,
 "usd": null,
-"event": "官方商店常售",
-"type": "商店",
+"event": "花憩节",
+"type": "限时",
 "date": "",
 "year": null,
 "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/xsnc04-eb281998f8f54e1a1304764e4860c709.png",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Sunflower Headband",
 "price": 698.0,
 "usd": null,
-"event": "官方商店常售",
-"type": "商店",
+"event": "花憩节",
+"type": "限时",
 "date": "",
 "year": null,
 "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/xsnc01-a59d8e21a6ccd4887e591bfff282bfda.png",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "Sunflower Neck Tie",
 "price": 698.0,
 "usd": null,
-"event": "官方商店常售",
-"type": "商店",
+"event": "花憩节",
+"type": "限时",
 "date": "",
 "year": null,
 "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/xsnc03-4ebf52476eba04317e97fbabf880144f.png",
-"live": true
+"live": true,
+"cnOnly": true
 },
 {
 "name": "大耳狗云朵秋千礼包",

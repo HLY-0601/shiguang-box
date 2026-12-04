@@ -11918,9 +11918,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "NCVjZVkwSo",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "00xVeEcFGx",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -11963,9 +11961,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "IA6zkzUKRC",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "tzmOxWzueh",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -12006,9 +12002,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "4ZLWhKCEEl",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "05wSj1dyAK",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -12066,9 +12060,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "MH3rLTidMd",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "sJRgP2oxK6",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -13069,9 +13061,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "mGvgBL8hpn",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "cq-IJWqb7_",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -13151,9 +13141,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "-r5lQ3ZugZ",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "Jp6_7kTLS2",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -14129,9 +14117,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "en_VEKZitX",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "mfoVfazSNx",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -14209,9 +14195,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "tVXCCDv6Ll",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "1wQzUDtFrC",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -14265,9 +14249,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "m_CWBnno1c",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "jIgAsmOXcH",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -16295,9 +16277,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "mQ2jU8yZwP",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "kvggIFZaT3",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -16364,9 +16344,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "GpBPsEWVPr",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "mEvAN9gteG",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20748,9 +20726,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "Wr3ARpnOvj",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "RcY1hWSqz-",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20802,9 +20778,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "vS2pHP4Ua3",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "rzTxvn-C-L",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20817,9 +20791,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "11r56gZ035",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "SWbjGomlNC",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20871,9 +20843,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "_cofE3qPH8",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "7JfGJ7SciM",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20886,9 +20856,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "to7beOrL1r",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "Z10jNHU46P",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20940,9 +20908,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "JwqkysH0p7",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "sKT8LvMLjD",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20955,9 +20921,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "RJbMDvqPFo",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "BliLw-6mPb",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23049,9 +23013,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "tzI9RG4290",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "0f_K0ZZDvt",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23064,9 +23026,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "NQLhGo3wVU",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "QGqFI8P5eX",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23105,9 +23065,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "CVZOVQxIn7",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "ylO_HPX6oM",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23120,9 +23078,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "0hGiGPNCzb",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "Q7fEICa0-8",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23161,9 +23117,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "8kcD2KTQ_x",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "52qGpxeSzO",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23176,9 +23130,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "L1I8Uo47XP",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "HuPhXSOb0L",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23232,9 +23184,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "aLhY8eo_Vs",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "hpYRRuKPrf",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -26325,9 +26275,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "kpxZP8FnR0",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "zZECdGu82K",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -26353,9 +26301,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "Ver8cPlcgY",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "Fvw9PSl5Yc",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -26368,9 +26314,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "HbQTtrY71v",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "T4YhxmDLDx",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -26396,9 +26340,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "LCKeQCjXhH",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "Bqk5icCyoa",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -26424,9 +26366,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "wBzelEdUAQ",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "HpuikQ-KJz",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -27124,9 +27064,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "yxPPGH-woJ",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "vkEGa6fKaY",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -27152,9 +27090,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "2TXRk9FRs-",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "r62F4kbMp4",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -27195,9 +27131,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "ljL8xVlKd5",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "otoaOaPh_P",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -31669,9 +31603,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "Fd0D4EM66Q",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "sIl_d9jexO",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -31723,9 +31655,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "TvCYJrRv_Y",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "GYEdlq522n",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -31777,9 +31707,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "O__j9AyTix",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "WVmBnD7MoH",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -31833,9 +31761,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "e4zOJAc5up",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "A69vvaZvXD",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -39559,9 +39485,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "CooOSXEL7X",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "Pnwp-K4w06",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -39587,9 +39511,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "By1cVF2PA6",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "YH8MCFzTcf",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -39615,9 +39537,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "-7mzd9H_W6",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "ZqbtSzrvGp",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -39630,9 +39550,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "aN6Uh91VMM",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "d1rx4S5IP3",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -39673,9 +39591,7 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "wpRxW2OZO2",
-        "cost": {
-          "c": 3
-        },
+        "cost": {},
         "itemGuid": "3wr_nQ1GpD",
         "itemName": "Heart",
         "itemNameJa": "ハート",

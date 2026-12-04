@@ -665,58 +665,87 @@ function renderTree(body, spiritGuid) {
   }));
 }
 
-function drawEdges(container, lay) {
-  const svg = container.querySelector('.tr-lines');
-  if (!svg) return;
-  const W = container.clientWidth, H = container.clientHeight;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const byPos = new Map();
-  container.querySelectorAll('.tr-node').forEach(el => {
-    byPos.set(`${el.style.gridColumn.split(':')[0]}|${el.style.gridRow.split(':')[0]}`, el);
-  });
-  const posOf = (x, y) => {
-    const el = container.querySelector(`.tr-node[data-x="${x}"][data-y="${y}"]`);
-    return el ? { cx: el.offsetLeft + el.offsetWidth / 2, top: el.offsetTop + el.offsetHeight, bottom: el.offsetTop } : null;
-  };
-  svg.innerHTML = lay.e.map(([x1, y1, x2, y2]) => {
-    const a = posOf(x1, y1), b = posOf(x2, y2);
-    if (!a || !b) return '';
-    return `<path d="M${a.cx} ${a.top} L${a.cx} ${a.top + 12} L${b.cx} ${b.bottom - 12} L${b.cx} ${b.bottom}" />`;
-  }).join('');
-}
+const TREE_CELL = { w: 112, h: 92, box: 56 };
 
 function treeGrid(lay) {
-  const rows = lay.r;
+  const cols = Math.max(...lay.n.map(n => n.x)) + 1;
+  const rows = lay.r || (Math.max(...lay.n.map(n => n.y)) + 1);
+  const { w: CW, h: CH, box: BOX } = TREE_CELL;
+  const PAD = 30, PADY = 30;
+  const W = cols * CW + PAD * 2;
+  const H = rows * CH + PADY + 6;
+
+  // 父链 + 动作等级（从根一路数第几个 Emote）
   const prevOf = new Map();
-  // 由边反推每个节点的祖先链（近似：父链）
+  const parentOf = new Map();
   lay.e.forEach(([x1, y1, x2, y2]) => {
     const parent = lay.n.find(n => n.x === x1 && n.y === y1);
     const child = lay.n.find(n => n.x === x2 && n.y === y2);
     if (!parent || !child) return;
-    const base = prevOf.get(parent.g) || [];
-    prevOf.set(child.g, base.concat(parent.g));
+    parentOf.set(child.g, parent);
+    prevOf.set(child.g, (prevOf.get(parent.g) || []).concat(parent.g));
   });
-  return `<div class="tr" style="grid-template-rows:repeat(${rows}, auto)">
-    <svg class="tr-lines"></svg>
-    ${lay.n.map(n => {
-      const got = hasNode(n.g);
-      const icon = nodeIcon(n.i);
-      const c = n.cost || {};
-      const real = REAL_TYPES.has(n.t || '');
-      const cost = [
-        c.sc ? `<span class="sc">${c.sc}</span>` : '',
-        c.c ? `<span>${c.c}</span>` : '',
-        c.ac ? `<span class="ac">${c.ac}</span>` : '',
-        c.h ? `<span class="h">${c.h}</span>` : '',
-      ].join('');
-      return `<button class="tr-node${got ? ' is-got' : ''}" data-g="${n.g}" data-prev="${(prevOf.get(n.g) || []).join(',')}"
-        style="grid-column:${n.x + 1};grid-row:${n.y + 1}" data-x="${n.x}" data-y="${n.y}">
-        ${icon ? `<img loading="lazy" src="${escapeHtml(imgUrl(icon))}" alt="">` : ''}
-        ${cost ? `<span class="tr-cost">${cost}</span>` : ''}
-        <span class="tr-name">${escapeHtml(n.n || (n.i ? itemName(n.i) : '节点'))}</span>
-      </button>`;
-    }).join('')}
+  const emoteLevel = new Map();
+  lay.n.forEach(n => {
+    let lv = 0, cur = n;
+    while (cur) {
+      if (cur.t === 'Emote') lv += 1;
+      cur = parentOf.get(cur.g);
+    }
+    if (lv) emoteLevel.set(n.g, lv);
+  });
+
+  const total = { c: 0, h: 0, ac: 0 };
+  lay.n.forEach(n => { const c = n.cost || {}; total.c += c.c || 0; total.h += c.h || 0; total.ac += c.ac || 0; });
+
+  const costIcons = (c) => [
+    c.sc ? `<span class="tcg sc"><svg><use href="#i-star-candle"></use></svg>${c.sc}</span>` : '',
+    c.c ? `<span class="tcg"><svg><use href="#i-candle"></use></svg>${c.c}</span>` : '',
+    c.ac ? `<span class="tcg ac"><svg><use href="#i-flame"></use></svg>${c.ac}</span>` : '',
+    c.h ? `<span class="tcg h"><svg><use href="#i-heart"></use></svg>${c.h}</span>` : '',
+  ].join('');
+
+  const nodes = lay.n.map(n => {
+    const got = hasNode(n.g);
+    const icon = nodeIcon(n.i);
+    const c = n.cost || {};
+    const lv = n.t === 'Emote' ? emoteLevel.get(n.g) : 0;
+    const left = PAD + n.x * CW + (CW - BOX) / 2;
+    const top = PADY + n.y * CH;
+    return `<button class="tr-node${got ? ' is-got' : ''}" data-g="${escapeHtml(n.g)}" data-prev="${(prevOf.get(n.g) || []).join(',')}"
+      style="left:${left}px;top:${top}px" data-x="${n.x}" data-y="${n.y}">
+      ${lv ? `<span class="tr-lv">等级${lv}</span>` : ''}
+      <span class="tr-art">${icon ? `<img loading="lazy" src="${escapeHtml(imgUrl(icon))}" alt="">` : ''}</span>
+      ${Object.keys(c).length ? `<span class="tr-cost">${costIcons(c)}</span>` : ''}
+      <span class="tr-name">${escapeHtml(n.n || (n.i ? itemName(n.i) : '节点'))}</span>
+    </button>`;
+  }).join('');
+
+  const sum = [
+    total.c ? `<span class="tcg"><svg><use href="#i-candle"></use></svg>${total.c}</span>` : '',
+    total.h ? `<span class="tcg h"><svg><use href="#i-heart"></use></svg>${total.h}</span>` : '',
+    total.ac ? `<span class="tcg ac"><svg><use href="#i-flame"></use></svg>${total.ac}</span>` : '',
+  ].join('');
+
+  return `<div class="tr-wrap">
+    <div class="tr" style="width:${W}px;height:${H}px">
+      <svg class="tr-lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"></svg>
+      ${nodes}
+    </div>
+    ${sum ? `<div class="tr-sum">总计 ${sum}</div>` : ''}
   </div>`;
+}
+
+function drawEdges(container, lay) {
+  const svg = container.querySelector('.tr-lines');
+  if (!svg) return;
+  const { w: CW, h: CH, box: BOX } = TREE_CELL;
+  const PAD = 30, PADY = 30;
+  const at = (x, y) => ({ cx: PAD + x * CW + CW / 2, top: PADY + y * CH, bottom: PADY + y * CH + BOX });
+  svg.innerHTML = lay.e.map(([x1, y1, x2, y2]) => {
+    const a = at(x1, y1), b = at(x2, y2);
+    return `<path d="M${a.cx} ${a.bottom + 3} L${b.cx} ${b.top - 4}" />`;
+  }).join('');
 }
 
 function renderLayers(tree) {

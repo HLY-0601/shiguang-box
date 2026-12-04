@@ -127,52 +127,50 @@
   .wb-cat { font-size: 14px; }
 }
 
-/* ---------------- 三列树 ---------------- */
+/* ---------------- 兑换树（单脊 + 斜枝） ---------------- */
+.tr-wrap { overflow-x: auto; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; }
 .tr {
-  --wb-bg: #101c26;
-  --wb-cell: rgba(255,255,255,.05);
-  --wb-got: #1d3d24;
-  --wb-got-line: #3f8b4a;
-  --wb-got-check: #6fd67c;
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px 0;
-  padding: 16px 10px 22px;
-  border-radius: 16px;
-  background: var(--wb-bg);
-  overflow-x: auto;
+  border-radius: 18px;
+  background: radial-gradient(120% 90% at 50% 0%, #16273a 0%, #101c26 60%, #0c1620 100%);
+  flex: 0 0 auto;
 }
 .tr-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.tr-lines path { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tr-lines path { fill: none; stroke: rgba(255,255,255,.20); stroke-width: 1.5; stroke-linecap: round; }
 
 .tr-node {
-  position: relative; z-index: 1; color: #e8eef3;
-  justify-self: center; align-self: center;
-  width: 66px; height: 66px; border-radius: 12px;
-  border: 1px solid rgba(255,255,255,.09);
+  position: absolute; width: 56px; height: 56px; padding: 0;
+  appearance: none; border: 0; background: none; color: #e8eef3; cursor: pointer;
+  z-index: 1;
+}
+.tr-node:hover { transform: translateY(-2px); }
+.tr-art {
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 16px;
   background: rgba(255,255,255,.05);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 5px; cursor: pointer;
-  transition: transform .16s cubic-bezier(.2,.9,.3,1.2), background .15s ease, border-color .15s ease;
+  border: 1px solid rgba(255,255,255,.10);
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
-.tr-node:hover { transform: translateY(-2px); background: rgba(255,255,255,.11); }
-.tr-node img { width: 100%; height: 100%; object-fit: contain; }
-.tr-node.is-got { background: var(--wb-got); border-color: var(--wb-got-line); }
-.tr-node.is-got::after {
-  content: '✓'; position: absolute; right: 5px; top: 4px; font-size: 12px; color: var(--wb-got-check); font-weight: 700;
-}
+.tr-art img { width: 84%; height: 84%; object-fit: contain; }
+.tr-node:hover .tr-art { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.14); }
+.tr-node.is-got .tr-art { background: rgba(44, 122, 60, .30); border-color: #3f8b4a; box-shadow: 0 0 0 1px rgba(111,214,124,.25); }
+
+/* 价格贴在节点右侧，跟参考图一样「图标 + 数字」 */
 .tr-cost {
-  position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%);
-  display: flex; gap: 3px; white-space: nowrap;
+  position: absolute; left: calc(100% + 9px); top: 50%; transform: translateY(-50%);
+  display: flex; align-items: center; gap: 7px; white-space: nowrap;
 }
-.tr-cost span {
-  font-size: 9px; line-height: 1; padding: 2px 4px; border-radius: 4px;
-  background: #223242; color: #cfe0ee;
+.tcg { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; color: #dfe9f2; font-variant-numeric: tabular-nums; }
+.tcg svg { width: 14px; height: 14px; }
+.tcg.h { color: #ffb9b9; }
+.tcg.ac { color: #ffcf7a; }
+.tcg.sc { color: #a8e6bd; }
+
+.tr-lv {
+  position: absolute; left: 50%; top: -15px; transform: translateX(-50%);
+  font-size: 10px; line-height: 1; color: #f0b35a; font-weight: 600; white-space: nowrap;
 }
-.tr-cost span.h { background: #43222a; color: #ffb3b3; }
-.tr-cost span.ac { background: #4a3a12; color: #ffd98a; }
-.tr-cost span.sc { background: #1f3a2b; color: #a8e6bd; }
+
 .tr-name {
   position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%) translateY(3px);
   font-size: 10.5px; color: #cfe0ee; background: #0b141b; padding: 3px 8px; border-radius: 6px;
@@ -180,9 +178,15 @@
 }
 .tr-node:hover .tr-name { opacity: 1; }
 
+.tr-sum {
+  display: flex; justify-content: center; align-items: center; gap: 16px;
+  margin: 10px 0 2px; padding: 7px 18px; border-radius: 12px;
+  background: #101c26; font-size: 12px; color: rgba(255,255,255,.55);
+}
+.tr-sum .tcg { font-size: 14px; }
+
 @media (max-width: 560px) {
-  .tr { gap: 26px 0; padding: 14px 6px; }
-  .tr-node { width: 62px; height: 62px; border-radius: 12px; }
+  .tr { transform-origin: top center; }
 }
 
 /* ---- 顶部工具条 / 视图切换 / 动作条 ---- */

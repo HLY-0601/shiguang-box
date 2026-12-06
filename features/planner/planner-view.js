@@ -8,6 +8,7 @@ import {
   load, save, hasItem, hasNode, toggleItem, toggleNode, unlockPath,
   counts, reset, exportJson, importJson, download,
 } from './planner-state.js';
+import { EVENT_SCHEDULE, WEEKLY_EVENTS, nextOccurrence, nextWeekly, isoWeekday } from './data/schedule.js';
 
 let root = null;
 let token = 0;
@@ -325,13 +326,6 @@ function nextEdenReset(now = Date.now()) {
 }
 
 /* 限时事件：相位取自游戏事件表（base_time + when），每 2 小时一轮 */
-function nextAtPhase(phaseMin, periodMin = 120, now = Date.now()) {
-  const period = periodMin * 60 * 1000;
-  const off = ((now % period) + period) % period;
-  const t = now - off + phaseMin * 60 * 1000;
-  return t < now ? t + period : t;
-}
-
 function fmtSpan(ms) {
   if (ms <= 0) return '00:00:00';
   const s = Math.floor(ms / 1000);
@@ -448,28 +442,18 @@ function renderToday() {
 
       <h2 class="td-h2">限时事件</h2>
       <div class="td-events">
-        <article class="td-event">
-          <span class="td-event-name">污染间歇泉</span>
-          <b class="td-v" data-cd="geyser">--</b>
-          <span class="td-sub">UTC 每 2 小时整点 · 约 15 分钟</span>
-        </article>
-        <article class="td-event">
-          <span class="td-event-name">奶奶的晚餐</span>
-          <b class="td-v" data-cd="grandma">--</b>
-          <span class="td-sub">UTC 每 2 小时 30 分 · 约 15 分钟</span>
-        </article>
-        <article class="td-event">
-          <span class="td-event-name">圣岛龟</span>
-          <b class="td-v" data-cd="turtle">--</b>
-          <span class="td-sub">UTC 奇数小时整点 · 约 15 分钟</span>
-        </article>
-        <article class="td-event">
-          <span class="td-event-name">梦想滑冰场</span>
-          <b class="td-v td-v-none">—</b>
-          <span class="td-sub">事件表里没有这一项，暂无排期</span>
-        </article>
+${EVENT_SCHEDULE.map(e => `        <article class="td-event">
+          <span class="td-event-name">${escapeHtml(e.n)}</span>
+          <b class="td-v" data-cd="${e.k}">--</b>
+          <span class="td-sub" data-at="${e.k}">${escapeHtml(e.note)}</span>
+        </article>`).join('\n')}
+${WEEKLY_EVENTS.map(w => `        <article class="td-event">
+          <span class="td-event-name">${escapeHtml(w.n)}</span>
+          <b class="td-v" data-cd="${w.k}">--</b>
+          <span class="td-sub">${escapeHtml(w.note)}</span>
+        </article>`).join('\n')}
       </div>
-      <p class="td-note">相位取自游戏事件表：间歇泉 UTC 整点、奶奶 30 分、圣岛龟奇数整点，每 2 小时一轮、持续约 15 分钟。滑冰场与每日光点（Daily light）的轮换表暂时没有可靠数据源，等拿到再补。</p>
+      <p class="td-note">时点对齐 <a href="https://sky-clock.netlify.app/" target="_blank" rel="noreferrer">Sky Clock</a> 的事件表：间歇泉偶数小时 :05、奶奶 :35、圣岛龟 :50，滑冰场周五~周日奇数小时整点；巢穴日落每小时 :40，极光音乐会偶数小时 :10，烟花节周一每 4 小时一次。全部按 UTC 计。</p>
     </section>`;
 
   const tick = () => {
@@ -483,9 +467,28 @@ function renderToday() {
     };
     set('daily', nextUtcMidnight(now) - now);
     set('eden', nextEdenReset(now) - now);
-    set('geyser', nextAtPhase(0, 120, now) - now);
-    set('grandma', nextAtPhase(30, 120, now) - now);
-    set('turtle', nextAtPhase(60, 120, now) - now);
+    for (const e of EVENT_SCHEDULE) {
+      const at = nextOccurrence(e, now);
+      set(e.k, at - now);
+      const sub = body.querySelector(`[data-at="${e.k}"]`);
+      if (!sub) continue;
+      const d = new Date(at);
+      const hh = String(d.getUTCHours()).padStart(2, '0');
+      const mm = String(d.getUTCMinutes()).padStart(2, '0');
+      const sameDay = d.toISOString().slice(0, 10) === new Date(now).toISOString().slice(0, 10);
+      if (!e.days) {
+        sub.textContent = `下一场 ${hh}:${mm}${sameDay ? '' : ' 明天'} UTC · ${e.note}`;
+      } else if (e.days.includes(isoWeekday(now))) {
+        sub.textContent = `下一场 ${hh}:${mm} UTC · ${e.note}`;
+      } else {
+        const wd = ['', '周一', '周二', '周三', '周四', '周五', '周六', '周日'][isoWeekday(at)];
+        sub.textContent = `今天没有 · 下次 ${wd} ${hh}:${mm} UTC`;
+      }
+    }
+    for (const w of WEEKLY_EVENTS) {
+      const at = nextWeekly(w, now);
+      set(w.k, at - now);
+    }
     if (seasonEnd) set('season', seasonEnd - now);
     if (tv) set('travel', tv.target - now);
   };

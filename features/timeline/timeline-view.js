@@ -96,12 +96,14 @@ function spanText(e) {
   const sameYear = e.start.slice(0, 4) === e.end.slice(0, 4);
   const left = e.start;
   const right = sameYear ? md(e.end) : e.end;
+  if (e.depart) return `${left} → ${right} 走`;
   return e.start === e.end ? left : `${left} → ${right}`;
 }
 
 function relText(e) {
   if (e.phase === 'active') {
-    return e.rel === 0 ? '今天结束' : `还剩 ${e.rel} 天`;
+    if (e.rel === 0) return e.depart ? '今天走' : '今天结束';
+    return e.depart ? `还剩 ${e.rel} 天走` : `还剩 ${e.rel} 天`;
   }
   if (e.phase === 'upcoming') {
     return e.rel === 0 ? '今天开始' : `${e.rel} 天后开始`;
@@ -184,7 +186,7 @@ function shellHtml() {
     </div>
     <div class="tl-body">${DATA ? listHtml() : '<p class="tl-empty">载入中…</p>'}</div>
     <p class="tl-foot">数据来自本站已在用的 SkyGame-Data 快照（季节 / 复刻先祖）与活动商店索引（年度活动），不额外抓取第三方资料；两份 JSON 重新生成后本页自动更新。<br>
-    复刻先祖的结束日按开始日 + 4 天推算（站内既有口径），与游戏内实际离场时间可能有几小时差异。</p>
+    复刻先祖按游戏内口径：周四 00:00 游戏时间（PT）来、隔周周一 00:00 走，共 4 天；时间线里的「走」就是离场那天的日期。</p>
   </div>`;
 }
 

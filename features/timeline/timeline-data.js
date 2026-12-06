@@ -49,9 +49,11 @@ export async function loadTimeline() {
     }
     for (const t of sky.traveling || []) {
       if (!t.d) continue;
+      // 游戏内口径：周四 00:00 PT 来、隔周周一 00:00 PT 走。
+      // end 记「离场那天的日期」（开始日 + 4 天），不是最后一个可玩日。
       entries.push({
         type: 'ts', name: t.n, sub: '',
-        start: t.d, end: addDays(t.d, visitDays - 1),
+        start: t.d, end: addDays(t.d, visitDays), depart: true,
       });
     }
   }
@@ -74,8 +76,14 @@ export async function loadTimeline() {
   }
 
   for (const e of entries) {
-    e.phase = phaseOf(e.start, e.end, today);
-    e.days = daysBetween(e.start, e.end) + 1;
+    if (e.depart) {
+      // 离场日当天 00:00 PT 就已经走了，所以用「< end」而不是「<= end」
+      e.phase = today < e.start ? 'upcoming' : (today < e.end ? 'active' : 'past');
+      e.days = daysBetween(e.start, e.end);
+    } else {
+      e.phase = phaseOf(e.start, e.end, today);
+      e.days = daysBetween(e.start, e.end) + 1;
+    }
     e.rel = e.phase === 'active' ? daysBetween(today, e.end)
       : e.phase === 'upcoming' ? daysBetween(today, e.start)
         : daysBetween(e.end, today);

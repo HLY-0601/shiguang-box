@@ -365,6 +365,17 @@ function currentSeason() {
   }) || null;
 }
 
+/* UTC 时间戳 → 「今天 16:00」/「12-14 16:00」（按 UTC+8） */
+function fmtCst(ms) {
+  const d = new Date(ms + 8 * 3600e3);
+  const now = new Date(Date.now() + 8 * 3600e3);
+  const hm = `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+  const day = d.toISOString().slice(0, 10);
+  if (day === now.toISOString().slice(0, 10)) return `今天 ${hm}`;
+  if (day === new Date(now.getTime() + 864e5).toISOString().slice(0, 10)) return `明天 ${hm}`;
+  return `${day.slice(5)} ${hm}`;
+}
+
 /* 复刻先祖：周四 16:00（UTC+8）来、周一 16:00 走，两周一轮 */
 function nextTraveling() {
   if (!DATA.traveling.length) return null;
@@ -372,7 +383,8 @@ function nextTraveling() {
   const cycle = 14 * DAY_MS;
   const stay = 4 * DAY_MS;
   const list = DATA.traveling.slice().sort((a, b) => (a.d < b.d ? 1 : -1));
-  const starts = list.map(t => ({ t, ms: Date.parse(`${t.d}T15:00:00Z`) })).filter(x => !Number.isNaN(x.ms));
+  // 周四 16:00（UTC+8）= 08:00Z 来，周一 16:00 走
+  const starts = list.map(t => ({ t, ms: Date.parse(`${t.d}T08:00:00Z`) })).filter(x => !Number.isNaN(x.ms));
 
   // 正在复刻中（周四到周一这四天）
   const on = starts.find(x => x.ms <= now && now < x.ms + stay);
@@ -429,7 +441,7 @@ function renderToday() {
           <span class="td-k">复刻先祖</span>
           <b class="td-v" data-cd="travel">--</b>
           <span class="td-sub">${tv ? (tv.ongoing
-            ? `进行中 · ${tv.spirit && tv.spirit.n ? escapeHtml(tv.spirit.n) : ''} · ${new Date(tv.start).toISOString().slice(0, 10)} 起到 ${new Date(tv.end).toISOString().slice(5, 10)}`
+            ? `进行中 · ${tv.spirit && tv.spirit.n ? escapeHtml(tv.spirit.n) : ''} · ${fmtCst(tv.end)} 走`
             : `下次 ${new Date(tv.start).toISOString().slice(0, 10)}${tv.spirit && tv.spirit.n ? ` · ${escapeHtml(tv.spirit.n)}（预估）` : ''} · 两周一轮`) : '暂无记录'}</span>
         </article>
       </div>

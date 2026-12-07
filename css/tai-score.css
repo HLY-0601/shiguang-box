@@ -525,6 +525,7 @@
 .tai-score-view .perf-key-hint { font-size: clamp(9px, 2vw, 12px); font-weight: 700; opacity: 0.5; letter-spacing: 0.5px; }
 .tai-score-view .perf-key:active, .tai-score-view .perf-key.pressed-flash { transform: scale(0.93); background: var(--pink-bg); color: var(--pink-d); }
 .tai-score-view .perf-key.target { background: var(--card); color: var(--pink-d); box-shadow: 0 0 0 3px var(--pink) inset; animation: tsPerfPulse 0.9s ease-in-out infinite; }
+.tai-score-view .perf-key.target.pr-dim { opacity: .45; animation: none; }
 .tai-score-view .perf-key.hit { background: var(--green); color: #fff; box-shadow: none; animation: none; }
 .tai-score-view .perf-key.miss-flash { background: var(--red); color: #fff; }
 @keyframes tsPerfPulse {

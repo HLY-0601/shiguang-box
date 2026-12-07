@@ -9,7 +9,8 @@ import { NOTE_LABELS, noteLabel, INSTRUMENT_LABELS, instrumentLabel } from './da
 import * as S from './tai-score-state.js';
 import * as A from './tai-score-audio.js';
 import { RT, escapeHtml, showToast, trapPush, trapPop } from './tai-score-runtime.js';
-import { getPracticeRange, stopPlayback, renderLastResult, registerPerfKeyHintRefresher } from './tai-score-editor.js';
+import { getPracticeRange, stopPlayback, renderLastResult, registerPerfKeyHintRefresher, onPracticeRangeChange } from './tai-score-editor.js';
+import * as PC from './practice/practice-core.js';
 
 let titlesRenderer = null;
 export function registerTitlesRenderer(fn) { titlesRenderer = fn; }
@@ -115,6 +116,15 @@ function recordPerfResult() {
   const song = RT.currentSong;
   if (!song) return;
   if (RT.perfMode === 'test') {
+    PC.recordExam(song.id, {
+      mistakes: RT.perfMistakeCount,
+      rangeFrom: RT.perfRangeStart,
+      rangeTo: RT.perfRangeEnd,
+    });
+  } else if (RT.perfMode === 'practice') {
+    PC.recordPractice(song.id);
+  }
+  if (RT.perfMode === 'test') {
     song.lastTestResult = { at: Date.now(), mistakes: RT.perfMistakeCount };
   } else if (RT.perfMode === 'practice') {
     song.lastPracticeResult = { at: Date.now() };
@@ -162,16 +172,21 @@ export function onPerfKeyPress(idx) {
         setTimeout(() => goToNextPerfFrame(), 220);
       }
     }
-  } else if (RT.perfMode === 'test') {
-    // 試験モードでは、お手本（光っているマス）が出ていない状態で不正解を押した場合は
-    // ミスとして数え、そのマスをもう一度最初からやり直させる
-    RT.perfMistakeCount++;
-    RT.perfHitSet = new Set();
-    if (el) {
-      el.classList.add('miss-flash');
-      setTimeout(() => el.classList.remove('miss-flash'), 250);
+  } else {
+    // 練習システム: 間違えた音を押したマスを裏で記録する（両モード共通）。
+    // 記録先のマス = 今アクティブなマス（RT.perfFrameIndex）。
+    PC.recordMistake(song.id, RT.perfFrameIndex);
+    if (RT.perfMode === 'test') {
+      // 試験モードでは、お手本（光っているマス）が出ていない状態で不正解を押した場合は
+      // ミスとして数え、そのマスをもう一度最初からやり直させる
+      RT.perfMistakeCount++;
+      RT.perfHitSet = new Set();
+      if (el) {
+        el.classList.add('miss-flash');
+        setTimeout(() => el.classList.remove('miss-flash'), 250);
+      }
+      document.getElementById('perfFooter').innerHTML = t('wrongAnswerFooter', { count: RT.perfMistakeCount });
     }
-    document.getElementById('perfFooter').innerHTML = t('wrongAnswerFooter', { count: RT.perfMistakeCount });
   }
 }
 
@@ -193,6 +208,7 @@ function goToNextPerfFrame() {
     }
     document.getElementById('perfProgress').textContent = `${totalInRange} / ${totalInRange}`;
     recordPerfResult();
+    if (RT.perfMode === 'practice') renderPerfLoopOptions();
     return;
   }
   const posInRange = RT.perfFrameIndex - RT.perfRangeStart + 1;
@@ -208,11 +224,51 @@ function goToNextPerfFrame() {
 function highlightPerfTargets() {
   clearPerfTargets();
   const frame = RT.currentSong.frames[RT.perfFrameIndex] || [];
-  frame.forEach(idx => {
+  const level = PC.getHintLevel(RT.currentSong.id);
+  if (level === 3 || frame.length === 0) return; // 3 = なし（光らない）
+  const targets = level === 2 ? frame.slice(0, 1) : frame; // 2 = 最初の1音だけ
+  targets.forEach(idx => {
     const el = document.querySelector(`#perfGrid .perf-key[data-idx="${idx}"]`);
-    if (el) el.classList.add('target');
+    if (el) {
+      el.classList.add('target');
+      if (level > 0) el.classList.add('pr-dim'); // 1,2 = うすい
+    }
   });
 }
 function clearPerfTargets() {
   document.querySelectorAll('#perfGrid .perf-key').forEach(el => el.classList.remove('target', 'hit'));
+}
+
+/* 練習を通し終えた直後の選択肢（本家 2026-11-30「もう一周」系） */
+function renderPerfLoopOptions() {
+  const song = RT.currentSong;
+  if (!song) return;
+  const footer = document.getElementById('perfFooter');
+  if (!footer) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'pr-loop-options';
+  wrap.style.cssText = 'margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; justify-content:center;';
+  const mk = (label, fn) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.style.cssText = 'font:inherit; font-size:13px; padding:6px 12px; border-radius:999px; cursor:pointer; background:var(--card); color:var(--text); border:1px solid var(--line);';
+    b.addEventListener('click', fn);
+    return b;
+  };
+  wrap.appendChild(mk('もう一周', () => startPerfSession('practice')));
+  wrap.appendChild(mk('ヒントを下げてもう一周', () => {
+    PC.lowerHintLevel(song.id);
+    startPerfSession('practice');
+  }));
+  wrap.appendChild(mk('広げてもう一周', () => {
+    // 範囲の保存形式は入力欄（1始まり）。末尾を2マス広げて保存してから再開する。
+    const endInput = document.getElementById('practiceRangeEnd');
+    if (endInput) {
+      endInput.value = String(Math.min(song.frames.length, (parseInt(endInput.value, 10) || song.frames.length) + 2));
+      onPracticeRangeChange();
+    }
+    startPerfSession('practice');
+  }));
+  footer.appendChild(wrap);
 }

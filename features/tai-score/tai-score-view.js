@@ -51,12 +51,30 @@ import * as P from './tai-score-perf.js';
 import * as AudioImport from './import/audio-import.js';
 import * as ImageImport from './import/image-import.js';
 import * as MidiImport from './import/midi-import.js';
+import * as PU from './practice/practice-ui.js';
 
 const STYLE_LINK_ID = 'tai-score-view-styles';
 const ICON_SPRITE_ID = 'tai-score-icon-sprite';
 
 E.registerTitlesRenderer(() => renderTitles());
 P.registerTitlesRenderer(() => renderTitles());
+
+PU.ensurePracticeStyles();
+E.registerPracticePanelRenderer(() => {
+ const el = document.getElementById('practicePanel');
+ const song = RT.currentSong;
+ if (!el || !song) return;
+ PU.renderPracticePanel(el, song.id, {
+ totalFrames: song.frames.length,
+ onJumpToCell: cell => E.selectFrame(cell),
+ onPracticeRange: ({ rangeFrom, rangeTo }) => {
+ document.getElementById('practiceRangeStart').value = String(rangeFrom + 1);
+ document.getElementById('practiceRangeEnd').value = String(rangeTo + 1);
+ E.onPracticeRangeChange();
+ P.openPractice();
+ },
+ });
+});
 
 /* ================================================================
  公開API
@@ -414,6 +432,7 @@ function renderComposeOverlay() {
  </div>
 
  <div class="last-result-row" id="lastResultRow"></div>
+ <div id="practicePanel"></div>
 
  <div class="compose-timeline-head">
  <span class="compose-timeline-label">${escapeHtml(t('frameSectionLabel'))}</span>
@@ -581,6 +600,7 @@ function getSortedFilteredSongs() {
  return songs;
 }
 function renderLibrary() {
+ PU.ensurePracticeStyles();
  const sortSelect = document.getElementById('librarySortSelect');
  if (sortSelect) sortSelect.value = librarySort;
  const hasAnySongs = S.loadSongs().length > 0;
@@ -602,12 +622,13 @@ function renderLibrary() {
  <div class="song-card" data-song-id="${s.id}">
  <div class="song-card-head">
  <div>
- <div class="song-card-name">${escapeHtml(s.name || t('untitledSong'))}</div>
+ <div class="song-card-name">${escapeHtml(s.name || t('untitledSong'))} ${PU.reviewBadgeHtml(s.id)}</div>
  <div class="song-card-meta">${escapeHtml(t('songCardMeta', { frames: s.frames.length, notes: noteCount, bpm: s.bpm, date: dateStr }))}</div>
  </div>
  </div>
  <div class="song-card-btns">
  <button type="button" class="mini-btn primary" data-act="open-editor" data-id="${s.id}">${escapeHtml(t('openBtn'))}</button>
+ <button type="button" class="mini-btn" data-act="practice-song" data-id="${s.id}">練習</button>
  <button type="button" class="mini-btn" data-act="duplicate-song" data-id="${s.id}">${escapeHtml(t('duplicateBtn'))}</button>
  <button type="button" class="mini-btn danger" data-act="delete-song" data-id="${s.id}">${escapeHtml(t('deleteBtn'))}</button>
  </div>
@@ -1152,6 +1173,7 @@ function onContainerClick(e) {
  case 'cancel-image-analysis': cancelImageAnalysis(); break;
  case 'clear-library-filters': clearLibraryFilters(); break;
  case 'open-editor': openEditor(el.dataset.id); break;
+ case 'practice-song': openEditor(el.dataset.id); P.openPractice(); break;
  case 'duplicate-song': duplicateSong(el.dataset.id); break;
  case 'delete-song': deleteSong(el.dataset.id); break;
  case 'trigger-file-input': document.getElementById(el.dataset.target).click(); break;

@@ -649,6 +649,7 @@ export function renderLastResult() {
   if (pr) lines.push(t('lastPracticeResultText', { date: d(pr.at) }));
   if (tr) lines.push(t(tr.mistakes === 0 ? 'lastTestResultTextNoMistake' : 'lastTestResultText', { date: d(tr.at), count: tr.mistakes }));
   el.innerHTML = lines.map(line => `<div>${escapeHtml(line)}</div>`).join('');
+  if (practicePanelRenderer) practicePanelRenderer();
 }
 
 /* ================================================================
@@ -658,6 +659,8 @@ export function renderLastResult() {
    ================================================================ */
 let titlesRenderer = null;
 export function registerTitlesRenderer(fn) { titlesRenderer = fn; }
+let practicePanelRenderer = null;
+export function registerPracticePanelRenderer(fn) { practicePanelRenderer = fn; }
 function announceNewTitles(newlyEarned) {
   if (!newlyEarned || !newlyEarned.length) return;
   newlyEarned.forEach(ti => showToast(t('titleUnlockedToast', { name: t(ti.nameKey) })));

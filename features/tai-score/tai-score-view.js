@@ -100,6 +100,8 @@ export function mount(container, sub) {
  renderLibrary();
  renderTitles();
 
+ if (S.consumeSongsCorruption()) showSongsCorruptionNotice();
+
  if (sub && sub.startsWith('song=')) {
  // ⚠️ js/router.js の parseHashRoute() は `raw.split('/')` で toolKey/subの
  // 2要素しか取らないため、共有コード自体に"/"（標準Base64に頻出）が含まれると
@@ -107,6 +109,20 @@ export function mount(container, sub) {
  // location.hashを自前で読み直し、"song="以降を"/"を保ったまま復元する。
  loadSharedSongFromSub(recoverFullSongCodeFromHash() || sub.slice('song='.length));
  }
+}
+/* 曲库损坏提示条：loadSongs() 检出损坏（已备份原数据并重置为空曲库）时，
+   mount 后一次性显示，可关闭。样式复用模块现成的 .card / .mini-btn，
+   只加一条红色左边框示警，不新造视觉。 */
+function showSongsCorruptionNotice() {
+ const banner = RT.containerEl && RT.containerEl.querySelector('.banner');
+ if (!banner) return;
+ const el = document.createElement('div');
+ el.className = 'card';
+ el.style.cssText = 'display:flex;align-items:center;gap:10px;border-left:4px solid var(--red-d);';
+ el.innerHTML = `<div style="flex:1;font-size:13px;">${escapeHtml(t('songsCorruptedNotice'))}</div>`
+  + '<button type="button" class="mini-btn" aria-label="close">×</button>';
+ el.querySelector('button').addEventListener('click', () => el.remove());
+ banner.before(el);
 }
 // location.hash（例: "#/tai-score/song=G1:AbC/xYz=="）から、ルーターの2分割に
 // よる欠落なしで "song=" 以降全体を取り出す。tai-score以外のルートや

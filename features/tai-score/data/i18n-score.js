@@ -220,6 +220,7 @@ const I18N = {
     tapMeasuredHint: '{count}回タップ・BPM {bpm}（測定中…もう少しタップして精度アップ）',
     playingLabel: '再生中…',
     noSongToast: '楽譜がありません',
+    songsCorruptedNotice: '曲データが破損していたため、元のデータをバックアップしてライブラリを空にリセットしました。',
     noNotesInRangePractice: '練習する音がこの範囲にありません',
     noNotesInRangeTest: '試験する音がこの範囲にありません',
     rangeLabelTemplate: '（{start}〜{end}マス目）',
@@ -439,6 +440,7 @@ const I18N = {
     tapMeasuredHint: '{count} taps · BPM {bpm} (measuring… keep tapping for better accuracy)',
     playingLabel: 'Playing…',
     noSongToast: 'No sheet music',
+    songsCorruptedNotice: 'Your song library data was corrupted. The original data has been backed up and the library was reset to empty.',
     noNotesInRangePractice: 'There are no notes to practice in this range',
     noNotesInRangeTest: 'There are no notes to test in this range',
     rangeLabelTemplate: ' (tiles {start}–{end})',
@@ -469,6 +471,7 @@ const I18N = {
         Your data is stored only in this device's browser and is never sent anywhere else.`,
   },
   zh: {
+    songsCorruptedNotice: '曲库数据已损坏，已备份原数据并重置为空曲库。',
     introText: `这是一个可以自由创建、保存、分享和练习乐谱的工具，乐谱可在 Sky 的 5×3 键（竖琴等）乐器上演奏。
         除支持导入、导出
         <a href="https://sky-music.specy.app/" target="_blank" rel="noopener noreferrer">Sky Music Nightly</a> 格式的乐谱文件外，

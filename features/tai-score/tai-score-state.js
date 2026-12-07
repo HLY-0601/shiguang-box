@@ -57,9 +57,38 @@ function readProfileOrShared(key, rawKey) {
 export function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 export function songNoteCount(s) { return s.frames.reduce((sum, f) => sum + f.length, 0); }
 
+/* ── 曲库损坏的备份键与一次性提示标记 ──
+   以前 loadSongs() 遇到解析失败只在 catch 里静默返回空数组，用户会以为
+   曲子凭空消失。改为：键存在但解析失败/不是数组＝真损坏时，先把原始坏值
+   备份到 .corrupt 键（只留最近一份），再把曲库键重置为空数组（下次打开
+   不再重复检出），并置一次性标记；view 在 mount 后 consume 一次显示提示条。
+   备份与标记都只做一次（标记未被 consume 前重复调用 loadSongs 不重刷）。 */
+export const SONGS_CORRUPT_KEY = () => SONGS_KEY() + '.corrupt';
+let songsCorruptionPending = false;
+export function consumeSongsCorruption() {
+  const pending = songsCorruptionPending;
+  songsCorruptionPending = false;
+  return pending;
+}
+function noteSongsCorruption(raw) {
+  if (songsCorruptionPending) return;
+  songsCorruptionPending = true;
+  try {
+    localStorage.setItem(SONGS_CORRUPT_KEY(), raw);
+    saveSongs([]);
+  } catch (_) { /* 备份/重置失败也不挡住下面的空曲库降级 */ }
+}
+
 export function loadSongs() {
   try {
-    let songs = JSON.parse(readProfileOrShared(SONGS_KEY(), 'taiScoreSongs_v1')) || [];
+    const raw = readProfileOrShared(SONGS_KEY(), 'taiScoreSongs_v1');
+    let songs = [];
+    if (raw !== null) {
+      let parsed = null;
+      try { parsed = JSON.parse(raw); } catch (_) { parsed = null; }
+      if (Array.isArray(parsed)) songs = parsed;
+      else noteSongsCorruption(raw);
+    }
     // 首次打开时自动导入预置歌曲
     if (songs.length === 0 && !localStorage.getItem('presetSongsImported_v1')) {
       songs = PRESET_SONGS.map(s => ({ ...s }));

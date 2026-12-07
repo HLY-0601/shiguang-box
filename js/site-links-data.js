@@ -33,6 +33,8 @@ export const SITE_LINK_TOOLS = [
   { id: 'timeline',       path: 'timeline',        icon: 'i-list',        ja: 'タイムライン',           en: 'Timeline',                 zh: '时间线',           'zh-TW': '時間線',           ko: '타임라인', badgeTest: true },
   { id: 'outfit-catalog',  path: 'outfit-catalog',   icon: 'i-folder',      ja: '衣装図鑑',               en: 'Outfit Catalog',           zh: '服饰图鉴',         'zh-TW': '服飾圖鑑',         ko: '의상 도감', badgeTest: true },
   { id: 'event-shop',     path: 'event-shop',      icon: 'i-calendar',    ja: 'イベントとショップ',     en: 'Events & Shops',           zh: '活动与商店',       'zh-TW': '活動與商店',       ko: '이벤트와 상점', badgeTest: true },
+  { id: 'shop',          path: 'shop',            icon: 'i-cart',        ja: '公式ショップ',           en: 'Official Shop',            zh: '官方商店',         'zh-TW': '官方商店',          ko: '공식 상점', badgeTest: true },
+  { id: 'map',           path: 'map',             icon: 'i-map',         ja: 'ワールドマップ',         en: 'World Map',                zh: '互动地图',         'zh-TW': '互動地圖',          ko: '월드 맵', badgeTest: true },
   { id: 'tai-revisit',    path: 'tai-revisit',      icon: 'i-wing',        ja: '再訪精霊データベース',   en: 'Revisit Spirit Database',  zh: '复刻先祖数据库',   'zh-TW': '再訪精靈資料庫',   ko: '재방문 정령 데이터베이스' },
   { id: 'tai-score',      path: 'tai-score',        icon: 'i-music-note',  ja: '楽譜づくり',             en: 'Sheet Music Maker',        zh: '乐谱制作',         'zh-TW': '樂譜製作工具',     ko: '악보 제작 도구', badgeTest: true },
   { id: 'tai-card',       path: 'tai-card',         icon: 'i-card',        ja: '星紡ぎカード',           en: 'Self-Intro Card Maker',    zh: '星纺卡片',         'zh-TW': '星紡卡片',         ko: '별잣기 카드' },

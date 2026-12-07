@@ -128,6 +128,8 @@
 }
 
 /* ---------------- 兑换树（单脊 + 斜枝） ---------------- */
+.tr-bulk { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+.tr-bulk .pl-chip { font-size: 12px; }
 .tr-wrap { overflow-x: auto; padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; }
 .tr {
   position: relative;

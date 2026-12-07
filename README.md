@@ -44,6 +44,18 @@ npx serve .
 
 然后在浏览器打开 `http://localhost:8000/`。如需测试离线/Service Worker，访问 `http://localhost:8000/?sw=1`。
 
+## 日历订阅（.ics）
+
+`calendar/` 下的 `seasons.ics` / `events.ics` / `traveling.ics` / `shards.ics` / `all.ics`
+是可直接订阅的日历文件（GitHub Pages 直接托管，URL 即订阅地址）。
+数据快照更新后重新生成：
+
+```bash
+node tools/build-ics.mjs
+```
+
+UID 稳定，日历端不会重复建日程；窗口为「结束日 ≥ 今天(PT) − 7 天」，落石取未来 90 天。
+
 ## 目录结构
 
 ```

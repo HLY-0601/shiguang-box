@@ -656,6 +656,13 @@ function renderTree(body, spiritGuid) {
   const lay = pick ? DATA.layouts[pick] : null;
   const treeObj = pick ? DATA.trees[pick] : null;
   const pickDate = travels.find(t => t.t === pick);
+  const treeGuids = treeObj ? flatTree(treeObj).map(n => n.g) : [];
+  const ownedCount = treeGuids.filter(g => hasNode(g)).length;
+  const bulkBar = treeGuids.length ? `
+      <div class="tr-bulk">
+        <button class="pl-chip${ownedCount === treeGuids.length ? ' is-on' : ''}" data-bulk="all">全选整棵（${ownedCount}/${treeGuids.length}）</button>
+        <button class="pl-chip" data-bulk="none">取消全选</button>
+      </div>` : '';
   const treeChips = travels.length ? `
       <div class="pl-tree-switch">
         <button class="pl-chip${pick === baseKey ? ' is-on' : ''}" data-tree="${baseKey}">本季树</button>
@@ -670,11 +677,17 @@ function renderTree(body, spiritGuid) {
       </div>
     </div>
     ${treeChips}
+    ${bulkBar}
     ${lay ? treeGrid(lay, layoutLevels(lay)) : '<p class="pl-empty">这棵树没有数据</p>'}`;
 
   body.querySelector('[data-act="back"]').addEventListener('click', () => {
     openSpirit = null; openTreeKey = null; renderSpirits();
   });
+  body.querySelectorAll('[data-bulk]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.bulk === 'all') unlockPath(treeGuids);
+    else treeGuids.forEach(g => { if (hasNode(g)) toggleNode(g); });
+    renderSpirits(); updateStat();
+  }));
   body.querySelectorAll('[data-tree]').forEach(b => b.addEventListener('click', () => {
     openTreeKey = b.dataset.tree === baseKey ? null : b.dataset.tree;
     renderSpirits();

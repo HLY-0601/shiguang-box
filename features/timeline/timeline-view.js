@@ -77,6 +77,14 @@ const STYLE = `
 
 .tl-empty { text-align: center; color: var(--hub-text-3); font-size: 13px; padding: 40px 0; }
 .tl-foot { margin-top: 22px; font-size: 11.5px; color: var(--hub-text-3); line-height: 1.7; }
+.tl-ics { margin-top: 22px; border: 1px solid var(--hub-sep); border-radius: var(--hub-r, 12px); background: var(--hub-card); padding: 14px 16px; }
+.tl-ics-h { font-size: 13px; font-weight: 700; margin: 0 0 6px; color: var(--hub-text); }
+.tl-ics-p { font-size: 11.5px; color: var(--hub-text-3); margin: 0 0 10px; line-height: 1.6; }
+.tl-ics-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.tl-ics-links a { font-size: 12px; text-decoration: none; padding: 6px 10px; border-radius: 8px;
+  border: 1px solid var(--hub-sep); color: var(--hub-text-2); background: var(--hub-accent-bg); }
+.tl-ics-links a:hover { color: var(--hub-text); border-color: var(--hub-accent, #4b7bec); }
+.tl-ics-links a.is-main { color: var(--hub-text); font-weight: 600; }
 `;
 
 function injectStyle() {
@@ -185,6 +193,17 @@ function shellHtml() {
       <button class="tl-toggle${onlyOpen ? ' is-on' : ''}" data-open="1">只看未结束</button>
     </div>
     <div class="tl-body">${DATA ? listHtml() : '<p class="tl-empty">载入中…</p>'}</div>
+    <section class="tl-ics">
+      <h2 class="tl-ics-h">订阅到手机日历</h2>
+      <p class="tl-ics-p">把下面任一地址加进日历的「订阅」里，季节 / 活动 / 复刻先祖 / 落石会自动同步（每 6 小时刷新一次）。iOS 用「添加日历订阅」，安卓用 Google 日历的「通过网址添加」。</p>
+      <div class="tl-ics-links">
+        <a class="is-main" href="calendar/all.ics">全部</a>
+        <a href="calendar/seasons.ics">季节</a>
+        <a href="calendar/events.ics">活动</a>
+        <a href="calendar/traveling.ics">复刻先祖</a>
+        <a href="calendar/shards.ics">落石</a>
+      </div>
+    </section>
     <p class="tl-foot">数据来自本站已在用的 SkyGame-Data 快照（季节 / 复刻先祖）与活动商店索引（年度活动），不额外抓取第三方资料；两份 JSON 重新生成后本页自动更新。<br>
     复刻先祖按游戏内口径：周四 00:00 游戏时间（PT）来、隔周周一 00:00 走，共 4 天；时间线里的「走」就是离场那天的日期。</p>
   </div>`;

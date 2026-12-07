@@ -8,6 +8,7 @@ import { zhTr } from '../i18n-zh.js';
 import { navigate } from '../router.js';
 import { initSiteLinks, refreshSiteLinks, getSiteLinks, siteLinkHref, siteLinkName } from '../site-links.js';
 import { refreshToLatest } from '../refresh.js';
+import { versionBlockHtml, checkForUpdate, openChangelog, onUpdateChanged } from '../app-update.js';
 
 let siteLinksStarted = false;
 
@@ -42,6 +43,8 @@ export function init() {
   siteLinksStarted = true;
   initSiteLinks();
   refreshSiteLinks().then(changed => { if (changed) renderNav(); }).catch(() => renderNav());
+  onUpdateChanged(renderNav); // 确认到新版时，底部的版本栏跟着换
+  checkForUpdate();           // 启动时确认一次（30 分钟内不重复）
 }
 
 // 一覧の描画先は .js-tools-nav すべて（引き出し＋ワイド画面の左サイドパネル）
@@ -82,12 +85,7 @@ function renderNavInto(nav) {
     <button type="button" class="hub-search-open js-hub-search">
       <svg class="inline-icon" width="17" height="17"><use href="#i-search"/></svg><span>${t('まとめてさがす', 'Search everything')}</span>
     </button>` + links.filter(s => !s.badgeTest || s.child).map(linkHtml).join('') + testGroupHtml(links.filter(s => s.badgeTest && !s.child)) + `
-    <div class="hub-refresh">
-      <button type="button" class="hub-refresh-btn js-hub-refresh">
-        <svg class="inline-icon" width="17" height="17"><use href="#i-sync"/></svg> ${t('最新の状態に更新', 'Update to the latest version')}
-      </button>
-      <p class="hub-refresh-hint">${t('画面が古いままのときに押してください。保存したデータは消えません。', 'Tap this if the page looks out of date. Your saved data is kept.')}</p>
-    </div>`;
+    ${versionBlockHtml()}`;
   nav.querySelector('.js-test-toggle')?.addEventListener('click', () => {
     const next = !testCollapsed();
     try { localStorage.setItem(TEST_COLLAPSED_KEY, next ? '1' : '0'); } catch (e) { /* noop */ }
@@ -101,12 +99,17 @@ function renderNavInto(nav) {
     close();
     import('./search-modal.js').then(m => m.open());
   });
-  nav.querySelector('.js-hub-refresh').addEventListener('click', e => {
+  nav.querySelector('.js-hub-refresh')?.addEventListener('click', e => {
     const btn = e.currentTarget;
     btn.disabled = true;
     btn.lastChild.textContent = ` ${t('更新しています…', 'Updating…')}`;
     refreshToLatest();
   });
+  nav.querySelector('.js-hub-recheck')?.addEventListener('click', () => checkForUpdate(true));
+  nav.querySelectorAll('[data-open-changelog]').forEach(b => b.addEventListener('click', () => {
+    close();
+    openChangelog();
+  }));
   nav.querySelectorAll('a[data-hub-route]').forEach(a => {
     const route = a.dataset.hubRoute;
     if (!route) return;
@@ -120,6 +123,7 @@ function renderNavInto(nav) {
 
 export function open() {
   ensureDom();
+  checkForUpdate(); // 打开时刷新版本栏（30 分钟内不重复）
   document.getElementById('toolsDrawerOverlay').classList.add('show');
   document.getElementById('toolsDrawerPanel').classList.add('mobile-open');
 }

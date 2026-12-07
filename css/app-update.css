@@ -1,0 +1,149 @@
+/* 版本栏・更新履历（样式对齐 tai-hub 2026.12.05；由 js/app-update.js 注入）*/
+/* ── 🆕 新しいバージョンのお知らせ（js/app-update.js）──
+   inacro-note.com にならい、画面の上端いっぱいにアクセント色の帯で出す。本文の上に差し込み（body の先頭）、
+   sticky で上端に留める＝ツールの見出しに重ならない。作業は止めないのでスクリムは無し。
+   色は塗り用のアクセントを暗く寄せた色にして、どの着せ替えでも白文字が読めるようにする。 */
+.hub-update-banner {
+  position: sticky; top: 0; z-index: 950;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px;
+  padding: 8px 12px; padding-top: calc(8px + env(safe-area-inset-top));
+  background: color-mix(in srgb, var(--hub-accent) 70%, #1b1446); color: #fff;
+  font-size: 13px; font-weight: 700; line-height: 1.4; letter-spacing: 0.01em;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); animation: hubUpdateIn 0.28s ease-out;
+}
+.hub-update-banner.out { animation: hubUpdateOut 0.2s ease-in forwards; }
+@keyframes hubUpdateIn { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes hubUpdateOut { to { opacity: 0; transform: translateY(-100%); } }
+.hub-update-ic { display: inline-flex; }
+.hub-update-ic .inline-icon, .hub-update-close .inline-icon { stroke: currentColor; }
+.hub-update-msg { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.hub-update-ver { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; color: #fff; font-size: 12px; font-weight: 700; opacity: 0.92; text-decoration: underline; text-underline-offset: 2px; font-variant-numeric: tabular-nums; }
+.hub-update-btn {
+  padding: 5px 14px; border: 0; border-radius: 999px; background: #fff; color: #3a2f9e;
+  font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.hub-update-btn:active, .hub-update-close:active { transform: scale(0.95); }
+.hub-update-btn:disabled { opacity: 0.7; cursor: default; transform: none; }
+.hub-update-close { display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; opacity: 0.85; cursor: pointer; }
+/* 更新した直後の短い知らせ（「更新内容」へのリンク付き） */
+.hub-updated-toast {
+  position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 1300; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 24px);
+  padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; color: var(--hub-text);
+  background: var(--hub-card-glass); backdrop-filter: blur(25px) saturate(180%); -webkit-backdrop-filter: blur(25px) saturate(180%);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15); animation: hubToastIn 0.25s ease-out;
+}
+.hub-updated-toast .inline-icon { stroke: currentColor; color: var(--hub-accent-ink); flex-shrink: 0; }
+.hub-updated-toast button { padding: 0; border: 0; background: none; font: inherit; color: var(--hub-accent-ink); font-weight: 800; white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.hub-updated-toast.out { animation: hubToastOut 0.25s ease-in forwards; }
+/* 関連ツール一覧の下のバージョン欄 */
+.hub-ver-line { margin: 0 2px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12px; letter-spacing: 0.02em; color: var(--hub-text-2); }
+.hub-ver-line b { color: var(--hub-text); font-weight: 700; font-variant-numeric: tabular-nums; }
+.hub-ver-status { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; }
+.hub-ver-status .inline-icon { stroke: currentColor; }
+.hub-ver-status.is-ok { color: #1f8a3b; }
+.hub-ver-status.is-warn { color: #b45a00; }
+[data-theme="dark"] .hub-ver-status.is-ok { color: #4cd964; }
+[data-theme="dark"] .hub-ver-status.is-warn { color: #ffb35c; }
+.hub-ver-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.hub-ver-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border: 1px solid var(--hub-sep); border-radius: 999px;
+  background: var(--hub-bg); color: var(--hub-text); font: inherit; font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.hub-ver-btn .inline-icon { stroke: currentColor; color: var(--hub-text-2); }
+.hub-ver-btn.is-primary { border-color: transparent; background: color-mix(in srgb, var(--hub-accent) 70%, #1b1446); color: #fff; }
+.hub-ver-btn.is-primary .inline-icon { color: #fff; }
+.hub-ver-btn:active { transform: scale(0.96); }
+.hub-ver-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+.hub-ver-line .hub-ver-btn { padding: 3px 10px; font-size: 11.5px; }
+@media (prefers-reduced-motion: reduce) {
+  .hub-update-banner, .hub-updated-toast { animation: iosFade 200ms ease; }
+  .hub-update-banner.out, .hub-updated-toast.out { animation: none; opacity: 0; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .hub-updated-toast { background: var(--hub-card); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .hub-update-banner { background: var(--hub-card); color: var(--hub-text); border-bottom: 2px solid var(--hub-accent-ink); }
+  .hub-update-ver, .hub-update-close { color: var(--hub-text); }
+  .hub-update-btn { background: var(--hub-accent-ink); color: var(--hub-card); }
+  .hub-updated-toast { background: var(--hub-card); border: 1px solid var(--hub-text-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+
+/* ── 📝 更新履歴のポップアップ（features/changelog/changelog-view.js。.modal-card の中に置く） ── */
+.changelog-card .changelog-view { background: none; min-height: 0; margin-top: 4px; }
+.changelog-view .cl-wrap { padding-bottom: 8px; }
+.changelog-view .cl-lead { margin: 0 0 12px; }
+.changelog-view { --cl-new: #5B52C9; --cl-new-bg: rgba(108, 99, 216, 0.12); --cl-improve: #0A6F8F; --cl-improve-bg: rgba(10, 132, 170, 0.12);
+  --cl-fix: #A34A00; --cl-fix-bg: rgba(255, 149, 0, 0.16); --cl-remove: #5E5E66; --cl-remove-bg: rgba(120, 120, 128, 0.14); }
+[data-theme="dark"] .changelog-view { --cl-new: #B7B1FF; --cl-new-bg: rgba(155, 147, 255, 0.18); --cl-improve: #6FD3F0; --cl-improve-bg: rgba(100, 210, 255, 0.14);
+  --cl-fix: #FFB35C; --cl-fix-bg: rgba(255, 159, 10, 0.18); --cl-remove: #C3C3CA; --cl-remove-bg: rgba(160, 160, 170, 0.18); }
+.changelog-view .cl-status {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px; margin: 0 0 16px;
+  padding: 14px 16px; border: 1px solid var(--hub-sep); border-radius: var(--hub-r); background: var(--hub-card);
+}
+.changelog-view .cl-status-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--hub-accent-bg); color: var(--hub-accent-ink); }
+.changelog-view .cl-status-ic .inline-icon { stroke: currentColor; }
+.changelog-view .cl-status-title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--hub-text); }
+.changelog-view .cl-status-sub { margin: 2px 0 0; font-size: 12px; line-height: 1.6; color: var(--hub-text-2); }
+.changelog-view .cl-ver { margin-left: 4px; font-variant-numeric: tabular-nums; color: var(--hub-accent-ink); }
+/* 新しい版があるときは、塗りつぶしの目立つカードにする */
+.changelog-view .cl-status.is-update {
+  grid-template-columns: auto 1fr; border-color: transparent; color: #fff;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--hub-accent) 62%, #1b1446), color-mix(in srgb, var(--hub-accent) 45%, #6a1f55));
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--hub-accent) 35%, transparent);
+}
+.changelog-view .cl-status.is-update .cl-status-ic { background: rgba(255, 255, 255, 0.22); color: #fff; }
+.changelog-view .cl-status.is-update .cl-status-title { color: #fff; font-size: 16px; }
+.changelog-view .cl-status.is-update .cl-status-sub { color: rgba(255, 255, 255, 0.92); }
+.changelog-view .cl-update-btn {
+  grid-column: 1 / -1; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px; border: 0; border-radius: 12px; background: #fff; color: #3a2f9e; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+}
+.changelog-view .cl-update-btn .inline-icon { stroke: currentColor; }
+.changelog-view .cl-update-btn:active { transform: scale(0.97); }
+.changelog-view .cl-update-btn:disabled { opacity: 0.7; transform: none; cursor: default; }
+.changelog-view .cl-status-note { grid-column: 1 / -1; margin: 4px 0 0; text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.85); }
+.changelog-view .cl-filter { margin-bottom: 14px; }
+.changelog-view .cl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cl-improve); }
+.changelog-view .cl-dot.is-new { background: var(--cl-new); }
+.changelog-view .cl-dot.is-fix { background: var(--cl-fix); }
+.changelog-view .cl-dot.is-remove { background: var(--cl-remove); }
+.changelog-view .cl-chip-n { margin-left: 2px; font-size: 11px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.changelog-view .cl-list { display: flex; flex-direction: column; gap: 12px; }
+.changelog-view .cl-ver-card { padding: 14px 16px 10px; border: 1px solid var(--hub-sep); border-radius: var(--hub-r); background: var(--hub-card); }
+.changelog-view .cl-ver-card.is-pending { border: 1.5px dashed var(--hub-accent); }
+.changelog-view .cl-ver-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12px; color: var(--hub-text-2); }
+.changelog-view .cl-ver-date { letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.changelog-view .cl-ver-name { letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.changelog-view .cl-ver-title { margin: 10px 0 6px; font-size: 16px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; color: var(--hub-text); }
+.changelog-view .cl-tag { padding: 2px 8px; border: 1px solid var(--hub-sep); border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; color: var(--hub-text-2); }
+.changelog-view .cl-tag.is-pending { border-color: transparent; background: color-mix(in srgb, var(--hub-accent) 70%, #1b1446); color: #fff; }
+.changelog-view .cl-tag.is-current { border-color: var(--hub-accent); color: var(--hub-accent-ink); }
+.changelog-view .cl-items { list-style: none; margin: 0; padding: 0; }
+.changelog-view .cl-item { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 10px; padding: 9px 0; border-top: 0.5px solid var(--hub-sep); }
+.changelog-view .cl-item:first-child { border-top: 0; }
+.changelog-view .cl-badge {
+  min-width: 46px; padding: 3px 7px; border-radius: 6px; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.4;
+  background: var(--cl-improve-bg); color: var(--cl-improve);
+}
+.changelog-view .cl-badge.is-new { background: var(--cl-new-bg); color: var(--cl-new); }
+.changelog-view .cl-badge.is-fix { background: var(--cl-fix-bg); color: var(--cl-fix); }
+.changelog-view .cl-badge.is-remove { background: var(--cl-remove-bg); color: var(--cl-remove); }
+.changelog-view .cl-item-text { font-size: 13.5px; line-height: 1.7; color: var(--hub-text); }
+.changelog-view .cl-open {
+  display: inline-flex; align-items: center; gap: 2px; padding: 4px 8px 4px 10px; border: 1px solid var(--hub-sep); border-radius: 999px;
+  background: none; color: var(--hub-accent-ink); font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+}
+.changelog-view .cl-open .inline-icon { stroke: currentColor; }
+.changelog-view .cl-open:active { transform: scale(0.95); }
+.changelog-view .cl-more { display: flex; margin: 14px auto 0; }
+@media (prefers-contrast: more) {
+  .changelog-view .cl-status.is-update { background: var(--hub-card); color: var(--hub-text); border: 2px solid var(--hub-accent-ink); box-shadow: none; }
+  .changelog-view .cl-status.is-update .cl-status-title, .changelog-view .cl-status.is-update .cl-status-sub, .changelog-view .cl-status-note { color: var(--hub-text); }
+  .changelog-view .cl-status.is-update .cl-status-ic { color: var(--hub-accent-ink); background: var(--hub-accent-bg); }
+  .changelog-view .cl-update-btn { background: var(--hub-accent-ink); color: var(--hub-card); }
+}
+
+

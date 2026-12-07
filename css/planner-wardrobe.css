@@ -307,3 +307,13 @@
 
 /* 先祖详情：本季树 / 复刻树 切换 */
 .pl-tree-switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+
+/* 「全选 → 标记已拥有」的轻提示 */
+.wb-toast {
+  position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%) translateY(6px);
+  padding: 9px 18px; border-radius: 999px; font-size: 13px;
+  background: rgba(12, 20, 27, .92); color: #eaf1f6; border: 1px solid rgba(255,255,255,.14);
+  opacity: 0; pointer-events: none; transition: opacity .16s ease, transform .16s ease; z-index: 60;
+}
+.wb-toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+.wb-btn[disabled] { opacity: .4; cursor: default; }

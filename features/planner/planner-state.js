@@ -36,6 +36,15 @@ export function save() {
 export function hasItem(guid) { return !!load().items[guid]; }
 export function hasNode(guid) { return !!load().nodes[guid]; }
 
+/** 批量标为已拥有（衣柜图鉴「全选 → 标记已拥有」用），返回这次新标上的数量 */
+export function markItemsOwned(guids) {
+  const s = load();
+  let added = 0;
+  guids.forEach((g) => { if (!s.items[g]) { s.items[g] = 1; added += 1; } });
+  if (added) save();
+  return added;
+}
+
 export function toggleItem(guid) {
   const s = load();
   if (s.items[guid]) delete s.items[guid]; else s.items[guid] = 1;

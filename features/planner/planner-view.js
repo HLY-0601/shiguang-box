@@ -5,7 +5,7 @@
    ================================================================ */
 import { escapeHtml } from '../../js/i18n.js';
 import {
-  load, save, hasItem, hasNode, toggleItem, toggleNode, unlockPath,
+  load, save, hasItem, hasNode, toggleItem, toggleNode, unlockPath, markItemsOwned,
   counts, reset, exportJson, importJson, download,
 } from './planner-state.js';
 import { EVENT_SCHEDULE, WEEKLY_EVENTS, nextOccurrence, nextWeekly, isoWeekday } from './data/schedule.js';
@@ -983,6 +983,20 @@ function pickPopHtml() {
     </div>`;
 }
 
+let wbToastTimer = null;
+function toastWb(msg) {
+  let el = document.querySelector('.wb-toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.className = 'wb-toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('is-on');
+  clearTimeout(wbToastTimer);
+  wbToastTimer = setTimeout(() => el.classList.remove('is-on'), 1600);
+}
+
 function renderCloset() {
   const body = el().querySelector('.pl-body');
   const present = new Set(DATA.items.map(i => i.t));
@@ -1065,6 +1079,7 @@ function renderCloset() {
         <span class="wb-spacer"></span>
         <button class="wb-btn" data-act="pickall">全选这 ${list.length} 件</button>
         <button class="wb-btn" data-act="picknone">取消全选</button>
+        <button class="wb-btn" data-act="pickown"${wbPicked.size ? '' : ' disabled'}>标记已拥有</button>
         <button class="wb-btn is-primary" data-act="picklist">查看清单</button>
       </div>` : ''}
       ${popHtml}
@@ -1100,6 +1115,15 @@ function renderCloset() {
   const pickNone = body.querySelector('[data-act="picknone"]');
   if (pickNone) pickNone.addEventListener('click', () => {
     wbPicked = new Set(); renderCloset();
+  });
+  // 选了之后批量标成「已拥有」：衣柜图鉴最常用的一步（新增一批 → 全选 → 标记已拥有）
+  const pickOwn = body.querySelector('[data-act="pickown"]');
+  if (pickOwn) pickOwn.addEventListener('click', () => {
+    if (!wbPicked.size) return;
+    const added = markItemsOwned([...wbPicked]);
+    wbPicked = new Set();
+    renderCloset();
+    if (added) toastWb(`已标记 ${added} 件为已拥有`);
   });
 
   body.querySelector('[data-act="outfit"]').addEventListener('click', () => {

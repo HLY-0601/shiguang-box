@@ -146,6 +146,7 @@ export const ROUTES = {
   'music': lazyToolEntry(() => import('../features/music/music-view.js'), '琴窓', 'Music Piano'),
   'calendar': lazyToolEntry(() => import('../features/calendar/calendar-view.js'), 'イベントカレンダー', 'Event Calendar'),
   'checklist': lazyToolEntry(() => import('../features/daily-check/daily-roster-view.js'), 'デイリー確認表', 'Daily Roster'),
+  creations: lazyToolEntry(() => import('../features/creations/creations-view.js'), '創作物管理', 'Creations Manager'),
   'timeline': lazyToolEntry(() => import('../features/timeline/timeline-view.js'), 'タイムライン', 'Timeline'),
   'event-shop': lazyToolEntry(() => import('../features/event-shop/event-shop-view.js'), 'イベントとショップ', 'Events & Shops'),
   shards: lazyToolEntry(() => import('../features/shards/shard-view.js'), '隕石予測', 'Shard (Red/Black) Schedule'),

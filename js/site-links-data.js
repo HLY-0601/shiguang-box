@@ -28,6 +28,7 @@ export const SITE_LINK_TOOLS = [
   { id: 'music',           path: 'music',            icon: 'i-music-note',  ja: '琴窓',                   en: 'Music Piano',             zh: '琴窗',             'zh-TW': '琴窗',             ko: '피아노', badgeTest: true },
   { id: 'calendar',        path: 'calendar',         icon: 'i-calendar',    ja: 'イベントカレンダー',     en: 'Event Calendar',          zh: '活动日历',         'zh-TW': '活動日曆',         ko: '이벤트 캘린더', badgeTest: true },
   { id: 'checklist',      path: 'checklist',        icon: 'i-check',       ja: 'デイリー確認表',         en: 'Daily Roster',             zh: '每日检查表',       'zh-TW': '每日檢查表',       ko: '일일 체크표', badgeTest: true },
+  { id: 'creations',      path: 'creations',        icon: 'i-folder',      ja: '創作物管理',             en: 'Creations Manager',        zh: '创作物管理',       'zh-TW': '創作物管理',       ko: '창작물 관리', badgeTest: true },
   { id: 'timeline',       path: 'timeline',        icon: 'i-list',        ja: 'タイムライン',           en: 'Timeline',                 zh: '时间线',           'zh-TW': '時間線',           ko: '타임라인', badgeTest: true },
   { id: 'outfit-catalog',  path: 'outfit-catalog',   icon: 'i-folder',      ja: '衣装図鑑',               en: 'Outfit Catalog',           zh: '服饰图鉴',         'zh-TW': '服飾圖鑑',         ko: '의상 도감', badgeTest: true },
   { id: 'event-shop',     path: 'event-shop',      icon: 'i-calendar',    ja: 'イベントとショップ',     en: 'Events & Shops',           zh: '活动与商店',       'zh-TW': '活動與商店',       ko: '이벤트와 상점', badgeTest: true },

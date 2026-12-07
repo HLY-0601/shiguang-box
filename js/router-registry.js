@@ -145,7 +145,9 @@ export const ROUTES = {
   'height': lazyToolEntry(() => import('../features/height/height-view.js'), '身長チェック', 'Height Checker'),
   'music': lazyToolEntry(() => import('../features/music/music-view.js'), '琴窓', 'Music Piano'),
   'calendar': lazyToolEntry(() => import('../features/calendar/calendar-view.js'), 'イベントカレンダー', 'Event Calendar'),
-  'checklist': lazyToolEntry(() => import('../features/daily-check/daily-roster-view.js'), 'デイリー確認表', 'Daily Roster'),
+  'daily-check': lazyToolEntry(() => import('../features/daily-check/daily-roster-view.js'), 'デイリーチェックシート', 'Daily Checklist'),
+  // 旧リンク用の別名（ナビには出さない）。中身は daily-check と同じページ
+  'checklist': { ...lazyToolEntry(() => import('../features/daily-check/daily-roster-view.js'), 'デイリーチェックシート', 'Daily Checklist'), hidden: true },
   creations: lazyToolEntry(() => import('../features/creations/creations-view.js'), '創作物管理', 'Creations Manager'),
   'timeline': lazyToolEntry(() => import('../features/timeline/timeline-view.js'), 'タイムライン', 'Timeline'),
   'event-shop': lazyToolEntry(() => import('../features/event-shop/event-shop-view.js'), 'イベントとショップ', 'Events & Shops'),
@@ -164,15 +166,10 @@ export const ROUTES = {
   recap: lazyToolEntry(() => import('../features/recap/recap-view.js'), 'ふりかえり', 'Recap'),
   // 第2弾（2026-11-06追加）
   // 「今日やること」はデイリーチェックシートの画面へまとめた（2026-11-06）。古いリンク用に同じ画面を開く（非公開）
-  today: { ...lazyToolEntry(() => import('../features/today/today-view.js'), 'デイリーチェックシート', 'Daily Checklist'), hidden: true },
   planner: lazyToolEntry(() => import('../features/planner/planner-view.js'), '光遇プランナー', 'Sky Planner'),
   'wish-plan': lazyToolEntry(() => import('../features/wish-plan/wish-plan-view.js'), 'ほしいもの計画', 'Wishlist Plan'),
   'coord-diary': lazyToolEntry(() => import('../features/coord-diary/coord-diary-view.js'), 'コーデ日記', 'Outfit Diary'),
   titles: lazyToolEntry(() => import('../features/titles/titles-view.js'), '称号一覧', 'Titles'),
   // 旧スタンプ帳（2026-11-06に称号一覧へ置き換えた）。古いリンク用に称号一覧を開く
   stamps: { ...lazyToolEntry(() => import('../features/titles/titles-view.js'), '称号一覧', 'Titles'), hidden: true },
-  // 🧪 試作中（非公開）。URL（#/daily-check）を知っている人だけが開ける。関連ツールの一覧（site-links）には
-  // 載せておらず、hidden: true で「起動時に開くツール」の選択肢からも外す。公開する時はhiddenを外してsite-linksへ足す
-  // 画面は features/today/today-view.js（今日の要点＋チェックシート＋試作中の機能への入口）
-  'daily-check': { ...lazyToolEntry(() => import('../features/today/today-view.js'), 'デイリーチェックシート', 'Daily Checklist'), hidden: true },
 };

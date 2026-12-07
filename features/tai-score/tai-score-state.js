@@ -71,6 +71,17 @@ export function loadSongs() {
     // 単一レイヤーの音程に統合する(重複除去つき)。レイヤー機能を廃止した今、
     // 音を消さずに自動できれいな状態へ戻すための後方互換処理。
     songs.forEach(s => { s.frames = s.frames.map(f => [...new Set(f.map(n => n % 15))]); });
+    // 🩹 预置曲（data/preset-songs.js）只带了 id / name / frames，没有 bpm 和 updatedAt。
+    // 卡片按 new Date(s.updatedAt) 格式化 → Invalid Date（「更新: NaN/NaN/NaN」）、BPM 显示空，
+    // 默认「更新が新しい順」排序（b.updatedAt - a.updatedAt）也变成 NaN 而不稳定。
+    // 导入路径自己的默认值（data.bpm || 150）和当前时间补上，补过就存一次——
+    // 新用户导入即正常，老用户已存坏的图书馆下次打开也会自动修好。
+    let patched = false;
+    songs.forEach(s => {
+      if (!s.bpm) { s.bpm = 150; patched = true; }
+      if (!s.updatedAt) { s.updatedAt = Date.now(); patched = true; }
+    });
+    if (patched) saveSongs(songs);
     return songs;
   } catch (_) { return []; }
 }

@@ -11,6 +11,28 @@
 
 import { CURRENT_LANG, pickLang } from './i18n.js';
 
+/* ================================================================
+   localStorage の読み取りはこの store に揃える。
+   ・read(key)            … 生の文字列（読めない環境では null）
+   ・parse(raw, fallback)  … 文字列をJSONとして読む（壊れていれば fallback）
+   ・readJSON(key, fb)     … 上の2つをまとめたもの
+   書き込みは各関数がそのまま localStorage.setItem する（例外の伝わり方を
+   変えないため）。この store はファイル内だけで使い、export しない。
+   ================================================================ */
+const store = {
+  read(key) {
+    try { return localStorage.getItem(key); } catch (_) { return null; }
+  },
+  parse(raw, fallback) {
+    if (raw === null || raw === undefined) return fallback;
+    try {
+      const v = JSON.parse(raw);
+      return v === null || v === undefined ? fallback : v;
+    } catch (_) { return fallback; }
+  },
+  readJSON(key, fallback) { return store.parse(store.read(key), fallback); },
+};
+
 export const PROFILES_KEY = 'skyProfiles_v1';
 export const ACTIVE_PROFILE_KEY = 'skyActiveProfile_v1';
 export const DEFAULT_PROFILE_ID = 'default';
@@ -33,9 +55,9 @@ export function pfIsSafeColor(c) {
 }
 
 export function loadProfiles() {
-  try {
-    let list = JSON.parse(localStorage.getItem(PROFILES_KEY));
-    if (!Array.isArray(list)) return null;
+  const list0 = store.readJSON(PROFILES_KEY, null);
+  if (Array.isArray(list0)) {
+    let list = list0;
     list = list.filter(p => p && pfIsSafeId(p.id) && typeof p.name === 'string');
     list = list.map(p => {
       if (p.color !== undefined && !pfIsSafeColor(p.color)) { const { color, ...rest } = p; return rest; }
@@ -47,7 +69,7 @@ export function loadProfiles() {
         : p
     ));
     if (list.length > 0) return list;
-  } catch (_) { /* 破損データは初期状態として扱う */ }
+  }
   return null;
 }
 
@@ -252,13 +274,8 @@ export function nsKey(rawKey) {
    　書き込みのたびに items 配列から再計算する派生値で、他機能から参照されるため必須）
    ================================================================ */
 export function getCategoryState(catKey) {
-  try {
-    const saved = localStorage.getItem(nsKey('gameItems_' + catKey));
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      return { owned: parsed.itemOwned || {}, fav: parsed.itemFav || {} };
-    }
-  } catch (e) { console.error('カテゴリ状態の読み込み失敗:', catKey, e); }
+  const parsed = store.readJSON(nsKey('gameItems_' + catKey), null);
+  if (parsed) return { owned: parsed.itemOwned || {}, fav: parsed.itemFav || {} };
   return { owned: {}, fav: {} };
 }
 
@@ -299,8 +316,7 @@ export function setGridCols(cols) { localStorage.setItem(GRID_COLS_KEY, cols); }
    🛒 ウィッシュリスト。localStorage キー: wish_<catKey> = JSON array of item IDs
    ================================================================ */
 export function getWishIds(catKey) {
-  try { return JSON.parse(localStorage.getItem(nsKey('wish_' + catKey))) || []; }
-  catch { return []; }
+  return store.readJSON(nsKey('wish_' + catKey), null) || [];
 }
 export function isWishItem(catKey, itemId) {
   return getWishIds(catKey).includes(String(itemId));
@@ -330,24 +346,21 @@ export function toggleWishItem(catKey, itemId) {
    ================================================================ */
 export function recordItemAcquire(catKey, itemId) {
   const key = nsKey('itemAcquireLog_v1');
-  let log;
-  try { log = JSON.parse(localStorage.getItem(key)) || {}; } catch { log = {}; }
+  const log = store.readJSON(key, null) || {};
   log[itemId] = { catKey, at: new Date().toISOString() };
   localStorage.setItem(key, JSON.stringify(log));
   removeWishItem(catKey, itemId);
 }
 export function removeItemAcquireRecord(itemId) {
   const key = nsKey('itemAcquireLog_v1');
-  let log;
-  try { log = JSON.parse(localStorage.getItem(key)) || {}; } catch { log = {}; }
+  const log = store.readJSON(key, null) || {};
   if (log[itemId]) {
     delete log[itemId];
     localStorage.setItem(key, JSON.stringify(log));
   }
 }
 export function getItemAcquireLog() {
-  try { return JSON.parse(localStorage.getItem(nsKey('itemAcquireLog_v1'))) || {}; }
-  catch { return {}; }
+  return store.readJSON(nsKey('itemAcquireLog_v1'), null) || {};
 }
 
 /* ================================================================
@@ -356,24 +369,22 @@ export function getItemAcquireLog() {
    ================================================================ */
 export const TITLES_KEY = 'itemTitles_v1';
 export function loadTitleStore() {
-  try {
-    const d = JSON.parse(localStorage.getItem(nsKey(TITLES_KEY)));
-    if (d && typeof d === 'object') {
-      return {
-        earned: d.earned || {},
-        hwm: {
-          perCat: (d.hwm && d.hwm.perCat) || {},
-          overallPct: (d.hwm && d.hwm.overallPct) || 0,
-          masteredCount: (d.hwm && d.hwm.masteredCount) || 0,
-          moneySpentMax: (d.hwm && d.hwm.moneySpentMax) || 0,
-        },
-      };
-    }
-  } catch (e) { /* 破損データは初期状態として扱う */ }
+  const d = store.readJSON(nsKey(TITLES_KEY), null);
+  if (d && typeof d === 'object') {
+    return {
+      earned: d.earned || {},
+      hwm: {
+        perCat: (d.hwm && d.hwm.perCat) || {},
+        overallPct: (d.hwm && d.hwm.overallPct) || 0,
+        masteredCount: (d.hwm && d.hwm.masteredCount) || 0,
+        moneySpentMax: (d.hwm && d.hwm.moneySpentMax) || 0,
+      },
+    };
+  }
   return { earned: {}, hwm: { perCat: {}, overallPct: 0, masteredCount: 0, moneySpentMax: 0 } };
 }
-export function saveTitleStore(store) {
-  localStorage.setItem(nsKey(TITLES_KEY), JSON.stringify(store));
+export function saveTitleStore(data) {
+  localStorage.setItem(nsKey(TITLES_KEY), JSON.stringify(data));
 }
 
 // 他ツールの実績（*Titles_v1）を読み取り専用で参照するためのカタログ。
@@ -393,7 +404,7 @@ export function getCrossToolTitleCount(toolKey, profileId) {
   if (!tool) return 0;
   const key = tool.namespaced ? nsKeyFor(tool.storageKey, profileId) : tool.storageKey;
   try {
-    const d = JSON.parse(localStorage.getItem(key));
+    const d = store.readJSON(key, null);
     return tool.extract(d).length;
   } catch { return 0; }
 }
@@ -519,10 +530,8 @@ export function readCompanionDataRaw(profileId = getActiveProfileId()) {
   return localStorage.getItem(`${CURRENCY_COMPANION_KEY}__${profileId}`);
 }
 export function loadOwnedCurrency(profileId = getActiveProfileId()) {
-  let wish;
-  try { wish = JSON.parse(localStorage.getItem(nsKeyFor(CURRENCY_WISH_KEY, profileId))) || {}; } catch (e) { wish = {}; }
-  let companionData;
-  try { companionData = JSON.parse(readCompanionDataRaw(profileId)) || {}; } catch (e) { companionData = {}; }
+  const wish = store.readJSON(nsKeyFor(CURRENCY_WISH_KEY, profileId), null) || {};
+  const companionData = store.parse(readCompanionDataRaw(profileId), null) || {};
   return {
     candle: wish.candle || 0,
     heart: wish.heart || 0,
@@ -537,14 +546,12 @@ export function saveOwnedCurrencyField(field, rawValue, profileId = getActivePro
   const n = Math.max(0, Math.floor(Number(cleaned)) || 0);
   if (field === 'seasonCandle') {
     const key = nsKeyFor(CURRENCY_COMPANION_KEY, profileId);
-    let data;
-    try { data = JSON.parse(readCompanionDataRaw(profileId)) || {}; } catch (e) { data = {}; }
+    const data = store.parse(readCompanionDataRaw(profileId), null) || {};
     data.ownedCandles = n;
     localStorage.setItem(key, JSON.stringify(data));
   } else {
     const key = nsKeyFor(CURRENCY_WISH_KEY, profileId);
-    let wish;
-    try { wish = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { wish = {}; }
+    const wish = store.readJSON(key, null) || {};
     wish[field] = n;
     localStorage.setItem(key, JSON.stringify(wish));
   }

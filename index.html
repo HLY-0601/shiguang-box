@@ -2,49 +2,47 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script>
+    /* 描画前に効かせたい3つ（標準テーマ・着せ替えCSSのキャッシュ・常設パネルのクラス）を1本にまとめる。
+       どれか1つが失敗しても他が止まらないよう、それぞれ try で囲む。 */
     (function () {
+      var html = document.documentElement;
       try {
         var saved = localStorage.getItem('sky_app_theme');
         var isDark = (saved === 'light' || saved === 'dark') ? (saved === 'dark') : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        html.setAttribute('data-theme', isDark ? 'dark' : 'light');
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light');
+        html.setAttribute('data-theme', 'light');
       }
-    })();
-    (function () {
       try {
         var c = JSON.parse(localStorage.getItem('sky_hub_theme_css_v2'));
-        if (!c || typeof c !== 'object') return;
-        var html = document.documentElement;
-        var scheme = (c.fixed === 'light' || c.fixed === 'dark') ? c.fixed : html.getAttribute('data-theme');
-        var css = c[scheme];
-        if (typeof css !== 'string' || /url\s*\(|@import|<\/style|<script/i.test(css)) return;
-        html.setAttribute('data-theme', scheme);
-        var st = document.createElement('style');
-        st.id = 'hub-theme-style';
-        st.textContent = css;
-        document.head.appendChild(st);
-        html.setAttribute('data-hub-theme', 'on');
-        html.setAttribute('data-hub-card', c.card === 'flat' || c.card === 'glass' ? c.card : 'soft');
-        if (typeof c.font === 'string' && c.font.indexOf('https://fonts.googleapis.com/') === 0) {
-          var l = document.createElement('link');
-          l.id = 'hub-theme-font'; l.rel = 'stylesheet'; l.href = c.font;
-          document.head.appendChild(l);
+        if (c && typeof c === 'object') {
+          var scheme = (c.fixed === 'light' || c.fixed === 'dark') ? c.fixed : html.getAttribute('data-theme');
+          var css = c[scheme];
+          if (typeof css === 'string' && !/url\s*\(|@import|<\/style|<script/i.test(css)) {
+            html.setAttribute('data-theme', scheme);
+            var st = document.createElement('style');
+            st.id = 'hub-theme-style';
+            st.textContent = css;
+            document.head.appendChild(st);
+            html.setAttribute('data-hub-theme', 'on');
+            html.setAttribute('data-hub-card', c.card === 'flat' || c.card === 'glass' ? c.card : 'soft');
+            if (typeof c.font === 'string' && c.font.indexOf('https://fonts.googleapis.com/') === 0) {
+              var l = document.createElement('link');
+              l.id = 'hub-theme-font'; l.rel = 'stylesheet'; l.href = c.font;
+              document.head.appendChild(l);
+            }
+          }
         }
-      } catch (e) {}
-    })();
-  </script>
-  <script>
-    (function () {
-      var c = document.documentElement.classList;
+      } catch (e) { /* キャッシュが壊れていれば標準の配色のまま */ }
+      var cl = html.classList;
       try {
         var legacy = localStorage.getItem('sky_hub_side_panels');
         var t = localStorage.getItem('sky_side_tools'), d = localStorage.getItem('sky_side_dash');
-        if ((t === null ? legacy : t) !== '0') c.add('side-panels-on');
-        if ((d === null ? legacy : d) !== '0') c.add('side-dash-on');
-      } catch (e) { c.add('side-panels-on'); c.add('side-dash-on'); }
+        if ((t === null ? legacy : t) !== '0') cl.add('side-panels-on');
+        if ((d === null ? legacy : d) !== '0') cl.add('side-dash-on');
+      } catch (e) { cl.add('side-panels-on'); cl.add('side-dash-on'); }
     })();
   </script>
   <title>枯昼 - Sky 光遇粉丝工具合集</title>
@@ -75,6 +73,12 @@
   <link rel="modulepreload" href="js/chrome/side-panels.js">
   <link rel="modulepreload" href="js/i18n.js">
   <link rel="modulepreload" href="js/theme.js">
+  <link rel="modulepreload" href="js/theme/color.js">
+  <link rel="modulepreload" href="js/theme/model.js">
+  <link rel="modulepreload" href="js/theme/palette.js">
+  <link rel="modulepreload" href="js/theme/css.js">
+  <link rel="modulepreload" href="js/theme/store.js">
+  <link rel="modulepreload" href="js/theme/wallpaper.js">
 </head>
 <body>
   <aside id="side-left-root" class="side-panel side-left"></aside>

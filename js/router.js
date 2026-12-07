@@ -6,14 +6,24 @@
    GitHub Pages静的ホスティングにはサーバー側ルーティングが無いため
    pushStateではなくハッシュ方式を採用：どんなURLでも必ずindex.htmlに
    解決し、そこからJSがハッシュを見て正しいビューを組み立てる。
+
+   ── 失敗に強い形 ───────────────────────────────────────────
+   ・unmount / title / mount のどれが壊れても、他の画面へ移れるように
+     例外はその場で収めて console.error に出すだけにする。
+   ・読み込み（動的import）に失敗した時は、やり直せる簡易画面を出す
+     （css/chrome.css の .placeholder-view を再利用。新しいCSSは足さない）。
+   ・切り替えの世代番号（navSeq）を持ち、遅れて失敗した古い読み込みが
+     今の画面を上書きしないようにする。
    ================================================================ */
 
 import { ROUTES, DEFAULT_ROUTE } from './router-registry.js';
 import { getStartRoute } from './state.js';
+import { CURRENT_LANG } from './i18n.js';
 
 let appRoot = null;
 let currentRoute = null; // { toolKey, sub }
 let currentEntry = null; // ROUTES[toolKey]
+let navSeq = 0;
 
 export function initRouter(rootEl) {
   appRoot = rootEl;
@@ -38,7 +48,55 @@ function parseHashRoute() {
   return { toolKey: toolKey || '', sub: sub || '' };
 }
 
+/* ── 壊れた実装が他を巻き込まないための包み ── */
+function safeUnmount(entry, route) {
+  if (!entry || typeof entry.unmount !== 'function') return;
+  try { entry.unmount(); }
+  catch (e) { console.error('[router] unmount failed:', route && route.toolKey, e); }
+}
+
+function safeTitle(entry, sub, fallback) {
+  try { return entry.title ? entry.title(sub) : fallback; }
+  catch (e) { console.error('[router] title failed:', e); return fallback; }
+}
+
+const ERROR_TEXT = {
+  ja: { title: 'ツールを開けませんでした', msg: '読み込みに失敗しました。通信環境を確認して、もう一度お試しください。', retry: '再試行' },
+  en: { title: 'Could not open this tool', msg: 'Loading failed. Check your connection and try again.', retry: 'Try again' },
+  zh: { title: '无法打开该工具', msg: '加载失败。请检查网络后重试。', retry: '重试' },
+};
+
+/** 読み込み失敗時の簡易画面（.placeholder-view は css/chrome.css に既にあるもの） */
+function renderError(seq, toolKey) {
+  if (!appRoot || seq !== navSeq) return; // 既に別の画面へ移っている
+  const t = ERROR_TEXT[CURRENT_LANG] || ERROR_TEXT.ja;
+  appRoot.innerHTML = '';
+  const view = document.createElement('div');
+  view.className = 'placeholder-view';
+  const icon = document.createElement('div');
+  icon.className = 'placeholder-icon';
+  icon.textContent = '⚠️';
+  const title = document.createElement('div');
+  title.className = 'placeholder-title';
+  title.textContent = t.title;
+  const msg = document.createElement('div');
+  msg.className = 'placeholder-msg';
+  msg.textContent = t.msg;
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.className = 'settings-btn';
+  retry.textContent = t.retry;
+  retry.style.marginTop = '16px';
+  // 読み込みに失敗したモジュールは同じURLだとブラウザ側で再試行されないため、
+  // もう一度読み込み直す（ハッシュは残るので同じ画面に戻る）
+  retry.addEventListener('click', () => location.reload());
+  view.append(icon, title, msg, retry);
+  appRoot.appendChild(view);
+  document.title = `${t.title} - 枯昼`;
+}
+
 function applyRoute() {
+  const seq = ++navSeq;
   let { toolKey, sub } = parseHashRoute();
   // 🏠 ハッシュ無しで開いた時だけ、設定した「起動時に開くツール」を使う（以後のURLにも反映する。
   // replaceStateはhashchangeを起こさないので二重マウントにならない）
@@ -54,15 +112,26 @@ function applyRoute() {
 
   // 同じツールのサブルート再マウント時にも必ずunmount()を通し、
   // グローバルリスナー・タイマーの重複登録（リーク）を防ぐ。
-  if (currentEntry && typeof currentEntry.unmount === 'function') {
-    currentEntry.unmount();
-  }
+  safeUnmount(currentEntry, currentRoute);
   appRoot.innerHTML = '';
-  entry.mount(appRoot, sub);
+  // 実際に切り替えた先を先に記録しておく（mount が途中で失敗しても、
+  // 次の unmount は「今の画面」に対して呼ばれる）
   currentEntry = entry;
   currentRoute = { toolKey, sub };
 
-  document.title = entry.title ? entry.title(sub) : '枯昼';
+  document.title = safeTitle(entry, sub, '枯昼');
+
+  let ret;
+  try { ret = entry.mount(appRoot, sub); }
+  catch (err) {
+    console.error('[router] mount threw:', toolKey, err);
+    renderError(seq, toolKey);
+    return;
+  }
+  // 遅延ロードのビューは Promise を返す（読み込み失敗を画面に出す）
+  if (ret && typeof ret.then === 'function') {
+    ret.then(null, err => { console.error('[router] mount rejected:', toolKey, err); renderError(seq, toolKey); });
+  }
 }
 
 export function getCurrentRoute() {

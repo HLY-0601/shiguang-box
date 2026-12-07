@@ -1538,4 +1538,4 @@ function wireShareImage() {
  shareBtn.disabled = false;
  }
  });
-}}
+}

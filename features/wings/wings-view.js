@@ -987,7 +987,7 @@ function render() {
  const totalAll = seasonFeathers + permFeathers + lightChildrenGot + S.REBIRTH_BONUS;
  containerEl.querySelector('#wgSumFeathersAll').innerHTML = `${totalAll.toLocaleString()}<span class="num-unit">${t('枚', '')}</span>`;
  containerEl.querySelector('#wgSumFeathersAllSub').textContent = CURRENT_LANG === 'en'
- `Seasonal ${seasonFeathers} + Regular ${permFeathers} + Children of Light ${lightChildrenGot} + Rebirth ${S.REBIRTH_BONUS}`
+ ? `Seasonal ${seasonFeathers} + Regular ${permFeathers} + Children of Light ${lightChildrenGot} + Rebirth ${S.REBIRTH_BONUS}`
  : (CURRENT_LANG === 'zh'
    ? `季节先祖 ${seasonFeathers} + 常驻先祖 ${permFeathers} + 光之崽 ${lightChildrenGot} + 转生 ${S.REBIRTH_BONUS}`
    : `季節精霊 ${seasonFeathers} + 恒常精霊 ${permFeathers} + 光の子 ${lightChildrenGot} + 転生 ${S.REBIRTH_BONUS}`);

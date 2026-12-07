@@ -145,6 +145,7 @@ export const ROUTES = {
   'height': lazyToolEntry(() => import('../features/height/height-view.js'), '身長チェック', 'Height Checker'),
   'music': lazyToolEntry(() => import('../features/music/music-view.js'), '琴窓', 'Music Piano'),
   'calendar': lazyToolEntry(() => import('../features/calendar/calendar-view.js'), 'イベントカレンダー', 'Event Calendar'),
+  'calendar-sub': lazyToolEntry(() => import('../features/calendar-sub/calendar-sub-view.js'), 'カレンダー購読', 'Calendar Subscription'),
   'daily-check': lazyToolEntry(() => import('../features/daily-check/daily-roster-view.js'), 'デイリーチェックシート', 'Daily Checklist'),
   // 旧リンク用の別名（ナビには出さない）。中身は daily-check と同じページ
   'checklist': { ...lazyToolEntry(() => import('../features/daily-check/daily-roster-view.js'), 'デイリーチェックシート', 'Daily Checklist'), hidden: true },

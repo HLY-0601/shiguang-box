@@ -1,29 +1,81 @@
 /* ================================================================
-   tai-hub の Service Worker（オフライン対応＋起動の高速化）。
+   Service Worker（オフライン対応＋起動の高速化＋殼の原子性）。
 
-   skyツール/CLAUDE.md の方針どおり stale-while-revalidate にしている:
-   キャッシュがあれば即それを返し、同時に裏でネットワークから最新版を取り直して
-   キャッシュを更新する（初回のキャッシュが無い時だけネットワークを待つ）。
-   → CACHE_VERSIONを上げ忘れても、サイトを1回開けば裏で最新化される。
-   CACHE_VERSIONは「今すぐ全端末のキャッシュを捨てたい」時の手動トリガー。
-   ・裏で取り直す時（とキャッシュが無い時）は、同一オリジンのファイルを cache:'no-cache' で取る。
-     ブラウザ自体のキャッシュ（GitHub Pagesは最大10分）を使い回さず、必ずサーバーに最新か
-     問い合わせる（変わっていなければ304で済むので重くない）。関連ツール一覧の
-     「最新の状態に更新」（js/refresh.js）は、保存分を消してこの経路で取り直させる。
+   【今回の変更：殼（シェル）を「整版原子切換」にした】
+   以前は全ファイルを stale-while-revalidate で個別に更新していたため、
+   公開直後は「新しい index.html ＋ 古い CSS」のような混在状態が返り、
+   CSS が当たっていない裸のページが見えることがあった。
 
-   ・同一オリジンのGETと、Vue / html2canvas / フォントのCDNだけを対象にする
-     （Wikiの画像などの外部画像は対象外＝オフラインでは表示されない）。
-   ・ナビゲーション（ページを開く操作）は、オフラインなら保存済みの index.html を返す
-     （ルートは#以降なのでページ自体は常に ./ 1枚）。
+   対策として、初回表示に必要な殼一式（index.html、CSS 5件、
+   js/app.js の静的 import 閉包 43件、manifest、アイコン）を
+   1バージョン＝1単位として扱う：
+   ・install 時、cache.addAll で一式を全部取り切る。1件でも失敗すれば
+     install 自体が失敗し、新 SW は redundant になる
+     → 旧 SW と旧キャッシュ（完全な旧版一式）がそのまま生き続ける。
+   ・殼への fetch は現行バージョンのキャッシュからのみ返す（再検証で
+     混ぜない）。だから HTML と CSS と殼 JS は必ず同一版になる。
+   ・skipWaiting は一式が揃った後にだけ呼ぶ。
+
+   【殼の外（features の遅延モジュール、データ、CDN）は従来どおり】
+   stale-while-revalidate のまま：キャッシュがあれば即返し、裏で
+   cache:'no-cache' で取り直す。CACHE_VERSION を上げ忘れても
+   モジュール側は開くたびに最新化される（従来の性質を維持）。
+   ただし殼そのものの更新には CACHE_VERSION の bump が必要になった。
+   CACHE_VERSION は従来どおり「今すぐ全端末のキャッシュを捨てたい」
+   時の手動トリガーでもある。
+
+   ・同一オリジンの GET と、Vue / html2canvas / フォントの CDN だけが対象
+     （Wiki の画像などの外部画像は対象外＝オフラインでは表示されない）。
+   ・ナビゲーションは現行版キャッシュの index.html を返す
+     （ルートは # 以降なのでページ自体は常に 1 枚）。
    ================================================================ */
-const CACHE_VERSION = 'v139';
+const CACHE_VERSION = 'v140';
 const CACHE_NAME = 'tai-hub-' + CACHE_VERSION;
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
-const SHELL = ['./', 'index.html', 'manifest.json', 'icons/app-icon-192.png', 'icons/app-icon-512.png'];
+
+/* 殼一式：index.html のリンク＋ js/app.js の静的 import 閉包（2026-12-07 実測 53 件
+   ＝ JS 43 ＋ CSS 5 ＋ index/manifest/アイコン等 5）。
+   殼に静的 import を追加したら、この一覧にも足すこと（足し忘れても
+   そのファイルは SWR 側で動くが、原子性はその分だけ弱くなる）。 */
+const SHELL_ASSETS = [
+  './', 'index.html', 'manifest.json', 'icons/app-icon-192.png', 'icons/app-icon-512.png',
+  'css/chrome.css', 'css/item.css', 'css/theme.css', 'css/tokens.css', 'css/ui-enhance.css',
+  'features/bingo/bingo-state.js', 'features/friends/friends-state.js',
+  'features/item/data/categories.js', 'features/item/data/season-data.js',
+  'features/shared/event-dashboard.js', 'features/shared/places.js',
+  'features/tai-card/data/title-catalog.js',
+  'js/app-update.js', 'js/app.js', 'js/changelog-data.js',
+  'js/chrome/dash-modal.js', 'js/chrome/notice-modal.js', 'js/chrome/pf-modal.js',
+  'js/chrome/settings-modal.js', 'js/chrome/side-panels.js', 'js/chrome/site-dock.js',
+  'js/chrome/tools-drawer.js',
+  'js/i18n-zh-companion.js', 'js/i18n-zh-extra.js', 'js/i18n-zh-runtime.js', 'js/i18n-zh.js',
+  'js/i18n.js', 'js/icon-sprite.js', 'js/notices.js', 'js/pacific-time.js', 'js/refresh.js',
+  'js/router-registry.js', 'js/router.js', 'js/sheet-engine.js', 'js/shortcuts.js',
+  'js/site-links-data.js', 'js/site-links.js', 'js/sky-data.js', 'js/state.js',
+  'js/theme-fx.js', 'js/theme.js',
+  'js/theme/color.js', 'js/theme/css.js', 'js/theme/model.js', 'js/theme/palette.js',
+  'js/theme/store.js', 'js/theme/wallpaper.js',
+  'js/titles.js',
+];
+const SCOPE_URL = self.registration.scope;
+const SHELL_URLS = new Set(SHELL_ASSETS.map((u) => new URL(u, SCOPE_URL).href));
+const INDEX_URL = new URL('index.html', SCOPE_URL).href;
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => Promise.all(SHELL.map((u) => cache.add(u).catch(() => {})))));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    try {
+      // 1件でも欠けたら install を失敗させる（addAll は全件成功が前提）。
+      // ブラウザの HTTP キャッシュ（GitHub Pages は最大10分）を経由せず取りに行く。
+      await cache.addAll(SHELL_ASSETS.map((u) => new Request(u, { cache: 'no-cache' })));
+    } catch (err) {
+      // 失敗した版の空キャッシュを残さない（次に成功した版の activate でも消えるが、念のため）。
+      await caches.delete(CACHE_NAME);
+      throw err;
+    }
+    // 一式が揃ってから初めて有効化へ進む。
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
@@ -45,22 +97,36 @@ self.addEventListener('fetch', (event) => {
   // 图标包（节日/代币图标）は常に最新を取りたいので SW のキャッシュを通さない
   if (url.pathname.includes('/assets/iconpack/') || url.pathname.includes('/assets/event-tree-icons/')) return;
 
+  const isNav = req.mode === 'navigate';
+  const isShell = sameOrigin && (isNav || SHELL_URLS.has(url.href));
+
+  if (isShell) {
+    // 殼：現行バージョンのキャッシュからのみ返す（混在を作らない）。
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const hit = isNav
+        ? (await cache.match(INDEX_URL)) || (await cache.match(new URL('./', SCOPE_URL).href))
+        : await cache.match(req.url);
+      if (hit) return hit;
+      // キャッシュに無い場合だけネットワーク（install 直後の競合などの自己修復）。
+      const res = await fetch(req, { cache: 'no-cache' });
+      if (res && res.ok) cache.put(isNav ? INDEX_URL : req.url, res.clone());
+      return res;
+    })());
+    return;
+  }
+
+  // 殼の外：従来どおり stale-while-revalidate。
   event.respondWith((async () => {
-    const isNav = req.mode === 'navigate';
-    // ページ自体は ./ 1枚（クエリ違い・ハッシュ違いでも同じ index.html）
-    const cached = isNav
-      ? (await caches.match('index.html', { ignoreSearch: true })) || (await caches.match('./', { ignoreSearch: true }))
-      : await caches.match(req);
+    const cached = await caches.match(req);
     const revalidate = (async () => {
       try {
-        // 同一オリジンはブラウザのキャッシュを経由せずサーバーに確かめる（ページ遷移は index.html を取る）
         const res = sameOrigin
-          ? await fetch(isNav ? new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : new Request(req, { cache: 'no-cache' }))
+          ? await fetch(new Request(req, { cache: 'no-cache' }))
           : await fetch(req);
-        // 同一オリジンは成功したものだけ、CDNは不透明レスポンス（no-corsのscript）も保存する
         if (res && (res.ok || (!sameOrigin && res.type === 'opaque'))) {
           const cache = await caches.open(CACHE_NAME);
-          cache.put(isNav ? new Request('index.html') : req, res.clone());
+          cache.put(req, res.clone());
         }
         return res;
       } catch (err) {

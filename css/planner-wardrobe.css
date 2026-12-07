@@ -78,7 +78,7 @@
 }
 .wb-cell.is-got { background: var(--wb-got); border-color: var(--wb-got-line); }
 .wb-cell.is-got::after {
-  content: '✓'; position: absolute; right: 4px; top: 3px;
+  content: '✓'; position: absolute; left: 5px; top: 3px;
   font-size: 12px; line-height: 1; color: var(--wb-got-check); font-weight: 700;
 }
 .wb-lv {

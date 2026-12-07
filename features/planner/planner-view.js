@@ -888,7 +888,13 @@ function closetList() {
   let list = DATA.items.filter(i => i.t === closetCat);
   if (wbFilter.status === 'owned') list = list.filter(i => hasItem(i.g));
   else if (wbFilter.status === 'missing') list = list.filter(i => !hasItem(i.g));
-  if (wbFilter.seasons.length) {
+  // 「全选」把该类所有季节都点上了 == 没筛季节：不能把没打季节标签的物件（基础款、
+  // 活动款、商店款）顺手丢掉，否则全选之后反而少一批（衣服 74 变 36 就是这么来的）
+  const catSeasons = new Set(DATA.items.filter(i => i.t === closetCat)
+    .map(i => DATA.seasonOf[i.g]).filter(Boolean));
+  const coversAll = wbFilter.seasons.length && catSeasons.size &&
+    [...catSeasons].every(g => wbFilter.seasons.includes(g));
+  if (wbFilter.seasons.length && !coversAll) {
     const set = new Set(wbFilter.seasons);
     list = list.filter(i => set.has(DATA.seasonOf[i.g]));
   }

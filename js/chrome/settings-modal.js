@@ -93,8 +93,9 @@ function renderMain() {
         <span>${t('言語', 'Language')}</span>
         <div class="settings-lang-group">
           <button type="button" class="settings-btn${RAW_LANG === 'ja' ? ' active' : ''}" id="settingsLangJaBtn">日本語</button>
-          <button type="button" class="settings-btn${RAW_LANG === 'en' ? ' active' : ''}" id="settingsLangEnBtn">English</button>
+          <button type="button" class="settings-btn${!RAW_LANG || RAW_LANG === 'zh' ? ' active' : ''}" id="settingsLangZhCnBtn">简体中文</button>
           <button type="button" class="settings-btn${RAW_LANG === 'zh-TW' ? ' active' : ''}" id="settingsLangZhBtn">繁體中文</button>
+          <button type="button" class="settings-btn${RAW_LANG === 'en' ? ' active' : ''}" id="settingsLangEnBtn">English</button>
           <button type="button" class="settings-btn${RAW_LANG === 'ko' ? ' active' : ''}" id="settingsLangKoBtn">한국어</button>
         </div>
       </div>
@@ -139,6 +140,7 @@ function renderMain() {
   document.getElementById('settingsStudioBtn').addEventListener('click', openThemeView);
   document.getElementById('settingsStartRoute').addEventListener('change', e => setStartRoute(e.target.value));
   document.getElementById('settingsLangJaBtn').addEventListener('click', () => setLang('ja'));
+  document.getElementById('settingsLangZhCnBtn').addEventListener('click', () => setLang('zh'));
   document.getElementById('settingsLangEnBtn').addEventListener('click', () => setLang('en'));
   document.getElementById('settingsLangZhBtn').addEventListener('click', () => setLang('zh-TW'));
   document.getElementById('settingsLangKoBtn').addEventListener('click', () => setLang('ko'));

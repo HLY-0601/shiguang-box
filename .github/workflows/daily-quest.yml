@@ -27,6 +27,7 @@ jobs:
       - name: Fetch querySkyTasks
         run: |
           set -e
+          cp features/daily-quest/daily-snapshot.json /tmp/prev.json 2>/dev/null || echo '{}' > /tmp/prev.json
           curl -sS --max-time 20 -H 'Accept: application/json' \
             'https://yingling3.cn/querySkyTasks' -o /tmp/api.json
           python3 - <<'PY'
@@ -40,11 +41,18 @@ jobs:
               'source': 'https://yingling3.cn/querySkyTasks',
               'task_list': [{'date': t['date'][:10], 'quest_id': t['quest_id'], 'quest_cn': t.get('quest_cn', '')} for t in tasks],
           }
+          prev = json.load(open('/tmp/prev.json')) if __import__('os').path.exists('/tmp/prev.json') else {}
+          same = prev.get('task_list') == out['task_list']
+          print('unchanged' if same else 'changed')
+          if same:
+              sys.exit(2)
           with open('features/daily-quest/daily-snapshot.json', 'w', encoding='utf-8') as f:
               json.dump(out, f, ensure_ascii=False, indent=2)
               f.write('\n')
           print('tasks:', len(tasks), 'dates:', sorted({t['date'][:10] for t in tasks}))
           PY
+
+        continue-on-error: true
 
       - name: Commit if changed
         run: |

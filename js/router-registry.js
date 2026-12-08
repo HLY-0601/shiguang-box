@@ -149,7 +149,7 @@ export const ROUTES = {
   'daily-check': lazyToolEntry(() => import('../features/daily-check/daily-roster-view.js'), 'デイリーチェックシート', 'Daily Checklist'),
   // 旧リンク用の別名（ナビには出さない）。中身は daily-check と同じページ
   'checklist': { ...lazyToolEntry(() => import('../features/daily-check/daily-roster-view.js'), 'デイリーチェックシート', 'Daily Checklist'), hidden: true },
-  'daily-quest': lazyToolEntry(() => import('../features/daily-quest/daily-quest-view.js'), 'デイリータスク（グローバル版）', 'Daily Quests (Global)'),
+  'daily-quest': lazyToolEntry(() => import('../features/daily-quest/daily-quest-view.js'), 'デイリータスク（国際版＋中国版）', 'Daily Quests (Global + China)'),
   creations: lazyToolEntry(() => import('../features/creations/creations-view.js'), '創作物管理', 'Creations Manager'),
   'timeline': lazyToolEntry(() => import('../features/timeline/timeline-view.js'), 'タイムライン', 'Timeline'),
   'event-shop': lazyToolEntry(() => import('../features/event-shop/event-shop-view.js'), 'イベントとショップ', 'Events & Shops'),

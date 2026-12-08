@@ -1,0 +1,27 @@
+{
+  "fetched_at": "2026-12-07T22:31:08.171Z",
+  "source": "https://skydaily.nankki.com/v1/daily/tasks",
+  "date": "2026-12-08",
+  "task_list": [
+    {
+      "number": 1,
+      "date": "2026-12-08",
+      "text": "接受一位朋友的礼物"
+    },
+    {
+      "number": 2,
+      "date": "2026-12-08",
+      "text": "拾起一只螃蟹"
+    },
+    {
+      "number": 3,
+      "date": "2026-12-08",
+      "text": "收集30点烛火"
+    },
+    {
+      "number": 4,
+      "date": "2026-12-08",
+      "text": "前往暮土重温昏厥战士的回忆"
+    }
+  ]
+}

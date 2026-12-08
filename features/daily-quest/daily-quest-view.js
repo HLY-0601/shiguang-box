@@ -235,10 +235,6 @@ async function loadOffline() {
   return out;
 }
 
-function srcLabel(s) {
-  return { direct: t().srcDirect, proxy: t().srcProxy, cache: t().srcCache, snapshot: t().srcSnapshot }[s] || '';
-}
-
 function rowsHtml(rows, withId) {
   return rows.map((r, i) => `
     <div class="dq-row">
@@ -265,7 +261,6 @@ function intlSection() {
 
   const bits = [];
   if (st.fetchedAt) bits.push(`${esc(t().updated)} ${esc(fmtTime(st.fetchedAt))}`);
-  if (srcLabel(st.source)) bits.push(`<span class="dq-badge">${esc(t().src)}: ${esc(srcLabel(st.source))}</span>`);
   const warn = st.source === 'none' ? t().failedIntl : (stale ? t().stale : '');
 
   const md = (k) => k.slice(5).replace('-', '/');
@@ -283,7 +278,6 @@ function intlSection() {
     </div>
     ${warn ? `<div class="dq-warn">${esc(warn)}</div>` : ''}
     <div class="dq-status">${bits.join('')}</div>
-    <p class="dq-note">${esc(t().noteIntl)}</p>
   </div>`;
 }
 
@@ -294,7 +288,6 @@ function cnSection() {
   const isToday = date === todayStr(0);
   const bits = [];
   if (st.fetchedAt) bits.push(`${esc(t().updated)} ${esc(fmtTime(st.fetchedAt))}`);
-  if (srcLabel(st.source)) bits.push(`<span class="dq-badge">${esc(t().src)}: ${esc(srcLabel(st.source))}</span>`);
   const warn = isToday ? '' : t().staleCn;
 
   return `<div class="dq-sec">
@@ -308,7 +301,6 @@ function cnSection() {
     </div>
     ${warn ? `<div class="dq-warn">${esc(warn)}</div>` : ''}
     <div class="dq-status">${bits.join('')}</div>
-    <p class="dq-note">${esc(t().noteCn)}</p>
   </div>`;
 }
 

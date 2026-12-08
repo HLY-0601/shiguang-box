@@ -250,7 +250,7 @@ function render() {
         <h1 class="dq-title">${esc(t().title)}</h1>
         <p class="dq-sub">${esc(t().sub)}</p>
       </div>
-      <div class="dq-actions"><button class="dq-btn" id="dqRefresh"${busy ? ' disabled' : ''}>${esc(busy ? t().loading : t().refresh)}</button></div>
+      <div class="dq-actions"><button class="dq-btn" id="dqRefresh"${busy && !(st && st.task_list && st.task_list.length) ? ' disabled' : ''}>${esc(t().refresh)}</button></div>
     </div>
     ${st ? `<div class="dq-grid">
       ${d1 ? cardHtml(d1, t().today, d1 === today) : `<div class="dq-card"><div class="dq-empty">${esc(t().loading)}</div></div>`}

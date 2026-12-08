@@ -29,6 +29,7 @@ export const SITE_LINK_TOOLS = [
   { id: 'calendar',        path: 'calendar',         icon: 'i-calendar',    ja: 'イベントカレンダー',     en: 'Event Calendar',          zh: '活动日历',         'zh-TW': '活動日曆',         ko: '이벤트 캘린더', badgeTest: true },
   { id: 'calendar-sub',    path: 'calendar-sub',     icon: 'i-calendar',    ja: 'カレンダー購読',         en: 'Calendar Subscription',   zh: '日历订阅',         'zh-TW': '日曆訂閱',         ko: '캘린더 구독', badgeTest: true },
   { id: 'daily-check',    path: 'daily-check',      icon: 'i-check',       ja: 'デイリーチェックシート', en: 'Daily Checklist',          zh: '每日检查表',       'zh-TW': '每日檢查表',       ko: '일일 체크표', badgeTest: true },
+  { id: 'daily-quest',    path: 'daily-quest',      icon: 'i-check',       ja: 'デイリータスク（グローバル）', en: 'Daily Quests (Global)', zh: '国际服每日任务', 'zh-TW': '國際服每日任務', ko: '글로벌 일일 퀘스트' },
   { id: 'creations',      path: 'creations',        icon: 'i-folder',      ja: '創作物管理',             en: 'Creations Manager',        zh: '创作物管理',       'zh-TW': '創作物管理',       ko: '창작물 관리', badgeTest: true },
   { id: 'timeline',       path: 'timeline',        icon: 'i-list',        ja: 'タイムライン',           en: 'Timeline',                 zh: '时间线',           'zh-TW': '時間線',           ko: '타임라인', badgeTest: true },
   { id: 'outfit-catalog',  path: 'outfit-catalog',   icon: 'i-folder',      ja: '衣装図鑑',               en: 'Outfit Catalog',           zh: '服饰图鉴',         'zh-TW': '服飾圖鑑',         ko: '의상 도감', badgeTest: true },

@@ -1,0 +1,46 @@
+{
+  "fetched_at": "2026-12-08T03:26:47Z",
+  "source": "https://yingling3.cn/querySkyTasks",
+  "task_list": [
+    {
+      "date": "2026-12-08",
+      "quest_id": "receive_a_gift",
+      "quest_cn": "接受一位朋友的礼物"
+    },
+    {
+      "date": "2026-12-08",
+      "quest_id": "pick_up_1_crab",
+      "quest_cn": "拾起一只螃蟹"
+    },
+    {
+      "date": "2026-12-08",
+      "quest_id": "pickup_30_wax",
+      "quest_cn": "收集30点烛火"
+    },
+    {
+      "date": "2026-12-08",
+      "quest_id": "world_quest_dusk_die",
+      "quest_cn": "前往暮土-边陲荒漠，重温昏厥战士的回忆"
+    },
+    {
+      "date": "2026-12-09",
+      "quest_id": "melt_10_darkstones",
+      "quest_cn": "净化10株黑暗植物"
+    },
+    {
+      "date": "2026-12-09",
+      "quest_id": "recharge_by_shroom",
+      "quest_cn": "在荧光小菇旁恢复能量"
+    },
+    {
+      "date": "2026-12-09",
+      "quest_id": "shoute_at_5_crabs",
+      "quest_cn": "掀翻5只螃蟹"
+    },
+    {
+      "date": "2026-12-09",
+      "quest_id": "lightseeker3_night_shelter",
+      "quest_cn": "在禁阁的庇护所中捕捉浮动的光点"
+    }
+  ]
+}

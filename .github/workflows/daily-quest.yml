@@ -1,0 +1,59 @@
+name: daily-quest snapshot
+
+# 每 30 分钟抓一次国际服每日任务接口，写进 features/daily-quest/daily-snapshot.json。
+# 页面在浏览器里直连接口会被 CORS 拦，这份快照是兜底数据；接口一旦开放跨域，
+# 页面会优先用直连结果，快照只作为离线/被拦时的备份。
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-quest-snapshot
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fetch querySkyTasks
+        run: |
+          set -e
+          curl -sS --max-time 20 -H 'Accept: application/json' \
+            'https://yingling3.cn/querySkyTasks' -o /tmp/api.json
+          python3 - <<'PY'
+          import json, datetime, sys
+          a = json.load(open('/tmp/api.json'))
+          tasks = a['data']['task_list']
+          if not tasks:
+              print('empty task_list, skip'); sys.exit(1)
+          out = {
+              'fetched_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+              'source': 'https://yingling3.cn/querySkyTasks',
+              'task_list': [{'date': t['date'][:10], 'quest_id': t['quest_id'], 'quest_cn': t.get('quest_cn', '')} for t in tasks],
+          }
+          with open('features/daily-quest/daily-snapshot.json', 'w', encoding='utf-8') as f:
+              json.dump(out, f, ensure_ascii=False, indent=2)
+              f.write('\n')
+          print('tasks:', len(tasks), 'dates:', sorted({t['date'][:10] for t in tasks}))
+          PY
+
+      - name: Commit if changed
+        run: |
+          set -e
+          if [ -z "$(git status --porcelain features/daily-quest/daily-snapshot.json)" ]; then
+            echo 'no change'; exit 0
+          fi
+          git config user.name 'daily-quest-bot'
+          git config user.email 'daily-quest-bot@users.noreply.github.com'
+          git add features/daily-quest/daily-snapshot.json
+          git commit -m "chore(daily-quest): snapshot $(date -u '+%Y-%m-%d %H:%MZ')"
+          git push origin HEAD:main

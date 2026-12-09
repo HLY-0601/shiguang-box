@@ -13,7 +13,7 @@ let LANG = 'zh';
 
 const STR = {
   zh: {
-    title: '国服活动（网易版）',
+    title: '国服活动',
     sub: '国服档期与宴会节价目 · 北京时间',
     schedule: '12 月档期',
     feast: '宴会节 2026',
@@ -27,7 +27,7 @@ const STR = {
     note: '宴会节物品单价取自测试服前瞻，正式上线可能微调；国际服同一活动是 12/18–2027/1/7，起止比国服早一天。',
   },
   ja: {
-    title: '中国版イベント（NetEase）',
+    title: '中国版イベント',
     sub: '中国版の日程と宴会節の価格 · 北京時間',
     schedule: '12月の日程',
     feast: '宴会節 2026',
@@ -41,7 +41,7 @@ const STR = {
     note: '宴会節の価格はテストサーバー先行情報のため、正式実装時に変わる可能性があります。グローバル版は 12/18–2027/1/7。',
   },
   en: {
-    title: 'China Server Events (NetEase)',
+    title: 'China Server Events',
     sub: 'CN schedule and Feast prices · Beijing time',
     schedule: 'December schedule',
     feast: 'Days of Feast 2026',

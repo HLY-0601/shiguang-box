@@ -34,6 +34,7 @@ export const SITE_LINK_TOOLS = [
   { id: 'timeline',       path: 'timeline',        icon: 'i-list',        ja: 'タイムライン',           en: 'Timeline',                 zh: '时间线',           'zh-TW': '時間線',           ko: '타임라인', badgeTest: true },
   { id: 'outfit-catalog',  path: 'outfit-catalog',   icon: 'i-folder',      ja: '衣装図鑑',               en: 'Outfit Catalog',           zh: '服饰图鉴',         'zh-TW': '服飾圖鑑',         ko: '의상 도감', badgeTest: true },
   { id: 'event-shop',     path: 'event-shop',      icon: 'i-calendar',    ja: 'イベントとショップ',     en: 'Events & Shops',           zh: '活动与商店',       'zh-TW': '活動與商店',       ko: '이벤트와 상점', badgeTest: true },
+  { id: 'cn-events',      path: 'cn-events',       icon: 'i-calendar',    ja: '中国版イベント（日程と価格）', en: 'China Server Events',   zh: '国服活动（档期与价目）', 'zh-TW': '國服活動（檔期與價目）', ko: '중국 서버 이벤트（일정·가격）' },
   { id: 'shop',          path: 'shop',            icon: 'i-cart',        ja: '公式ショップ',           en: 'Official Shop',            zh: '官方商店',         'zh-TW': '官方商店',          ko: '공식 상점', badgeTest: true },
   { id: 'map',           path: 'map',             icon: 'i-map',         ja: 'ワールドマップ',         en: 'World Map',                zh: '互动地图',         'zh-TW': '互動地圖',          ko: '월드 맵', badgeTest: true },
   { id: 'tai-revisit',    path: 'tai-revisit',      icon: 'i-wing',        ja: '再訪精霊データベース',   en: 'Revisit Spirit Database',  zh: '复刻先祖数据库',   'zh-TW': '再訪精靈資料庫',   ko: '재방문 정령 데이터베이스' },

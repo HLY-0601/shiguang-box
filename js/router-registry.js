@@ -153,6 +153,7 @@ export const ROUTES = {
   creations: lazyToolEntry(() => import('../features/creations/creations-view.js'), '創作物管理', 'Creations Manager'),
   'timeline': lazyToolEntry(() => import('../features/timeline/timeline-view.js'), 'タイムライン', 'Timeline'),
   'event-shop': lazyToolEntry(() => import('../features/event-shop/event-shop-view.js'), 'イベントとショップ', 'Events & Shops'),
+  'cn-events': lazyToolEntry(() => import('../features/cn-events/cn-events-view.js'), '中国版イベント（日程と価格）', 'China Server Events'),
   shards: lazyToolEntry(() => import('../features/shards/shard-view.js'), '隕石予測', 'Shard (Red/Black) Schedule'),
   shop: lazyToolEntry(() => import('../features/shop/shop-view.js'), '公式ショップ', 'Official Shop'),
   map: lazyToolEntry(() => import('../features/map/map-view.js'), 'ワールドマップ', 'World Map'),

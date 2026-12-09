@@ -7,6 +7,7 @@
    ================================================================ */
 import { EVENT_DATES } from '../shared/event-dates.js';
 import { loadLiveEvents } from './live-events.js';
+import { SHORT_EVENTS } from './short-events.js';
 
 let container = null;
 
@@ -15,6 +16,23 @@ export function unmount() { container = null; }
 
 function daysBetween(a, b) {
   return Math.round((b - a) / 86400000);
+}
+
+// 太平洋时间 → 日本时间（数据里已带 -08:00，这里按固定时区格式化，不吃浏览器本地时区）
+const JST_FMT = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hour12: false,
+});
+function jst(iso) {
+  return JST_FMT.format(new Date(iso)).replace('-', '/').replace('-', '/');
+}
+
+function shortLabel(ev) {
+  const s = new Date(ev.start), e = new Date(ev.end), now = Date.now();
+  if (now > e) return '已结束';
+  if (now >= s) return `还剩 ${Math.ceil((e - now) / 3600000)} 小时`;
+  const ms = s - now;
+  return ms > 48 * 3600000 ? `${Math.ceil(ms / 86400000)} 天后` : `${Math.ceil(ms / 3600000)} 小时后`;
 }
 
 function render() {
@@ -57,13 +75,24 @@ function render() {
           <div class="cal-count">还剩 ${daysBetween(today, e.endD)}天</div>
         </div>
       `).join('')}
-      <div class="cal-section">即将开始</div>
+      ${upcoming.length ? `<div class="cal-section">即将开始</div>` : ''}
       ${upcoming.map(e => `
         <div class="cal-item">
           <div><div class="cal-name">${e.ja}</div><div class="cal-date">${e.start} ~ ${e.end}</div></div>
           <div class="cal-count">${daysBetween(today, e.startD)}天后</div>
         </div>
       `).join('')}
+
+      <div class="cal-section">短时事件（几小时级）</div>
+      ${SHORT_EVENTS.map(ev => `
+        <div class="cal-item live">
+          <div>
+            <div class="cal-name">${ev.zh}<span style="font-size:11.5px;opacity:.55;margin-left:6px">${ev.ja}</span></div>
+            <div class="cal-date">${jst(ev.start)} ~ ${jst(ev.end)}（日本时间）</div>
+            <div class="cal-live-meta">${ev.note}</div>
+          </div>
+          <div class="cal-count">${shortLabel(ev)}</div>
+        </div>`).join('')}
 
       <div id="calLiveRoot"></div>
     </div>

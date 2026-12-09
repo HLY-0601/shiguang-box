@@ -155,7 +155,7 @@ function t() { return STR[LANGS.includes(LANG) ? LANG : 'zh'] || STR.zh; }
 function render() {
   const s = t();
   const rowsOf = (rows) => rows.map(([n, price, note]) => `
-        <div class="cn-row"><span class="cn-name">${escapeHtml(n)}</span><span class="cn-price">${escapeHtml(price)}</span><span class="cn-note">${escapeHtml(note || '')}</span></div>`).join('');
+        <div class="cn-item"><span class="cn-name">${escapeHtml(n)}</span><span class="cn-price">${escapeHtml(price)}</span>${note ? `<span class="cn-note">${escapeHtml(note)}</span>` : ''}</div>`).join('');
 
   root.innerHTML = `
     <section class="cn-wrap">
@@ -189,7 +189,7 @@ function render() {
       <div class="cn-group">
         <h3>${escapeHtml(s.packs)}</h3>
         <div class="cn-table">
-          ${IAP.map(([p, v]) => `<div class="cn-row"><span class="cn-price">${escapeHtml(p)}</span><span class="cn-text">${escapeHtml(v)}</span></div>`).join('')}
+          ${IAP.map(([p, v]) => `<div class="cn-item"><span class="cn-price">${escapeHtml(p)}</span><span class="cn-name">${escapeHtml(v)}</span></div>`).join('')}
         </div>
         <p class="cn-new">新增礼包：${IAP_NEW.map(escapeHtml).join('；')}</p>
       </div>
@@ -211,12 +211,12 @@ function render() {
       .cn-meta span { font-size: 11.5px; padding: 3px 8px; border-radius: 999px; background: var(--chip, #eef2f7); }
       .cn-group { margin: 16px 0; }
       .cn-group h3 { font-size: 13.5px; margin: 0 0 6px; color: var(--muted, #4b5563); }
-      .cn-table { font-size: 13px; }
-      .cn-row { display: flex; align-items: baseline; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--line, #f0f2f5); }
+      .cn-table { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 18px; font-size: 13px; }
+      .cn-item { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; padding: 7px 0; border-bottom: 1px solid var(--line, #f0f2f5); }
       .cn-name { flex: 0 0 auto; }
       .cn-price { flex: 0 0 auto; font-weight: 600; white-space: nowrap; }
-      .cn-text { flex: 1 1 auto; min-width: 0; }
-      .cn-note { flex: 1 1 auto; min-width: 0; font-size: 11.5px; color: var(--muted, #6b7280); }
+      .cn-note { flex: 1 1 100%; font-size: 11.5px; line-height: 1.4; color: var(--muted, #6b7280); }
+      @media (max-width: 560px) { .cn-table { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; } .cn-item { font-size: 12.5px; } }
       .cn-new { font-size: 11.5px; color: var(--muted, #6b7280); margin: 8px 0 0; }
       .cn-foot { font-size: 11.5px; line-height: 1.6; color: var(--muted, #6b7280); margin-top: 22px; border-top: 1px solid var(--line, #e5e7eb); padding-top: 10px; }
     </style>`;

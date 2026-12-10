@@ -10,7 +10,12 @@
 
 const INTL_API = 'https://yingling3.cn/querySkyTasks';
 // 优先源：skydata（VoidCipher3/skydata）—— raw.githubusercontent 带 CORS，直连可取，含今/明各 4 条
-const INTL_SKYDATA = 'https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json';
+// 三个镜像都指向同一份文件：自家的 Pages（最新）→ jsDelivr（带 CORS，可能缓存半天）→ raw
+const INTL_SKYDATA = [
+  'https://voidcipher3.github.io/skydata/data.json',
+  'https://cdn.jsdelivr.net/gh/VoidCipher3/skydata@main/data.json',
+  'https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json',
+];
 const SKYDATA_LANG = { zh: 'cn', 'zh-TW': 'tw', en: 'en', ja: 'cn', ko: 'en' };
 const INTL_PROXIES = [
   (u) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
@@ -193,7 +198,7 @@ function normalizeSkydata(json, langKey) {
 /* ── 国际服：skydata（CORS 直连）→ yingling3 直连 → 代理 ── */
 async function fetchIntlLive() {
   const attempts = [
-    { kind: 'skydata', url: INTL_SKYDATA },
+    ...INTL_SKYDATA.map((url) => ({ kind: 'skydata', url })),
     { kind: 'api', url: INTL_API },
     ...INTL_PROXIES.map((make) => ({ kind: 'api', url: make(INTL_API) })),
   ];

@@ -1,46 +1,46 @@
 {
-  "fetched_at": "2026-12-09T01:11:59Z",
-  "source": "https://yingling3.cn/querySkyTasks",
+  "fetched_at": "2026-12-10T04:26:37Z",
+  "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
     {
       "date": "2026-12-09",
-      "quest_id": "melt_10_darkstones",
-      "quest_cn": "净化10株黑暗植物"
+      "quest_id": "",
+      "quest_cn": "呼唤5位不同玩家"
     },
     {
       "date": "2026-12-09",
-      "quest_id": "recharge_by_shroom",
-      "quest_cn": "在荧光小菇旁恢复能量"
+      "quest_id": "",
+      "quest_cn": "在浮石鸟巢周围捕捉四散的光"
     },
     {
       "date": "2026-12-09",
-      "quest_id": "shoute_at_5_crabs",
-      "quest_cn": "掀翻5只螃蟹"
+      "quest_id": "",
+      "quest_cn": "在圣域群岛中冥想"
     },
     {
       "date": "2026-12-09",
-      "quest_id": "lightseeker3_night_shelter",
-      "quest_cn": "在禁阁的庇护所中捕捉浮动的光点"
+      "quest_id": "",
+      "quest_cn": "拜访圣域群岛上遭受污染的间歇泉"
     },
     {
       "date": "2026-12-10",
-      "quest_id": "make_a_new_acquaintance",
-      "quest_cn": "点亮一位玩家"
+      "quest_id": "",
+      "quest_cn": "在雨林找到彩虹蜡烛"
     },
     {
       "date": "2026-12-10",
-      "quest_id": "light_20_candles",
-      "quest_cn": "点燃20根蜡烛"
+      "quest_id": "",
+      "quest_cn": "坐赏雨林小树苗"
     },
     {
       "date": "2026-12-10",
-      "quest_id": "pickup_30_wax",
-      "quest_cn": "收集30点烛火"
+      "quest_id": "",
+      "quest_cn": "找出歉意伐木工"
     },
     {
       "date": "2026-12-10",
-      "quest_id": "world_quest_prairie_wipe",
-      "quest_cn": "前往云野-幽光山洞，重温辛劳码头工的回忆"
+      "quest_id": "",
+      "quest_cn": "交一个新朋友"
     }
   ]
 }

@@ -12,10 +12,12 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.10.12',
+    version: '2026.12.10.13',
     title: { ja: 'ゲーム内ショップ価格表・毎日のタスクの取得先', en: 'In-game shop price list; daily tasks from skydata' },
     date: '2026-12-10',
     items: [
+      { type: 'fix', ja: '「ゲーム内ショップ一覧」の品物アイコンを、外部サイトの画像からリポジトリ内のローカル画像（assets/sky-icons など）に差し替えました。ローカルにある728件は必ず表示され、外部にしか無い56件は読み込み失敗時に空欄を出さず非表示にします（壊れた画像アイコンを出さない）。', en: 'Item icons in the In-game Shop List now come from local files in the repo (assets/sky-icons etc.) instead of an external site: the 728 entries we have locally always render, and the 56 only available remotely are hidden on load failure instead of leaving a broken image box.', route: 'in-game-shop' },
+      { type: 'remove', ja: '作者プロフィールのリンクから「讳序・機能メニュー」と「超自然・スキンコードライブラリ」の2件を削除しました（どちらも公開先が消えているため）。', en: 'Removed two dead links from the Creator Profile: the Huixu bot menu page and the Skin Code Library (both are no longer deployed).', route: 'profile' },
       { type: 'fix', ja: 'セット（課金パック）を「イベントとショップ」と同じデータ（assets/data/packs-all.json）に差し替えました。価格はあちらと同じ「中国版 ￥ / 国際版 $」の組み合わせ（例：¥68 / $9.99）で、全223件。アイコンは中国版の公式ストア画像（assets/packs-cn の webp）を各カードに大きく出します。販売中の20件には「販売中」の印を付けました。', en: 'Replaced the pack list with the same data the Events & Shops page uses (assets/data/packs-all.json): 223 packs, priced exactly as there — CN ¥ / Global $ (e.g. ¥68 / $9.99). Every card now shows the official store icon (local webp under assets/packs-cn), and the 20 packs currently on sale are marked.', route: 'in-game-shop' },
       { type: 'fix', ja: '価格の通貨名を直しました。イベント期間中のショップ（例：カフェ・宴会節・いたずらの日々）の価格は、ゲーム内では通常のキャンドルで支払うため、すべて「キャンドル」と表示します（「〜キャンドル」という架空の通貨名は廃止）。通貨の絞り込みも「キャンドル」1項目にまとめました。「象牙白絨帽 33」「象牙白蝴蝶結 43」は上流の cost 33/43 のままです。', en: 'Fixed currency names: event-period shop prices (Pastry Cafe, Days of Feast, Days of Mischief, etc.) are paid with ordinary candles in game, so they now read “candles” — the made-up “<event> candles” label is gone. The currency filter now has a single “candles” option. “Ivory Hat 33” and “Ivory Bow 43” keep the upstream cost 33/43.', route: 'in-game-shop' },
       { type: 'remove', ja: '「ゲーム内ショップ一覧」の下に出ていた注記（取得元・取得時刻・無料項目の扱い・状態判定の説明）を削除しました。', en: 'Removed the footnote at the bottom of the In-game Shop List (data source, fetch time, free items, status logic).', route: 'in-game-shop' },

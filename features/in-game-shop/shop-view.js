@@ -410,9 +410,9 @@ function cardHtml(r) {
   if (r.t && TYPE_KEY[r.t]) chips.push(s[TYPE_KEY[r.t]]);
   if (r.m > 1) chips.push(s.perCycle.replace('{n}', r.m));
   const raw = r.i || '';
-  const src = raw ? (raw.charAt(0) === '@' ? raw.slice(1) : ICON_BASE + raw) : '';
+  const src = raw ? (raw.charAt(0) === '@' || /^(assets\/|https?:)/.test(raw) ? raw.replace(/^@/, '') : ICON_BASE + raw) : '';
   const thumb = src
-    ? `<img class="igs-thumb" src="${escapeHtml(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+    ? `<img class="igs-thumb" src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'">`
     : '';
   return `
     <article class="igs-card igs-card--${st}">

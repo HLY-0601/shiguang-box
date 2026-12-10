@@ -33,22 +33,6 @@ export const LINKS = [
   },
   {
     icon: '<svg class="inline-icon" width="20" height="20"><use href="#pv-i-link"/></svg>',
-    title: '讳序 · 功能菜单',
-    titleEn: 'Huixu · Bot Menu',
-    url: 'https://hly-0601.github.io/',
-    description: '香江助手菜单卡片静态页，共 139 项功能入口。',
-    descriptionEn: 'Static menu-card page for the bot, with 139 feature entries.',
-  },
-  {
-    icon: '<svg class="inline-icon" width="20" height="20"><use href="#pv-i-link"/></svg>',
-    title: '超自然 · 皮肤代码库',
-    titleEn: 'Skin Code Library',
-    url: 'https://hly-0601.github.io/skin-code-library/',
-    description: '全角色皮肤代码收录：133 款员工皮肤 + 176 款道具，苹果风界面，邮箱认证。',
-    descriptionEn: 'All-character skin codes: 133 character skins + 176 items, Apple-style UI with email auth.',
-  },
-  {
-    icon: '<svg class="inline-icon" width="20" height="20"><use href="#pv-i-link"/></svg>',
     title: 'Mnemo Sonnet Agent',
     titleEn: 'Mnemo Sonnet Agent',
     url: 'https://github.com/HLY-0601/mnemo-sonnet-agent',

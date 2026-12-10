@@ -287,12 +287,8 @@ function curOf(row) {
   if (cc === 'heart') return s.heart;
   if (cc === 'prestige') return s.prestige;
   if (cc.startsWith('color_')) return s.dye;
-  const ev = /^event_candle_days_of_(\w+)/.exec(cc);
-  if (ev) {
-    const e = EVENT_CUR[ev[1]];
-    const name = e ? (e[lg()] || e.en) : ev[1];
-    return lg() === 'ja' ? `${name}のキャンドル` : lg() === 'en' ? `${name} candles` : `${name}蜡烛`;
-  }
+  // 上游所有 event_candle_days_of_* 都是「活动期间摆出来的蜡烛价」，游戏里照样用白蜡烛买，不是独立货币
+  if (cc.startsWith('event_candle')) return s.candle;
   return cc || s.otherCur;
 }
 function resetLabel(r) { const s = t(); return { d: s.rsDaily, w: s.rsWeekly, m: s.rsMonthly, y: s.rsYearly }[r] || ''; }
@@ -382,7 +378,10 @@ function filtered() {
     if (state.shop !== 'all' && r.k !== state.shop) return false;
     if (state.cur !== 'all') {
       const cc = r.cc || '';
-      if (state.cur === 'color_*' ? !cc.startsWith('color_') : cc !== state.cur) return false;
+      const ok = state.cur === 'color_*' ? cc.startsWith('color_')
+        : state.cur === 'candles' ? (cc === 'candles' || cc.startsWith('event_candle'))
+        : cc === state.cur;
+      if (!ok) return false;
     }
     if (state.type !== 'all' && (r.t || 'other') !== state.type) return false;
     if (state.event !== 'all' && evLabel(r.e) !== state.event) return false;
@@ -431,7 +430,7 @@ function curOptions() {
   ROWS.forEach((r) => {
     if (!r.cc) return;
     // 11 种 color_* 都是染料，合成一项
-    const key = r.cc.startsWith('color_') ? 'color_*' : r.cc;
+    const key = r.cc.startsWith('color_') ? 'color_*' : r.cc.startsWith('event_candle') ? 'candles' : r.cc;
     if (!seen.has(key)) seen.set(key, { ...r, cc: key });
   });
   const famIdx = (cc) => {

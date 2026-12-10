@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.10.10',
+    version: '2026.12.10.11',
     title: { ja: 'ゲーム内ショップ価格表・毎日のタスクの取得先', en: 'In-game shop price list; daily tasks from skydata' },
     date: '2026-12-10',
     items: [
+      { type: 'fix', ja: '価格の通貨名を直しました。イベント期間中のショップ（例：カフェ・宴会節・いたずらの日々）の価格は、ゲーム内では通常のキャンドルで支払うため、すべて「キャンドル」と表示します（「〜キャンドル」という架空の通貨名は廃止）。通貨の絞り込みも「キャンドル」1項目にまとめました。「象牙白絨帽 33」「象牙白蝴蝶結 43」は上流の cost 33/43 のままです。', en: 'Fixed currency names: event-period shop prices (Pastry Cafe, Days of Feast, Days of Mischief, etc.) are paid with ordinary candles in game, so they now read “candles” — the made-up “<event> candles” label is gone. The currency filter now has a single “candles” option. “Ivory Hat 33” and “Ivory Bow 43” keep the upstream cost 33/43.', route: 'in-game-shop' },
       { type: 'remove', ja: '「ゲーム内ショップ一覧」の下に出ていた注記（取得元・取得時刻・無料項目の扱い・状態判定の説明）を削除しました。', en: 'Removed the footnote at the bottom of the In-game Shop List (data source, fetch time, free items, status logic).', route: 'in-game-shop' },
       { type: 'fix', ja: 'セット（課金パック）の値段を上流（skydata の iap.json）の原値そのままに直しました。主表示は USD を小数2桁（$5.00）、その下に TWD・CNY など上流にある通貨の原値をそのまま並べます。値段が空の5件（旧 XSNC01〜04・SNC221）は「—」です。', en: 'Pack prices now show the upstream (skydata iap.json) values verbatim: USD with two decimals ($5.00) as the headline, with TWD / CNY and any other upstream currencies listed underneath as-is. The 5 entries with no upstream price (old XSNC01–04 and SNC221) show “—”.', route: 'in-game-shop' },
       { type: 'new', ja: '「ゲーム内ショップ一覧」にセット（課金パック）を同じページへ追加しました。ショップ価格表の上に、全226件のセットを並べています。値段は USD（$3／$5／$10 など）、内容物（シーズンキャンドル×30 等）、Tier、ギフト可否、販売状態と残り時間、対象プラットフォームを表示します。上部のタブ（全部／セット／ショップ価格）で切り替えられます。', en: 'In-game Shop List now includes the paid packs on the same page: all 226 IAP packs sit above the price table. Each card shows the USD price ($3 / $5 / $10), the contents (30 season candles, etc.), Tier, giftability, sale status and remaining time, plus any platform restriction. Tabs at the top switch between All / Packs / Shop prices.', route: 'in-game-shop' },

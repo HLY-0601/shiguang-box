@@ -458,6 +458,22 @@ const PACK_CUR = {
   color_black: { zh: '黑色染料', ja: '黒の染料', en: 'black dye', 'zh-TW': '黑色染料', ko: '검정 염료' },
 };
 
+function fmtNum(v) { return Number.isInteger(v) ? String(v) : String(v); }
+
+function usdPrice(pk) {
+  const pr = pk.pr || {};
+  const u = pr.USD;
+  if (u !== undefined) return `<b>$${u.toFixed(2)}</b>`;
+  const k = Object.keys(pr)[0];
+  if (k) return `<b>${escapeHtml(k)} ${escapeHtml(String(pr[k]))}</b>`;
+  return '<b class="igs-na">—</b>';
+}
+
+function otherPrices(pk) {
+  const pr = pk.pr || {};
+  return Object.keys(pr).filter((k) => k !== 'USD').map((k) => `${escapeHtml(k)} ${escapeHtml(String(pr[k]))}`).join(' · ');
+}
+
 function packCurLabel(c) {
   const row = PACK_CUR[c];
   if (row) return row[lg()] || row.en;
@@ -482,7 +498,8 @@ function packCardHtml(pk) {
         <h3 class="igs-name">${escapeHtml(pk.n)}</h3>
         <span class="igs-badge igs-badge--${st}">${escapeHtml(statusLabel(st))}</span>
       </div>
-      <div class="igs-card__price">${pk.usd ? `<b>$${escapeHtml(pk.usd)}</b>` : '<i class="igs-free">—</i>'}</div>
+      <div class="igs-card__price">${usdPrice(pk)}</div>
+      ${otherPrices(pk) ? `<div class="igs-prices2">${otherPrices(pk)}</div>` : ''}
       <div class="igs-tags">${tags.map((x) => `<span>${escapeHtml(x)}</span>`).join('')}</div>
       ${pk.de ? `<div class="igs-desc">${escapeHtml(pk.de)}</div>` : ''}
       <div class="igs-card__content">${bonus || src ? `<span class="igs-lbl">${escapeHtml(s.packContains)}</span>` : ''}${bonus ? `<span class="igs-bonus">${escapeHtml(bonus)}</span>` : ''}${src ? `<img class="igs-thumb" src="${escapeHtml(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</div>
@@ -574,6 +591,8 @@ function render() {
       .igs-filters[hidden] { display: none; }
       .igs-desc { font-size: 11.5px; line-height: 1.55; color: var(--muted, #55606d); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
       .igs-bonus { font-size: 11px; color: var(--muted, #4b5563); }
+      .igs-prices2 { font-size: 11px; color: var(--muted, #6b7280); margin-top: 1px; }
+      .igs-na { color: var(--muted, #6b7280); }
       .igs-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
       .igs-chip { font: inherit; font-size: 12px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line, #e5e7eb); background: var(--card, #fff); color: var(--muted, #4b5563); cursor: pointer; }
       .igs-chip--on { background: var(--chip, #eef2f7); color: inherit; font-weight: 600; border-color: transparent; }

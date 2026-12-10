@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.10.8',
+    version: '2026.12.10.9',
     title: { ja: 'ゲーム内ショップ価格表・毎日のタスクの取得先', en: 'In-game shop price list; daily tasks from skydata' },
     date: '2026-12-10',
     items: [
+      { type: 'fix', ja: 'セット（課金パック）の値段を上流（skydata の iap.json）の原値そのままに直しました。主表示は USD を小数2桁（$5.00）、その下に TWD・CNY など上流にある通貨の原値をそのまま並べます。値段が空の5件（旧 XSNC01〜04・SNC221）は「—」です。', en: 'Pack prices now show the upstream (skydata iap.json) values verbatim: USD with two decimals ($5.00) as the headline, with TWD / CNY and any other upstream currencies listed underneath as-is. The 5 entries with no upstream price (old XSNC01–04 and SNC221) show “—”.', route: 'in-game-shop' },
       { type: 'new', ja: '「ゲーム内ショップ一覧」にセット（課金パック）を同じページへ追加しました。ショップ価格表の上に、全226件のセットを並べています。値段は USD（$3／$5／$10 など）、内容物（シーズンキャンドル×30 等）、Tier、ギフト可否、販売状態と残り時間、対象プラットフォームを表示します。上部のタブ（全部／セット／ショップ価格）で切り替えられます。', en: 'In-game Shop List now includes the paid packs on the same page: all 226 IAP packs sit above the price table. Each card shows the USD price ($3 / $5 / $10), the contents (30 season candles, etc.), Tier, giftability, sale status and remaining time, plus any platform restriction. Tabs at the top switch between All / Packs / Shop prices.', route: 'in-game-shop' },
       { type: 'new', ja: '「中国版イベント（日程と価格）」を追加しました。中国版（NetEase）の12月日程（お洒落な日々は12/16まで、全マップ大キャンドル12/14〜12/18、宴会節12/19〜2027/1/8）と、宴会節の品26点・パック6段の価格を横並びの表で見られます。宴会節の価格はテストサーバーの先行情報なので、正式実装で変わる場合があります。', en: 'Added a China Server Events page: the December schedule (Days of Style until Dec 16, full-map candle window Dec 14–18, Days of Feast Dec 19 – Jan 8) plus 26 Feast items and 6 pack tiers, laid out in a horizontal grid. Feast prices come from the test server preview and may change at launch.', route: 'cn-events' },
       { type: 'improve', ja: 'イベントカレンダーに「短時間イベント（数時間）」を足しました。大晦日の花火（日本時間 12/31 19:00〜1/1 21:00）とコミュニティ・エデンラン（12/19 10:00〜12:00）です。何時間で終わる催しはこれまでの「今月」の一覧に入れず、ここだけで扱います。', en: 'The Event Calendar now has a "Short events (hours)" section: New Year fireworks (Dec 31, 19:00 to Jan 1, 21:00 JST) and the Community Eden Run (Dec 19, 10:00–12:00 JST). Events that last only hours stay out of the "This month" list and appear here instead.', route: 'calendar' },

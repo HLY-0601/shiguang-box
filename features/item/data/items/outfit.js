@@ -5,6 +5,9 @@ export const ITEMS = [
   {id: "gathering_014", img: "assets/season-gathering/scout_outfit.webp", nameEn: "Fiery Chuckling Scout · Outfit", name: "套装", nameZh: "火爆轻笑斥候套装", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
   {id: "gathering_016", img: "assets/season-gathering/student_outfit.webp", nameEn: "Perfect Scolding Student · Outfit", name: "套装", nameZh: "完美训斥学员套装", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
+
+  // ── 测试服商店（Beta Shop）· 图标已清晰化，未上线 ──
+  {id: "beta_001", img: "assets/beta-shop/bonfire_robe.webp", nameEn: "Bonfire Robe", name: "", nameZh: "篝火长袍", event: "测试服 · 未上线（Beta）", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   // type: 'outfit' = 通常の服 / 'onesie' = ワンジー
   // noReprint: true = 復刻なし（現在入手不可）/ false = 入手可能性あり

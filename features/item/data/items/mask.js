@@ -5,6 +5,9 @@ export const ITEMS = [
   {id: "gathering_001", img: "assets/season-gathering/cadet_mask.webp", nameEn: "Humming Scaredy Cadet · Mask", name: "面具", nameZh: "哼唱怯懦学员面具", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
   {id: "gathering_011", img: "assets/season-gathering/guide_mask.webp", nameEn: "Gathering Guide · Mask", name: "面具", nameZh: "汇聚向导面具", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
+
+  // ── 测试服商店（Beta Shop）· 图标已清晰化，未上线 ──
+  {id: "beta_007", img: "assets/beta-shop/mustache_mask.webp", nameEn: "Mustache Mask", name: "", nameZh: "八字胡面具", event: "测试服 · 未上线（Beta）", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  { id: 'mask_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/c/cf/Icon_mask_default.png/revision/latest/scale-to-width-down/256', nameEn: "Default Mask", name: 'デフォルト　マスク', nameZh: '默认面具', event: '初期装備', cost: 'free', dye: true, noReprint: false },
   { id: 'mask_002', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/b/b1/HideNSeekPioneer-3.png/revision/latest/scale-to-width-down/256', nameEn: "Hide'n'Seek Pioneer Mask", name: 'かくれんぼ提唱者　マスク', nameZh: '捉迷藏先驱面具', event: '恒常精霊', cost: 'free', dye: true, noReprint: false },

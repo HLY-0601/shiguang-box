@@ -5,6 +5,11 @@ export const ITEMS = [
   {id: "gathering_005", img: "assets/season-gathering/forester_hair_wings.webp", nameEn: "Fragrant Daydream Forester · Hair Wings", name: "发翼", nameZh: "芬芳白日梦林务员发翼", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
   {id: "gathering_012", img: "assets/season-gathering/scout_hair_utensils.webp", nameEn: "Fiery Chuckling Scout · Hair Utensils", name: "发饰", nameZh: "火爆轻笑斥候发饰", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
+
+  // ── 测试服商店（Beta Shop）· 图标已清晰化，未上线 ──
+  {id: "beta_003", img: "assets/beta-shop/droopy_ears.webp", nameEn: "Droopy Ears", name: "", nameZh: "垂耳发饰", event: "测试服 · 未上线（Beta）", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
+  {id: "beta_004", img: "assets/beta-shop/earrings.webp", nameEn: "Earrings", name: "", nameZh: "蝴蝶耳环", event: "测试服 · 未上线（Beta）", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
+  {id: "beta_005", img: "assets/beta-shop/feather.webp", nameEn: "Feather", name: "", nameZh: "羽毛发饰", event: "测试服 · 未上线（Beta）", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 { id: 'hair_accessory_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/6/6d/Mimi-4117_07_chill_sunbather_hat.png/revision/latest/scale-to-width-down/256', nameEn: "Chill Sunbather Hair Accessory", name: 'くつろぐ日光浴者 ヘアアクセサリー', nameZh: '悠闲日光浴者发饰', event: '楽園の季節', cost: 'free', dye: true, noReprint: false },
   { id: 'hair_accessory_002', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/c/cd/Icon_season_of_flight_headpiece_1_light_whisperer.png/revision/latest/scale-to-width-down/256', nameEn: "Light Whisperer Hair Accessory", name: '光の語り部 ヘアアクセサリー', nameZh: '光之讲述者发饰', event: '羽ばたく季節', cost: 'free', dye: false, noReprint: false },

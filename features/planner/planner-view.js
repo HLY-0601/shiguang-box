@@ -628,7 +628,7 @@ function renderSpirits() {
         if (s.chart && !tree) {
           const tr0 = travelBySpirit.get(s.g);
           return `<button class="pl-spirit" data-g="${s.g}">
-            <span class="pl-simg"><img src="${s.chart}" alt="${escapeHtml(s.n)}" loading="lazy"></span>
+            <span class="pl-simg"><span class="pl-noimg"></span></span>
             <span class="pl-sname">${escapeHtml(s.n || s.g)}</span>
             <span class="pl-smeta">${TYPE_LABEL[s.t] || s.t || ''} · 汇聚季</span>
             <span class="pl-bar"><i style="width:0%"></i></span>

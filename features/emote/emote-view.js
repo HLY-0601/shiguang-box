@@ -459,7 +459,7 @@ function renderEmoteCardHtml(e, data, recentAcquireMap) {
     : '';
   return `
     <div class="em-card ${isComplete ? 'is-complete' : ''}">
-      <div class="em-card-icon">
+      <div class="em-card-icon${e.dark ? ' is-dark-art' : ''}">
         <img src="${e.img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('em-img-fallback')">
         <span class="em-card-icon-fallback"><svg class="inline-icon" width="20" height="20"><use href="#i-masks"/></svg></span>
       </div>
@@ -492,7 +492,7 @@ function renderEmoteTileHtml(e, data, recentAcquireMap) {
   return `
     <div class="em-tile" title="${escapeHtml(locationDisplay(e))}">
       <div class="em-tile-frame ${isComplete ? 'is-complete' : ''}">
-        <div class="em-tile-img-wrap">
+        <div class="em-tile-img-wrap${e.dark ? ' is-dark-art' : ''}">
           <img src="${e.img}" alt="${escapeHtml(emoteName(e))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('em-img-fallback')">
           <span class="em-tile-fallback"><svg class="inline-icon" width="26" height="26"><use href="#i-masks"/></svg></span>
         </div>
@@ -854,6 +854,11 @@ function injectStyles() {
 .emote-view .em-card-icon { width: 44px; height: 44px; border-radius: var(--r-sm); flex-shrink: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; filter: grayscale(1) opacity(0.5); transition: filter 0.15s; }
 .emote-view .em-card.is-complete .em-card-icon { filter: none; }
 .emote-view .em-card-icon img { width: 100%; height: 100%; object-fit: contain; padding: 12%; display: block; }
+/* 汇聚季素材是白色线稿，浅底看不见 → 只给这些条目垫深底（原图不改色） */
+.emote-view .em-card-icon.is-dark-art { background: #26303c; filter: grayscale(1) opacity(0.8); }
+.emote-view .em-tile-img-wrap.is-dark-art { background: #26303c; filter: grayscale(1) opacity(0.8); }
+.emote-view .em-card.is-complete .em-card-icon.is-dark-art { filter: none; }
+.emote-view .em-tile-frame.is-complete .em-tile-img-wrap.is-dark-art { filter: none; }
 .emote-view .em-card-icon.em-img-fallback img { display: none; }
 .emote-view .em-card-icon-fallback { display: none; }
 .emote-view .em-card-icon.em-img-fallback .em-card-icon-fallback { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }

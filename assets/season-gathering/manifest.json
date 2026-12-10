@@ -1,0 +1,403 @@
+{
+ "meta": {
+  "season": "Season of Gathering",
+  "seasonZh": "汇聚季",
+  "source": "用户提供的 gathering-icons.zip",
+  "count": 55,
+  "spirits": [
+   "cadet",
+   "forester",
+   "guide",
+   "scout",
+   "season",
+   "student"
+  ]
+ },
+ "icons": [
+  {
+   "spirit": "cadet",
+   "spiritZh": "学员",
+   "item": "blessing",
+   "level": 10,
+   "file": "assets/season-gathering/cadet_blessing_10.webp"
+  },
+  {
+   "spirit": "cadet",
+   "spiritZh": "学员",
+   "item": "blessing",
+   "level": 14,
+   "file": "assets/season-gathering/cadet_blessing_14.webp"
+  },
+  {
+   "spirit": "cadet",
+   "spiritZh": "学员",
+   "item": "call",
+   "level": null,
+   "file": "assets/season-gathering/cadet_call.webp"
+  },
+  {
+   "spirit": "cadet",
+   "spiritZh": "学员",
+   "item": "droplet",
+   "level": 10,
+   "file": "assets/season-gathering/cadet_droplet_10.webp"
+  },
+  {
+   "spirit": "cadet",
+   "spiritZh": "学员",
+   "item": "droplet",
+   "level": 12,
+   "file": "assets/season-gathering/cadet_droplet_12.webp"
+  },
+  {
+   "spirit": "cadet",
+   "spiritZh": "学员",
+   "item": "friendship",
+   "level": null,
+   "file": "assets/season-gathering/cadet_friendship.webp"
+  },
+  {
+   "spirit": "cadet",
+   "spiritZh": "学员",
+   "item": "heart",
+   "level": null,
+   "file": "assets/season-gathering/cadet_heart.webp"
+  },
+  {
+   "spirit": "cadet",
+   "spiritZh": "学员",
+   "item": "heart exclaim",
+   "level": null,
+   "file": "assets/season-gathering/cadet_heart_exclaim.webp"
+  },
+  {
+   "spirit": "cadet",
+   "spiritZh": "学员",
+   "item": "mask",
+   "level": null,
+   "file": "assets/season-gathering/cadet_mask.webp"
+  },
+  {
+   "spirit": "cadet",
+   "spiritZh": "学员",
+   "item": "prop jar",
+   "level": null,
+   "file": "assets/season-gathering/cadet_prop_jar.webp"
+  },
+  {
+   "spirit": "cadet",
+   "spiritZh": "学员",
+   "item": "prop scroll",
+   "level": null,
+   "file": "assets/season-gathering/cadet_prop_scroll.webp"
+  },
+  {
+   "spirit": "cadet",
+   "spiritZh": "学员",
+   "item": "shoes",
+   "level": null,
+   "file": "assets/season-gathering/cadet_shoes.webp"
+  },
+  {
+   "spirit": "forester",
+   "spiritZh": "林务员",
+   "item": "blessing",
+   "level": null,
+   "file": "assets/season-gathering/forester_blessing.webp"
+  },
+  {
+   "spirit": "forester",
+   "spiritZh": "林务员",
+   "item": "emote lv1",
+   "level": null,
+   "file": "assets/season-gathering/forester_emote_lv1.webp"
+  },
+  {
+   "spirit": "forester",
+   "spiritZh": "林务员",
+   "item": "emote lv2",
+   "level": null,
+   "file": "assets/season-gathering/forester_emote_lv2.webp"
+  },
+  {
+   "spirit": "forester",
+   "spiritZh": "林务员",
+   "item": "emote lv3",
+   "level": null,
+   "file": "assets/season-gathering/forester_emote_lv3.webp"
+  },
+  {
+   "spirit": "forester",
+   "spiritZh": "林务员",
+   "item": "emote lv4",
+   "level": null,
+   "file": "assets/season-gathering/forester_emote_lv4.webp"
+  },
+  {
+   "spirit": "forester",
+   "spiritZh": "林务员",
+   "item": "friendship",
+   "level": null,
+   "file": "assets/season-gathering/forester_friendship.webp"
+  },
+  {
+   "spirit": "forester",
+   "spiritZh": "林务员",
+   "item": "hair wings",
+   "level": null,
+   "file": "assets/season-gathering/forester_hair_wings.webp"
+  },
+  {
+   "spirit": "forester",
+   "spiritZh": "林务员",
+   "item": "heart",
+   "level": null,
+   "file": "assets/season-gathering/forester_heart.webp"
+  },
+  {
+   "spirit": "forester",
+   "spiritZh": "林务员",
+   "item": "heart exclaim",
+   "level": null,
+   "file": "assets/season-gathering/forester_heart_exclaim.webp"
+  },
+  {
+   "spirit": "forester",
+   "spiritZh": "林务员",
+   "item": "prop jar",
+   "level": null,
+   "file": "assets/season-gathering/forester_prop_jar.webp"
+  },
+  {
+   "spirit": "forester",
+   "spiritZh": "林务员",
+   "item": "prop leaves",
+   "level": null,
+   "file": "assets/season-gathering/forester_prop_leaves.webp"
+  },
+  {
+   "spirit": "forester",
+   "spiritZh": "林务员",
+   "item": "shoes",
+   "level": null,
+   "file": "assets/season-gathering/forester_shoes.webp"
+  },
+  {
+   "spirit": "guide",
+   "spiritZh": "向导",
+   "item": "cape",
+   "level": null,
+   "file": "assets/season-gathering/guide_cape.webp"
+  },
+  {
+   "spirit": "guide",
+   "spiritZh": "向导",
+   "item": "hat",
+   "level": null,
+   "file": "assets/season-gathering/guide_hat.webp"
+  },
+  {
+   "spirit": "guide",
+   "spiritZh": "向导",
+   "item": "heart",
+   "level": 1,
+   "file": "assets/season-gathering/guide_heart_1.webp"
+  },
+  {
+   "spirit": "guide",
+   "spiritZh": "向导",
+   "item": "heart",
+   "level": 2,
+   "file": "assets/season-gathering/guide_heart_2.webp"
+  },
+  {
+   "spirit": "guide",
+   "spiritZh": "向导",
+   "item": "mask",
+   "level": null,
+   "file": "assets/season-gathering/guide_mask.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "blessing",
+   "level": null,
+   "file": "assets/season-gathering/scout_blessing.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "droplet",
+   "level": 10,
+   "file": "assets/season-gathering/scout_droplet_10.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "droplet",
+   "level": 14,
+   "file": "assets/season-gathering/scout_droplet_14.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "emote lv1",
+   "level": null,
+   "file": "assets/season-gathering/scout_emote_lv1.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "emote lv2",
+   "level": null,
+   "file": "assets/season-gathering/scout_emote_lv2.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "emote lv3",
+   "level": null,
+   "file": "assets/season-gathering/scout_emote_lv3.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "emote lv4",
+   "level": null,
+   "file": "assets/season-gathering/scout_emote_lv4.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "friendship",
+   "level": null,
+   "file": "assets/season-gathering/scout_friendship.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "hair utensils",
+   "level": null,
+   "file": "assets/season-gathering/scout_hair_utensils.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "heart",
+   "level": null,
+   "file": "assets/season-gathering/scout_heart.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "heart exclaim",
+   "level": null,
+   "file": "assets/season-gathering/scout_heart_exclaim.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "necklace",
+   "level": null,
+   "file": "assets/season-gathering/scout_necklace.webp"
+  },
+  {
+   "spirit": "scout",
+   "spiritZh": "斥候",
+   "item": "outfit",
+   "level": null,
+   "file": "assets/season-gathering/scout_outfit.webp"
+  },
+  {
+   "spirit": "season",
+   "spiritZh": "季节",
+   "item": "emblem",
+   "level": null,
+   "file": "assets/season-gathering/season_emblem.webp"
+  },
+  {
+   "spirit": "student",
+   "spiritZh": "学生",
+   "item": "blessing",
+   "level": null,
+   "file": "assets/season-gathering/student_blessing.webp"
+  },
+  {
+   "spirit": "student",
+   "spiritZh": "学生",
+   "item": "emote lv1",
+   "level": null,
+   "file": "assets/season-gathering/student_emote_lv1.webp"
+  },
+  {
+   "spirit": "student",
+   "spiritZh": "学生",
+   "item": "emote lv2",
+   "level": null,
+   "file": "assets/season-gathering/student_emote_lv2.webp"
+  },
+  {
+   "spirit": "student",
+   "spiritZh": "学生",
+   "item": "emote lv3",
+   "level": null,
+   "file": "assets/season-gathering/student_emote_lv3.webp"
+  },
+  {
+   "spirit": "student",
+   "spiritZh": "学生",
+   "item": "emote lv4",
+   "level": null,
+   "file": "assets/season-gathering/student_emote_lv4.webp"
+  },
+  {
+   "spirit": "student",
+   "spiritZh": "学生",
+   "item": "friendship",
+   "level": null,
+   "file": "assets/season-gathering/student_friendship.webp"
+  },
+  {
+   "spirit": "student",
+   "spiritZh": "学生",
+   "item": "hair",
+   "level": null,
+   "file": "assets/season-gathering/student_hair.webp"
+  },
+  {
+   "spirit": "student",
+   "spiritZh": "学生",
+   "item": "heart",
+   "level": null,
+   "file": "assets/season-gathering/student_heart.webp"
+  },
+  {
+   "spirit": "student",
+   "spiritZh": "学生",
+   "item": "heart exclaim",
+   "level": null,
+   "file": "assets/season-gathering/student_heart_exclaim.webp"
+  },
+  {
+   "spirit": "student",
+   "spiritZh": "学生",
+   "item": "outfit",
+   "level": null,
+   "file": "assets/season-gathering/student_outfit.webp"
+  },
+  {
+   "spirit": "student",
+   "spiritZh": "学生",
+   "item": "prop gift",
+   "level": null,
+   "file": "assets/season-gathering/student_prop_gift.webp"
+  },
+  {
+   "spirit": "student",
+   "spiritZh": "学生",
+   "item": "prop jar",
+   "level": null,
+   "file": "assets/season-gathering/student_prop_jar.webp"
+  }
+ ]
+}

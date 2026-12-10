@@ -6,7 +6,6 @@ export const ITEMS = [
 
 
   // ── 测试服商店（Beta Shop）· 图标已清晰化 ──
-  {id: "beta_006", img: "assets/beta-shop/lucky_sheep.webp", nameEn: "Lucky Sheep", name: "", nameZh: "幸运羊头饰", event: "", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  { id: 'head_accessory_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/1/12/Mimi-4117_04_hairtousle_teen_hat.png/revision/latest/scale-to-width-down/256', nameEn: "Hairtousle Teen Head Accessory", name: 'ぽんぽんする若者 ヘッドアクセサリー', nameZh: '抚发少年头饰', event: '想いを編む季節', cost: 'free', dye: true, noReprint: false },
   { id: 'head_accessory_002', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/0/05/Icon_hair_enchantment_ultimate_tassles.png/revision/latest/scale-to-width-down/256', nameEn: "Enchantment Ultimate Head Accessory", name: '魔法の究極ヘッドアクセサリー', nameZh: '魔法终极头饰', event: '魔法の季節', cost: 'premium', dye: true, noReprint: true },

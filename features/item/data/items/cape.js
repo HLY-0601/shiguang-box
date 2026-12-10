@@ -4,6 +4,8 @@ export const ITEMS = [
   // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
   {id: "gathering_009", img: "assets/season-gathering/guide_cape.webp", nameEn: "Gathering Guide · Cape", name: "披风", nameZh: "汇聚向导披风", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
+  {id: "gathering_007", img: "assets/season-gathering/forester_prop_leaves.webp", nameEn: "Fragrant Daydream Forester · Prop Leaves", name: "落叶", nameZh: "芬芳白日梦林务员落叶斗篷", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "beta_006", img: "assets/beta-shop/lucky_sheep.webp", nameEn: "Lucky Sheep", name: "", nameZh: "幸运羊披风", event: "", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 { id: 'cape_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/3/30/Icon_cape_brown-Morybel-0146.png/revision/latest/scale-to-width-down/256', nameEn: "Base Cape", name: 'デフォルトのケープ', nameZh: '默认斗篷', event: '初期装備', cost: 'free', dye: true, noReprint: false, color: '茶 (橙)' },
   { id: 'cape_002', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/2/2e/Beta-cape-Morybel-0146.png/revision/latest/scale-to-width-down/256', nameEn: "Beta Cape", name: 'ベータケープ', nameZh: '测试版斗篷', event: '秘密のエリア', cost: 'premium', dye: false, noReprint: true, color: '青' },

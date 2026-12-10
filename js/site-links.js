@@ -12,15 +12,14 @@ import { SITE_LINK_TOOLS } from './site-links-data.js';
 // 一覧データ(site-links-data.js。独立サイドバーと共有)には載せていない、tai-hub内でだけ使うツール。
 // afterId の直後に差し込む。
 const HUB_ONLY_TOOLS = [
-  { id: 'tai-nomacan-pro', afterId: 'tai-nomacan', icon: 'i-compass', ja: 'ノマキャン計算機プロ', en: 'Candle Calculator Pro', zh: '蜡烛计算器Pro', badgeTest: true },
+  { id: 'tai-nomacan-pro', afterId: 'tai-nomacan', icon: 'i-compass', ja: 'ノマキャン計算機プロ', en: 'Candle Calculator Pro', zh: '蜡烛计算器Pro' },
   { id: 'friends', afterId: 'tai-card', icon: 'i-heart', ja: 'フレンド記念日', en: 'Friend Anniversaries', zh: '好友纪念日', child: true },
   { id: 'recap', afterId: 'friends', icon: 'i-calendar', ja: 'ふりかえり', en: 'Recap', zh: '年度回顾', child: true },
   { id: 'titles', afterId: 'recap', icon: 'i-trophy', ja: '称号一覧', en: 'Titles', zh: '称号一览', child: true },
   { id: 'coord-diary', afterId: 'item', icon: 'i-hanger', ja: 'コーデ日記', en: 'Outfit Diary', zh: '穿搭日记', child: true },
   { id: 'wish-plan', afterId: 'coord-diary', icon: 'i-cart', ja: 'ほしいもの計画', en: 'Wishlist Plan', zh: '愿望清单', child: true },
-  { id: 'season-calc', afterId: 'spirit-catalog', icon: 'i-candle', ja: '季節精霊計算機', en: 'Season Spirit Calculator', zh: '季节先祖计算器', badgeTest: true },
   { id: 'shards', afterId: 'event-shop', icon: 'i-compass', ja: '隕石予測', en: 'Shard Schedule', zh: '落石时间表' },
-  { id: 'price-compare', afterId: 'season-calc', icon: 'i-cart', ja: 'ショップ価格比較', en: 'Shop Price Compare', zh: '商城定价对照', badgeTest: true },
+  { id: 'price-compare', afterId: 'season-calc', icon: 'i-cart', ja: 'ショップ価格比較', en: 'Shop Price Compare', zh: '商城定价对照' },
   { id: 'account', afterId: 'data-transfer', icon: 'i-person', ja: 'ローカルアカウント', en: 'Local Account', zh: '本地账号', child: true },
   { id: 'profile', afterId: 'tai-info', icon: 'i-person', ja: '作者プロフィール', en: 'Creator Profile', zh: '作者简介' },
 ];

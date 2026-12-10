@@ -270,7 +270,12 @@ function seasonBadgeOr(x, guid) { return seasonBadge(guid) || seasonBadgeImg(x);
 /* アイコンはスプライト1枚から切り出す（1カテゴリ＝1リクエストで済む） */
 function spriteStyle(guid) {
   const e = DATA.sprites && DATA.sprites[guid];
-  if (!e) return '';
+  if (!e) {
+    // スプライト未収録（例：新シーズンの單体アイコン）は単体画像で表示する
+    const it = itemMap.get(guid);
+    const u = it && it.i ? imgUrl(it.i) : '';
+    return u ? `<i class="wb-art" style="background-image:url('${u}');background-size:contain;background-position:center"></i>` : '';
+  }
   const [file, col, row, rows] = e;
   const url = new URL('./img/sprite/' + file, import.meta.url).href;
   const x = col * (100 / 11);

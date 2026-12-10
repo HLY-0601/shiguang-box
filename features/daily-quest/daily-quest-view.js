@@ -169,11 +169,14 @@ function writeCache(key, payload) {
   try { localStorage.setItem(key, JSON.stringify(payload)); } catch { /* 存不下就算了 */ }
 }
 
-async function getJson(url) {
+// 静态 JSON（GitHub Pages / jsDelivr）不能带自定义请求头：会触发预检，对方不回 CORS 头就整个失败
+async function getJson(url, withAccept = true) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
   try {
-    const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal, headers: { Accept: 'application/json' } });
+    const opt = { cache: 'no-store', signal: ctrl.signal };
+    if (withAccept) opt.headers = { Accept: 'application/json' };
+    const res = await fetch(url, opt);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return await res.json();
   } finally { clearTimeout(timer); }
@@ -204,7 +207,7 @@ async function fetchIntlLive() {
   ];
   for (const a of attempts) {
     try {
-      const json = await getJson(a.url);
+      const json = await getJson(a.url, a.kind !== 'skydata');
       let payload;
       if (a.kind === 'skydata') {
         payload = { ...normalizeSkydata(json, SKYDATA_LANG[LANG] || 'cn'), source: 'skydata' };

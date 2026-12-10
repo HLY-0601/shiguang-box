@@ -6,7 +6,26 @@
 // 样式自带注入，类名 igs- 前缀；不进 SW 壳、不加 css 文件。
 
 import { escapeHtml } from '../../js/i18n.js';
-import { META, SHOPS } from './data/shop-prices.js';
+
+// 数据文件是 34KB 的静态 JS。GitHub Pages 偶尔对个别文件回 503，一次失败就会整页空白，
+// 所以这里带重试加载，失败三次再往上抛。
+async function loadData() {
+  let last;
+  for (let i = 0; i < 3; i += 1) {
+    try {
+      const mod = await import('./data/shop-prices.js' + (i ? `?r=${Date.now()}` : ''));
+      if (mod && Array.isArray(mod.SHOPS) && mod.SHOPS.length) return mod;
+      throw new Error('bad data module');
+    } catch (e) {
+      last = e;
+      await new Promise((r) => setTimeout(r, 400 * (i + 1)));
+    }
+  }
+  throw last;
+}
+
+let META = { source: '', fetched: '--', raw: 0, priced: 0 };
+let SHOPS = [];
 
 const LANGS = ['zh', 'ja', 'en', 'zh-TW', 'ko'];
 let LANG = 'zh';
@@ -357,6 +376,14 @@ function render() {
 
 export async function mount(container) {
   root = container;
+  try {
+    const d = await loadData();
+    META = d.META;
+    SHOPS = d.SHOPS;
+  } catch {
+    root.innerHTML = '<section class="igs-wrap"><p class="igs-empty">データを読み込めませんでした。再読み込みしてください。 / Could not load the data. Please reload.</p></section>';
+    return;
+  }
   try {
     const m = await import('../../js/i18n.js');
     LANG = m.CURRENT_LANG || (typeof m.getLang === 'function' ? m.getLang() : 'zh') || 'zh';

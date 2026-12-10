@@ -59,7 +59,7 @@ const STR = {
     count: '共 {n} 条',
     empty: '没有符合条件的条目。',
     loadFail: '数据加载失败，请刷新重试。',
-    note: '来源：skydata 的游戏内商店数据（{d} 抓取，原始 {raw} 条）。价格为游戏内货币；价格 0 的是免费试用/赠品类，默认隐藏。上架状态按活动时间窗实时判断（JST），时间窗未收录的标「—」。名称对不上站内物品库的保留游戏内部英文名；币别里的 prestige 显示为「升华」。',
+    note: '来源：skydata 的游戏内商店数据（{d} 抓取，原始 {raw} 条）。价格为游戏内货币；价格 0 的是免费试用/赠品类，默认隐藏。上架状态按活动时间窗实时判断（JST），时间窗未收录的标「—」。名称对不上站内物品库的保留游戏内部英文名；币别标签按上游原始代码生成：candles／heart／prestige／color_*，以及 event_candle_days_of_某某（如「甜品咖啡蜡烛」）。',
   },
   ja: {
     title: 'ゲーム内ショップ一覧',
@@ -257,7 +257,38 @@ function nameOf(row) {
   return { text: row.n, en: !row.z };
 }
 
-function curLabel(c) { return t()[CUR_KEY[c] || 'otherCur']; }
+const EVENT_CUR = {
+  pastrycafe: { zh: '甜品咖啡', ja: 'カフェ', en: 'Café', 'zh-TW': '甜品咖啡', ko: '카페' },
+  twinribbon: { zh: '双丝带', ja: 'ツインリボン', en: 'Twin Ribbon', 'zh-TW': '雙絲帶', ko: '트윈리본' },
+  feast: { zh: '宴会节', ja: '宴会節', en: 'Feast', 'zh-TW': '宴會節', ko: '연회 축제' },
+  nature: { zh: '自然日', ja: '自然の日', en: 'Nature', 'zh-TW': '自然日', ko: '자연의 날' },
+  color: { zh: '色彩日', ja: '色彩の日', en: 'Color', 'zh-TW': '色彩日', ko: '색채의 날' },
+  mischief: { zh: '捣蛋节', ja: 'いたずらな日々', en: 'Mischief', 'zh-TW': '搗蛋節', ko: '장난의 날들' },
+  sky: { zh: '天空节', ja: 'スカイフェスト', en: 'SkyFest', 'zh-TW': '天空節', ko: '스카이페스트' },
+  treasure: { zh: '寻宝日', ja: '宝探し', en: 'Treasure', 'zh-TW': '尋寶日', ko: '보물찾기' },
+  bloom: { zh: '花憩节', ja: '花憩り', en: 'Bloom', 'zh-TW': '花憩節', ko: '꽃휴식' },
+  competition: { zh: '竞技日', ja: '競技', en: 'Competition', 'zh-TW': '競技日', ko: '경쟁' },
+  sunlight: { zh: '阳光挑战', ja: 'サンライト', en: 'Sunlight', 'zh-TW': '陽光挑戰', ko: '햇빛' },
+  fortune: { zh: '幸运日', ja: '福の日々', en: 'Fortune', 'zh-TW': '幸運日', ko: '행운의 날들' },
+  moonlight: { zh: '月光日', ja: '月光', en: 'Moonlight', 'zh-TW': '月光日', ko: '달빛' },
+};
+
+// 币别标签一律按上游原始代码生成，不自己起意译名
+function curOf(row) {
+  const s = t();
+  const cc = row.cc || '';
+  if (cc === 'candles') return s.candle;
+  if (cc === 'heart') return s.heart;
+  if (cc === 'prestige') return s.prestige;
+  if (cc.startsWith('color_')) return s.dye;
+  const ev = /^event_candle_days_of_(\w+)/.exec(cc);
+  if (ev) {
+    const e = EVENT_CUR[ev[1]];
+    const name = e ? (e[lg()] || e.en) : ev[1];
+    return lg() === 'ja' ? `${name}のキャンドル` : lg() === 'en' ? `${name} candles` : `${name}蜡烛`;
+  }
+  return cc || s.otherCur;
+}
 function resetLabel(r) { const s = t(); return { d: s.rsDaily, w: s.rsWeekly, m: s.rsMonthly, y: s.rsYearly }[r] || ''; }
 function statusLabel(st) { const s = t(); return { perm: s.stPermanent, on: s.stOn, soon: s.stSoon, off: s.stOff, unknown: s.stUnknown }[st] || ''; }
 
@@ -343,7 +374,10 @@ function filtered() {
   let list = ROWS.filter((r) => {
     if (state.hideFree && r.p === 0) return false;
     if (state.shop !== 'all' && r.k !== state.shop) return false;
-    if (state.cur !== 'all' && r.c !== state.cur) return false;
+    if (state.cur !== 'all') {
+      const cc = r.cc || '';
+      if (state.cur === 'color_*' ? !cc.startsWith('color_') : cc !== state.cur) return false;
+    }
     if (state.type !== 'all' && (r.t || 'other') !== state.type) return false;
     if (state.event !== 'all' && evLabel(r.e) !== state.event) return false;
     if (state.status !== 'all' && statusOf(r) !== state.status) return false;
@@ -374,7 +408,7 @@ function cardHtml(r) {
         <h3 class="igs-name${nm.en ? ' igs-name--en' : ''}">${escapeHtml(nm.text)}${r.q > 1 ? `<span class="igs-q">×${r.q}</span>` : ''}</h3>
         <span class="igs-badge igs-badge--${st}">${escapeHtml(statusLabel(st))}</span>
       </div>
-      <div class="igs-card__price">${r.p > 0 ? `<b>${r.p}</b> <span>${escapeHtml(curLabel(r.c))}</span>` : `<i class="igs-free">${escapeHtml(s.free)}</i>`}</div>
+      <div class="igs-card__price">${r.p > 0 ? `<b>${r.p}</b> <span>${escapeHtml(curOf(r))}</span>` : `<i class="igs-free">${escapeHtml(s.free)}</i>`}</div>
       ${chips.length ? `<div class="igs-tags">${chips.map((x) => `<span>${escapeHtml(x)}</span>`).join('')}</div>` : ''}
       ${thumb ? `<div class="igs-card__content"><span class="igs-lbl">${escapeHtml(s.content)}</span>${thumb}</div>` : ''}
       <div class="igs-card__foot">
@@ -382,6 +416,25 @@ function cardHtml(r) {
         <div class="igs-code">${escapeHtml(r.e || resetLabel(r.r) || '—')}</div>
       </div>
     </article>`;
+}
+
+function curOptions() {
+  const seen = new Map();
+  ROWS.forEach((r) => {
+    if (!r.cc) return;
+    // 11 种 color_* 都是染料，合成一项
+    const key = r.cc.startsWith('color_') ? 'color_*' : r.cc;
+    if (!seen.has(key)) seen.set(key, { ...r, cc: key });
+  });
+  const famIdx = (cc) => {
+    if (cc === 'candles') return 0;
+    if (cc === 'heart') return 1;
+    if (cc.startsWith('event_candle')) return 2;
+    if (cc === 'prestige') return 3;
+    if (cc === 'color_*' || cc.startsWith('color_')) return 4;
+    return 5;
+  };
+  return [...seen.values()].sort((a, b) => famIdx(a.cc) - famIdx(b.cc) || String(a.cc).localeCompare(String(b.cc)));
 }
 
 function option(value, label, cur) {
@@ -423,7 +476,7 @@ function render() {
         <input class="igs-search" type="search" placeholder="${escapeHtml(s.search)}" value="${escapeHtml(state.q)}">
         <select class="igs-select" data-f="event">${option('all', s.evAll, state.event)}${events.map((e) => option(e, e, state.event)).join('')}</select>
         <select class="igs-select" data-f="status">${option('all', s.stAll, state.status)}${['perm', 'on', 'soon', 'off', 'unknown'].map((k) => option(k, statusLabel(k), state.status)).join('')}</select>
-        <select class="igs-select" data-f="cur">${option('all', s.fCurrency, state.cur)}${CUR_ORDER.filter((c) => ROWS.some((r) => r.c === c)).map((c) => option(c, curLabel(c), state.cur)).join('')}</select>
+        <select class="igs-select" data-f="cur">${option('all', s.fCurrency, state.cur)}${curOptions().map((r) => option(r.cc, curOf(r), state.cur)).join('')}</select>
         <select class="igs-select" data-f="type">${option('all', s.typeAll, state.type)}${['consumable', 'inventory_unlock', 'inventory_unlock_upgrade', 'currency', 'lootbox'].map((k) => option(k, s[TYPE_KEY[k]], state.type)).join('')}</select>
         <select class="igs-select" data-f="sort">${['default', 'priceAsc', 'priceDesc', 'name'].map((k) => option(k, { default: s.sortDefault, priceAsc: s.sortPriceAsc, priceDesc: s.sortPriceDesc, name: s.sortName }[k], state.sort)).join('')}</select>
         <label class="igs-check"><input type="checkbox" class="igs-hidefree"${state.hideFree ? ' checked' : ''}><span>${escapeHtml(s.hideFree)}</span></label>

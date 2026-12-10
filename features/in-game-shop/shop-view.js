@@ -1,191 +1,189 @@
-// shop-view.js — 游戏内商店价目（魔法店 / 道具店 / 道具铺 / 玩具店 / 染料店 / 活动摊）
+// shop-view.js — 游戏内商店一览（卡片版）
 //
-// 数据：features/in-game-shop/data/shop-prices.js（由 skydata 的 data/shop.json 生成，静态打包，不联网）。
-// 口径：只列「有明确价格」的条目；免费试用魔法、不在商店出售的、货币含义不明的都不进表。
-// 名称：能对上站内物品库的用中文，其余保留内部英文名（不翻、不猜）。
-// 样式自带注入，类名 igs- 前缀；不进 SW 壳、不加 css 文件。
+// 数据：features/in-game-shop/data/shop-prices.js（由 skydata 的 data/shop.json 生成，静态打包）。
+// 上架状态：运行时按 skydata 的 data/events.json（活动时间窗，epoch 秒）算，取不到就标「—」，不猜。
+// 口径：价格 0 的是免费试用/赠品类，默认隐藏，可勾选显示；名称对不上站内物品库的保留英文整理名。
+// 样式自带注入，类名 igs- 前缀。
 
 import { escapeHtml } from '../../js/i18n.js';
 
-// 数据文件是 34KB 的静态 JS。GitHub Pages 偶尔对个别文件回 503，一次失败就会整页空白，
-// 所以这里带重试加载，失败三次再往上抛。
-async function loadData() {
+const LANGS = ['zh', 'ja', 'en', 'zh-TW', 'ko'];
+const ICON_BASE = 'https://skyinfoweb.pages.dev';
+let LANG = 'zh';
+
+async function importWithRetry(path, test) {
   let last;
   for (let i = 0; i < 3; i += 1) {
     try {
-      const mod = await import('./data/shop-prices.js' + (i ? `?r=${Date.now()}` : ''));
-      if (mod && Array.isArray(mod.SHOPS) && mod.SHOPS.length) return mod;
-      throw new Error('bad data module');
+      const mod = await import(path + (i ? `?r=${Date.now()}` : ''));
+      if (test(mod)) return mod;
+      throw new Error('bad module');
     } catch (e) {
       last = e;
-      await new Promise((r) => setTimeout(r, 400 * (i + 1)));
+      await new Promise((r) => setTimeout(r, 500 * (i + 1)));
     }
   }
   throw last;
 }
 
-let META = { source: '', fetched: '--', raw: 0, priced: 0 };
-let SHOPS = [];
-
-const LANGS = ['zh', 'ja', 'en', 'zh-TW', 'ko'];
-let LANG = 'zh';
+const EVENTS_URLS = [
+  'https://voidcipher3.github.io/skydata/data/events.json',
+  'https://cdn.jsdelivr.net/gh/VoidCipher3/skydata@main/data/events.json',
+];
 
 const STR = {
   zh: {
-    title: '游戏内商店价目',
-    sub: '魔法店 · 道具店 · 道具铺 · 玩具店 · 染料店（{n} 条有价条目）',
+    title: '游戏内商店一览',
+    sub: '魔法店 · 道具店 · 道具铺 · 玩具店 · 染料店 · 活动摊（共 {n} 条，含免费）',
     all: '全部',
-    shopSpell: '魔法店',
-    shopItem: '道具店',
-    shopProp: '道具铺',
-    shopMischief: '捣蛋节',
-    shopDye: '染料店',
-    shopToy: '玩具店',
-    shopEvent: '活动摊',
-    shopOther: '其它',
+    shopSpell: '魔法店', shopItem: '道具店', shopProp: '道具铺', shopMischief: '捣蛋节',
+    shopDye: '染料店', shopToy: '玩具店', shopEvent: '活动摊', shopOther: '其它',
     search: '搜名字…',
-    evAll: '全部活动',
-    perCycle: '每次上限',
-    candle: '蜡烛',
-    heart: '爱心',
-    season: '季蜡',
-    rsDaily: '每日刷新',
-    rsWeekly: '每周刷新',
-    rsMonthly: '每月刷新',
-    rsYearly: '常驻 / 每年刷新',
+    fCurrency: '币别',
+    evAll: '全部活动', stAll: '全部状态',
+    stPermanent: '常驻', stOn: '上架中', stSoon: '即将上架', stOff: '已下架', stUnknown: '—',
+    typeAll: '全部类别',
+    typeConsumable: '消耗品', typeUnlock: '物品', typeUpgrade: '升级', typeCurrency: '货币', typeLoot: '宝箱',
+    sortDefault: '预设', sortPriceAsc: '价格低→高', sortPriceDesc: '价格高→低', sortName: '名称',
+    hideFree: '隐藏免费项目',
+    perCycle: '每次上限 {n}',
+    content: '内容物',
+    free: '免费',
+    candle: '蜡烛', heart: '爱心', season: '季蜡', dye: '染料', prestige: '升华', otherCur: '—',
+    rsDaily: '每日刷新', rsWeekly: '每周刷新', rsMonthly: '每月刷新', rsYearly: '常驻／每年刷新',
+    cdEnd: '剩 {d} 天 {h} 小时 结束于 {t}',
+    cdEndShort: '剩 {h} 小时 {m} 分 结束于 {t}',
+    cdStart: '{d} 天后开始 开始于 {t}',
+    cdStartShort: '{h} 小时后开始 开始于 {t}',
+    permLine: '长期在售',
+    count: '共 {n} 条',
     empty: '没有符合条件的条目。',
-    dyeRot: '染料轮换',
-    propRot: '道具轮换',
-    radiance: '染光活动',
-    quest: '任务奖励',
-    seasonShop: '季节商店',
-    note: '来源：skydata 的游戏内商店数据（{d} 抓取，原始 {raw} 条）。只收录有明确价格的 {n} 条；同一条道具在多个每周轮换里出现会重复列出。名称对不上站内物品库的，保留游戏内部的英文名。',
+    loadFail: '数据加载失败，请刷新重试。',
+    note: '来源：skydata 的游戏内商店数据（{d} 抓取，原始 {raw} 条）。价格为游戏内货币；价格 0 的是免费试用/赠品类，默认隐藏。上架状态按活动时间窗实时判断（JST），时间窗未收录的标「—」。名称对不上站内物品库的保留游戏内部英文名；币别里的 prestige 显示为「升华」。',
   },
   ja: {
-    title: 'ゲーム内ショップ価格表',
-    sub: 'スペルショップ・アイテムショップ・プロップショップ・おもちゃ屋・染料屋（価格あり {n} 件）',
+    title: 'ゲーム内ショップ一覧',
+    sub: 'スペルショップ・アイテムショップ・プロップショップ・おもちゃ屋・染料屋・イベント屋台（全 {n} 件・無料含む）',
     all: 'すべて',
-    shopSpell: 'スペルショップ',
-    shopItem: 'アイテムショップ',
-    shopProp: 'プロップショップ',
-    shopMischief: 'いたずらな日々',
-    shopDye: '染料屋',
-    shopToy: 'おもちゃ屋',
-    shopEvent: 'イベント屋台',
-    shopOther: 'その他',
+    shopSpell: 'スペルショップ', shopItem: 'アイテムショップ', shopProp: 'プロップショップ', shopMischief: 'いたずらな日々',
+    shopDye: '染料屋', shopToy: 'おもちゃ屋', shopEvent: 'イベント屋台', shopOther: 'その他',
     search: '名前で検索…',
-    evAll: 'すべてのイベント',
-    perCycle: '1回の上限',
-    candle: 'キャンドル',
-    heart: 'ハート',
-    season: 'シーズンキャンドル',
-    rsDaily: '毎日リセット',
-    rsWeekly: '毎週リセット',
-    rsMonthly: '毎月リセット',
-    rsYearly: '常設 / 毎年リセット',
+    fCurrency: '通貨',
+    evAll: 'すべてのイベント', stAll: 'すべての状態',
+    stPermanent: '常設', stOn: '販売中', stSoon: '販売予定', stOff: '終了', stUnknown: '—',
+    typeAll: 'すべての種類',
+    typeConsumable: '消耗品', typeUnlock: 'アイテム', typeUpgrade: 'アップグレード', typeCurrency: '通貨', typeLoot: '宝箱',
+    sortDefault: '既定', sortPriceAsc: '価格が安い順', sortPriceDesc: '価格が高い順', sortName: '名前',
+    hideFree: '無料を隠す',
+    perCycle: '1回の上限 {n}',
+    content: '内容物',
+    free: '無料',
+    candle: 'キャンドル', heart: 'ハート', season: 'シーズンキャンドル', dye: '染料', prestige: '昇華', otherCur: '—',
+    rsDaily: '毎日リセット', rsWeekly: '毎週リセット', rsMonthly: '毎月リセット', rsYearly: '常設／毎年リセット',
+    cdEnd: '残り {d} 日 {h} 時間 終了 {t}',
+    cdEndShort: '残り {h} 時間 {m} 分 終了 {t}',
+    cdStart: '{d} 日後に開始 開始 {t}',
+    cdStartShort: '{h} 時間後に開始 開始 {t}',
+    permLine: '常時販売',
+    count: '全 {n} 件',
     empty: '条件に合うものはありません。',
-    dyeRot: '染料ローテーション',
-    propRot: 'プロップローテーション',
-    radiance: '光に染まるイベント',
-    quest: 'クエスト報酬',
-    seasonShop: 'シーズンショップ',
-    note: '出典：skydata のゲーム内ショップデータ（{d} 取得、元 {raw} 件）。価格がはっきりしている {n} 件のみ掲載しています。同じアイテムが複数の毎週ローテーションに出る場合は重複して並びます。名前が照合できなかったものはゲーム内部の英語名のままです。',
+    loadFail: 'データを読み込めませんでした。再読み込みしてください。',
+    note: '出典：skydata のゲーム内ショップデータ（{d} 取得、元 {raw} 件）。価格はゲーム内通貨です。価格 0 は無料のお試し／配布系で、既定では隠しています。販売状態はイベントの時間帯からリアルタイムに判定（JST）し、時間帯が未収録のものは「—」です。名前が照合できなかったものはゲーム内部の英語名のまま、通貨 prestige は「昇華」と表示しています。',
   },
   en: {
-    title: 'In-game Shop Prices',
-    sub: 'Spell shop · Item shop · Prop shop · Toy shop · Dye shop ({n} priced entries)',
+    title: 'In-game Shop List',
+    sub: 'Spell shop · Item shop · Prop shop · Toy shop · Dye shop · Event stall ({n} entries, free included)',
     all: 'All',
-    shopSpell: 'Spell shop',
-    shopItem: 'Item shop',
-    shopProp: 'Prop shop',
-    shopMischief: 'Mischief',
-    shopDye: 'Dye shop',
-    shopToy: 'Toy shop',
-    shopEvent: 'Event stall',
-    shopOther: 'Other',
+    shopSpell: 'Spell shop', shopItem: 'Item shop', shopProp: 'Prop shop', shopMischief: 'Mischief',
+    shopDye: 'Dye shop', shopToy: 'Toy shop', shopEvent: 'Event stall', shopOther: 'Other',
     search: 'Search names…',
-    evAll: 'All events',
-    perCycle: 'Limit per cycle',
-    candle: 'candles',
-    heart: 'hearts',
-    season: 'season candles',
-    rsDaily: 'Resets daily',
-    rsWeekly: 'Resets weekly',
-    rsMonthly: 'Resets monthly',
-    rsYearly: 'Permanent / yearly',
+    fCurrency: 'Currency',
+    evAll: 'All events', stAll: 'All statuses',
+    stPermanent: 'Permanent', stOn: 'On sale', stSoon: 'Coming soon', stOff: 'Ended', stUnknown: '—',
+    typeAll: 'All types',
+    typeConsumable: 'Consumable', typeUnlock: 'Item', typeUpgrade: 'Upgrade', typeCurrency: 'Currency', typeLoot: 'Loot box',
+    sortDefault: 'Default', sortPriceAsc: 'Price low→high', sortPriceDesc: 'Price high→low', sortName: 'Name',
+    hideFree: 'Hide free items',
+    perCycle: 'Limit {n} per cycle',
+    content: 'Contents',
+    free: 'Free',
+    candle: 'candles', heart: 'hearts', season: 'season candles', dye: 'dye', prestige: 'ascended', otherCur: '—',
+    rsDaily: 'Resets daily', rsWeekly: 'Resets weekly', rsMonthly: 'Resets monthly', rsYearly: 'Permanent / yearly',
+    cdEnd: '{d}d {h}h left · ends {t}',
+    cdEndShort: '{h}h {m}m left · ends {t}',
+    cdStart: 'Starts in {d}d · {t}',
+    cdStartShort: 'Starts in {h}h · {t}',
+    permLine: 'Always available',
+    count: '{n} entries',
     empty: 'Nothing matches these filters.',
-    dyeRot: 'Dye rotation',
-    propRot: 'Prop rotation',
-    radiance: 'Radiant Light event',
-    quest: 'Quest reward',
-    seasonShop: 'Season shop',
-    note: 'Source: skydata in-game shop data (fetched {d}, {raw} entries). Only the {n} entries with a real price are listed; an item that appears in several weekly rotations is listed more than once. Names that could not be matched to our item catalog are kept as the game’s internal English name.',
+    loadFail: 'Could not load the data. Please reload.',
+    note: 'Source: skydata in-game shop data (fetched {d}, {raw} entries). Prices are in-game currencies. Entries priced 0 are free trial / gift items and are hidden by default. Sale status is computed live from event time windows (JST); entries without windows show “—”. Names that could not be matched to our item catalog keep the game’s internal English name; the prestige currency is shown as “ascended”.',
   },
   'zh-TW': {
-    title: '遊戲內商店價目',
-    sub: '魔法店 · 道具店 · 道具鋪 · 玩具店 · 染料店（{n} 筆有價條目）',
+    title: '遊戲內商店一覽',
+    sub: '魔法店 · 道具店 · 道具鋪 · 玩具店 · 染料店 · 活動攤（共 {n} 筆，含免費）',
     all: '全部',
-    shopSpell: '魔法店',
-    shopItem: '道具店',
-    shopProp: '道具鋪',
-    shopMischief: '搗蛋節',
-    shopDye: '染料店',
-    shopToy: '玩具店',
-    shopEvent: '活動攤',
-    shopOther: '其它',
+    shopSpell: '魔法店', shopItem: '道具店', shopProp: '道具鋪', shopMischief: '搗蛋節',
+    shopDye: '染料店', shopToy: '玩具店', shopEvent: '活動攤', shopOther: '其它',
     search: '搜名字…',
-    evAll: '全部活動',
-    perCycle: '每次上限',
-    candle: '蠟燭',
-    heart: '愛心',
-    season: '季蠟',
-    rsDaily: '每日刷新',
-    rsWeekly: '每週刷新',
-    rsMonthly: '每月刷新',
-    rsYearly: '常駐 / 每年刷新',
+    fCurrency: '幣別',
+    evAll: '全部活動', stAll: '全部狀態',
+    stPermanent: '常駐', stOn: '上架中', stSoon: '即將上架', stOff: '已下架', stUnknown: '—',
+    typeAll: '全部類別',
+    typeConsumable: '消耗品', typeUnlock: '物品', typeUpgrade: '升級', typeCurrency: '貨幣', typeLoot: '寶箱',
+    sortDefault: '預設', sortPriceAsc: '價格低→高', sortPriceDesc: '價格高→低', sortName: '名稱',
+    hideFree: '隱藏免費項目',
+    perCycle: '每次上限 {n}',
+    content: '內容物',
+    free: '免費',
+    candle: '蠟燭', heart: '愛心', season: '季蠟', dye: '染料', prestige: '昇華', otherCur: '—',
+    rsDaily: '每日刷新', rsWeekly: '每週刷新', rsMonthly: '每月刷新', rsYearly: '常駐／每年刷新',
+    cdEnd: '剩 {d} 天 {h} 小時 結束於 {t}',
+    cdEndShort: '剩 {h} 小時 {m} 分 結束於 {t}',
+    cdStart: '{d} 天後開始 開始於 {t}',
+    cdStartShort: '{h} 小時後開始 開始於 {t}',
+    permLine: '長期在售',
+    count: '共 {n} 筆',
     empty: '沒有符合條件的條目。',
-    dyeRot: '染料輪換',
-    propRot: '道具輪換',
-    radiance: '染光活動',
-    quest: '任務獎勵',
-    seasonShop: '季節商店',
-    note: '來源：skydata 的遊戲內商店資料（{d} 抓取，原始 {raw} 筆）。只收錄有明確價格的 {n} 筆；同一道具出現在多個每週輪換會重複列出。名稱對不上站內物品庫的，保留遊戲內部的英文名。',
+    loadFail: '資料載入失敗，請重新整理。',
+    note: '來源：skydata 的遊戲內商店資料（{d} 抓取，原始 {raw} 筆）。價格為遊戲內貨幣；價格 0 的是免費試用／贈品類，預設隱藏。上架狀態依活動時間窗即時判斷（JST），缺時間窗的標「—」。名稱對不上站內物品庫的保留遊戲內部英文名；幣別裡的 prestige 顯示為「昇華」。',
   },
   ko: {
-    title: '게임 내 상점 가격표',
-    sub: '주문 상점 · 아이템 상점 · 소품 상점 · 장난감 가게 · 염료 가게 (가격 {n}건)',
+    title: '게임 내 상점 목록',
+    sub: '주문 상점 · 아이템 상점 · 소품 상점 · 장난감 가게 · 염료 가게 · 이벤트 노점 ({n}건, 무료 포함)',
     all: '전체',
-    shopSpell: '주문 상점',
-    shopItem: '아이템 상점',
-    shopProp: '소품 상점',
-    shopMischief: '장난의 날들',
-    shopDye: '염료 가게',
-    shopToy: '장난감 가게',
-    shopEvent: '이벤트 노점',
-    shopOther: '기타',
+    shopSpell: '주문 상점', shopItem: '아이템 상점', shopProp: '소품 상점', shopMischief: '장난의 날들',
+    shopDye: '염료 가게', shopToy: '장난감 가게', shopEvent: '이벤트 노점', shopOther: '기타',
     search: '이름 검색…',
-    evAll: '모든 이벤트',
-    perCycle: '회차당 한도',
-    candle: '양초',
-    heart: '하트',
-    season: '시즌 양초',
-    rsDaily: '매일 초기화',
-    rsWeekly: '매주 초기화',
-    rsMonthly: '매월 초기화',
-    rsYearly: '상시 / 매년 초기화',
+    fCurrency: '재화',
+    evAll: '모든 이벤트', stAll: '모든 상태',
+    stPermanent: '상시', stOn: '판매 중', stSoon: '판매 예정', stOff: '종료', stUnknown: '—',
+    typeAll: '모든 분류',
+    typeConsumable: '소모품', typeUnlock: '아이템', typeUpgrade: '업그레이드', typeCurrency: '재화', typeLoot: '상자',
+    sortDefault: '기본', sortPriceAsc: '가격 낮은순', sortPriceDesc: '가격 높은순', sortName: '이름',
+    hideFree: '무료 숨기기',
+    perCycle: '회차당 한도 {n}',
+    content: '내용물',
+    free: '무료',
+    candle: '양초', heart: '하트', season: '시즌 양초', dye: '염료', prestige: '승화', otherCur: '—',
+    rsDaily: '매일 초기화', rsWeekly: '매주 초기화', rsMonthly: '매월 초기화', rsYearly: '상시／매년 초기화',
+    cdEnd: '{d}일 {h}시간 남음 · {t} 종료',
+    cdEndShort: '{h}시간 {m}분 남음 · {t} 종료',
+    cdStart: '{d}일 후 시작 · {t}',
+    cdStartShort: '{h}시간 후 시작 · {t}',
+    permLine: '상시 판매',
+    count: '{n}건',
     empty: '조건에 맞는 항목이 없습니다.',
-    dyeRot: '염료 로테이션',
-    propRot: '소품 로테이션',
-    radiance: '빛물 이벤트',
-    quest: '퀘스트 보상',
-    seasonShop: '시즌 상점',
-    note: '출처: skydata 게임 내 상점 데이터({d} 수집, 원본 {raw}건). 가격이 명확한 {n}건만 수록했습니다. 같은 아이템이 여러 주간 로테이션에 나오면 중복으로 표시됩니다. 이름을 대조하지 못한 항목은 게임 내부 영어 이름 그대로입니다.',
+    loadFail: '데이터를 불러오지 못했습니다. 새로고침해 주세요.',
+    note: '출처: skydata 게임 내 상점 데이터({d} 수집, 원본 {raw}건). 가격은 게임 내 재화입니다. 가격 0은 무료 체험／증정 항목으로 기본 숨김입니다. 판매 상태는 이벤트 시간대에서 실시간 계산(JST)하며, 시간대가 없는 항목은 「—」입니다. 이름을 대조하지 못한 항목은 게임 내부 영어 이름 그대로이며, prestige 재화는 「승화」로 표시합니다.',
   },
 };
 
 const EVENT_LABEL = {
   global_halloween: { zh: '捣蛋节', ja: 'いたずらな日々', en: 'Mischief', 'zh-TW': '搗蛋節', ko: '장난의 날들' },
   global_feast: { zh: '宴会节', ja: '宴会節', en: 'Feast', 'zh-TW': '宴會節', ko: '연회 축제' },
+  global_feast_wonderland: { zh: '宴会节·奇境', ja: '宴会節ワンダー', en: 'Feast Wonderland', 'zh-TW': '宴會節·奇境', ko: '연회 축제 원더' },
+  feast_toyvendorforever: { zh: '宴会节玩具摊', ja: '宴会節おもちゃ', en: 'Feast toys', 'zh-TW': '宴會節玩具攤', ko: '연회 축제 장난감' },
   global_rainbow: { zh: '彩虹日', ja: 'レインボー', en: 'Rainbow', 'zh-TW': '彩虹日', ko: '무지개' },
   global_summer: { zh: '夏日', ja: '夏', en: 'Summer', 'zh-TW': '夏日', ko: '여름' },
   global_skyfest: { zh: '天空节', ja: 'スカイフェスト', en: 'SkyFest', 'zh-TW': '天空節', ko: '스카이페스트' },
@@ -206,35 +204,14 @@ const EVENT_LABEL = {
   global_pc_launch: { zh: 'PC 版上线', ja: 'PC版', en: 'PC launch', 'zh-TW': 'PC 版上線', ko: 'PC 출시' },
   global_ugc_get_ready: { zh: '筑巢工房', ja: '巣作り工房', en: 'Nest Workshop', 'zh-TW': '築巢工房', ko: '둥지 공방' },
   global_sunlight_challenge: { zh: '阳光挑战', ja: 'サンライト', en: 'Sunlight', 'zh-TW': '陽光挑戰', ko: '햇빛' },
-  global_feast_wonderland: { zh: '宴会节·奇境', ja: '宴会節ワンダー', en: 'Feast Wonderland', 'zh-TW': '宴會節·奇境', ko: '연회 축제 원더' },
-  feast_toyvendorforever: { zh: '宴会节玩具摊', ja: '宴会節おもちゃ', en: 'Feast toys', 'zh-TW': '宴會節玩具攤', ko: '연회 축제 장난감' },
+  global_camping: { zh: '露营', ja: 'キャンプ', en: 'Camping', 'zh-TW': '露營', ko: '캠핑' },
 };
 
 const SHOP_ORDER = ['spell', 'item', 'prop', 'mischief', 'dye', 'toy', 'event', 'other'];
-const SHOP_LABEL_KEY = {
-  spell: 'shopSpell', item: 'shopItem', prop: 'shopProp', mischief: 'shopMischief',
-  dye: 'shopDye', toy: 'shopToy', event: 'shopEvent', other: 'shopOther',
-};
-
-function t() { return STR[LANGS.includes(LANG) ? LANG : 'zh'] || STR.zh; }
-
-// 内部轮换编号（weekly_prop_rotation_03 之类）不是活动名，折成一句人话
-function evLabel(code) {
-  if (!code) return '';
-  const L = LANGS.includes(LANG) ? LANG : 'zh';
-  const row = EVENT_LABEL[code];
-  if (row) return row[L] || row.en;
-  const s = t();
-  if (/^weekly_dye_rotation/.test(code)) return s.dyeRot;
-  if (/^weekly_prop_rotation/.test(code)) return s.propRot;
-  if (/^radiance_/.test(code)) return s.radiance;
-  if (/^quest_/.test(code)) return s.quest;
-  if (/^season_/.test(code)) return s.seasonShop;
-  return code.replace(/^global_/, '').replace(/_/g, ' ');
-}
-
-const state = { shop: 'all', event: 'all', q: '' };
-let root = null;
+const SHOP_KEY = { spell: 'shopSpell', item: 'shopItem', prop: 'shopProp', mischief: 'shopMischief', dye: 'shopDye', toy: 'shopToy', event: 'shopEvent', other: 'shopOther' };
+const TYPE_KEY = { consumable: 'typeConsumable', inventory_unlock: 'typeUnlock', inventory_unlock_upgrade: 'typeUpgrade', currency: 'typeCurrency', lootbox: 'typeLoot' };
+const CUR_ORDER = ['candle', 'heart', 'season', 'dye', 'prestige', 'other'];
+const CUR_KEY = { candle: 'candle', heart: 'heart', season: 'season', dye: 'dye', prestige: 'prestige', other: 'otherCur' };
 
 const DYE = {
   red: { zh: '红色染料', ja: '赤の染料', en: 'Red dye', 'zh-TW': '紅色染料', ko: '빨강 염료' },
@@ -249,146 +226,321 @@ const DYE = {
   pink: { zh: '粉色染料', ja: 'ピンクの染料', en: 'Pink dye', 'zh-TW': '粉色染料', ko: '분홍 염료' },
   purple: { zh: '紫色染料', ja: '紫の染料', en: 'Purple dye', 'zh-TW': '紫色染料', ko: '보라 염료' },
 };
+
+const state = { shop: 'all', event: 'all', status: 'all', cur: 'all', type: 'all', sort: 'default', q: '', hideFree: true };
+let ROWS = [];
+let META = { source: '', fetched: '--', raw: 0, total: 0 };
+let WINDOWS = null;
+let root = null;
+
+function t() { return STR[LANGS.includes(LANG) ? LANG : 'zh']; }
+function lg() { return LANGS.includes(LANG) ? LANG : 'zh'; }
+
+function evLabel(code) {
+  if (!code) return '';
+  const row = EVENT_LABEL[code];
+  if (row) return row[lg()] || row.en;
+  if (/^weekly_dye_rotation/.test(code)) return { ja: '染料ローテーション', en: 'Dye rotation' }[lg()] || '染料轮换';
+  if (/^weekly_prop_rotation/.test(code)) return { ja: 'プロップローテーション', en: 'Prop rotation' }[lg()] || '道具轮换';
+  if (/^radiance_/.test(code)) return { ja: '光に染まるイベント', en: 'Radiant Light' }[lg()] || '染光活动';
+  if (/^quest_/.test(code)) return { ja: 'クエスト報酬', en: 'Quest reward' }[lg()] || '任务奖励';
+  if (/^season_/.test(code)) return { ja: 'シーズンショップ', en: 'Season shop' }[lg()] || '季节商店';
+  return code.replace(/^global_/, '').replace(/_/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+}
+
 function nameOf(row) {
   const m = /^color[\s_]([a-z]+)/i.exec(String(row.n));
   if (m) {
     const d = DYE[m[1].toLowerCase()];
-    if (d) return { text: d[LANGS.includes(LANG) ? LANG : 'zh'] || d.en, en: false };
+    if (d) return { text: d[lg()] || d.en, en: false };
   }
   return { text: row.n, en: !row.z };
 }
 
-function currencyLabel(c) { const s = t(); return c === 'heart' ? s.heart : (c === 'season' ? s.season : s.candle); }
-function resetLabel(r) {
-  const s = t();
-  return { d: s.rsDaily, w: s.rsWeekly, m: s.rsMonthly, y: s.rsYearly }[r] || '';
+function curLabel(c) { return t()[CUR_KEY[c] || 'otherCur']; }
+function resetLabel(r) { const s = t(); return { d: s.rsDaily, w: s.rsWeekly, m: s.rsMonthly, y: s.rsYearly }[r] || ''; }
+function statusLabel(st) { const s = t(); return { perm: s.stPermanent, on: s.stOn, soon: s.stSoon, off: s.stOff, unknown: s.stUnknown }[st] || ''; }
+
+function windowOf(code) {
+  if (!WINDOWS || !code) return null;
+  const w = WINDOWS[code];
+  return w && w.length ? w : null;
 }
 
-function passes(row) {
-  if (state.q) {
-    const q = state.q.toLowerCase();
-    if (!String(row.n).toLowerCase().includes(q)) return false;
+function statusOf(row) {
+  if (!row.e) return 'perm';
+  const w = windowOf(row.e);
+  if (!w) return 'unknown';
+  const now = Math.floor(Date.now() / 1000);
+  let started = false;
+  let future = null;
+  for (const [a, b] of w) {
+    if (now >= a && now <= b) return 'on';
+    if (a > now) future = future === null ? a : Math.min(future, a);
+    if (a <= now) started = true;
   }
-  return true;
+  if (future !== null) return 'soon';
+  return started ? 'off' : 'unknown';
+}
+
+function activeWindow(row) {
+  const w = windowOf(row.e);
+  if (!w) return null;
+  const now = Math.floor(Date.now() / 1000);
+  let next = null;
+  for (const [a, b] of w) {
+    if (now >= a && now <= b) return { a, b };
+    if (a > now && (!next || a < next.a)) next = { a, b };
+  }
+  return next;
+}
+
+function fmtTime(ts) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false,
+  }).formatToParts(new Date(ts * 1000));
+  const g = {};
+  parts.forEach((x) => { g[x.type] = x.value; });
+  return `${g.year}/${g.month}/${g.day} ${String(Number(g.hour) % 24).padStart(2, '0')}:${g.minute}`;
+}
+
+function countdownLine(row) {
+  const s = t();
+  const st = statusOf(row);
+  if (st === 'perm') return s.permLine;
+  const w = activeWindow(row);
+  if (!w) return '';
+  const now = Math.floor(Date.now() / 1000);
+  if (st === 'on') {
+    const left = Math.max(0, w.b - now);
+    const days = Math.floor(left / 86400);
+    const hours = Math.floor((left % 86400) / 3600);
+    const mins = Math.floor((left % 3600) / 60);
+    return days >= 1
+      ? s.cdEnd.replace('{d}', days).replace('{h}', hours).replace('{t}', fmtTime(w.b))
+      : s.cdEndShort.replace('{h}', hours).replace('{m}', mins).replace('{t}', fmtTime(w.b));
+  }
+  if (st === 'soon') {
+    const left = Math.max(0, w.a - now);
+    const days = Math.floor(left / 86400);
+    const hours = Math.floor((left % 86400) / 3600);
+    return days >= 1
+      ? s.cdStart.replace('{d}', days).replace('{t}', fmtTime(w.a))
+      : s.cdStartShort.replace('{h}', hours).replace('{t}', fmtTime(w.a));
+  }
+  return '';
+}
+
+function filtered() {
+  let list = ROWS.filter((r) => {
+    if (state.hideFree && r.p === 0) return false;
+    if (state.shop !== 'all' && r.k !== state.shop) return false;
+    if (state.cur !== 'all' && r.c !== state.cur) return false;
+    if (state.type !== 'all' && (r.t || 'other') !== state.type) return false;
+    if (state.event !== 'all' && evLabel(r.e) !== state.event) return false;
+    if (state.status !== 'all' && statusOf(r) !== state.status) return false;
+    if (state.q && !String(r.n).toLowerCase().includes(state.q.toLowerCase())) return false;
+    return true;
+  });
+  if (state.sort === 'priceAsc') list = list.slice().sort((a, b) => a.p - b.p || a.n.localeCompare(b.n));
+  else if (state.sort === 'priceDesc') list = list.slice().sort((a, b) => b.p - a.p || a.n.localeCompare(b.n));
+  else if (state.sort === 'name') list = list.slice().sort((a, b) => a.n.localeCompare(b.n));
+  else list = list.slice().sort((a, b) => SHOP_ORDER.indexOf(a.k) - SHOP_ORDER.indexOf(b.k) || a.p - b.p);
+  return list;
+}
+
+function cardHtml(r) {
+  const s = t();
+  const nm = nameOf(r);
+  const st = statusOf(r);
+  const cd = countdownLine(r);
+  const chips = [];
+  if (r.t && TYPE_KEY[r.t]) chips.push(s[TYPE_KEY[r.t]]);
+  if (r.m > 1) chips.push(s.perCycle.replace('{n}', r.m));
+  const thumb = r.i
+    ? `<img class="igs-thumb" src="${escapeHtml(ICON_BASE + r.i)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+    : '';
+  return `
+    <article class="igs-card igs-card--${st}">
+      <div class="igs-card__top">
+        <h3 class="igs-name${nm.en ? ' igs-name--en' : ''}">${escapeHtml(nm.text)}${r.q > 1 ? `<span class="igs-q">×${r.q}</span>` : ''}</h3>
+        <span class="igs-badge igs-badge--${st}">${escapeHtml(statusLabel(st))}</span>
+      </div>
+      <div class="igs-card__price">${r.p > 0 ? `<b>${r.p}</b> <span>${escapeHtml(curLabel(r.c))}</span>` : `<i class="igs-free">${escapeHtml(s.free)}</i>`}</div>
+      ${chips.length ? `<div class="igs-tags">${chips.map((x) => `<span>${escapeHtml(x)}</span>`).join('')}</div>` : ''}
+      ${thumb ? `<div class="igs-card__content"><span class="igs-lbl">${escapeHtml(s.content)}</span>${thumb}</div>` : ''}
+      <div class="igs-card__foot">
+        <div class="igs-cd${cd ? '' : ' igs-cd--dim'}">${escapeHtml(cd || resetLabel(r.r))}</div>
+        <div class="igs-code">${escapeHtml(r.e || resetLabel(r.r) || '—')}</div>
+      </div>
+    </article>`;
+}
+
+function option(value, label, cur) {
+  return `<option value="${escapeHtml(value)}"${cur === value ? ' selected' : ''}>${escapeHtml(label)}</option>`;
 }
 
 function listHtml() {
   const s = t();
-  const shops = SHOPS.filter((g) => state.shop === 'all' || g.key === state.shop);
-  let total = 0;
-  const blocks = shops.map((g) => {
-    const rows = g.rows.filter((r) => (state.event === 'all' || evLabel(r.e) === state.event) && passes(r));
-    if (!rows.length) return '';
-    total += rows.length;
-    return `
+  const list = filtered();
+  if (!list.length) return `<p class="igs-empty">${escapeHtml(s.empty)}</p>`;
+  if (state.sort === 'default') {
+    return SHOP_ORDER.filter((k) => list.some((r) => r.k === k)).map((k) => {
+      const rows = list.filter((r) => r.k === k);
+      return `
       <div class="igs-group">
-        <h3>${escapeHtml(s[SHOP_LABEL_KEY[g.key]] || g.key)} <span class="igs-cnt">${rows.length}</span></h3>
-        <div class="igs-grid">
-          ${rows.map((r) => `
-          <div class="igs-row">
-            <span class="igs-name${nameOf(r).en ? ' igs-name--en' : ''}">${escapeHtml(nameOf(r).text)}</span>
-            <span class="igs-price"><b>${r.p}</b> ${escapeHtml(currencyLabel(r.c))}</span>
-            <span class="igs-meta">${r.m > 1 ? `${escapeHtml(s.perCycle)} ${r.m}` : ''}${r.m > 1 && r.r !== 'y' ? ' · ' : ''}${escapeHtml(resetLabel(r.r))}${r.e ? ` · ${escapeHtml(evLabel(r.e))}` : ''}</span>
-          </div>`).join('')}
-        </div>
+        <h2>${escapeHtml(s[SHOP_KEY[k]] || k)} <span class="igs-gcnt">${rows.length}</span></h2>
+        <div class="igs-grid">${rows.map(cardHtml).join('')}</div>
       </div>`;
-  }).filter(Boolean).join('');
-  return total ? blocks : `<p class="igs-empty">${escapeHtml(s.empty)}</p>`;
+    }).join('');
+  }
+  return `<div class="igs-grid">${list.map(cardHtml).join('')}</div>`;
 }
 
 function render() {
   const s = t();
-  const events = new Set();
-  SHOPS.forEach((g) => g.rows.forEach((r) => { if (r.e) events.add(r.e); }));
-  const evOpts = ['<option value="all">' + escapeHtml(s.evAll) + '</option>']
-    .concat([...new Set([...events].map(evLabel))].sort((a, b) => a.localeCompare(b))
-      .map((label) => `<option value="${escapeHtml(label)}"${state.event === label ? ' selected' : ''}>${escapeHtml(label)}</option>`));
-
-  const chips = ['<button class="igs-chip igs-chip--on" data-shop="all">' + escapeHtml(s.all) + '</button>'];
-  SHOPS.forEach((g) => {
-    chips.push(`<button class="igs-chip" data-shop="${g.key}">${escapeHtml(s[SHOP_LABEL_KEY[g.key]] || g.key)}</button>`);
-  });
+  const events = [...new Set(ROWS.map((r) => evLabel(r.e)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const chips = ['<button class="igs-chip igs-chip--on" data-shop="all">' + escapeHtml(s.all) + '</button>']
+    .concat(SHOP_ORDER.filter((k) => ROWS.some((r) => r.k === k))
+      .map((k) => `<button class="igs-chip" data-shop="${k}">${escapeHtml(s[SHOP_KEY[k]] || k)}</button>`));
 
   root.innerHTML = `
     <section class="igs-wrap">
       <header class="igs-head">
         <h1>${escapeHtml(s.title)}</h1>
-        <p>${escapeHtml(s.sub.replace('{n}', META.priced))}</p>
+        <p>${escapeHtml(s.sub.replace('{n}', META.total))}</p>
       </header>
+      <div class="igs-chips">${chips.join('')}</div>
       <div class="igs-bar">
-        <div class="igs-chips">${chips.join('')}</div>
-        <div class="igs-tools">
-          <input class="igs-search" type="search" placeholder="${escapeHtml(s.search)}" value="${escapeHtml(state.q)}">
-          <select class="igs-select">${evOpts.join('')}</select>
-        </div>
+        <input class="igs-search" type="search" placeholder="${escapeHtml(s.search)}" value="${escapeHtml(state.q)}">
+        <select class="igs-select" data-f="event">${option('all', s.evAll, state.event)}${events.map((e) => option(e, e, state.event)).join('')}</select>
+        <select class="igs-select" data-f="status">${option('all', s.stAll, state.status)}${['perm', 'on', 'soon', 'off', 'unknown'].map((k) => option(k, statusLabel(k), state.status)).join('')}</select>
+        <select class="igs-select" data-f="cur">${option('all', s.fCurrency, state.cur)}${CUR_ORDER.filter((c) => ROWS.some((r) => r.c === c)).map((c) => option(c, curLabel(c), state.cur)).join('')}</select>
+        <select class="igs-select" data-f="type">${option('all', s.typeAll, state.type)}${['consumable', 'inventory_unlock', 'inventory_unlock_upgrade', 'currency', 'lootbox'].map((k) => option(k, s[TYPE_KEY[k]], state.type)).join('')}</select>
+        <select class="igs-select" data-f="sort">${['default', 'priceAsc', 'priceDesc', 'name'].map((k) => option(k, { default: s.sortDefault, priceAsc: s.sortPriceAsc, priceDesc: s.sortPriceDesc, name: s.sortName }[k], state.sort)).join('')}</select>
+        <label class="igs-check"><input type="checkbox" class="igs-hidefree"${state.hideFree ? ' checked' : ''}><span>${escapeHtml(s.hideFree)}</span></label>
       </div>
+      <div class="igs-count" id="igs-count"></div>
       <div class="igs-list">${listHtml()}</div>
-      <p class="igs-foot">${escapeHtml(s.note.replace('{d}', META.fetched).replace('{raw}', META.raw).replace('{n}', META.priced))}</p>
+      <p class="igs-foot">${escapeHtml(s.note.replace('{d}', META.fetched).replace('{raw}', META.raw))}</p>
     </section>
     <style>
-      .igs-wrap { padding: 24px 20px 56px; max-width: 980px; margin: 0 auto; }
+      .igs-wrap { padding: 22px 18px 56px; max-width: 1180px; margin: 0 auto; }
       .igs-head h1 { margin: 0 0 6px; font-size: 22px; }
-      .igs-head p { margin: 0 0 16px; font-size: 12.5px; color: var(--muted, #6b7280); }
-      .igs-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-      .igs-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-      .igs-chip { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line, #e5e7eb); background: var(--card, #fff); color: var(--muted, #4b5563); cursor: pointer; }
+      .igs-head p { margin: 0 0 14px; font-size: 12.5px; color: var(--muted, #6b7280); }
+      .igs-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+      .igs-chip { font: inherit; font-size: 12px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line, #e5e7eb); background: var(--card, #fff); color: var(--muted, #4b5563); cursor: pointer; }
       .igs-chip--on { background: var(--chip, #eef2f7); color: inherit; font-weight: 600; border-color: transparent; }
-      .igs-tools { display: flex; gap: 8px; }
+      .igs-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       .igs-search, .igs-select { font: inherit; font-size: 12.5px; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--line, #e5e7eb); background: var(--card, #fff); color: inherit; }
-      .igs-search { width: 150px; }
-      .igs-group { margin: 18px 0; }
-      .igs-group h3 { font-size: 13.5px; margin: 0 0 6px; color: var(--muted, #4b5563); }
-      .igs-cnt { font-weight: 500; font-size: 11.5px; opacity: .7; margin-left: 4px; }
-      .igs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2px 18px; }
-      .igs-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; padding: 7px 0; border-bottom: 1px solid var(--line, #f0f2f5); font-size: 13px; }
-      .igs-name { flex: 1 1 auto; min-width: 0; }
-      .igs-name--en { color: var(--muted, #6b7280); }
-      .igs-price { flex: 0 0 auto; white-space: nowrap; }
-      .igs-price b { font-weight: 700; }
-      .igs-meta { flex: 1 1 100%; font-size: 11px; line-height: 1.4; color: var(--muted, #6b7280); }
+      .igs-search { width: 160px; }
+      .igs-check { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted, #4b5563); }
+      .igs-count { font-size: 11.5px; color: var(--muted, #6b7280); margin: 12px 0 0; }
+      .igs-group { margin: 18px 0 26px; }
+      .igs-group h2 { font-size: 14px; margin: 0 0 8px; color: var(--muted, #4b5563); font-weight: 600; }
+      .igs-gcnt { font-weight: 500; font-size: 11.5px; opacity: .65; margin-left: 4px; }
+      .igs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 12px; }
+      .igs-card { display: flex; flex-direction: column; gap: 8px; padding: 13px 14px 11px; border: 1px solid var(--line, #e6e8ec); border-left: 3px solid var(--line, #e6e8ec); border-radius: 12px; background: var(--card, #fff); }
+      .igs-card--on { border-left-color: #2fa36b; }
+      .igs-card--soon { border-left-color: #e8873a; }
+      .igs-card--perm { border-left-color: #9aa5b4; }
+      .igs-card--off, .igs-card--unknown { border-left-color: #c9ced6; opacity: .75; }
+      .igs-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+      .igs-name { font-size: 14.5px; font-weight: 700; line-height: 1.35; margin: 0; }
+      .igs-name--en { font-size: 13px; font-weight: 600; color: var(--muted, #55606d); }
+      .igs-q { font-size: 11px; opacity: .7; margin-left: 3px; font-weight: 500; }
+      .igs-badge { flex: 0 0 auto; font-size: 11px; padding: 2px 8px; border-radius: 999px; color: #fff; white-space: nowrap; }
+      .igs-badge--on { background: #2fa36b; }
+      .igs-badge--soon { background: #e8873a; }
+      .igs-badge--perm { background: #6b7787; }
+      .igs-badge--off { background: #9aa5b4; }
+      .igs-badge--unknown { background: #b9c0ca; }
+      .igs-card__price { display: flex; align-items: baseline; gap: 4px; }
+      .igs-card__price b { font-size: 19px; font-weight: 700; }
+      .igs-card__price span { font-size: 12.5px; color: var(--muted, #4b5563); }
+      .igs-free { font-style: normal; font-size: 13px; color: var(--muted, #6b7280); }
+      .igs-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+      .igs-tags span { font-size: 11px; padding: 1px 7px; border-radius: 5px; background: var(--chip, #f2f4f7); color: var(--muted, #4b5563); }
+      .igs-card__content { display: flex; align-items: center; gap: 8px; }
+      .igs-lbl { font-size: 11px; color: var(--muted, #6b7280); }
+      .igs-thumb { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: var(--chip, #f2f4f7); }
+      .igs-card__foot { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line, #eceff3); }
+      .igs-cd { font-size: 11.5px; color: var(--muted, #4b5563); }
+      .igs-cd--dim { color: var(--muted, #6b7280); }
+      .igs-code { font-size: 10.5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #8b95a1; margin-top: 3px; word-break: break-all; }
       .igs-empty { font-size: 13px; color: var(--muted, #6b7280); padding: 18px 0; }
-      .igs-foot { font-size: 11.5px; line-height: 1.6; color: var(--muted, #6b7280); margin-top: 22px; border-top: 1px solid var(--line, #e5e7eb); padding-top: 10px; }
+      .igs-foot { font-size: 11.5px; line-height: 1.6; color: var(--muted, #6b7280); margin-top: 18px; border-top: 1px solid var(--line, #e5e7eb); padding-top: 10px; }
       @media (max-width: 560px) {
         .igs-grid { grid-template-columns: 1fr; }
-        .igs-tools { width: 100%; }
-        .igs-search { flex: 1 1 auto; width: auto; }
-        .igs-select { flex: 0 0 auto; max-width: 45%; }
-        .igs-row { font-size: 12.5px; }
+        .igs-search { flex: 1 1 40%; width: auto; }
+        .igs-select { flex: 1 1 28%; }
       }
     </style>`;
 
+  paint();
   root.querySelectorAll('.igs-chip').forEach((b) => b.addEventListener('click', () => {
     state.shop = b.dataset.shop;
     root.querySelectorAll('.igs-chip').forEach((x) => x.classList.toggle('igs-chip--on', x.dataset.shop === state.shop));
-    root.querySelector('.igs-list').innerHTML = listHtml();
+    paint();
   }));
-  const sel = root.querySelector('.igs-select');
-  if (sel) sel.addEventListener('change', () => { state.event = sel.value; root.querySelector('.igs-list').innerHTML = listHtml(); });
+  root.querySelectorAll('.igs-select').forEach((sel) => sel.addEventListener('change', () => {
+    state[sel.dataset.f] = sel.value;
+    paint();
+  }));
+  const hf = root.querySelector('.igs-hidefree');
+  if (hf) hf.addEventListener('change', () => { state.hideFree = hf.checked; paint(); });
   const inp = root.querySelector('.igs-search');
   if (inp) {
     let timer = 0;
     inp.addEventListener('input', () => {
       clearTimeout(timer);
-      timer = setTimeout(() => { state.q = inp.value.trim(); root.querySelector('.igs-list').innerHTML = listHtml(); }, 120);
+      timer = setTimeout(() => { state.q = inp.value.trim(); paint(); }, 120);
     });
   }
+}
+
+function paint() {
+  const s = t();
+  const list = root.querySelector('.igs-list');
+  const cnt = root.querySelector('#igs-count');
+  if (!list) return;
+  const rows = filtered();
+  list.innerHTML = listHtml();
+  if (cnt) cnt.textContent = s.count.replace('{n}', rows.length);
+}
+
+async function loadWindows() {
+  for (const url of EVENTS_URLS) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+      const ev = (j && j.events) || {};
+      const out = {};
+      for (const [k, v] of Object.entries(ev)) if (v && Array.isArray(v.w)) out[k] = v.w;
+      if (Object.keys(out).length) return out;
+    } catch { /* 换下一档 */ }
+  }
+  return null;
 }
 
 export async function mount(container) {
   root = container;
   try {
-    const d = await loadData();
-    META = d.META;
-    SHOPS = d.SHOPS;
-  } catch {
-    root.innerHTML = '<section class="igs-wrap"><p class="igs-empty">データを読み込めませんでした。再読み込みしてください。 / Could not load the data. Please reload.</p></section>';
-    return;
-  }
-  try {
     const m = await import('../../js/i18n.js');
     LANG = m.CURRENT_LANG || (typeof m.getLang === 'function' ? m.getLang() : 'zh') || 'zh';
   } catch { LANG = 'zh'; }
+  try {
+    const d = await importWithRetry('./data/shop-prices.js', (mod) => Array.isArray(mod && mod.ROWS) && mod.ROWS.length > 0);
+    ROWS = d.ROWS;
+    META = d.META;
+  } catch {
+    root.innerHTML = `<section class="igs-wrap"><p class="igs-empty">${escapeHtml(t().loadFail)}</p></section>`;
+    return;
+  }
   render();
+  loadWindows().then((w) => { WINDOWS = w; if (root && root.querySelector('.igs-list')) paint(); });
 }
 
 export function unmount() { root = null; }

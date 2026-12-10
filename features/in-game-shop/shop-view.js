@@ -61,7 +61,6 @@ const STR = {
     count: '共 {n} 条',
     empty: '没有符合条件的条目。',
     loadFail: '数据加载失败，请刷新重试。',
-    note: '来源：skydata 的游戏内商店数据（{d} 抓取，原始 {raw} 条）。价格为游戏内货币；价格 0 的是免费试用/赠品类，默认隐藏。上架状态按活动时间窗实时判断（JST），时间窗未收录的标「—」。名称对不上站内物品库的保留游戏内部英文名；币别标签按上游原始代码生成：candles／heart／prestige／color_*，以及 event_candle_days_of_某某（如「甜品咖啡蜡烛」）。',
   },
   ja: {
     title: 'ゲーム内ショップ一覧',
@@ -92,7 +91,6 @@ const STR = {
     count: '全 {n} 件',
     empty: '条件に合うものはありません。',
     loadFail: 'データを読み込めませんでした。再読み込みしてください。',
-    note: '出典：skydata のゲーム内ショップデータ（{d} 取得、元 {raw} 件）。価格はゲーム内通貨です。価格 0 は無料のお試し／配布系で、既定では隠しています。販売状態はイベントの時間帯からリアルタイムに判定（JST）し、時間帯が未収録のものは「—」です。名前が照合できなかったものはゲーム内部の英語名のまま、通貨 prestige は「昇華」と表示しています。',
   },
   en: {
     title: 'In-game Shop List',
@@ -123,7 +121,6 @@ const STR = {
     count: '{n} entries',
     empty: 'Nothing matches these filters.',
     loadFail: 'Could not load the data. Please reload.',
-    note: 'Source: skydata in-game shop data (fetched {d}, {raw} entries). Prices are in-game currencies. Entries priced 0 are free trial / gift items and are hidden by default. Sale status is computed live from event time windows (JST); entries without windows show “—”. Names that could not be matched to our item catalog keep the game’s internal English name; the prestige currency is shown as “ascended”.',
   },
   'zh-TW': {
     title: '遊戲內商店一覽',
@@ -154,7 +151,6 @@ const STR = {
     count: '共 {n} 筆',
     empty: '沒有符合條件的條目。',
     loadFail: '資料載入失敗，請重新整理。',
-    note: '來源：skydata 的遊戲內商店資料（{d} 抓取，原始 {raw} 筆）。價格為遊戲內貨幣；價格 0 的是免費試用／贈品類，預設隱藏。上架狀態依活動時間窗即時判斷（JST），缺時間窗的標「—」。名稱對不上站內物品庫的保留遊戲內部英文名；幣別裡的 prestige 顯示為「昇華」。',
   },
   ko: {
     title: '게임 내 상점 목록',
@@ -185,7 +181,6 @@ const STR = {
     count: '{n}건',
     empty: '조건에 맞는 항목이 없습니다.',
     loadFail: '데이터를 불러오지 못했습니다. 새로고침해 주세요.',
-    note: '출처: skydata 게임 내 상점 데이터({d} 수집, 원본 {raw}건). 가격은 게임 내 재화입니다. 가격 0은 무료 체험／증정 항목으로 기본 숨김입니다. 판매 상태는 이벤트 시간대에서 실시간 계산(JST)하며, 시간대가 없는 항목은 「—」입니다. 이름을 대조하지 못한 항목은 게임 내부 영어 이름 그대로이며, prestige 재화는 「승화」로 표시합니다.',
   },
 };
 
@@ -578,7 +573,6 @@ function render() {
       </div>
       <div class="igs-count" id="igs-count"></div>
       <div class="igs-list">${listHtml()}</div>
-      <p class="igs-foot">${escapeHtml(s.note.replace('{d}', META.fetched).replace('{raw}', META.raw))}</p>
     </section>
     <style>
       .igs-wrap { padding: 22px 18px 56px; max-width: 1180px; margin: 0 auto; }

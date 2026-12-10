@@ -609,7 +609,7 @@ function renderSpirits() {
   ];
   const list = DATA.spirits.filter(s => {
     // 兑换树の無い精霊（IAPショップ・イベントスタッフ等）は載せない
-    if (!s.tree || !DATA.trees[s.tree]) return false;
+    if (!(s.tree && DATA.trees[s.tree]) && !s.chart) return false;
     if (filter === 'all') return true;
     if (filter === 'traveling') return travelBySpirit.has(s.g);
     return s.t === filter;
@@ -624,7 +624,17 @@ function renderSpirits() {
     </div>
     <div class="pl-grid pl-spirits">
       ${list.map(s => {
-        const tree = DATA.trees[s.tree];
+        const tree = s.tree ? DATA.trees[s.tree] : null;
+        if (s.chart && !tree) {
+          const tr0 = travelBySpirit.get(s.g);
+          return `<button class="pl-spirit" data-g="${s.g}">
+            <span class="pl-simg"><img src="${s.chart}" alt="${escapeHtml(s.n)}" loading="lazy"></span>
+            <span class="pl-sname">${escapeHtml(s.n || s.g)}</span>
+            <span class="pl-smeta">${TYPE_LABEL[s.t] || s.t || ''} · 汇聚季</span>
+            <span class="pl-bar"><i style="width:0%"></i></span>
+            <span class="pl-prog">攻略图 · 节点待录入</span>
+          </button>`;
+        }
         const total = tree ? countNodes(tree) : 0;
         const got = tree ? countOwned(tree) : 0;
         const pct = total ? Math.round(got / total * 100) : 0;
@@ -664,6 +674,16 @@ function countOwned(tree) { return flatTree(tree).filter(n => hasNode(n.g)).leng
 
 function renderTree(body, spiritGuid) {
   const s = spiritMap.get(spiritGuid);
+  if (s && s.chart && !(s.tree && DATA.trees[s.tree])) {
+    body.innerHTML = `
+      <div class="pl-tree-head">
+        <button class="pl-back" data-act="back">← 返回</button>
+        <div class="pl-tree-title"><strong>${escapeHtml(s.n)}</strong><span>${TYPE_LABEL[s.t] || ''} · Season of Gathering</span></div>
+      </div>
+      <div class="tr-chart"><img src="${s.chart}" alt="${escapeHtml(s.n)} 兑换树"></div>`;
+    body.querySelector('[data-act="back"]').addEventListener('click', () => { openSpirit = null; openTreeKey = null; renderSpirits(); });
+    return;
+  }
   const tr = travelBySpirit.get(spiritGuid);
   const baseKey = s && s.tree;
   const travels = (tr || []).slice().sort((a, b) => (a.d < b.d ? 1 : -1));

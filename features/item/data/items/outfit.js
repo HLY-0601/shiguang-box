@@ -1,9 +1,9 @@
 /* outfit category item data, extracted verbatim from item/outfit.html's ITEMS_DATA. */
 export const ITEMS = [
 
-  // ── 汇聚季（Season of Gathering）· 图标来自用户素材，名称暂用「先祖+物品」推称 ──
-  {id: "gathering_014", img: "assets/season-gathering/scout_outfit.webp", nameEn: "Scout Outfit", name: "套装", nameZh: "斥候套装", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
-  {id: "gathering_016", img: "assets/season-gathering/student_outfit.webp", nameEn: "Student Outfit", name: "套装", nameZh: "学生套装", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
+  {id: "gathering_014", img: "assets/season-gathering/scout_outfit.webp", nameEn: "Fiery Chuckling Scout · Outfit", name: "套装", nameZh: "火爆轻笑斥候套装", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_016", img: "assets/season-gathering/student_outfit.webp", nameEn: "Perfect Scolding Student · Outfit", name: "套装", nameZh: "完美训斥学员套装", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   // type: 'outfit' = 通常の服 / 'onesie' = ワンジー

@@ -1,8 +1,8 @@
 /* hairstyle category item data, extracted verbatim from item/hairstyle.html's ITEMS_DATA. */
 export const ITEMS = [
 
-  // ── 汇聚季（Season of Gathering）· 图标来自用户素材，名称暂用「先祖+物品」推称 ──
-  {id: "gathering_015", img: "assets/season-gathering/student_hair.webp", nameEn: "Student Hair", name: "发型", nameZh: "学生发型", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
+  {id: "gathering_015", img: "assets/season-gathering/student_hair.webp", nameEn: "Perfect Scolding Student · Hair", name: "发型", nameZh: "完美训斥学员发型", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  

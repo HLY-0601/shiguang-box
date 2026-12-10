@@ -1,9 +1,9 @@
 /* hair_accessory category item data, extracted verbatim from item/hair_accessory.html's ITEMS_DATA. */
 export const ITEMS = [
 
-  // ── 汇聚季（Season of Gathering）· 图标来自用户素材，名称暂用「先祖+物品」推称 ──
-  {id: "gathering_005", img: "assets/season-gathering/forester_hair_wings.webp", nameEn: "Forester Hair Wings", name: "发翼", nameZh: "林务员发翼", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
-  {id: "gathering_012", img: "assets/season-gathering/scout_hair_utensils.webp", nameEn: "Scout Hair Utensils", name: "发饰", nameZh: "斥候发饰", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
+  {id: "gathering_005", img: "assets/season-gathering/forester_hair_wings.webp", nameEn: "Fragrant Daydream Forester · Hair Wings", name: "发翼", nameZh: "芬芳白日梦林务员发翼", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_012", img: "assets/season-gathering/scout_hair_utensils.webp", nameEn: "Fiery Chuckling Scout · Hair Utensils", name: "发饰", nameZh: "火爆轻笑斥候发饰", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 { id: 'hair_accessory_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/6/6d/Mimi-4117_07_chill_sunbather_hat.png/revision/latest/scale-to-width-down/256', nameEn: "Chill Sunbather Hair Accessory", name: 'くつろぐ日光浴者 ヘアアクセサリー', nameZh: '悠闲日光浴者发饰', event: '楽園の季節', cost: 'free', dye: true, noReprint: false },

@@ -237,3 +237,7 @@
 .pl-node-img { width: 26px; height: 26px; object-fit: contain; flex: 0 0 26px; border-radius: 6px; background: var(--hub-accent-bg, rgba(38,66,139,.06)); }
 .pl-ln-img { width: 22px; height: 22px; object-fit: contain; flex: 0 0 22px; border-radius: 5px; background: rgba(38,66,139,.07); }
 .pl-lnode.is-got .pl-ln-img { background: rgba(255,255,255,.2); }
+
+/* 季の集い（Gathering）兑换树：直接展示社区攻略图 */
+.tr-chart { max-width: 760px; padding: 0 0 24px; }
+.tr-chart img { width: 100%; height: auto; display: block; border-radius: 16px; box-shadow: 0 10px 30px rgba(20,30,60,.12); }

@@ -626,7 +626,7 @@ function renderSpirits() {
         const pct = total ? Math.round(got / total * 100) : 0;
         const tr = travelBySpirit.get(s.g);
         return `<button class="pl-spirit" data-g="${s.g}">
-          <span class="pl-simg">${spiritFace(s.g) || '<span class="pl-noimg"></span>'}</span>
+          <span class="pl-simg">${imgUrl(s.img) ? `<img src="${imgUrl(s.img)}" alt="${escapeHtml(s.n)}" loading="lazy">` : (spiritFace(s.g) || '<span class="pl-noimg"></span>')}</span>
           <span class="pl-sname">${escapeHtml(s.n || s.g)}</span>
           <span class="pl-smeta">${TYPE_LABEL[s.t] || s.t || ''}${tr ? ` · 复刻 ${tr.length} 次` : ''}</span>
           <span class="pl-bar"><i style="width:${pct}%"></i></span>

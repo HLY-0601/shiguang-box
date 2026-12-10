@@ -298,14 +298,14 @@ function buildShell() {
           <span class="em-sec-label">${t('叫声', 'Calls')}</span>
           <span class="em-sec-label" id="emCallCountLabel"></span>
         </div>
-        <p class="em-sec-label" style="padding:0 4px 10px; margin:0; font-weight:400;">${t('叫声はエモートではないため、達成率には含まれません。タイルを押すと所持を記録できます。', 'Calls are not emotes, so they are not counted in the completion rate. Tap a tile to mark it as owned.')}</p>
+        <p class="em-sec-label" style="padding:0 4px 10px; margin:0; font-weight:400;">叫声不算动作，不计入达成率；点图标下方的小圆点即可记录所持。</p>
         <div class="em-grid em-call-grid" id="emCallGrid" style="display:grid;"></div>
 
         <div class="em-list-header-row" style="margin-top:34px;">
           <span class="em-sec-label">${t('站姿', 'Stances')}</span>
           <span class="em-sec-label" id="emStanceCountLabel"></span>
         </div>
-        <p class="em-sec-label" style="padding:0 4px 10px; margin:0; font-weight:400;">${t('站姿もエモートではないため、達成率には含まれません。タイルを押すと所持を記録できます。', 'Stances are not emotes either, so they are not counted in the completion rate. Tap a tile to mark it as owned.')}</p>
+        <p class="em-sec-label" style="padding:0 4px 10px; margin:0; font-weight:400;">站姿不算动作，不计入达成率；点图标下方的小圆点即可记录所持。</p>
         <div class="em-grid em-call-grid" id="emStanceGrid" style="display:grid;"></div>
 
         <footer style="text-align:center; padding:24px 16px; color:var(--text-2); font-size:13px; border-top:1px solid var(--sep); margin-top:40px; line-height:1.6;">

@@ -1,9 +1,10 @@
 /* shoes category item data, extracted verbatim from item/shoes.html's ITEMS_DATA. */
 export const ITEMS = [
 
-  // ── 汇聚季（Season of Gathering）· 用户提供的图标，名称待官方 ──
-  {id: "gathering_004", img: "assets/season-gathering/cadet_shoes.webp", nameEn: "Cadet 鞋", name: "鞋", nameZh: "学员鞋", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
-  {id: "gathering_008", img: "assets/season-gathering/forester_shoes.webp", nameEn: "Forester 鞋", name: "鞋", nameZh: "林务员鞋", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  // ── 汇聚季（Season of Gathering）· 图标来自用户素材，名称暂用「先祖+物品」推称 ──
+  {id: "gathering_004", img: "assets/season-gathering/cadet_shoes.webp", nameEn: "Cadet Shoes", name: "鞋", nameZh: "学员鞋", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_008", img: "assets/season-gathering/forester_shoes.webp", nameEn: "Forester Shoes", name: "鞋", nameZh: "林务员鞋", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   { id: 'shoes_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/c/cc/Peeking-Postman-Shoes-icon.png/revision/latest/scale-to-width-down/256', nameEn: "Peeking Postman Shoes", name: 'そっと覗く郵便屋　靴', nameZh: '偷瞄邮差鞋', event: '夢かなう季節', cost: 'free', dye: false, noReprint: false },
   { id: 'shoes_002', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/2/24/Chuckling-Scout-shoes-icon-Credit-Morybel.png/revision/latest/scale-to-width-down/256', nameEn: "Chuckling Scout Shoes", name: '含み笑いのスカウト　靴', nameZh: '偷笑侦察员鞋', event: '大樹に集う季節', cost: 'free', dye: false, noReprint: false },

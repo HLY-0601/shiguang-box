@@ -412,7 +412,7 @@ function cardHtml(r) {
   const raw = r.i || '';
   const src = raw ? (raw.charAt(0) === '@' || /^(assets\/|https?:)/.test(raw) ? raw.replace(/^@/, '') : ICON_BASE + raw) : '';
   const thumb = src
-    ? `<img class="igs-thumb" src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'">`
+    ? `<img class="igs-thumb" src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
     : '';
   return `
     <article class="igs-card igs-card--${st}">
@@ -635,6 +635,19 @@ function render() {
     </style>`;
 
   paint();
+  // GitHub Pages 对单文件偶发 503：图片加载失败就带 ?r= 重试 3 次，仍失败才隐藏
+  root.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG') return;
+    if (!img.classList.contains('igs-thumb') && !img.classList.contains('igs-pack__img')) return;
+    const n = Number(img.dataset.r || 0);
+    if (n >= 3) { img.style.display = 'none'; return; }
+    img.dataset.r = String(n + 1);
+    const base = (img.dataset.base || img.src).split('?')[0];
+    img.dataset.base = base;
+    img.src = base + '?r=' + (n + 1) + '-' + Date.now();
+  }, true);
+
   root.querySelectorAll('.igs-tab').forEach((b) => b.addEventListener('click', () => {
     state.tab = b.dataset.tab;
     root.querySelectorAll('.igs-tab').forEach((x) => x.classList.toggle('igs-tab--on', x.dataset.tab === state.tab));

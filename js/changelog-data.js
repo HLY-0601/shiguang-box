@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.10.14',
+    version: '2026.12.10.15',
     title: { ja: 'ゲーム内ショップ価格表・毎日のタスクの取得先', en: 'In-game shop price list; daily tasks from skydata' },
     date: '2026-12-10',
     items: [
+      { type: 'fix', ja: 'GitHub Pages が1ファイル単位でたまに 503 を返すため、アイコンが欠けることがありました。読み込みに失敗した画像は自動で再取得（最大3回）し、それでも失敗した時だけ非表示にします。', en: 'GitHub Pages occasionally returns 503 for individual files, which left gaps in the icons. Failed images now retry automatically up to three times and are hidden only if all retries fail.', route: 'in-game-shop' },
       { type: 'fix', ja: '外部サイトにしか無かった品物アイコン45種を全部ダウンロードしてリポジトリ内（assets/shop-extra）に取り込みました。44種は取得でき、残り1種は上流の画像URL自体が壊れている（/256）ため、該当5件（無料の呪文おまけ）だけアイコン無しです。これで表示されるアイコンは全てローカル画像になりました。', en: 'Downloaded all 45 icon files that only existed on an external site into the repo (assets/shop-extra): 44 fetched fine, and the last one is a broken upstream URL (/256), so only those 5 free spell-bonus entries stay iconless. All icons shown now come from local files.', route: 'in-game-shop' },
       { type: 'improve', ja: '作者プロフィールのリンクに「天空雷达（Sky Radar）」と「Sable」の2件を追加しました。', en: 'Added two links to the Creator Profile: Sky Radar and Sable.', route: 'profile' },
       { type: 'fix', ja: '「ゲーム内ショップ一覧」の品物アイコンを、外部サイトの画像からリポジトリ内のローカル画像（assets/sky-icons など）に差し替えました。ローカルにある728件は必ず表示され、外部にしか無い56件は読み込み失敗時に空欄を出さず非表示にします（壊れた画像アイコンを出さない）。', en: 'Item icons in the In-game Shop List now come from local files in the repo (assets/sky-icons etc.) instead of an external site: the 728 entries we have locally always render, and the 56 only available remotely are hidden on load failure instead of leaving a broken image box.', route: 'in-game-shop' },

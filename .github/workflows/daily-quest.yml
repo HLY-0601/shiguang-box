@@ -1,7 +1,7 @@
 name: daily-quest snapshot
 
 # 抓两份快照，供页面在接口被拦/离线时兜底：
-#   features/daily-quest/daily-snapshot.json  国际服  yingling3.cn/querySkyTasks（无 CORS）
+#   features/daily-quest/daily-snapshot.json  国际服  skydata data.json（CORS 直连）→ yingling3.cn/querySkyTasks（无 CORS）
 #   features/daily-quest/cn-snapshot.json     国服    skydaily.nankki.com/v1/daily/tasks（有 CORS）
 # 只在任务内容变化时提交，避免每 30 分钟一个空提交。
 
@@ -25,23 +25,42 @@ jobs:
         with:
           ref: main
 
-      - name: Fetch international (querySkyTasks)
+      - name: Fetch international (skydata, fallback querySkyTasks)
         continue-on-error: true
         run: |
           set -e
           cp features/daily-quest/daily-snapshot.json /tmp/prev-intl.json 2>/dev/null || echo '{}' > /tmp/prev-intl.json
+          # 主源：skydata（raw，带 CORS，今/明各 4 条）；拉不到再退回 yingling3
+          if curl -sS --max-time 20 -H 'Accept: application/json' \
+              'https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json' -o /tmp/api-skydata.json; then :; fi
           curl -sS --max-time 20 -H 'Accept: application/json' \
-            'https://yingling3.cn/querySkyTasks' -o /tmp/api-intl.json
+            'https://yingling3.cn/querySkyTasks' -o /tmp/api-intl.json || true
           python3 - <<'PY'
           import json, datetime, sys, os
-          a = json.load(open('/tmp/api-intl.json'))
-          tasks = a['data']['task_list']
+          tasks, source = [], ''
+          skyd = '/tmp/api-skydata.json'
+          if os.path.exists(skyd):
+              try:
+                  d = json.load(open(skyd))
+                  pack = d.get('cn') or d.get('en')
+                  tasks = [{'date': str(pack['date_today'])[:10], 'quest_id': '', 'quest_cn': q} for q in pack.get('quests_today', [])] + \
+                          [{'date': str(pack['date_tomorrow'])[:10], 'quest_id': '', 'quest_cn': q} for q in pack.get('quests_tomorrow', [])]
+                  source = 'https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json'
+              except Exception as e:
+                  print('skydata failed:', e); tasks = []
+          if not tasks:
+              try:
+                  a = json.load(open('/tmp/api-intl.json'))
+                  tasks = [{'date': t['date'][:10], 'quest_id': t['quest_id'], 'quest_cn': t.get('quest_cn', '')} for t in a['data']['task_list']]
+                  source = 'https://yingling3.cn/querySkyTasks'
+              except Exception as e:
+                  print('yingling3 failed:', e); sys.exit(1)
           if not tasks:
               print('empty task_list'); sys.exit(1)
           out = {
               'fetched_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-              'source': 'https://yingling3.cn/querySkyTasks',
-              'task_list': [{'date': t['date'][:10], 'quest_id': t['quest_id'], 'quest_cn': t.get('quest_cn', '')} for t in tasks],
+              'source': source,
+              'task_list': tasks,
           }
           prev = json.load(open('/tmp/prev-intl.json')) if os.path.exists('/tmp/prev-intl.json') else {}
           if prev.get('task_list') == out['task_list']:

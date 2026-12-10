@@ -9,6 +9,9 @@
 // 样式本模块自带注入，类名 dq- 前缀；不新增 css 文件，不进 SW 壳。
 
 const INTL_API = 'https://yingling3.cn/querySkyTasks';
+// 优先源：skydata（VoidCipher3/skydata）—— raw.githubusercontent 带 CORS，直连可取，含今/明各 4 条
+const INTL_SKYDATA = 'https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json';
+const SKYDATA_LANG = { zh: 'cn', 'zh-TW': 'tw', en: 'en', ja: 'cn', ko: 'en' };
 const INTL_PROXIES = [
   (u) => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
   (u) => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
@@ -171,15 +174,40 @@ async function getJson(url) {
   } finally { clearTimeout(timer); }
 }
 
-/* ── 国际服：直连 → 代理 ── */
+/* ── skydata 的 data.json：{ updated_at, cn/tw/en: { date_today, date_tomorrow, quests_today[4], quests_tomorrow[4] } } ── */
+function normalizeSkydata(json, langKey) {
+  const pack = json && (json[langKey] || json.cn);
+  const today = String((pack && pack.date_today) || '').slice(0, 10);
+  const tomorrow = String((pack && pack.date_tomorrow) || '').slice(0, 10);
+  if (!today || !tomorrow) throw new Error('no date');
+  const list = [];
+  for (const [date, arr] of [[today, pack.quests_today], [tomorrow, pack.quests_tomorrow]]) {
+    if (!Array.isArray(arr) || !arr.length) throw new Error('no quests');
+    arr.forEach((txt) => list.push({ date, quest_id: '', quest_cn: String(txt) }));
+  }
+  const upd = String(json.updated_at || '').replace(' (GMT+8)', '').trim(); // "2026-12-09 16:01:02"
+  const fetchedAt = upd ? upd.replace(' ', 'T') + '+08:00' : null;
+  return { fetchedAt, noStale: true, days: [today, tomorrow], task_list: list };
+}
+
+/* ── 国际服：skydata（CORS 直连）→ yingling3 直连 → 代理 ── */
 async function fetchIntlLive() {
-  const attempts = [{ source: 'direct', url: INTL_API }, ...INTL_PROXIES.map((make) => ({ source: 'proxy', url: make(INTL_API) }))];
+  const attempts = [
+    { kind: 'skydata', url: INTL_SKYDATA },
+    { kind: 'api', url: INTL_API },
+    ...INTL_PROXIES.map((make) => ({ kind: 'api', url: make(INTL_API) })),
+  ];
   for (const a of attempts) {
     try {
       const json = await getJson(a.url);
-      const list = json && json.data && json.data.task_list;
-      if (!Array.isArray(list) || !list.length) throw new Error('bad shape');
-      const payload = { fetchedAt: new Date().toISOString(), source: a.source, task_list: list };
+      let payload;
+      if (a.kind === 'skydata') {
+        payload = { ...normalizeSkydata(json, SKYDATA_LANG[LANG] || 'cn'), source: 'skydata' };
+      } else {
+        const list = json && json.data && json.data.task_list;
+        if (!Array.isArray(list) || !list.length) throw new Error('bad shape');
+        payload = { fetchedAt: new Date().toISOString(), source: 'direct', task_list: list };
+      }
       writeCache(INTL_CACHE_KEY, payload);
       return payload;
     } catch { /* 下一档 */ }
@@ -255,9 +283,12 @@ function intlSection() {
   const dates = [...new Set(rows.map((r) => r.date))].sort();
   const byDate = dates.reduce((acc, d) => { acc[d] = rows.filter((r) => r.date === d); return acc; }, {});
   const today = todayStr(0), tomorrow = todayStr(1);
-  const d1 = byDate[today] ? today : (dates[0] || '');
-  const d2 = byDate[tomorrow] ? tomorrow : (dates[1] || '');
-  const stale = d1 && d1 !== today;
+  // 有 days 的源（skydata）以它自报的「今/明」为准：它的日期跟着游戏日走，不跟本地时区
+  const dayList = Array.isArray(st.days) && st.days.length === 2 ? st.days : null;
+  const d1 = dayList ? dayList[0] : (byDate[today] ? today : (dates[0] || ''));
+  const d2 = dayList ? dayList[1] : (byDate[tomorrow] ? tomorrow : (dates[1] || ''));
+  const isToday = dayList ? true : (d1 === today);
+  const stale = !dayList && !st.noStale && d1 && d1 !== today;
 
   const bits = [];
   if (st.fetchedAt) bits.push(`${esc(t().updated)} ${esc(fmtTime(st.fetchedAt))}`);
@@ -273,7 +304,7 @@ function intlSection() {
   return `<div class="dq-sec">
     <div class="dq-sechead"><span class="dq-secname">${esc(t().intl)}</span><span class="dq-secflag">Global</span></div>
     <div class="dq-grid">
-      ${card(d1, t().today, d1 === today) || `<div class="dq-card"><div class="dq-empty">${esc(t().empty)}</div></div>`}
+      ${card(d1, t().today, isToday) || `<div class="dq-card"><div class="dq-empty">${esc(t().empty)}</div></div>`}
       ${card(d2, t().tomorrow, false)}
     </div>
     ${warn ? `<div class="dq-warn">${esc(warn)}</div>` : ''}

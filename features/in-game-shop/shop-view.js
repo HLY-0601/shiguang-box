@@ -399,8 +399,10 @@ function cardHtml(r) {
   const chips = [];
   if (r.t && TYPE_KEY[r.t]) chips.push(s[TYPE_KEY[r.t]]);
   if (r.m > 1) chips.push(s.perCycle.replace('{n}', r.m));
-  const thumb = r.i
-    ? `<img class="igs-thumb" src="${escapeHtml(ICON_BASE + r.i)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+  const raw = r.i || '';
+  const src = raw ? (raw.charAt(0) === '@' ? raw.slice(1) : ICON_BASE + raw) : '';
+  const thumb = src
+    ? `<img class="igs-thumb" src="${escapeHtml(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
     : '';
   return `
     <article class="igs-card igs-card--${st}">

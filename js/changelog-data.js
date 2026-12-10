@@ -12,7 +12,7 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.10.6',
+    version: '2026.12.10.7',
     title: { ja: 'ゲーム内ショップ価格表・毎日のタスクの取得先', en: 'In-game shop price list; daily tasks from skydata' },
     date: '2026-12-10',
     items: [

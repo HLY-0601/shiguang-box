@@ -35,6 +35,8 @@ const STR = {
   zh: {
     title: '游戏内商店一览',
     sub: '魔法店 · 道具店 · 道具铺 · 玩具店 · 染料店 · 活动摊（共 {n} 条，含免费）',
+    tabAll: '全部', tabPacks: '礼包', tabPrice: '游戏内价目',
+    packGift: '可赠送', packTier: 'Tier {n}', packContains: '内容物：', packPlatform: '限 {p}',
     all: '全部',
     shopSpell: '魔法店', shopItem: '道具店', shopProp: '道具铺', shopMischief: '捣蛋节',
     shopDye: '染料店', shopToy: '玩具店', shopEvent: '活动摊', shopOther: '其它',
@@ -64,6 +66,8 @@ const STR = {
   ja: {
     title: 'ゲーム内ショップ一覧',
     sub: 'スペルショップ・アイテムショップ・プロップショップ・おもちゃ屋・染料屋・イベント屋台（全 {n} 件・無料含む）',
+    tabAll: 'すべて', tabPacks: 'セット', tabPrice: 'ショップ価格',
+    packGift: 'ギフト可', packTier: 'Tier {n}', packContains: '内容物：', packPlatform: '{p} のみ',
     all: 'すべて',
     shopSpell: 'スペルショップ', shopItem: 'アイテムショップ', shopProp: 'プロップショップ', shopMischief: 'いたずらな日々',
     shopDye: '染料屋', shopToy: 'おもちゃ屋', shopEvent: 'イベント屋台', shopOther: 'その他',
@@ -93,6 +97,8 @@ const STR = {
   en: {
     title: 'In-game Shop List',
     sub: 'Spell shop · Item shop · Prop shop · Toy shop · Dye shop · Event stall ({n} entries, free included)',
+    tabAll: 'All', tabPacks: 'Packs', tabPrice: 'Shop prices',
+    packGift: 'Giftable', packTier: 'Tier {n}', packContains: 'Includes: ', packPlatform: 'Only {p}',
     all: 'All',
     shopSpell: 'Spell shop', shopItem: 'Item shop', shopProp: 'Prop shop', shopMischief: 'Mischief',
     shopDye: 'Dye shop', shopToy: 'Toy shop', shopEvent: 'Event stall', shopOther: 'Other',
@@ -122,6 +128,8 @@ const STR = {
   'zh-TW': {
     title: '遊戲內商店一覽',
     sub: '魔法店 · 道具店 · 道具鋪 · 玩具店 · 染料店 · 活動攤（共 {n} 筆，含免費）',
+    tabAll: '全部', tabPacks: '禮包', tabPrice: '遊戲內價目',
+    packGift: '可贈送', packTier: 'Tier {n}', packContains: '內容物：', packPlatform: '限 {p}',
     all: '全部',
     shopSpell: '魔法店', shopItem: '道具店', shopProp: '道具鋪', shopMischief: '搗蛋節',
     shopDye: '染料店', shopToy: '玩具店', shopEvent: '活動攤', shopOther: '其它',
@@ -151,6 +159,8 @@ const STR = {
   ko: {
     title: '게임 내 상점 목록',
     sub: '주문 상점 · 아이템 상점 · 소품 상점 · 장난감 가게 · 염료 가게 · 이벤트 노점 ({n}건, 무료 포함)',
+    tabAll: '전체', tabPacks: '패키지', tabPrice: '상점 가격표',
+    packGift: '선물 가능', packTier: 'Tier {n}', packContains: '내용물: ', packPlatform: '{p} 전용',
     all: '전체',
     shopSpell: '주문 상점', shopItem: '아이템 상점', shopProp: '소품 상점', shopMischief: '장난의 날들',
     shopDye: '염료 가게', shopToy: '장난감 가게', shopEvent: '이벤트 노점', shopOther: '기타',
@@ -227,8 +237,9 @@ const DYE = {
   purple: { zh: '紫色染料', ja: '紫の染料', en: 'Purple dye', 'zh-TW': '紫色染料', ko: '보라 염료' },
 };
 
-const state = { shop: 'all', event: 'all', status: 'all', cur: 'all', type: 'all', sort: 'default', q: '', hideFree: true };
+const state = { tab: 'all', shop: 'all', event: 'all', status: 'all', cur: 'all', type: 'all', sort: 'default', q: '', hideFree: true };
 let ROWS = [];
+let PACKS = [];
 let META = { source: '', fetched: '--', raw: 0, total: 0 };
 let WINDOWS = null;
 let root = null;
@@ -439,25 +450,85 @@ function curOptions() {
   return [...seen.values()].sort((a, b) => famIdx(a.cc) - famIdx(b.cc) || String(a.cc).localeCompare(String(b.cc)));
 }
 
+const PACK_CUR = {
+  candles: { zh: '蜡烛', ja: 'キャンドル', en: 'candles', 'zh-TW': '蠟燭', ko: '양초' },
+  season_candle: { zh: '季蜡', ja: 'シーズンキャンドル', en: 'season candles', 'zh-TW': '季蠟', ko: '시즌 양초' },
+  season_pass_token: { zh: '季票', ja: 'シーズンパス', en: 'season pass', 'zh-TW': '季票', ko: '시즌 패스' },
+  color_white: { zh: '白色染料', ja: '白の染料', en: 'white dye', 'zh-TW': '白色染料', ko: '흰색 염료' },
+  color_black: { zh: '黑色染料', ja: '黒の染料', en: 'black dye', 'zh-TW': '黑色染料', ko: '검정 염료' },
+};
+
+function packCurLabel(c) {
+  const row = PACK_CUR[c];
+  if (row) return row[lg()] || row.en;
+  return c;
+}
+
+const PACK_ORDER = { on: 0, soon: 1, perm: 2, unknown: 3, off: 4 };
+
+function packCardHtml(pk) {
+  const s = t();
+  const st = statusOf(pk);
+  const cd = countdownLine(pk);
+  const tags = [s.packTier.replace('{n}', pk.tier)];
+  if (pk.g) tags.push(s.packGift);
+  if (pk.pf) tags.push(s.packPlatform.replace('{p}', pk.pf));
+  const bonus = (pk.b || []).map(([c, n]) => `${packCurLabel(c)} ×${n}`).join('，');
+  const raw = pk.i || '';
+  const src = raw ? (raw.charAt(0) === '@' ? raw.slice(1) : ICON_BASE + raw) : '';
+  return `
+    <article class="igs-card igs-card--${st}">
+      <div class="igs-card__top">
+        <h3 class="igs-name">${escapeHtml(pk.n)}</h3>
+        <span class="igs-badge igs-badge--${st}">${escapeHtml(statusLabel(st))}</span>
+      </div>
+      <div class="igs-card__price">${pk.usd ? `<b>$${escapeHtml(pk.usd)}</b>` : '<i class="igs-free">—</i>'}</div>
+      <div class="igs-tags">${tags.map((x) => `<span>${escapeHtml(x)}</span>`).join('')}</div>
+      ${pk.de ? `<div class="igs-desc">${escapeHtml(pk.de)}</div>` : ''}
+      <div class="igs-card__content">${bonus || src ? `<span class="igs-lbl">${escapeHtml(s.packContains)}</span>` : ''}${bonus ? `<span class="igs-bonus">${escapeHtml(bonus)}</span>` : ''}${src ? `<img class="igs-thumb" src="${escapeHtml(src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</div>
+      <div class="igs-card__foot">
+        <div class="igs-cd${cd ? '' : ' igs-cd--dim'}">${escapeHtml(cd || s.permLine)}</div>
+        <div class="igs-code">${escapeHtml(pk.e || pk.id)}</div>
+      </div>
+    </article>`;
+}
+
+function packSection() {
+  const s = t();
+  const list = PACKS.slice().sort((a, b) => (PACK_ORDER[statusOf(a)] - PACK_ORDER[statusOf(b)]) || (parseFloat(a.usd || 0) - parseFloat(b.usd || 0)));
+  if (!list.length) return '';
+  return `
+    <div class="igs-group igs-group--pack">
+      <h2>${escapeHtml(s.tabPacks)} <span class="igs-gcnt">${list.length}</span></h2>
+      <div class="igs-grid">${list.map(packCardHtml).join('')}</div>
+    </div>`;
+}
+
 function option(value, label, cur) {
   return `<option value="${escapeHtml(value)}"${cur === value ? ' selected' : ''}>${escapeHtml(label)}</option>`;
 }
 
 function listHtml() {
   const s = t();
-  const list = filtered();
-  if (!list.length) return `<p class="igs-empty">${escapeHtml(s.empty)}</p>`;
-  if (state.sort === 'default') {
-    return SHOP_ORDER.filter((k) => list.some((r) => r.k === k)).map((k) => {
-      const rows = list.filter((r) => r.k === k);
-      return `
+  const parts = [];
+  if (state.tab !== 'price') parts.push(packSection());
+  if (state.tab !== 'iap') {
+    const list = filtered();
+    if (!list.length) parts.push(`<p class="igs-empty">${escapeHtml(s.empty)}</p>`);
+    else if (state.sort === 'default') {
+      parts.push(SHOP_ORDER.filter((k) => list.some((r) => r.k === k)).map((k) => {
+        const rows = list.filter((r) => r.k === k);
+        return `
       <div class="igs-group">
         <h2>${escapeHtml(s[SHOP_KEY[k]] || k)} <span class="igs-gcnt">${rows.length}</span></h2>
         <div class="igs-grid">${rows.map(cardHtml).join('')}</div>
       </div>`;
-    }).join('');
+      }).join(''));
+    } else {
+      parts.push(`<div class="igs-grid">${list.map(cardHtml).join('')}</div>`);
+    }
   }
-  return `<div class="igs-grid">${list.map(cardHtml).join('')}</div>`;
+  return parts.join('');
 }
 
 function render() {
@@ -473,6 +544,10 @@ function render() {
         <h1>${escapeHtml(s.title)}</h1>
         <p>${escapeHtml(s.sub.replace('{n}', META.total))}</p>
       </header>
+      <div class="igs-tabs">
+        ${[['all', s.tabAll], ['iap', s.tabPacks], ['price', s.tabPrice]].map(([k, l]) => `<button class="igs-tab${state.tab === k ? ' igs-tab--on' : ''}" data-tab="${k}">${escapeHtml(l)}${k === 'iap' ? ` <em>${PACKS.length}</em>` : k === 'price' ? ` <em>${META.total}</em>` : ''}</button>`).join('')}
+      </div>
+      <div class="igs-filters"${state.tab === 'iap' ? ' hidden' : ''}>
       <div class="igs-chips">${chips.join('')}</div>
       <div class="igs-bar">
         <input class="igs-search" type="search" placeholder="${escapeHtml(s.search)}" value="${escapeHtml(state.q)}">
@@ -483,6 +558,7 @@ function render() {
         <select class="igs-select" data-f="sort">${['default', 'priceAsc', 'priceDesc', 'name'].map((k) => option(k, { default: s.sortDefault, priceAsc: s.sortPriceAsc, priceDesc: s.sortPriceDesc, name: s.sortName }[k], state.sort)).join('')}</select>
         <label class="igs-check"><input type="checkbox" class="igs-hidefree"${state.hideFree ? ' checked' : ''}><span>${escapeHtml(s.hideFree)}</span></label>
       </div>
+      </div>
       <div class="igs-count" id="igs-count"></div>
       <div class="igs-list">${listHtml()}</div>
       <p class="igs-foot">${escapeHtml(s.note.replace('{d}', META.fetched).replace('{raw}', META.raw))}</p>
@@ -491,6 +567,13 @@ function render() {
       .igs-wrap { padding: 22px 18px 56px; max-width: 1180px; margin: 0 auto; }
       .igs-head h1 { margin: 0 0 6px; font-size: 22px; }
       .igs-head p { margin: 0 0 14px; font-size: 12.5px; color: var(--muted, #6b7280); }
+      .igs-tabs { display: flex; gap: 6px; margin: 0 0 12px; flex-wrap: wrap; }
+      .igs-tab { font: inherit; font-size: 12.5px; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--line, #e5e7eb); background: var(--card, #fff); color: var(--muted, #4b5563); cursor: pointer; }
+      .igs-tab--on { background: #2f6fed; border-color: #2f6fed; color: #fff; font-weight: 600; }
+      .igs-tab em { font-style: normal; opacity: .75; font-size: 11px; margin-left: 2px; }
+      .igs-filters[hidden] { display: none; }
+      .igs-desc { font-size: 11.5px; line-height: 1.55; color: var(--muted, #55606d); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .igs-bonus { font-size: 11px; color: var(--muted, #4b5563); }
       .igs-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
       .igs-chip { font: inherit; font-size: 12px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line, #e5e7eb); background: var(--card, #fff); color: var(--muted, #4b5563); cursor: pointer; }
       .igs-chip--on { background: var(--chip, #eef2f7); color: inherit; font-weight: 600; border-color: transparent; }
@@ -541,6 +624,13 @@ function render() {
     </style>`;
 
   paint();
+  root.querySelectorAll('.igs-tab').forEach((b) => b.addEventListener('click', () => {
+    state.tab = b.dataset.tab;
+    root.querySelectorAll('.igs-tab').forEach((x) => x.classList.toggle('igs-tab--on', x.dataset.tab === state.tab));
+    const f = root.querySelector('.igs-filters');
+    if (f) f.hidden = state.tab === 'iap';
+    paint();
+  }));
   root.querySelectorAll('.igs-chip').forEach((b) => b.addEventListener('click', () => {
     state.shop = b.dataset.shop;
     root.querySelectorAll('.igs-chip').forEach((x) => x.classList.toggle('igs-chip--on', x.dataset.shop === state.shop));
@@ -569,7 +659,11 @@ function paint() {
   if (!list) return;
   const rows = filtered();
   list.innerHTML = listHtml();
-  if (cnt) cnt.textContent = s.count.replace('{n}', rows.length);
+  if (cnt) {
+    const a = s.count.replace('{n}', rows.length);
+    const b = `${s.tabPacks} ${PACKS.length}`;
+    cnt.textContent = state.tab === 'iap' ? `${b}` : state.tab === 'price' ? a : `${b} · ${a}`;
+  }
 }
 
 async function loadWindows() {
@@ -611,6 +705,10 @@ export async function mount(container) {
     const d = await importWithRetry('./data/shop-prices.js', (mod) => Array.isArray(mod && mod.ROWS) && mod.ROWS.length > 0);
     ROWS = d.ROWS;
     META = d.META;
+    try {
+      const pk = await importWithRetry('./data/iap-packs.js', (mod) => Array.isArray(mod && mod.PACKS));
+      PACKS = pk.PACKS || [];
+    } catch { PACKS = []; }
   } catch {
     root.innerHTML = `<section class="igs-wrap"><p class="igs-empty">${escapeHtml(t().loadFail)}</p></section>`;
     return;

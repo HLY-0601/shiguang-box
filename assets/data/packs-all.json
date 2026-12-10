@@ -2463,7 +2463,7 @@
    "type": "",
    "year": "2020",
    "date": "2020-05-18",
-   "img": "https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/3/37/Icon_hair_event_healing_poppy.png",
+   "img": "assets/packs-cn/p1a9e6dc6.webp",
    "live": false,
    "src": "global"
   },
@@ -2559,7 +2559,7 @@
    "type": "常驻",
    "year": null,
    "date": "",
-   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc100-1f863ef4f93c47b21ae57de74b56a380.png",
+   "img": "assets/packs-cn/pee2dfe93.webp",
    "live": true,
    "src": "cn"
   },
@@ -2571,7 +2571,7 @@
    "type": "限时",
    "year": null,
    "date": "",
-   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/xsnc02-db748b92ffd97c84137317aad0309cae.png",
+   "img": "assets/packs-cn/pdd714a84.webp",
    "live": true,
    "src": "cn"
   },
@@ -2583,7 +2583,7 @@
    "type": "限时",
    "year": null,
    "date": "",
-   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc207-dd8c447f08d8a2df6add3c726bb8b06c.png",
+   "img": "assets/packs-cn/p0f10f7e9.webp",
    "live": true,
    "src": "cn"
   },
@@ -2595,7 +2595,7 @@
    "type": "限时",
    "year": null,
    "date": "",
-   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/snc206-62dfef640dcbda6ef60796cd81f9854b.png",
+   "img": "assets/packs-cn/p4ef768e4.webp",
    "live": true,
    "src": "cn"
   },
@@ -2607,7 +2607,7 @@
    "type": "限时",
    "year": null,
    "date": "",
-   "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/b729f29f5f2a15802f5d13b9d639131b.gif",
+   "img": "assets/packs-cn/p4b8b1c6d.webp",
    "live": true,
    "src": "cn"
   },
@@ -2619,7 +2619,7 @@
    "type": "限时",
    "year": null,
    "date": "",
-   "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/96d516804020f2d73b93e21d0c3917b2.gif",
+   "img": "assets/packs-cn/p74c26c26.webp",
    "live": true,
    "src": "cn"
   },
@@ -2631,7 +2631,7 @@
    "type": "限时",
    "year": null,
    "date": "",
-   "img": "https://cdn.xsolla.net/merchant-bucket-prod/files/uploaded/366922/cc57d4086f64fab13e423ffde66d440b.gif",
+   "img": "assets/packs-cn/p1f86db44.webp",
    "live": true,
    "src": "cn"
   },
@@ -2643,7 +2643,7 @@
    "type": "限时",
    "year": null,
    "date": "",
-   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/xsnc01-a59d8e21a6ccd4887e591bfff282bfda.png",
+   "img": "assets/packs-cn/pc7ed857d.webp",
    "live": true,
    "src": "cn"
   },
@@ -2655,7 +2655,7 @@
    "type": "限时",
    "year": null,
    "date": "",
-   "img": "https://images.weserv.nl/?url=sky.thatg.co/xsolla/xsnc03-4ebf52476eba04317e97fbabf880144f.png",
+   "img": "assets/packs-cn/p4f6c6cd4.webp",
    "live": true,
    "src": "cn"
   },

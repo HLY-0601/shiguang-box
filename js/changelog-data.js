@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.10.11',
+    version: '2026.12.10.12',
     title: { ja: 'ゲーム内ショップ価格表・毎日のタスクの取得先', en: 'In-game shop price list; daily tasks from skydata' },
     date: '2026-12-10',
     items: [
+      { type: 'fix', ja: 'セット（課金パック）を「イベントとショップ」と同じデータ（assets/data/packs-all.json）に差し替えました。価格はあちらと同じ「中国版 ￥ / 国際版 $」の組み合わせ（例：¥68 / $9.99）で、全223件。アイコンは中国版の公式ストア画像（assets/packs-cn の webp）を各カードに大きく出します。販売中の20件には「販売中」の印を付けました。', en: 'Replaced the pack list with the same data the Events & Shops page uses (assets/data/packs-all.json): 223 packs, priced exactly as there — CN ¥ / Global $ (e.g. ¥68 / $9.99). Every card now shows the official store icon (local webp under assets/packs-cn), and the 20 packs currently on sale are marked.', route: 'in-game-shop' },
       { type: 'fix', ja: '価格の通貨名を直しました。イベント期間中のショップ（例：カフェ・宴会節・いたずらの日々）の価格は、ゲーム内では通常のキャンドルで支払うため、すべて「キャンドル」と表示します（「〜キャンドル」という架空の通貨名は廃止）。通貨の絞り込みも「キャンドル」1項目にまとめました。「象牙白絨帽 33」「象牙白蝴蝶結 43」は上流の cost 33/43 のままです。', en: 'Fixed currency names: event-period shop prices (Pastry Cafe, Days of Feast, Days of Mischief, etc.) are paid with ordinary candles in game, so they now read “candles” — the made-up “<event> candles” label is gone. The currency filter now has a single “candles” option. “Ivory Hat 33” and “Ivory Bow 43” keep the upstream cost 33/43.', route: 'in-game-shop' },
       { type: 'remove', ja: '「ゲーム内ショップ一覧」の下に出ていた注記（取得元・取得時刻・無料項目の扱い・状態判定の説明）を削除しました。', en: 'Removed the footnote at the bottom of the In-game Shop List (data source, fetch time, free items, status logic).', route: 'in-game-shop' },
       { type: 'fix', ja: 'セット（課金パック）の値段を上流（skydata の iap.json）の原値そのままに直しました。主表示は USD を小数2桁（$5.00）、その下に TWD・CNY など上流にある通貨の原値をそのまま並べます。値段が空の5件（旧 XSNC01〜04・SNC221）は「—」です。', en: 'Pack prices now show the upstream (skydata iap.json) values verbatim: USD with two decimals ($5.00) as the headline, with TWD / CNY and any other upstream currencies listed underneath as-is. The 5 entries with no upstream price (old XSNC01–04 and SNC221) show “—”.', route: 'in-game-shop' },

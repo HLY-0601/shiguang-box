@@ -2,7 +2,7 @@
 export const ITEMS = [
 
   // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
-  {id: "gathering_010", img: "assets/season-gathering/guide_hat.webp", nameEn: "Gathering Guide · Hat", name: "帽子", nameZh: "汇聚向导帽子", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_010", img: "assets/season-gathering/guide_hat.webp", nameEn: "Gathering Guide · Hat", name: "帽子", nameZh: "汇聚向导帽子", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  { id: 'head_accessory_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/1/12/Mimi-4117_04_hairtousle_teen_hat.png/revision/latest/scale-to-width-down/256', nameEn: "Hairtousle Teen Head Accessory", name: 'ぽんぽんする若者 ヘッドアクセサリー', nameZh: '抚发少年头饰', event: '想いを編む季節', cost: 'free', dye: true, noReprint: false },

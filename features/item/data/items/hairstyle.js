@@ -2,7 +2,7 @@
 export const ITEMS = [
 
   // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
-  {id: "gathering_015", img: "assets/season-gathering/student_hair.webp", nameEn: "Perfect Scolding Student · Hair", name: "发型", nameZh: "完美训斥学员发型", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_015", img: "assets/season-gathering/student_hair.webp", nameEn: "Perfect Scolding Student · Hair", name: "发型", nameZh: "完美训斥学员发型", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  

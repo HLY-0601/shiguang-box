@@ -515,7 +515,7 @@ function filterAndRender() {
           ${item.noReprint ? '<span class="cv-tile-nr-badge">NR</span>' : ''}
           <button class="cv-tile-fav-btn ${isFav ? 'is-fav' : ''}" onclick="event.stopPropagation(); window.__catViewToggleFav('${item.id}', this)" aria-label="${pickLang('Favorite', 'お気に入り')}"><svg class="inline-icon" width="14" height="14" style="stroke:currentColor;fill:${isFav ? 'currentColor' : 'none'};stroke-width:1.6"><use href="#i-star"/></svg></button>
           <button class="cv-tile-wish-btn ${isWish ? 'is-wish' : ''}" onclick="event.stopPropagation(); window.__catViewToggleWish('${item.id}', this)" aria-label="${pickLang('Wishlist', 'ウィッシュリスト')}" title="${pickLang('Add to wishlist', 'ウィッシュリストに追加')}"><svg class="inline-icon" width="13" height="13" style="stroke:currentColor;fill:none;stroke-width:1.8"><use href="#i-cart"/></svg></button>
-          <div class="cv-item-tile-img-wrap">
+          <div class="cv-item-tile-img-wrap${item.dark ? ' is-light-art' : ''}">
             <img src="${imgSrc}" alt="${escapeHtml(trItem(item))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('cv-img-fallback')">
             <span class="cv-item-tile-fallback"><svg class="inline-icon" width="22" height="22"><use href="#i-wing"/></svg></span>
           </div>
@@ -532,7 +532,7 @@ function filterAndRender() {
     return `
       <div class="cv-item-card ${isOwned ? 'is-owned' : ''}" id="card_${item.id}">
         <div class="cv-item-left" onclick="window.__catViewToggleOwned('${item.id}')" tabindex="0" role="button" aria-pressed="${isOwned}" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();window.__catViewToggleOwned('${item.id}');}">
-          <div class="cv-item-thumb">
+          <div class="cv-item-thumb${item.dark ? ' is-light-art' : ''}">
             <img src="${imgSrc}" alt="${escapeHtml(trItem(item))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('cv-img-fallback')">
             <span class="cv-item-thumb-fallback"><svg class="inline-icon" width="18" height="18"><use href="#i-wing"/></svg></span>
             <span class="cv-item-thumb-check"><svg class="inline-icon" width="10" height="10" style="stroke:currentColor;fill:none;stroke-width:2.2"><use href="#i-check"/></svg></span>
@@ -694,6 +694,11 @@ function injectStyles() {
   position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center;
   background: var(--bg); filter: grayscale(1) opacity(0.4); transition: filter 0.15s;
 }
+/* 汇聚季素材是白色线稿，白底上看不见 → 单独垫深色块，保持原图不改色 */
+.item-view .cv-item-tile-img-wrap.is-light-art,
+.item-view .cv-item-thumb.is-light-art { background: #26303c; }
+.item-view .cv-item-tile-img-wrap.is-light-art { filter: grayscale(1) opacity(0.75); }
+.item-view .cv-item-tile-frame.is-owned .cv-item-tile-img-wrap.is-light-art { filter: none; }
 .item-view .cv-item-tile-frame.is-owned .cv-item-tile-img-wrap { filter: none; }
 .item-view .cv-item-tile-img-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 14%; display: block; }
 .item-view .cv-item-tile-img-wrap.cv-img-fallback img { display: none; }

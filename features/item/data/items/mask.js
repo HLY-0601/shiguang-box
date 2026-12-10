@@ -2,8 +2,8 @@
 export const ITEMS = [
 
   // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
-  {id: "gathering_001", img: "assets/season-gathering/cadet_mask.webp", nameEn: "Humming Scaredy Cadet · Mask", name: "面具", nameZh: "哼唱怯懦学员面具", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
-  {id: "gathering_011", img: "assets/season-gathering/guide_mask.webp", nameEn: "Gathering Guide · Mask", name: "面具", nameZh: "汇聚向导面具", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_001", img: "assets/season-gathering/cadet_mask.webp", nameEn: "Humming Scaredy Cadet · Mask", name: "面具", nameZh: "哼唱怯懦学员面具", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_011", img: "assets/season-gathering/guide_mask.webp", nameEn: "Gathering Guide · Mask", name: "面具", nameZh: "汇聚向导面具", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  { id: 'mask_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/c/cf/Icon_mask_default.png/revision/latest/scale-to-width-down/256', nameEn: "Default Mask", name: 'デフォルト　マスク', nameZh: '默认面具', event: '初期装備', cost: 'free', dye: true, noReprint: false },

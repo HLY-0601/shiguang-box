@@ -1,5 +1,9 @@
 /* outfit category item data, extracted verbatim from item/outfit.html's ITEMS_DATA. */
 export const ITEMS = [
+
+  // ── 汇聚季（Season of Gathering）· 用户提供的图标，名称待官方 ──
+  {id: "gathering_014", img: "assets/season-gathering/scout_outfit.webp", nameEn: "Scout 套装", name: "套装", nameZh: "斥候套装", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_016", img: "assets/season-gathering/student_outfit.webp", nameEn: "Student 套装", name: "套装", nameZh: "学生套装", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   // type: 'outfit' = 通常の服 / 'onesie' = ワンジー
   // noReprint: true = 復刻なし（現在入手不可）/ false = 入手可能性あり

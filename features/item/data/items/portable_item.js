@@ -1,5 +1,13 @@
 /* portable_item category item data, extracted verbatim from item/portable_item.html's ITEMS_DATA. */
 export const ITEMS = [
+
+  // ── 汇聚季（Season of Gathering）· 用户提供的图标，名称待官方 ──
+  {id: "gathering_002", img: "assets/season-gathering/cadet_prop_jar.webp", nameEn: "Cadet 陶罐", name: "陶罐", nameZh: "学员陶罐", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_003", img: "assets/season-gathering/cadet_prop_scroll.webp", nameEn: "Cadet 卷轴", name: "卷轴", nameZh: "学员卷轴", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_006", img: "assets/season-gathering/forester_prop_jar.webp", nameEn: "Forester 陶罐", name: "陶罐", nameZh: "林务员陶罐", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_007", img: "assets/season-gathering/forester_prop_leaves.webp", nameEn: "Forester 落叶", name: "落叶", nameZh: "林务员落叶", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_017", img: "assets/season-gathering/student_prop_gift.webp", nameEn: "Student 礼物", name: "礼物", nameZh: "学生礼物", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_018", img: "assets/season-gathering/student_prop_jar.webp", nameEn: "Student 陶罐", name: "陶罐", nameZh: "学生陶罐", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 { id: 'portable_item_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/c/c0/LaughingLightCatcher-2.png/revision/latest/scale-to-width-down/256', nameEn: "Harp", name: 'ハープ', nameZh: '竖琴', event: '恒常精霊', cost: 'free', dye: false, noReprint: false, type: '楽器' },
   { id: 'portable_item_002', img: '/shiguang-box/assets/collab/fledgling-harp.png', nameEn: "Fledgling Harp", name: '巣立ちのハープ', nameZh: '初阶竖琴', event: '奏の音楽堂', cost: 'premium', dye: false, noReprint: false, type: '楽器' },

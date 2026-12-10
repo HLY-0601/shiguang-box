@@ -1,5 +1,8 @@
 /* necklace category item data, extracted verbatim from item/necklace.html's ITEMS_DATA. */
 export const ITEMS = [
+
+  // ── 汇聚季（Season of Gathering）· 用户提供的图标，名称待官方 ──
+  {id: "gathering_013", img: "assets/season-gathering/scout_necklace.webp", nameEn: "Scout 项链", name: "项链", nameZh: "斥候项链", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 { id: 'necklace_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/7/73/1_Gratitude.png/revision/latest/scale-to-width-down/256', nameEn: "Gratitude Ultimate Pendant", name: '感謝のペンダント', nameZh: '感恩吊坠', event: '感謝の季節', cost: 'premium', dye: false, noReprint: true },
   { id: 'necklace_002', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/5/51/2_Lightseekers.png/revision/latest/scale-to-width-down/256', nameEn: "Lightseekers Ultimate Pendant", name: '光の探求者のペンダント', nameZh: '追光者吊坠', event: '光の探求者の季節', cost: 'premium', dye: false, noReprint: true },

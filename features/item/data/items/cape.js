@@ -1,5 +1,8 @@
 /* cape category item data, extracted verbatim from item/cape.html's ITEMS_DATA. */
 export const ITEMS = [
+
+  // ── 汇聚季（Season of Gathering）· 用户提供的图标，名称待官方 ──
+  {id: "gathering_009", img: "assets/season-gathering/guide_cape.webp", nameEn: "Guide 披风", name: "披风", nameZh: "向导披风", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 { id: 'cape_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/3/30/Icon_cape_brown-Morybel-0146.png/revision/latest/scale-to-width-down/256', nameEn: "Base Cape", name: 'デフォルトのケープ', nameZh: '默认斗篷', event: '初期装備', cost: 'free', dye: true, noReprint: false, color: '茶 (橙)' },
   { id: 'cape_002', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/2/2e/Beta-cape-Morybel-0146.png/revision/latest/scale-to-width-down/256', nameEn: "Beta Cape", name: 'ベータケープ', nameZh: '测试版斗篷', event: '秘密のエリア', cost: 'premium', dye: false, noReprint: true, color: '青' },

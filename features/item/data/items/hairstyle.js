@@ -1,5 +1,8 @@
 /* hairstyle category item data, extracted verbatim from item/hairstyle.html's ITEMS_DATA. */
 export const ITEMS = [
+
+  // ── 汇聚季（Season of Gathering）· 用户提供的图标，名称待官方 ──
+  {id: "gathering_015", img: "assets/season-gathering/student_hair.webp", nameEn: "Student 发型", name: "发型", nameZh: "学生发型", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  
   { id: 'hairstyle_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/4/47/Icon_hair_default.png/revision/latest/scale-to-width-down/256', nameEn: "Default Hair", name: 'デフォルト', nameZh: '默认发型', event: '初期装備', cost: 'free', dye: true, noReprint: false },

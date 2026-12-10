@@ -1,5 +1,9 @@
 /* mask category item data, extracted verbatim from item/mask.html's ITEMS_DATA. */
 export const ITEMS = [
+
+  // ── 汇聚季（Season of Gathering）· 用户提供的图标，名称待官方 ──
+  {id: "gathering_001", img: "assets/season-gathering/cadet_mask.webp", nameEn: "Cadet 面具", name: "面具", nameZh: "学员面具", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
+  {id: "gathering_011", img: "assets/season-gathering/guide_mask.webp", nameEn: "Guide 面具", name: "面具", nameZh: "向导面具", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering" },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  { id: 'mask_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/c/cf/Icon_mask_default.png/revision/latest/scale-to-width-down/256', nameEn: "Default Mask", name: 'デフォルト　マスク', nameZh: '默认面具', event: '初期装備', cost: 'free', dye: true, noReprint: false },
   { id: 'mask_002', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/b/b1/HideNSeekPioneer-3.png/revision/latest/scale-to-width-down/256', nameEn: "Hide'n'Seek Pioneer Mask", name: 'かくれんぼ提唱者　マスク', nameZh: '捉迷藏先驱面具', event: '恒常精霊', cost: 'free', dye: true, noReprint: false },

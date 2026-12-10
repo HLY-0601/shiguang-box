@@ -154,3 +154,24 @@ export const EMOTES = [
   { id: 'emote_141', img: 'assets/season-gathering/scout_emote_lv1.webp', name: '（名称待补）', nameEn: 'Fiery Chuckling Scout · Emote', maxLevel: 4, dark: true, location: 'Season of Gathering（汇聚季）', locationEn: 'Season of Gathering', spirit: '火爆轻笑斥候', spiritEn: 'Fiery Chuckling Scout' },
   { id: 'emote_142', img: 'assets/season-gathering/student_emote_lv1.webp', name: '（名称待补）', nameEn: 'Perfect Scolding Student · Emote', maxLevel: 4, dark: true, location: 'Season of Gathering（汇聚季）', locationEn: 'Season of Gathering', spirit: '完美训斥学生', spiritEn: 'Perfect Scolding Student' },
 ];
+
+/* ================================================================
+   叫声（Calls）— エモートではないので別枠。動作ページ内の「叫声」欄で使う。
+   col は features/planner/img/sprite/Call-1.webp（12列）の位置。
+   img があれば単体画像を優先する。
+   ================================================================ */
+export const CALLS = [
+  { id: 'call_base',        name: '基础叫声',   nameEn: 'Base Call',           col: 0 },
+  { id: 'call_bird',        name: '鸟鸣',       nameEn: 'Bird Call',           col: 1 },
+  { id: 'call_whale',       name: '鲸鸣',       nameEn: 'Whale Call',          col: 2 },
+  { id: 'call_manta',       name: '蝠鲼叫声',   nameEn: 'Manta Call',          col: 3 },
+  { id: 'call_cosmic',      name: '宇宙蝠鲼叫声', nameEn: 'Cosmic Manta Call', col: 4 },
+  { id: 'call_bluebird',    name: '蓝鸟叫声',   nameEn: 'Blue Bird Call',      col: 5 },
+  { id: 'call_babymanta',   name: '幼蝠鲼叫声', nameEn: 'Baby Manta Call',     col: 6 },
+  { id: 'call_crab',        name: '螃蟹叫声',   nameEn: 'Crab Call',           col: 7 },
+  { id: 'call_lighthorn',   name: '灯角兽叫声', nameEn: 'Lighthorn Call',      col: 8 },
+  { id: 'call_nightbird',   name: '夜鸟叫声',   nameEn: 'Nightbird Call',      col: 9 },
+  { id: 'call_jellyfish',   name: '水母叫声',   nameEn: 'Jellyfish Call',      col: 10 },
+  { id: 'call_manatee',     name: '海牛叫声',   nameEn: 'Manatee Call',        col: 11 },
+  { id: 'call_gath_cadet',  name: '学员呼唤',   nameEn: 'Humming Scaredy Cadet · Call', img: 'assets/season-gathering/cadet_call.webp', spirit: '哼唱怯懦学员', spiritEn: 'Humming Scaredy Cadet', location: 'Season of Gathering（汇聚季）', dark: true },
+];

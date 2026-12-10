@@ -34,7 +34,7 @@
 import { titlesSlotHtml, refreshTitleLinks } from '../../js/titles.js';
 import { CURRENT_LANG, escapeHtml, pickLang } from '../../js/i18n.js';
 import { zhTr } from '../../js/i18n-zh.js';
-import { EMOTES } from './data/emotes.js';
+import { EMOTES, CALLS } from './data/emotes.js';
 import { TITLES } from './data/titles.js';
 import {
   loadOwned, toggleLevel, toggleAllLevels, bulkOwnFiltered,
@@ -294,6 +294,13 @@ function buildShell() {
         <div class="em-grid" id="emGrid"></div>
         <div class="em-list" id="emList"></div>
 
+        <div class="em-list-header-row" style="margin-top:34px;">
+          <span class="em-sec-label">${t('叫声', 'Calls')}</span>
+          <span class="em-sec-label" id="emCallCountLabel"></span>
+        </div>
+        <p class="em-sec-label" style="padding:0 4px 10px; margin:0; font-weight:400;">${t('叫声はエモートではないため、達成率には含まれません。タイルを押すと所持を記録できます。', 'Calls are not emotes, so they are not counted in the completion rate. Tap a tile to mark it as owned.')}</p>
+        <div class="em-grid em-call-grid" id="emCallGrid" style="display:grid;"></div>
+
         <footer style="text-align:center; padding:24px 16px; color:var(--text-2); font-size:13px; border-top:1px solid var(--sep); margin-top:40px; line-height:1.6;">
           <strong>枯昼</strong><br>
           <span style="color:var(--text-2); font-size:12px; margin-top:4px; display:inline-block;">
@@ -505,6 +512,32 @@ function renderEmoteTileHtml(e, data, recentAcquireMap) {
     </div>`;
 }
 
+const CALL_SPRITE_URL = new URL('../planner/img/sprite/Call-1.webp', import.meta.url).href;
+
+/* 叫声タイル（エモートと同じ見た目、レベルは1段階だけ） */
+function renderCallTiles(data) {
+  const gridEl = containerEl.querySelector('#emCallGrid');
+  const countEl = containerEl.querySelector('#emCallCountLabel');
+  if (!gridEl) return;
+  let ownedTotal = 0;
+  gridEl.innerHTML = CALLS.map(c => {
+    const owned = (data[c.id] || []).length > 0;
+    if (owned) ownedTotal += 1;
+    const art = c.img
+      ? `<div class="em-tile-img-wrap${c.dark ? ' is-dark-art' : ''}"><img src="${c.img}" alt="${escapeHtml(c.name)}" loading="lazy" referrerpolicy="no-referrer"></div>`
+      : `<div class="em-tile-img-wrap is-dark-art"><i class="em-call-art" style="background-image:url('${CALL_SPRITE_URL}');background-position:${(c.col * (100 / 11)).toFixed(2)}% 0;"></i></div>`;
+    return `
+    <div class="em-tile" title="${escapeHtml(c.nameEn + (c.spirit ? ' · ' + c.spirit : ''))}">
+      <div class="em-tile-frame${owned ? ' is-complete' : ''}">
+        ${art}
+        <div class="em-tile-levels"><button type="button" class="em-tile-lv-dot${owned ? ' is-owned' : ''}" data-emote-id="${c.id}" data-level="1" title="Lv1" aria-label="Lv1" onclick="event.stopPropagation(); window.__emoteToggleLevel('${c.id}', 1)"></button></div>
+      </div>
+      <span class="em-tile-name">${escapeHtml(c.name)}</span>
+    </div>`;
+  }).join('');
+  if (countEl) countEl.textContent = `${ownedTotal} / ${CALLS.length}`;
+}
+
 function renderList() {
   const focusInfo = captureFocusedControl();
   const data = loadOwned();
@@ -527,6 +560,7 @@ function renderList() {
 
   const listEl = containerEl.querySelector('#emList');
   const gridEl = containerEl.querySelector('#emGrid');
+  renderCallTiles(data);
   listEl.innerHTML = listHtml || emptyHtml;
   gridEl.innerHTML = gridHtml || emptyHtml;
   listEl.style.display = viewMode === 'list' ? 'flex' : 'none';
@@ -828,6 +862,8 @@ function injectStyles() {
 .emote-view .em-tile-img-wrap { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; background: var(--bg); filter: grayscale(1) opacity(0.4); transition: filter 0.15s; }
 .emote-view .em-tile-frame.is-complete .em-tile-img-wrap { filter: none; }
 .emote-view .em-tile-img-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 14%; display: block; }
+.emote-view .em-call-art { display: block; width: 84%; height: 84%; background-repeat: no-repeat; background-size: 1200% 100%; }
+.emote-view .em-call-grid .em-tile-name { cursor: default; }
 .emote-view .em-tile-img-wrap.em-img-fallback img { display: none; }
 .emote-view .em-tile-fallback { display: none; }
 .emote-view .em-tile-img-wrap.em-img-fallback .em-tile-fallback { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }

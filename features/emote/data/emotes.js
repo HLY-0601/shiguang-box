@@ -156,22 +156,40 @@ export const EMOTES = [
 ];
 
 /* ================================================================
-   叫声（Calls）— エモートではないので別枠。動作ページ内の「叫声」欄で使う。
-   col は features/planner/img/sprite/Call-1.webp（12列）の位置。
+   叫声（Calls）/ 站姿（Stances）— エモートではないので別枠。
+   動作ページ内の「叫声」「站姿」欄で使う。
+   file は features/planner/img/sprite/ のスプライト、col/row はその位置。
    img があれば単体画像を優先する。
    ================================================================ */
 export const CALLS = [
-  { id: 'call_base',        name: '基础叫声',   nameEn: 'Base Call',           col: 0 },
-  { id: 'call_bird',        name: '鸟鸣',       nameEn: 'Bird Call',           col: 1 },
-  { id: 'call_whale',       name: '鲸鸣',       nameEn: 'Whale Call',          col: 2 },
-  { id: 'call_manta',       name: '蝠鲼叫声',   nameEn: 'Manta Call',          col: 3 },
-  { id: 'call_cosmic',      name: '宇宙蝠鲼叫声', nameEn: 'Cosmic Manta Call', col: 4 },
-  { id: 'call_bluebird',    name: '蓝鸟叫声',   nameEn: 'Blue Bird Call',      col: 5 },
-  { id: 'call_babymanta',   name: '幼蝠鲼叫声', nameEn: 'Baby Manta Call',     col: 6 },
-  { id: 'call_crab',        name: '螃蟹叫声',   nameEn: 'Crab Call',           col: 7 },
-  { id: 'call_lighthorn',   name: '灯角兽叫声', nameEn: 'Lighthorn Call',      col: 8 },
-  { id: 'call_nightbird',   name: '夜鸟叫声',   nameEn: 'Nightbird Call',      col: 9 },
-  { id: 'call_jellyfish',   name: '水母叫声',   nameEn: 'Jellyfish Call',      col: 10 },
-  { id: 'call_manatee',     name: '海牛叫声',   nameEn: 'Manatee Call',        col: 11 },
-  { id: 'call_gath_cadet',  name: '学员呼唤',   nameEn: 'Humming Scaredy Cadet · Call', img: 'assets/season-gathering/cadet_call.webp', spirit: '哼唱怯懦学员', spiritEn: 'Humming Scaredy Cadet', location: 'Season of Gathering（汇聚季）', dark: true },
+  { id: 'call_base',       name: '基础叫声',     nameEn: 'Base Call',           file: 'Call-1.webp', col: 0,  row: 0, rows: 1 },
+  { id: 'call_bird',       name: '鸟鸣',         nameEn: 'Bird Call',           file: 'Call-1.webp', col: 1,  row: 0, rows: 1 },
+  { id: 'call_whale',      name: '鲸鸣',         nameEn: 'Whale Call',          file: 'Call-1.webp', col: 2,  row: 0, rows: 1 },
+  { id: 'call_manta',      name: '蝠鲼叫声',     nameEn: 'Manta Call',          file: 'Call-1.webp', col: 3,  row: 0, rows: 1 },
+  { id: 'call_cosmic',     name: '宇宙蝠鲼叫声', nameEn: 'Cosmic Manta Call',   file: 'Call-1.webp', col: 4,  row: 0, rows: 1 },
+  { id: 'call_bluebird',   name: '蓝鸟叫声',     nameEn: 'Blue Bird Call',      file: 'Call-1.webp', col: 5,  row: 0, rows: 1 },
+  { id: 'call_babymanta',  name: '幼蝠鲼叫声',   nameEn: 'Baby Manta Call',     file: 'Call-1.webp', col: 6,  row: 0, rows: 1 },
+  { id: 'call_crab',       name: '螃蟹叫声',     nameEn: 'Crab Call',           file: 'Call-1.webp', col: 7,  row: 0, rows: 1 },
+  { id: 'call_lighthorn',  name: '灯角兽叫声',   nameEn: 'Lighthorn Call',      file: 'Call-1.webp', col: 8,  row: 0, rows: 1 },
+  { id: 'call_nightbird',  name: '夜鸟叫声',     nameEn: 'Nightbird Call',      file: 'Call-1.webp', col: 9,  row: 0, rows: 1 },
+  { id: 'call_jellyfish',  name: '水母叫声',     nameEn: 'Jellyfish Call',      file: 'Call-1.webp', col: 10, row: 0, rows: 1 },
+  { id: 'call_manatee',    name: '海牛叫声',     nameEn: 'Manatee Call',        file: 'Call-1.webp', col: 11, row: 0, rows: 1 },
+  { id: 'call_gath_cadet', name: '学员呼唤',     nameEn: 'Humming Scaredy Cadet · Call', img: 'assets/season-gathering/cadet_call.webp', spirit: '哼唱怯懦学员', spiritEn: 'Humming Scaredy Cadet', location: 'Season of Gathering（汇聚季）', dark: true },
+];
+
+export const STANCES = [
+  { id: 'stance_base',       name: '基础站姿',   nameEn: 'Base Stance',       file: 'Stance-1.webp', col: 0,  row: 0, rows: 2 },
+  { id: 'stance_courageous', name: '勇敢站姿',   nameEn: 'Courageous Stance', file: 'Stance-1.webp', col: 1,  row: 0, rows: 2 },
+  { id: 'stance_sneaky',     name: '鬼祟站姿',   nameEn: 'Sneaky Stance',     file: 'Stance-1.webp', col: 2,  row: 0, rows: 2 },
+  { id: 'stance_confident',  name: '自信站姿',   nameEn: 'Confident Stance',  file: 'Stance-1.webp', col: 3,  row: 0, rows: 2 },
+  { id: 'stance_proud',      name: '骄傲站姿',   nameEn: 'Proud Stance',      file: 'Stance-1.webp', col: 4,  row: 0, rows: 2 },
+  { id: 'stance_polite',     name: '礼貌站姿',   nameEn: 'Polite Stance',     file: 'Stance-1.webp', col: 5,  row: 0, rows: 2 },
+  { id: 'stance_wise',       name: '睿智站姿',   nameEn: 'Wise Stance',       file: 'Stance-1.webp', col: 6,  row: 0, rows: 2 },
+  { id: 'stance_despondent', name: '沮丧站姿',   nameEn: 'Despondent Stance', file: 'Stance-1.webp', col: 7,  row: 0, rows: 2 },
+  { id: 'stance_tinker',     name: '修补匠站姿', nameEn: 'Tinker Stance',     file: 'Stance-1.webp', col: 8,  row: 0, rows: 2 },
+  { id: 'stance_sassy',      name: '张扬站姿',   nameEn: 'Sassy Stance',      file: 'Stance-1.webp', col: 9,  row: 0, rows: 2 },
+  { id: 'stance_laidback',   name: '悠闲站姿',   nameEn: 'Laidback Stance',   file: 'Stance-1.webp', col: 10, row: 0, rows: 2 },
+  { id: 'stance_injured',    name: '受伤站姿',   nameEn: 'Injured Stance',    file: 'Stance-1.webp', col: 11, row: 0, rows: 2 },
+  { id: 'stance_timid',      name: '怯懦站姿',   nameEn: 'Timid Stance',      file: 'Stance-1.webp', col: 0,  row: 1, rows: 2 },
+  { id: 'stance_scarred',    name: '伤痕站姿',   nameEn: 'Scarred Stance',    file: 'Stance-1.webp', col: 1,  row: 1, rows: 2 },
 ];

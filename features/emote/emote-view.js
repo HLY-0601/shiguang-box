@@ -34,7 +34,7 @@
 import { titlesSlotHtml, refreshTitleLinks } from '../../js/titles.js';
 import { CURRENT_LANG, escapeHtml, pickLang } from '../../js/i18n.js';
 import { zhTr } from '../../js/i18n-zh.js';
-import { EMOTES, CALLS } from './data/emotes.js';
+import { EMOTES, CALLS, STANCES } from './data/emotes.js';
 import { TITLES } from './data/titles.js';
 import {
   loadOwned, toggleLevel, toggleAllLevels, bulkOwnFiltered,
@@ -301,6 +301,13 @@ function buildShell() {
         <p class="em-sec-label" style="padding:0 4px 10px; margin:0; font-weight:400;">${t('叫声はエモートではないため、達成率には含まれません。タイルを押すと所持を記録できます。', 'Calls are not emotes, so they are not counted in the completion rate. Tap a tile to mark it as owned.')}</p>
         <div class="em-grid em-call-grid" id="emCallGrid" style="display:grid;"></div>
 
+        <div class="em-list-header-row" style="margin-top:34px;">
+          <span class="em-sec-label">${t('站姿', 'Stances')}</span>
+          <span class="em-sec-label" id="emStanceCountLabel"></span>
+        </div>
+        <p class="em-sec-label" style="padding:0 4px 10px; margin:0; font-weight:400;">${t('站姿もエモートではないため、達成率には含まれません。タイルを押すと所持を記録できます。', 'Stances are not emotes either, so they are not counted in the completion rate. Tap a tile to mark it as owned.')}</p>
+        <div class="em-grid em-call-grid" id="emStanceGrid" style="display:grid;"></div>
+
         <footer style="text-align:center; padding:24px 16px; color:var(--text-2); font-size:13px; border-top:1px solid var(--sep); margin-top:40px; line-height:1.6;">
           <strong>枯昼</strong><br>
           <span style="color:var(--text-2); font-size:12px; margin-top:4px; display:inline-block;">
@@ -512,20 +519,23 @@ function renderEmoteTileHtml(e, data, recentAcquireMap) {
     </div>`;
 }
 
-const CALL_SPRITE_URL = new URL('../planner/img/sprite/Call-1.webp', import.meta.url).href;
+const SPRITE_BASE = new URL('../planner/img/sprite/', import.meta.url).href;
 
-/* 叫声タイル（エモートと同じ見た目、レベルは1段階だけ） */
-function renderCallTiles(data) {
-  const gridEl = containerEl.querySelector('#emCallGrid');
-  const countEl = containerEl.querySelector('#emCallCountLabel');
+/* 叫声・站姿のタイル（エモートと同じ見た目、レベルは1段階だけ） */
+function renderExtraTiles(list, gridEl, countEl, data) {
   if (!gridEl) return;
   let ownedTotal = 0;
-  gridEl.innerHTML = CALLS.map(c => {
+  gridEl.innerHTML = list.map(c => {
     const owned = (data[c.id] || []).length > 0;
     if (owned) ownedTotal += 1;
-    const art = c.img
-      ? `<div class="em-tile-img-wrap${c.dark ? ' is-dark-art' : ''}"><img src="${c.img}" alt="${escapeHtml(c.name)}" loading="lazy" referrerpolicy="no-referrer"></div>`
-      : `<div class="em-tile-img-wrap is-dark-art"><i class="em-call-art" style="background-image:url('${CALL_SPRITE_URL}');background-position:${(c.col * (100 / 11)).toFixed(2)}% 0;"></i></div>`;
+    let art;
+    if (c.img) {
+      art = `<div class="em-tile-img-wrap${c.dark ? ' is-dark-art' : ''}"><img src="${c.img}" alt="${escapeHtml(c.name)}" loading="lazy" referrerpolicy="no-referrer"></div>`;
+    } else {
+      const x = (c.col * (100 / 11)).toFixed(2);
+      const y = c.rows > 1 ? (c.row * 100).toFixed(2) : '0';
+      art = `<div class="em-tile-img-wrap is-dark-art"><i class="em-call-art" style="background-image:url('${SPRITE_BASE}${c.file}');background-size:1200% ${c.rows * 100}%;background-position:${x}% ${y}%;"></i></div>`;
+    }
     return `
     <div class="em-tile" title="${escapeHtml(c.nameEn + (c.spirit ? ' · ' + c.spirit : ''))}">
       <div class="em-tile-frame${owned ? ' is-complete' : ''}">
@@ -535,7 +545,12 @@ function renderCallTiles(data) {
       <span class="em-tile-name">${escapeHtml(c.name)}</span>
     </div>`;
   }).join('');
-  if (countEl) countEl.textContent = `${ownedTotal} / ${CALLS.length}`;
+  if (countEl) countEl.textContent = `${ownedTotal} / ${list.length}`;
+}
+
+function renderCallsAndStances(data) {
+  renderExtraTiles(CALLS, containerEl.querySelector('#emCallGrid'), containerEl.querySelector('#emCallCountLabel'), data);
+  renderExtraTiles(STANCES, containerEl.querySelector('#emStanceGrid'), containerEl.querySelector('#emStanceCountLabel'), data);
 }
 
 function renderList() {
@@ -560,7 +575,7 @@ function renderList() {
 
   const listEl = containerEl.querySelector('#emList');
   const gridEl = containerEl.querySelector('#emGrid');
-  renderCallTiles(data);
+  renderCallsAndStances(data);
   listEl.innerHTML = listHtml || emptyHtml;
   gridEl.innerHTML = gridHtml || emptyHtml;
   listEl.style.display = viewMode === 'list' ? 'flex' : 'none';

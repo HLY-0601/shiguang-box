@@ -618,6 +618,10 @@ function renderSpirits() {
   body.innerHTML = `
     <div class="pl-chips">${chips.map(([k, v]) =>
       `<button class="pl-chip${filter === k ? ' is-on' : ''}" data-f="${k}">${v}</button>`).join('')}</div>
+    <div class="pl-chips pl-bulk">
+      <button class="pl-chip pl-chip-bulk" data-bulk="all">一键全选这 ${list.length} 位</button>
+      <button class="pl-chip" data-bulk="none">取消全选</button>
+    </div>
     <div class="pl-grid pl-spirits">
       ${list.map(s => {
         const tree = DATA.trees[s.tree];
@@ -636,8 +640,19 @@ function renderSpirits() {
     </div>`;
 
   pumpImages(body);
-  body.querySelectorAll('.pl-chip').forEach(b => b.addEventListener('click', () => {
+  body.querySelectorAll('.pl-chip[data-f]').forEach(b => b.addEventListener('click', () => {
     filter = b.dataset.f; renderSpirits();
+  }));
+  // 一键全选 / 取消全选：作用于当前筛选出来的先祖（每棵树的整条路径都点上）
+  body.querySelectorAll('[data-bulk]').forEach(b => b.addEventListener('click', () => {
+    const guids = list.map(s => DATA.trees[s.tree]).filter(Boolean)
+      .flatMap(tree => flatTree(tree).map(n => n.g));
+    if (b.dataset.bulk === 'all') {
+      list.forEach(s => { const t = DATA.trees[s.tree]; if (t) unlockPath(flatTree(t).map(n => n.g)); });
+    } else {
+      guids.forEach(g => { if (hasNode(g)) toggleNode(g); });
+    }
+    renderSpirits(); updateStat();
   }));
   body.querySelectorAll('.pl-spirit').forEach(b => b.addEventListener('click', () => {
     openSpirit = b.dataset.g; openTreeKey = null; renderSpirits();
@@ -660,7 +675,7 @@ function renderTree(body, spiritGuid) {
   const ownedCount = treeGuids.filter(g => hasNode(g)).length;
   const bulkBar = treeGuids.length ? `
       <div class="tr-bulk">
-        <button class="pl-chip${ownedCount === treeGuids.length ? ' is-on' : ''}" data-bulk="all">全选整棵（${ownedCount}/${treeGuids.length}）</button>
+        <button class="pl-chip${ownedCount === treeGuids.length ? ' is-on' : ''}" data-bulk="all">一键全选整棵（${ownedCount}/${treeGuids.length}）</button>
         <button class="pl-chip" data-bulk="none">取消全选</button>
       </div>` : '';
   const treeChips = travels.length ? `

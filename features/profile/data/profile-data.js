@@ -25,6 +25,22 @@ export const PROFILE = {
 export const LINKS = [
   {
     icon: '<svg class="inline-icon" width="20" height="20"><use href="#pv-i-link"/></svg>',
+    title: '天空雷达 · 光遇数据雷达',
+    titleEn: 'Sky Radar',
+    url: 'https://hly-0601.github.io/sky-radar/',
+    description: '直接读游戏客户端数据表：新物品、赛季、活动、版本变动与原始 UI 图标，一张表看到底。',
+    descriptionEn: 'Reads the game client data tables directly: new items, seasons, events, version changes and raw UI icons in one place.',
+  },
+  {
+    icon: '<svg class="inline-icon" width="20" height="20"><use href="#pv-i-link"/></svg>',
+    title: 'Sable · 安静的对话空间',
+    titleEn: 'Sable',
+    url: 'https://github.com/HLY-0601/sable',
+    description: '落地页 + 基于 DeepSeek chat-demo 的聊天界面，后台另有独立的 Sable Admin。',
+    descriptionEn: 'Landing page plus a DeepSeek chat-demo style chat UI, with a separate Sable Admin backend.',
+  },
+  {
+    icon: '<svg class="inline-icon" width="20" height="20"><use href="#pv-i-link"/></svg>',
     title: '时光盒 · 光遇工具合集',
     titleEn: 'Kuzhou · Sky Fan Tools',
     url: 'https://hly-0601.github.io/shiguang-box/',

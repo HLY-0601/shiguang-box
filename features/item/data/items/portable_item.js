@@ -7,8 +7,8 @@ export const ITEMS = [
   {id: "gathering_017", img: "assets/season-gathering/student_prop_gift.webp", nameEn: "Perfect Scolding Student · Prop Gift", name: "礼物", nameZh: "完美训斥学员礼物", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
 
-  // ── 测试服商店（Beta Shop）· 图标已清晰化，未上线 ──
-  {id: "beta_002", img: "assets/beta-shop/cake_roll.webp", nameEn: "Cake Roll", name: "", nameZh: "蛋糕卷", event: "测试服 · 未上线（Beta）", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
+  // ── 测试服商店（Beta Shop）· 图标已清晰化 ──
+  {id: "beta_002", img: "assets/beta-shop/cake_roll.webp", nameEn: "Cake Roll", name: "", nameZh: "蛋糕卷", event: "", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 { id: 'portable_item_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/c/c0/LaughingLightCatcher-2.png/revision/latest/scale-to-width-down/256', nameEn: "Harp", name: 'ハープ', nameZh: '竖琴', event: '恒常精霊', cost: 'free', dye: false, noReprint: false, type: '楽器' },
   { id: 'portable_item_002', img: '/shiguang-box/assets/collab/fledgling-harp.png', nameEn: "Fledgling Harp", name: '巣立ちのハープ', nameZh: '初阶竖琴', event: '奏の音楽堂', cost: 'premium', dye: false, noReprint: false, type: '楽器' },

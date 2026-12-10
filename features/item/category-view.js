@@ -302,7 +302,7 @@ function updateHeaderScore(owned, total) {
    イベント／色の絞り込みセレクトを構築
    ================================================================ */
 function buildEventFilter() {
-  const events = [...new Set(categoryItems.map(item => item.event))];
+  const events = [...new Set(categoryItems.map(item => item.event))].filter(Boolean);
   events.sort((a, b) => {
     const ia = EVENT_ORDER.indexOf(a);
     const ib = EVENT_ORDER.indexOf(b);

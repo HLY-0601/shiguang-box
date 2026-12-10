@@ -5,8 +5,8 @@ export const ITEMS = [
   {id: "gathering_013", img: "assets/season-gathering/scout_necklace.webp", nameEn: "Fiery Chuckling Scout · Necklace", name: "项链", nameZh: "火爆轻笑斥候项链", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
 
-  // ── 测试服商店（Beta Shop）· 图标已清晰化，未上线 ──
-  {id: "beta_008", img: "assets/beta-shop/necklace.webp", nameEn: "Necklace", name: "", nameZh: "领带项链", event: "测试服 · 未上线（Beta）", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
+  // ── 测试服商店（Beta Shop）· 图标已清晰化 ──
+  {id: "beta_008", img: "assets/beta-shop/necklace.webp", nameEn: "Necklace", name: "", nameZh: "领带项链", event: "", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 { id: 'necklace_001', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/7/73/1_Gratitude.png/revision/latest/scale-to-width-down/256', nameEn: "Gratitude Ultimate Pendant", name: '感謝のペンダント', nameZh: '感恩吊坠', event: '感謝の季節', cost: 'premium', dye: false, noReprint: true },
   { id: 'necklace_002', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/5/51/2_Lightseekers.png/revision/latest/scale-to-width-down/256', nameEn: "Lightseekers Ultimate Pendant", name: '光の探求者のペンダント', nameZh: '追光者吊坠', event: '光の探求者の季節', cost: 'premium', dye: false, noReprint: true },

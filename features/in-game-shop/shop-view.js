@@ -267,8 +267,15 @@ function windowOf(code) {
   return w && w.length ? w : null;
 }
 
+function isLong(row) {
+  if (!WINDOWS || !row.e) return false;
+  const w = WINDOWS[row.e];
+  return Array.isArray(w) && w.length === 0;
+}
+
 function statusOf(row) {
   if (!row.e) return 'perm';
+  if (isLong(row)) return 'perm';
   const w = windowOf(row.e);
   if (!w) return 'unknown';
   const now = Math.floor(Date.now() / 1000);
@@ -518,8 +525,22 @@ async function loadWindows() {
       const j = await res.json();
       const ev = (j && j.events) || {};
       const out = {};
-      for (const [k, v] of Object.entries(ev)) if (v && Array.isArray(v.w)) out[k] = v.w;
-      if (Object.keys(out).length) return out;
+      const now = Math.floor(Date.now() / 1000);
+      const minStart = 1500000000; // 2017-07 之后
+      const maxSpan = 400 * 86400; // 活动时间窗不超过一年；跨几十年的当「长期」（如 PC 商店）
+      const long = new Set();
+      for (const [k, v] of Object.entries(ev)) {
+        if (!v || !Array.isArray(v.w)) continue;
+        const wins = [];
+        for (const [a, b] of v.w) {
+          if (!(a >= minStart) || !(b > a) || a > now + 3 * 365 * 86400) continue;
+          if (b - a > maxSpan) { long.add(k); continue; }
+          wins.push([a, b]);
+        }
+        if (wins.length) out[k] = wins;
+        else if (long.has(k)) out[k] = [];
+      }
+      if (Object.keys(out).length) return { w: out, long };
     } catch { /* 换下一档 */ }
   }
   return null;
@@ -540,7 +561,7 @@ export async function mount(container) {
     return;
   }
   render();
-  loadWindows().then((w) => { WINDOWS = w; if (root && root.querySelector('.igs-list')) paint(); });
+  loadWindows().then((res) => { WINDOWS = res ? res.w : null; if (root && root.querySelector('.igs-list')) paint(); });
 }
 
 export function unmount() { root = null; }

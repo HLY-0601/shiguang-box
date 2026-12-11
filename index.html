@@ -89,5 +89,27 @@
   <div id="dock-root"></div>
   <main id="app-root"><div class="rt-loading"><div class="rt-spinner"></div></div></main>
   <script type="module" src="js/app.js"></script>
+  <script>
+    /* 起動の見張り番。GitHub Pages は 1ファイル単位で 503 を返すことがあり、
+       app.js などが落ちるとスピナーのまま止まる。その時だけ自動で1回読み直す
+       （連続2回まで・60秒でリセット。正常に描けたら何もしない）。 */
+    (function () {
+      var KEY = 'sky_boot_retry_v1', MAX = 2, WAIT = 12000;
+      function read() { try { return JSON.parse(sessionStorage.getItem(KEY)) || { n: 0, at: 0 }; } catch (e) { return { n: 0, at: 0 }; } }
+      function booted() {
+        var root = document.getElementById('app-root');
+        if (!root) return false;
+        return !root.querySelector('.rt-loading') && root.childElementCount > 0;
+      }
+      var st = read();
+      if (Date.now() - st.at > 60000) st = { n: 0, at: 0 };
+      setTimeout(function () {
+        if (booted()) { try { sessionStorage.removeItem(KEY); } catch (e) {} return; }
+        if (st.n >= MAX || !navigator.onLine) return;
+        try { sessionStorage.setItem(KEY, JSON.stringify({ n: st.n + 1, at: Date.now() })); } catch (e) {}
+        location.reload();
+      }, WAIT);
+    })();
+  </script>
 </body>
 </html>

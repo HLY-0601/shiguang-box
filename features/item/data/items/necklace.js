@@ -85,10 +85,10 @@ export const ITEMS = [
   // ── 聖なる星の日々 2026（テスト版） ──
   { id: 'necklace_065', img: '/shiguang-box/assets/kfc/necklace.png', nameEn: "KFC Collab Bow Tie", name: 'ケンタッキーコラボ　タイ', nameZh: '肯德基联名领结', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'necklace_066', img: '/shiguang-box/assets/collab/bird-shoulder-strap.png', nameEn: "Bird Shoulder Strap", name: '飛鳥の肩帯', nameZh: '飞鸟肩带', event: '七夕節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
-  { id: 'necklace_067', img: 'assets/items-extra/feast-wreath.webp', nameEn: "Feast Wreath", name: '聖なる花の輪', nameZh: '盛宴花环', event: '聖なる星の日々' },
   { id: 'necklace_076', img: 'assets/items-extra/sunflower-neck-tie.webp', nameEn: "Sunflower Neck Tie", name: 'ひまわりクロスタイ', nameZh: '向日葵领结', event: 'ロイヤリティクラブ', cost: 'premium', dye: true, noReprint: false },
 
   // ── リスト末尾：季節に属さない小物（吊坠は上の季節順の中に置く） ──
   {id: "gathering_013", img: "assets/season-gathering/scout_necklace.webp", nameEn: "Fiery Chuckling Scout · Necklace", name: "项链", nameZh: "火爆轻笑斥候项链", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
   {id: "beta_008", img: "assets/beta-shop/necklace.webp", nameEn: "Necklace", name: "", nameZh: "领带项链", event: "", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
+  { id: 'necklace_067', img: 'assets/items-extra/feast-wreath.webp', nameEn: "Feast Wreath", name: '聖なる花の輪', nameZh: '盛宴花环', event: '聖なる星の日々' },
 ];

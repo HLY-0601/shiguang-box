@@ -883,13 +883,14 @@ function treeNodeHtml(spirit, n, style, prereqSatisfied) {
  ? `<span class="tree-node-tier-badge" title="${escapeHtml(t('detail.emoteLevelBadgeTitleTemplate', { n: tierBadge.n, total: tierBadge.total }))}">Lv${tierBadge.n}</span>`
  : `<span class="tree-node-tier-badge" title="${escapeHtml(t(tierBadge.mode === 'cape' ? 'detail.capeTierTitleTemplate' : 'detail.tierVariantTitleTemplate', { n: tierBadge.n, total: tierBadge.total }))}">T${tierBadge.n}</span>`)
  : '';
+ const passBadgeHtml = (n.cost && n.cost.sh) ? '<span class="tree-node-pass-badge" aria-hidden="true">✦</span>' : '';
  return `
  <div class="tree-node-wrap" style="${style || ''}">
  <div class="tree-node-circle-holder">
  <button type="button" class="tree-node ${unlocked ? 'checked' : ''} ${nextAvailable ? 'next-available' : ''}" data-sc-toggle-guid="${n.guid}" title="${escapeHtml(name)}" aria-pressed="${unlocked}">
  <span class="tree-node-icon">${treeNodeIconHtml(n, spirit, S.isQuestNode(n))}</span>
  </button>
- ${tierBadgeHtml}
+ ${tierBadgeHtml}${passBadgeHtml}
  </div>
  <div class="tree-node-label ${noJa ? 'no-ja' : ''}">${escapeHtml(name)}</div>
  <div class="tree-node-cost">${costChips}</div>
@@ -959,7 +960,17 @@ function renderTieredTree(spirit) {
  }).join('');
  const named = spirit.tierLabels && spirit.tierLabels[tierNum];
  const label = named ? (named.zh || named[CURRENT_LANG] || named.ja) : t('detail.tierLabelTemplate', { n: tierNum + 1 });
- return `<div class="tier-block"><div class="tier-label">${escapeHtml(label)}</div>${rowsHtml}</div>`;
+ // 段ごとの残りコスト集計（未解放ノード分）。空っぽに見えないよう見出し行にチップで出す
+ const remain = {};
+ byTier[tierNum].forEach((n) => {
+ if (S.isChecklistExcludedNode(n) || S.isNodeUnlocked(n)) return;
+ Object.keys(n.cost || {}).forEach((k) => { remain[k] = (remain[k] || 0) + (Number(n.cost[k]) || 0); });
+ });
+ const remainChips = Object.keys(remain).filter((k) => remain[k] > 0)
+ .map((k) => `<span class="cost-chip cost-${k}">${icon(S.COST_ICON[k], 10)}${remain[k]}</span>`).join('');
+ const doneCount = byTier[tierNum].filter((n) => !S.isChecklistExcludedNode(n) && S.isNodeUnlocked(n)).length;
+ const totalCount = byTier[tierNum].filter((n) => !S.isChecklistExcludedNode(n)).length;
+ return `<div class="tier-block"><div class="tier-rail" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span class="tier-rail-heart">♡</span></div><div class="tier-head"><span class="tier-label">${escapeHtml(label)}</span><span class="tier-progress">${doneCount}/${totalCount}</span>${remainChips}</div>${rowsHtml}</div>`;
  }).join('');
 }
 

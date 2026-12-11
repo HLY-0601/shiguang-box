@@ -18,6 +18,9 @@
    画像が無いノードについて、このマップを次に参照する。
    ================================================================ */
 export const GENERIC_ITEM_IMG = {
+  // 愛心/季之心：扣图实机图标（白爱心/金季之心）
+  'Heart': 'assets/season-gathering/guide_heart_1.webp',
+  'Season Heart': 'assets/season-gathering/currency_season_heart.webp',
   // 汇聚季（beta）本地透明图标
   '訓練生の祝福（小）': 'assets/season-gathering/cadet_blessing_10.webp',
   '訓練生の祝福（大）': 'assets/season-gathering/cadet_blessing_14.webp',
@@ -36,8 +39,8 @@ export const GENERIC_ITEM_IMG = {
   '祝福': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/3/3c/1CandleSpell.png/revision/latest/scale-to-width-down/51',
   '小さな祝福': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/3/3c/1CandleSpell.png/revision/latest/scale-to-width-down/51',
   '特別な祝福': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/2/28/Special-event-spell-icon.png/revision/latest/scale-to-width-down/51',
-  'ハート': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/d/d9/Heart.png/revision/latest/scale-to-width-down/51',
-  'シーズンハート': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/3/38/Question-mark-heart-Ray.png/revision/latest/scale-to-width-down/51',
+  'ハート': 'assets/season-gathering/guide_heart_1.webp',
+  'シーズンハート': 'assets/season-gathering/currency_season_heart.webp',
   '羽ロック': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/3/31/Winglight.png/revision/latest/scale-to-width-down/51',
   '染色の魔法': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/f/f4/Random-dye-icon-spell.png/revision/latest/scale-to-width-down/51',
   '黄色染料': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/a/ad/Yellow-dye-container-icon.png/revision/latest/scale-to-width-down/51',

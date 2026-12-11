@@ -2,8 +2,8 @@
 export const ITEMS = [
 
   // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
-  {id: "gathering_014", img: "assets/season-gathering/scout_outfit.webp", nameEn: "Fiery Chuckling Scout · Outfit", name: "套装", nameZh: "火爆轻笑斥候套装", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
-  {id: "gathering_016", img: "assets/season-gathering/student_outfit.webp", nameEn: "Perfect Scolding Student · Outfit", name: "套装", nameZh: "完美训斥学员套装", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_014", img: "assets/season-gathering/scout_outfit.webp", nameEn: "Fiery Chuckling Scout · Outfit", name: "套装", nameZh: "火爆轻笑斥候套装", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_016", img: "assets/season-gathering/student_outfit.webp", nameEn: "Perfect Scolding Student · Outfit", name: "套装", nameZh: "完美训斥学员套装", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
 
   // ── 测试服商店（Beta Shop）· 图标已清晰化 ──

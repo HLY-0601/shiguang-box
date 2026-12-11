@@ -2,8 +2,8 @@
 export const ITEMS = [
 
   // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
-  {id: "gathering_001", img: "assets/season-gathering/cadet_mask.webp", nameEn: "Humming Scaredy Cadet · Mask", name: "面具", nameZh: "哼唱怯懦学员面具", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
-  {id: "gathering_011", img: "assets/season-gathering/guide_mask.webp", nameEn: "Gathering Guide · Mask", name: "面具", nameZh: "汇聚向导面具", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_001", img: "assets/season-gathering/cadet_mask.webp", nameEn: "Humming Scaredy Cadet · Mask", name: "面具", nameZh: "哼唱怯懦学员面具", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_011", img: "assets/season-gathering/guide_mask.webp", nameEn: "Gathering Guide · Mask", name: "面具", nameZh: "汇聚向导面具", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
 
   // ── 测试服商店（Beta Shop）· 图标已清晰化 ──

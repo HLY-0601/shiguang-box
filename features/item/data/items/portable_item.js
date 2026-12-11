@@ -2,8 +2,8 @@
 export const ITEMS = [
 
   // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
-  {id: "gathering_003", img: "assets/season-gathering/cadet_prop_scroll.webp", nameEn: "Humming Scaredy Cadet · Prop Scroll", name: "卷轴", nameZh: "哼唱怯懦学员卷轴", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
-  {id: "gathering_017", img: "assets/season-gathering/student_prop_gift.webp", nameEn: "Perfect Scolding Student · Prop Gift", name: "礼物", nameZh: "完美训斥学员礼物", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_003", img: "assets/season-gathering/cadet_prop_scroll.webp", nameEn: "Humming Scaredy Cadet · Prop Scroll", name: "卷轴", nameZh: "哼唱怯懦学员卷轴", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_017", img: "assets/season-gathering/student_prop_gift.webp", nameEn: "Perfect Scolding Student · Prop Gift", name: "礼物", nameZh: "完美训斥学员礼物", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
 
   // ── 测试服商店（Beta Shop）· 图标已清晰化 ──

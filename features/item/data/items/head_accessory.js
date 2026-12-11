@@ -2,7 +2,7 @@
 export const ITEMS = [
 
   // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
-  {id: "gathering_010", img: "assets/season-gathering/guide_hat.webp", nameEn: "Gathering Guide · Hat", name: "帽子", nameZh: "汇聚向导帽子", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_010", img: "assets/season-gathering/guide_hat.webp", nameEn: "Gathering Guide · Hat", name: "帽子", nameZh: "汇聚向导帽子", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
 
   // ── 测试服商店（Beta Shop）· 图标已清晰化 ──

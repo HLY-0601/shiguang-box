@@ -2,8 +2,8 @@
 export const ITEMS = [
 
   // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
-  {id: "gathering_004", img: "assets/season-gathering/cadet_shoes.webp", nameEn: "Humming Scaredy Cadet · Shoes", name: "鞋", nameZh: "哼唱怯懦学员鞋", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
-  {id: "gathering_008", img: "assets/season-gathering/forester_shoes.webp", nameEn: "Fragrant Daydream Forester · Shoes", name: "鞋", nameZh: "芬芳白日梦林务员鞋", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_004", img: "assets/season-gathering/cadet_shoes.webp", nameEn: "Humming Scaredy Cadet · Shoes", name: "鞋", nameZh: "哼唱怯懦学员鞋", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_008", img: "assets/season-gathering/forester_shoes.webp", nameEn: "Fragrant Daydream Forester · Shoes", name: "鞋", nameZh: "芬芳白日梦林务员鞋", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
 
   // ── 测试服商店（Beta Shop）· 图标已清晰化 ──

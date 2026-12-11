@@ -12,11 +12,12 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.11',
+    version: '2026.12.11.2',
     title: { ja: '身長計の新版・「集いの季節」の精霊立ち絵と予告', en: 'New height tool, Gathering season portraits and preview card' },
     date: '2026-12-11',
     items: [
       { type: 'new', ja: '身長計を新しい版（SkyHeight 本体）に差し替えました。QR スクリーンショットの読み取り、初回ガイド、履歴がそのまま使えます。新版にあった初期化エラー（segEnhance 未定義）も直しています。', en: 'The height page now runs the new SkyHeight build: QR screenshot reading, first-run guide and history all work. Also fixed an initialization error in that build (segEnhance was undeclared).', route: 'height' },
+      { type: 'new', ja: 'ネックレス一覧に「集いの季節」の季節パスペンダント（集いのペンダント）を追加しました。あわせて集いの季節のイベント名を一覧の絞り込み・並び順に登録し、シーズン選択が正しく出るようにしました。', en: 'Added the Season of Gathering season-pass pendant to the necklace list, and registered the Gathering season in the filter and season ordering so it appears correctly.', route: 'item', sub: 'necklace' },
       { type: 'improve', ja: '「集いの季節（Season of Gathering）」の精霊5体の立ち絵を追加しました（ガイド・見習い・森番・斥候・生徒）。プランナーの「攻略図・ノード未入力」の精霊カードにも立ち絵が出ます。', en: 'Added portraits for all five Season of Gathering spirits (Guide, Cadet, Forester, Scout, Student). Spirit cards that only have a chart now show the portrait too.', route: 'planner' },
       { type: 'new', ja: 'プランナーの四季に「集いの季節」のカードを追加し、公式の予告画像（Beta 36.0）を使っています。日付はまだ出ていないため「テストサーバーで開始済み（Beta 36.0）」と表示します。', en: 'The planner season list now has a Gathering card using the official Beta 36.0 key art. With no dates yet it reads "live on the test server (Beta 36.0)".', route: 'planner' },
       { type: 'fix', ja: '「幸運の羊マント」を「集いの季節」から旧正月イベント（新春の日々）へ移しました。', en: 'Moved the Lucky Sheep cape from Season of Gathering to the Lunar New Year event.', route: 'outfit-catalog' },

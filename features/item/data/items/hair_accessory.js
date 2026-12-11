@@ -2,8 +2,8 @@
 export const ITEMS = [
 
   // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
-  {id: "gathering_005", img: "assets/season-gathering/forester_hair_wings.webp", nameEn: "Fragrant Daydream Forester · Hair Wings", name: "发翼", nameZh: "芬芳白日梦林务员发翼", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
-  {id: "gathering_012", img: "assets/season-gathering/scout_hair_utensils.webp", nameEn: "Fiery Chuckling Scout · Hair Utensils", name: "发饰", nameZh: "火爆轻笑斥候发饰", event: "Season of Gathering（汇聚季）", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_005", img: "assets/season-gathering/forester_hair_wings.webp", nameEn: "Fragrant Daydream Forester · Hair Wings", name: "发翼", nameZh: "芬芳白日梦林务员发翼", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_012", img: "assets/season-gathering/scout_hair_utensils.webp", nameEn: "Fiery Chuckling Scout · Hair Utensils", name: "发饰", nameZh: "火爆轻笑斥候发饰", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 
 
   // ── 测试服商店（Beta Shop）· 图标已清晰化 ──

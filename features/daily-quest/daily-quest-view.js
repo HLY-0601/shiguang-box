@@ -46,7 +46,7 @@ const STR = {
     staleCn: '国服接口返回的不是今天的日期，显示的是上一份。',
     noteIntl: '国际服接口由 Sky小真寻（yingling3.cn）提供，未开启跨域，本站按「直连→代理→站内快照」回退。',
     noteCn: '国服任务来自 skydaily.nankki.com 开放接口（游戏内「小精灵」数据，北京时间），本站只读。',
-    idLabel: '任务 ID',
+    idLabel: '任务 ID', candles: '大蜡烛 / 季蜡',
   },
   ja: {
     title: 'デイリータスク', sub: 'グローバル版は今日と明日の4件 · 中国版は今日の4件',
@@ -59,7 +59,7 @@ const STR = {
     staleCn: '中国版の日付が今日ではありません。',
     noteIntl: 'グローバル版 API: Sky小真寻（yingling3.cn）。CORS 未対応のため直結→プロキシ→スナップショットの順で回退。',
     noteCn: '中国版: skydaily.nankki.com の公開 API（北京時間）。読み取りのみ。',
-    idLabel: 'タスク ID',
+    idLabel: 'タスク ID', candles: '大キャンドル / 季節キャンドル',
   },
   en: {
     title: 'Daily Quests', sub: 'Global: 4 for today and tomorrow · China: 4 for today',
@@ -72,7 +72,7 @@ const STR = {
     staleCn: 'The China API returned a date that is not today.',
     noteIntl: 'Global API by Sky小真寻 (yingling3.cn); no CORS header, so this page falls back direct → proxy → snapshot.',
     noteCn: 'China quests from the public skydaily.nankki.com API (Beijing time, read-only).',
-    idLabel: 'Quest ID',
+    idLabel: 'Quest ID', candles: 'Treasure / Seasonal Candles',
   },
 };
 STR['zh-TW'] = STR.zh;
@@ -81,7 +81,7 @@ STR.ko = {
   title: '일일 퀘스트', sub: '글로벌: 오늘·내일 각 4개 · 중국: 오늘 4개',
   intl: '글로벌', cn: '중국', today: '오늘', tomorrow: '내일',
   updated: '업데이트', src: '출처', refresh: '새로고침',
-  loading: '불러오는 중…', empty: '퀘스트를 가져오지 못했습니다.',
+  loading: '불러오는 중…', empty: '퀘스트를 가져오지 못했습니다.', candles: '보물 / 시즌 양초',
 };
 
 const STYLE = `
@@ -120,6 +120,11 @@ const STYLE = `
 .dq-warn{margin:8px 0 0;padding:9px 12px;border-left:3px solid var(--red-d,#ef4444);border-radius:8px;
   background:rgba(239,68,68,.06);font-size:12.5px;color:var(--hub-text-2,#4b5563);line-height:1.5}
 .dq-note{margin:6px 0 0;font-size:12px;color:var(--hub-text-3,#9aa3af);line-height:1.6}
+.dq-candles{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 0 12px;border-top:1px dashed var(--hub-sep,#e5e7eb);margin-top:2px}
+.dq-candles-label{font-size:11.5px;font-weight:700;color:var(--hub-text-3,#6b7280);margin-right:2px}
+.dq-candle-chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;
+  background:rgba(245,158,11,.12);color:#b45309;border:1px solid rgba(245,158,11,.35)}
+[data-theme="dark"] .dq-candle-chip{color:#fbbf24;background:rgba(245,158,11,.16)}
 .dq-empty{padding:20px 0;font-size:13px;color:var(--hub-text-3,#6b7280);text-align:center}
 `;
 
@@ -195,7 +200,10 @@ function normalizeSkydata(json, langKey) {
   }
   const upd = String(json.updated_at || '').replace(' (GMT+8)', '').trim(); // "2026-12-09 16:01:02"
   const fetchedAt = upd ? upd.replace(' ', 'T') + '+08:00' : null;
-  return { fetchedAt, noStale: true, days: [today, tomorrow], task_list: list };
+  const candles = {};
+  if (Array.isArray(pack.candles_today) && pack.candles_today.length) candles[today] = pack.candles_today.map(String);
+  if (Array.isArray(pack.candles_tomorrow) && pack.candles_tomorrow.length) candles[tomorrow] = pack.candles_tomorrow.map(String);
+  return { fetchedAt, noStale: true, days: [today, tomorrow], candles, task_list: list };
 }
 
 /* ── 国际服：skydata（CORS 直连）→ yingling3 直连 → 代理 ── */
@@ -303,10 +311,16 @@ function intlSection() {
   const warn = st.source === 'none' ? t().failedIntl : (stale ? t().stale : '');
 
   const md = (k) => k.slice(5).replace('-', '/');
+  const candlesHtml = (key) => {
+    const arr = st.candles && Array.isArray(st.candles[key]) ? st.candles[key] : [];
+    if (!arr.length) return '';
+    return `<div class="dq-candles"><span class="dq-candles-label">${esc(t().candles)}</span>${arr.map((c) => `<span class="dq-candle-chip">${esc(c)}</span>`).join('')}</div>`;
+  };
   const card = (key, tag, isToday) => !key ? '' : `
     <div class="dq-card${isToday ? ' dq-card--today' : ''}">
       <div class="dq-cardhead"><span class="dq-date">${esc(md(key))}</span><span class="dq-tag">${esc(tag)}</span></div>
       ${rowsHtml(byDate[key] || [], true)}
+      ${candlesHtml(key)}
     </div>`;
 
   return `<div class="dq-sec">

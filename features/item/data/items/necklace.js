@@ -3,7 +3,6 @@ export const ITEMS = [
 
   // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
   {id: "gathering_013", img: "assets/season-gathering/scout_necklace.webp", nameEn: "Fiery Chuckling Scout · Necklace", name: "项链", nameZh: "火爆轻笑斥候项链", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
-  {id: "gathering_pass", img: "assets/items-extra/gathering-pendant.webp", nameEn: "Gathering Ultimate Pendant (Season Pass)", name: "集いのペンダント（シーズンパス）", nameZh: "汇聚季季卡项链（汇聚吊坠）", event: "集いの季節", cost: "premium", dye: false, noReprint: true, src: "season-gathering" },
 
 
   // ── 测试服商店（Beta Shop）· 图标已清晰化 ──
@@ -40,6 +39,7 @@ export const ITEMS = [
   { id: 'necklace_029', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/5/51/Season-of-Carnival-icon.png/revision/latest/scale-to-width-down/256', nameEn: "Carnival Ultimate Pendant", name: 'カーニバルのペンダント', nameZh: '嘉年华吊坠', event: 'カーニバルの季節', cost: 'premium', dye: false, noReprint: true },
   { id: 'necklace_029b', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/9/9d/Dear-Van-Gogh-icon.png/revision/latest/scale-to-width-down/256', nameEn: "Dear Van Gogh Ultimate Pendant", name: '親愛なるファン・ゴッホへ　ペンダント', nameZh: '致亲爱的梵高吊坠', event: '親愛なるファン・ゴッホへ', cost: 'premium', dye: false, noReprint: true },
   { id: 'necklace_061', img: 'assets/items-extra/pearl-pendant.png', nameEn: "Pearl Ultimate Pendant", name: '遥かなる真珠のペンダント', nameZh: '遥远珍珠吊坠', event: '遥かなる真珠の季節', cost: 'premium', dye: false, noReprint: true },
+  {id: "gathering_pass", img: "assets/items-extra/gathering-pendant.webp", nameEn: "Gathering Ultimate Pendant (Season Pass)", name: "集いのペンダント（シーズンパス）", nameZh: "汇聚季季卡项链（汇聚吊坠）", event: "集いの季節", cost: "premium", dye: false, noReprint: true, src: "season-gathering" },
     { id: 'necklace_030', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/4/42/Icon_pendant_bowtie.png/revision/latest/scale-to-width-down/256', nameEn: "Hiking Grouch Neck Accessory", name: 'ハイキングする気むずかし屋　ネックレス', nameZh: '徒步的坏脾气项链', event: '楽園の季節', cost: 'free', dye: false, noReprint: false },
   { id: 'necklace_031', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/3/33/Icon_pendant_little_prince_neckerchief.png/revision/latest/scale-to-width-down/256', nameEn: "Star Collector Neck Accessory", name: '星の収集家 ネックレス', nameZh: '星辰收藏家项链', event: '星の王子さまの季節', cost: 'free', dye: false, noReprint: false },
   { id: 'necklace_032', img: 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/b/b0/Icon_season_of_flight_neckpiece_talented_builder.png/revision/latest/scale-to-width-down/256', nameEn: "Talented Builder Neck Accessory", name: '腕利きの工匠 ネックレス', nameZh: '能工巧匠项链', event: '羽ばたく季節', cost: 'free', dye: false, noReprint: false },

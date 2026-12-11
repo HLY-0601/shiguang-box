@@ -12,11 +12,12 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.11.4',
+    version: '2026.12.11.5',
     title: { ja: 'コスト表にシーズンハート、絞り込みを少ない手数に、ツール名を整理', en: 'Season Hearts in the cost list, fewer taps to filter, tidier tool names' },
     date: '2026-12-11',
     items: [
       { type: 'new', ja: 'ほしいもの計画で季之心（シーズンハート）を扱えるようにしました。欲しいものに季卡の究極の贈り物を入れると、1件ずつ「あと季之心が何個か」を出し、合計（必要な数と足りない数）もまとめて表示します。所持季之心の入力欄も足しました。', en: 'Wishlist Plan now handles Season Hearts: Ultimate Gifts on your list show how many more Season Hearts each one needs, with a total (needed and short) plus a field for how many you have.', route: 'wish-plan' },
+      { type: 'improve', ja: '中国語表示に残っていた短い日本語（今日の目標・お気に入りが空の時の案内・光の翼の説明・ダッシュボードを表示 など20数か所）をまとめて中国語にしました。', en: 'Translated the remaining short Japanese strings in the Chinese UI (daily goal, empty favorites, wing notes, "Show dashboard" and about 20 more).', route: 'wings' },
       { type: 'fix', ja: '中国語表示に残っていた日本語を直しました（カテゴリ名の「〜チェック」→「〜清单」、戻るリンク、アイテム別コストの説明文をまるごと中国語に。通貨の説明には季之心も足しています）。', en: 'Fixed Japanese left in the Chinese UI: category titles now read "〜清单", the back link and the whole Item Costs description are in Chinese, and the currency list mentions Season Hearts.', route: 'item', sub: 'cost' },
       { type: 'improve', ja: '累計消費コストに「シーズンハート」を足しました。季節の案内人の「究極の贈り物」（ペンダント・服・楽譜など71件）をシーズンハートの個数で表示し、通貨の絞り込みにも「シーズンハート」を選べます。', en: 'Total Spent now has Season Hearts: the season guide\'s Ultimate Gifts (pendants, outfits, sheets — 71 items) show their Season Heart price, and the currency filter has a Season Hearts option.', route: 'item', sub: 'cost' },
       { type: 'fix', ja: 'これまで「価格不明」「対象外」だった48件の無課金アイテムに、実際の価格を入れました（季節中の季節キャンドル価格・シーズンパスの報酬・精霊ツリーで無料・ロイヤリティクラブのポイントなど）。「価格不明」は残り1件だけです。', en: 'Filled in real prices for the 48 free items that were marked "unknown" or "N/A" (season-candle prices during the season, Season Pass rewards, free spirit-tree items, Loyalty Club points and so on). Only one item is still unconfirmed.', route: 'item', sub: 'cost' },

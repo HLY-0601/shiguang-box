@@ -176,8 +176,8 @@ function renderShell(cfg) {
   return `
     <div class="item-view">
       <div class="cv-wrap">
-        <a href="#/item" class="back-link">${pickLang('&larr; Back to Category List', '&larr; 返回分类列表')}</a>
-        <h1 class="item-large-title">${escapeHtml(pickLang(`${catName} Checklist`, `${catName}清单`))}</h1>
+        <a href="#/item" class="back-link">${pickLang('&larr; Back to Category List', '&larr; カテゴリ一覧へ戻る')}</a>
+        <h1 class="item-large-title">${escapeHtml(CURRENT_LANG === 'en' ? `${catName} Checklist` : CURRENT_LANG === 'zh' ? `${catName}清单` : `${catName}チェック`)}</h1>
 
         <div class="cv-header-card">
           <div class="cv-header-info">

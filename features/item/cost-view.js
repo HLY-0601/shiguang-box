@@ -1134,17 +1134,17 @@ function renderShell() {
   return `
     <div class="item-view">
       <div class="cost-wrap">
-        <a href="#/item" class="back-link">${pickLang('&larr; Back to Category List', '&larr; 返回分类列表')}</a>
-        <h1 class="item-large-title">${pickLang('Item Costs', '物品成本')}</h1>
+        <a href="#/item" class="back-link">${pickLang('&larr; Back to Category List', '&larr; カテゴリ一覧へ戻る')}</a>
+        <h1 class="item-large-title">${pickLang('Item Costs', 'アイテム別コスト')}</h1>
 
         <div class="cost-notice-card">
           ${pickLang(`Costs are compiled from the <a href="https://sky-children-of-the-light.fandom.com/wiki/Shoes" target="_blank" rel="noopener noreferrer">Sky: Children of the Light Wiki (English)</a>'s "Source" and "Cost" tables for each item.<br>
           There are four currencies: <b>Candles</b> (the basic currency for most items), <b>Season Candles</b> (a special currency used for Nesting Workshop furniture and some permanent items), <b>Hearts</b>, and <b>Real Money (JPY)</b>. Real-money amounts are converted to Japanese App Store price tiers (the wiki lists USD, so tier prices are converted to their real JPY equivalents). Some real-money items are priced as a bundle with another item (noted where applicable) &mdash; owning multiple items in the same bundle only adds that bundle's price once to the total.<br>
           Covers all 12 categories (Shoes, Necklace, Large Placeable Items, Outfit, Hairstyle, Face Accessory, Head Accessory, Hair Accessory, Props, Mask, Small Placeable Items, Cape) plus Music Sheets. Items are grouped by season/day rather than by category.<br>
-          <b><svg class="inline-icon" width="14" height="14"><use href="#i-warning"/></svg> The costs listed here are approximate estimates only.</b> Actual amounts may differ due to how wiki data, bundle pricing, and currency rounding are interpreted. No accuracy is guaranteed &mdash; please use this as a reference only.`, `成本数据整理自 <a href="https://sky-children-of-the-light.fandom.com/wiki/Shoes" target="_blank" rel="noopener noreferrer">Sky: Children of the Light Wiki（英文版）</a>各物品的「入手方法（Source）」「成本（Cost）」一览表。<br>
-          货币有<b>蜡烛</b>（普通物品的基本货币）、<b>升华蜡烛</b>（筑巢工坊家具和部分常驻物品用的特殊货币）、<b>爱心</b>、<b>季之心</b>（季卡终极礼物）和<b>实际金额（日元）</b>。实际金额按日本 App Store 价格档换算（Wiki 是美元标价，已换成各档的实际日元价）。部分付费物品是与其他物品的套装价（会注明），套装内多件都标记持有时，合计只算一次套装价。<br>
-          覆盖全部 12 个分类（鞋子、项链、大型放置物、服装、发型、面饰、头饰、发饰、携带物、面具、小型放置物、斗篷），另含乐谱。按季节・活动分组显示，不按分类。<br>
-          <b><svg class="inline-icon" width="14" height="14"><use href="#i-warning"/></svg> 这里的成本只是参考估算。</b>受 Wiki 数据、套装价解读、换算取整等影响，可能与实际金额有出入，不保证准确，请仅作参考。`)}
+          <b><svg class="inline-icon" width="14" height="14"><use href="#i-warning"/></svg> The costs listed here are approximate estimates only.</b> Actual amounts may differ due to how wiki data, bundle pricing, and currency rounding are interpreted. No accuracy is guaranteed &mdash; please use this as a reference only.`, `<a href="https://sky-children-of-the-light.fandom.com/wiki/Shoes" target="_blank" rel="noopener noreferrer">Sky: Children of the Light Wiki（英語版）</a>の「入手方法(Source)」「コスト(Cost)」の一覧表を基に、各アイテムの実際の入手コストをまとめています。<br>
+          通貨は<b>キャンドル</b>（通常アイテムの基本通貨）・<b>星のキャンドル</b>（巣づくり工房の家具や一部の恒常アイテムで使う特別な通貨）・<b>ハート</b>・<b>実額（円）</b>の4種類があります。実額は日本のAppストア価格帯を基にした円換算です（Wikiは米ドル表記のため、Tierごとの実際の円価格に置き換えています）。実額のアイテムは、他のアイテムとのセット価格になっている場合があります（その場合は注記しています）。セット内の複数アイテムを所持済みにしても、合計額にはセット価格が1回分のみ加算されます。<br>
+          全12カテゴリ（シューズ・ネックレス・大きい設置アイテム・アウトフィット・ヘアスタイル・フェイスアクセサリー・ヘッドアクセサリー・ヘアアクセサリー・持ち物アイテム・マスク・小さい設置アイテム・ケープ）に加え、楽譜にも対応しています。カテゴリ分けはせず、季節・日々ごとにまとめて表示しています。<br>
+          <b><svg class="inline-icon" width="14" height="14"><use href="#i-warning"/></svg> ここに記載しているコストはあくまで目安・概算です。</b>Wikiの情報やセット価格の解釈、円換算の丸めなどにより、実際の金額と差が生じる場合があります。正確な金額の保証はできませんので、参考程度にご利用ください。`)}
         </div>
 
         <div class="cost-summary-card">

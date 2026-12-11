@@ -33,6 +33,7 @@ let rows = [];
 let settings = null;
 let token = 0;
 let confirmId = null;
+let updatingCurrency = false;
 
 function readJson(key, fb) { try { const v = JSON.parse(localStorage.getItem(nsKey(key))); return v == null ? fb : v; } catch (e) { return fb; } }
 function writeJson(key, v) { try { localStorage.setItem(nsKey(key), JSON.stringify(v)); } catch (e) { /* noop */ } }
@@ -104,7 +105,7 @@ async function loadImages(my) {
 
 function currency() {
   const c = readJson('wishOwnCurrency', {});
-  return { candle: Math.max(0, Number(c.candle) || 0), heart: Math.max(0, Number(c.heart) || 0) };
+  return { candle: Math.max(0, Number(c.candle) || 0), heart: Math.max(0, Number(c.heart) || 0), seasonHeart: Math.max(0, Number(c.seasonHeart) || 0) };
 }
 function setCurrency(field, value) {
   const c = readJson('wishOwnCurrency', {});
@@ -123,6 +124,8 @@ function fmtDate(d) { return t(`${d.getMonth() + 1}月${d.getDate()}日`, `${d.g
 function costLabel(c) {
   if (c.type === 'candle') return t(`キャンドル ${c.value}`, `${c.value} candles`);
   if (c.type === 'heart') return t(`ハート ${c.value}`, `${c.value} hearts`);
+  if (c.type === 'seasonHeart') return pickLang(`${c.value} Season Hearts`, `季之心 ${c.value} 颗`);
+  if (c.type === 'reward') return pickLang('Season Pass reward', '季卡奖励');
   if (c.type === 'money') return c.value ? t(`課金 ${Number(c.value).toLocaleString()}円`, `Paid ¥${Number(c.value).toLocaleString()}`) : t('課金', 'Paid');
   if (c.type === 'ticket') return t('チケット', 'Tickets');
   if (c.type === 'na') return t('交換なし', 'Not purchasable');
@@ -135,7 +138,7 @@ function render() {
   const cur = currency();
   const dl = deadlineDate();
   const daysLeft = dl ? Math.max(0, Math.ceil((dl - Date.now()) / DAY)) : null;
-  let cumC = 0, cumH = 0;
+  let cumC = 0, cumH = 0, cumSeasonHeart = 0;
   const perDay = settings.perDay;
   const now = new Date();
   const lines = rows.map((row, idx) => {
@@ -152,6 +155,11 @@ function render() {
         status = t(`あと${need}本・${fmtDate(when)}ごろ（${days}日後）`, `${need} more · around ${fmtDate(when)} (${days}d)`);
         cls = inTime ? 'soon' : 'late';
       } else { status = t(`あとハート${need}`, `${need} more hearts`); cls = 'soon'; }
+    } else if (row.cost.type === 'seasonHeart') {
+      cumSeasonHeart += Number(row.cost.value) || 0;
+      const need = Math.max(0, cumSeasonHeart - cur.seasonHeart);
+      status = need > 0 ? pickLang(`${need} more Season Hearts`, `尚缺季之心 ${need} 颗`) : pickLang('Enough Season Hearts', '季之心已足够');
+      cls = need > 0 ? 'soon' : 'ok';
     } else { status = t('本数の計算には入りません', 'Not counted in candles'); cls = 'other'; }
     const first = idx === 0, last = idx === rows.length - 1;
     return `<li class="wp-row ${cls}">
@@ -181,6 +189,7 @@ function render() {
     <section class="wp-summary">
       <label class="wp-field"><span>${t('いまのキャンドル', 'Candles now')}</span><input class="fun-input" type="number" inputmode="numeric" min="0" data-cur="candle" value="${cur.candle}"></label>
       <label class="wp-field"><span>${t('いまのハート', 'Hearts now')}</span><input class="fun-input" type="number" inputmode="numeric" min="0" data-cur="heart" value="${cur.heart}"></label>
+      <label class="wp-field"><span>${pickLang('Season Hearts now', '持有季之心')}</span><input class="fun-input" type="number" inputmode="numeric" min="0" data-cur="seasonHeart" value="${cur.seasonHeart}"></label>
       <label class="wp-field"><span>${t('1日に集める本数', 'Candles per day')}</span><input class="fun-input" type="number" inputmode="numeric" min="1" max="999" data-set="perDay" value="${perDay}"></label>
       <div class="wp-field"><span>${t('期限', 'Deadline')}</span>
         <div class="fun-chips">
@@ -192,6 +201,8 @@ function render() {
     </section>
 
     ${rows.length ? `<section class="wp-result">
+      <div class="wp-big" style="grid-column:1/-1"><span>${pickLang('Season Hearts total', '季之心合计')}</span><b id="wpSumSeasonHeart">${cumSeasonHeart.toLocaleString()}</b><small>${pickLang(`${Math.max(0, cumSeasonHeart - cur.seasonHeart)} short`, `尚缺 ${Math.max(0, cumSeasonHeart - cur.seasonHeart)} 颗`)}</small></div>
+      <p class="wp-note" style="grid-column:1/-1">${pickLang('Season Hearts are counted separately. Daily candle estimates apply to candle exchanges only.', '季之心单独计算；每日蜡烛收集量与预计日期仅适用于蜡烛兑换物品。')}</p>
       <div class="wp-big"><span>${t('全部そろえるのに', 'To get everything')}</span><b>${needC.toLocaleString()}</b><small>${t('本たりません', 'candles short')}</small></div>
       ${needC > 0 ? `<div class="wp-big"><span>${dl ? t(`期限（${fmtDate(dl)}）まで${daysLeft}日`, `${daysLeft} days to ${fmtDate(dl)}`) : t('期限なし', 'No deadline')}</span><b>${pace != null ? pace.toLocaleString() : '—'}</b><small>${t('本／日 あれば間に合います', 'candles/day needed')}</small></div>
       <p class="wp-note">${t(`1日${perDay}本なら、あと${allDays}日（${fmtDate(new Date(Date.now() + allDays * DAY))}ごろ）で全部そろいます。`, `At ${perDay}/day, you’ll have everything in ${allDays} days.`)}${pace != null && pace > perDay ? t(' このままだと期限に間に合わないものがあります。', ' Some items won’t make the deadline at this pace.') : ''}</p>` : `<p class="wp-note ok">${t('今のキャンドルで、欲しいもの（キャンドルで交換できるもの）が全部そろいます！', 'You can afford everything on your list right now!')}</p>`}
@@ -234,7 +245,14 @@ function onClick(e) {
 }
 function onChange(e) {
   const el = e.target;
-  if (el.dataset.cur) { setCurrency(el.dataset.cur, el.value); render(); return; }
+  if (el.dataset.cur) {
+    // 重建输入区会触发原输入框的 blur/change，避免在 innerHTML 更新中再次重绘。
+    if (updatingCurrency) return;
+    updatingCurrency = true;
+    try { setCurrency(el.dataset.cur, el.value); render(); }
+    finally { updatingCurrency = false; }
+    return;
+  }
   if (el.dataset.set === 'perDay') { settings.perDay = Math.min(999, Math.max(1, Math.floor(Number(el.value) || 1))); writeJson(SETTINGS_KEY, settings); render(); return; }
   if (el.dataset.set === 'date') { settings.date = el.value; writeJson(SETTINGS_KEY, settings); render(); }
 }

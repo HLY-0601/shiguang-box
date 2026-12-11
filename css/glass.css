@@ -1,0 +1,88 @@
+/* ================================================================
+   glass.css — Apple Liquid Glass 液态玻璃材质层
+   真折射引擎：hyalite v0.5.0（MIT © 2026 VII-Cae，
+   https://github.com/VII-Cae/hyalite--liquid-glass），vendored 于
+   js/hyalite.js，挂载逻辑见 js/glass.js。
+   只换材质：不改版式、不改配色令牌（群青体系保持）、不动存储键。
+   玻璃化表面克制在浮动 chrome（dock / 弹窗 sheet / 抽屉 / toast）
+   流内卡片不挂透镜（矮卡整卡落进折射带会发灰，收益也低）。
+   不支持 SVG backdrop-filter 的浏览器（非 Chromium）自动回退
+   blur+saturate 毛玻璃，边缘光（--hyalite-edge）仍在。
+   ================================================================ */
+
+:root {
+  --glass-surface: rgba(255, 255, 255, 0.80);
+  --glass-surface-soft: rgba(255, 255, 255, 0.66);
+  --glass-shadow: 0 18px 44px rgba(30, 45, 90, 0.14);
+}
+[data-theme="dark"] {
+  --glass-surface: rgba(26, 31, 53, 0.80);
+  --glass-surface-soft: rgba(26, 31, 53, 0.66);
+  --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+}
+
+/* 环境光晕：给玻璃提供可弯折的背景（群青雾，深浅两套）。
+   着せ替え（自定义主题/壁纸）开启时不叠加，避免和用户壁纸打架。 */
+html:not([data-hub-theme]) body {
+  background-image:
+    radial-gradient(58vw 44vw at 88% -8%, rgba(124, 147, 232, 0.30), transparent 62%),
+    radial-gradient(46vw 38vw at -10% 96%, rgba(38, 66, 139, 0.20), transparent 60%),
+    radial-gradient(34vw 28vw at 42% 112%, rgba(232, 121, 249, 0.12), transparent 62%);
+  background-attachment: fixed;
+}
+html[data-theme="dark"]:not([data-hub-theme]) body {
+  background-image:
+    radial-gradient(58vw 44vw at 88% -8%, rgba(124, 147, 232, 0.26), transparent 62%),
+    radial-gradient(46vw 38vw at -10% 96%, rgba(38, 66, 139, 0.40), transparent 60%),
+    radial-gradient(34vw 28vw at 42% 112%, rgba(124, 58, 237, 0.18), transparent 62%);
+}
+
+/* ── 玻璃表面：材质契约 ──
+   backdrop-filter 走 --hyalite（引擎写入的 SVG 折射滤镜），
+   未挂载/不支持时回退毛玻璃；box-shadow 首层是引擎的锐利边缘光。 */
+.site-dock,
+.pf-modal-card,
+.modal-card,
+.pf-drawer,
+.hub-refresh-toast {
+  backdrop-filter: var(--hyalite, blur(16px) saturate(1.55));
+  -webkit-backdrop-filter: var(--hyalite, blur(16px) saturate(1.55));
+}
+
+/* dock：原本就是 --hub-card-glass 半透明，只换滤镜 + 边缘光 */
+.site-dock {
+  background: var(--glass-surface);
+  box-shadow: var(--hyalite-edge, none), 0 -6px 24px rgba(30, 45, 90, 0.10);
+}
+[data-theme="dark"] .site-dock {
+  box-shadow: var(--hyalite-edge, none), 0 -6px 24px rgba(0, 0, 0, 0.30);
+}
+
+/* 弹窗 sheet / 抽屉：不透明卡面改半透明玻璃面，保留原阴影层级 */
+.pf-modal-card,
+.modal-card,
+.pf-drawer {
+  background: var(--glass-surface);
+  box-shadow: var(--hyalite-edge, none), var(--glass-shadow);
+}
+
+/* toast：小元素，边缘光即可 */
+.hub-refresh-toast {
+  background: var(--glass-surface);
+  box-shadow: var(--hyalite-edge, none), 0 6px 24px rgba(0, 0, 0, 0.15);
+}
+
+
+/* 无障碍：用户要求降低透明度时，回到不透明卡面（与 chrome.css 既有约定一致） */
+@media (prefers-reduced-transparency: reduce) {
+  .site-dock,
+  .pf-modal-card,
+  .modal-card,
+  .pf-drawer,
+  .hub-refresh-toast {
+    background: var(--hub-card);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  html:not([data-hub-theme]) body { background-image: none; }
+}

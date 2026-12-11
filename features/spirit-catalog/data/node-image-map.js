@@ -18,6 +18,21 @@
    画像が無いノードについて、このマップを次に参照する。
    ================================================================ */
 export const GENERIC_ITEM_IMG = {
+  // 汇聚季（beta）本地透明图标
+  '訓練生の祝福（小）': 'assets/season-gathering/cadet_blessing_10.webp',
+  '訓練生の祝福（大）': 'assets/season-gathering/cadet_blessing_14.webp',
+  '訓練生のしずく（小）': 'assets/season-gathering/cadet_droplet_10.webp',
+  '訓練生のしずく（大）': 'assets/season-gathering/cadet_droplet_12.webp',
+  '訓練生の壺': 'assets/season-gathering/cadet_prop_jar.webp',
+  '森林官の祝福': 'assets/season-gathering/forester_blessing.webp',
+  '森林官の壺': 'assets/season-gathering/forester_prop_jar.webp',
+  '斥候のしずく（小）': 'assets/season-gathering/scout_droplet_10.webp',
+  '斥候のしずく（大）': 'assets/season-gathering/scout_droplet_14.webp',
+  '斥候の祝福': 'assets/season-gathering/scout_blessing.webp',
+  '生徒の祝福': 'assets/season-gathering/student_blessing.webp',
+  '生徒の壺': 'assets/season-gathering/student_prop_jar.webp',
+  'ハート（感嘆）': 'assets/season-gathering/cadet_heart_exclaim.webp',
+  'フレンドシップ': 'assets/season-gathering/cadet_friendship.webp',
   '祝福': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/3/3c/1CandleSpell.png/revision/latest/scale-to-width-down/51',
   '小さな祝福': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/3/3c/1CandleSpell.png/revision/latest/scale-to-width-down/51',
   '特別な祝福': 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/2/28/Special-event-spell-icon.png/revision/latest/scale-to-width-down/51',

@@ -12,10 +12,13 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.11.5',
-    title: { ja: 'コスト表にシーズンハート、絞り込みを少ない手数に、ツール名を整理', en: 'Season Hearts in the cost list, fewer taps to filter, tidier tool names' },
+    version: '2026.12.11.6',
+    title: { ja: '楽譜づくりを新版に、精霊ツリーの価格を補正、画面にガラス感', en: 'Rebuilt sheet-music maker, corrected spirit-tree prices, a glassier chrome' },
     date: '2026-12-11',
     items: [
+      { type: 'new', ja: '楽譜づくりを作り直しました。ゲームパッドでの演奏と入力、弾いたフレーズの録音、譜面の全画面表示（PDF印刷）、演奏中の画面消灯防止、段落の目印、範囲のコピー・反転・上下反転・移調・繰り返し貼り付け、MIDI（複数楽器）の読み込みに対応しています。これまでの練習記録はそのまま引き継ぎます。', en: 'Rebuilt the sheet-music maker: gamepad play and input, recording your phrases into a new song, a full-screen sheet with PDF print, keeping the screen awake while playing, section markers, range tools (copy, reverse, flip, transpose, repeat paste) and MIDI import with multiple instruments. Existing practice records carry over.', route: 'tai-score' },
+      { type: 'fix', ja: '精霊ツリーの価格を47か所直しました（42件のハートのノードにキャンドル3本を追加、Blue Birdの案内人の5件をハート払いに）。ノードのIDは変わっていないので、所持のチェックはそのまま使えます。あわせて「集いの季節」の5体の精霊ツリーを、他の季節と同じ3列の形で足しました（案内人の帽子はキャンドル32＋無料のハート、季節パスのツリーはマスクとマントが各シーズンハート2、ペンダントは無料）。', en: 'Corrected 47 spirit-tree prices (42 heart nodes now also cost 3 candles; five Blue Bird guide items are paid in hearts). Node IDs are unchanged, so your checkmarks still apply. Also added the five Season of Gathering spirit trees in the same 3-column layout as other seasons.', route: 'spirit-catalog' },
+      { type: 'improve', ja: '画面の一部にガラス風の質感を入れました（下のバー、ポップアップや下から出るシート、ツールの引き出し、トースト）。深色・浅色の両方に対応し、壁紙を自分で設定している時は重ねません。ガラスが使えない環境では従来のすりガラス、動きを減らす設定では不透明のまま表示します。', en: 'Parts of the interface now have a glass feel: the bottom bar, pop-ups and bottom sheets, the tools drawer and toasts. Works in light and dark, and stays off custom wallpapers. Environments without blur fall back to frosted glass, and reduced-motion/reduced-transparency settings keep it opaque.', route: '' },
       { type: 'new', ja: 'ほしいもの計画で季之心（シーズンハート）を扱えるようにしました。欲しいものに季卡の究極の贈り物を入れると、1件ずつ「あと季之心が何個か」を出し、合計（必要な数と足りない数）もまとめて表示します。所持季之心の入力欄も足しました。', en: 'Wishlist Plan now handles Season Hearts: Ultimate Gifts on your list show how many more Season Hearts each one needs, with a total (needed and short) plus a field for how many you have.', route: 'wish-plan' },
       { type: 'improve', ja: '中国語表示に残っていた短い日本語（今日の目標・お気に入りが空の時の案内・光の翼の説明・ダッシュボードを表示 など20数か所）をまとめて中国語にしました。', en: 'Translated the remaining short Japanese strings in the Chinese UI (daily goal, empty favorites, wing notes, "Show dashboard" and about 20 more).', route: 'wings' },
       { type: 'fix', ja: '中国語表示に残っていた日本語を直しました（カテゴリ名の「〜チェック」→「〜清单」、戻るリンク、アイテム別コストの説明文をまるごと中国語に。通貨の説明には季之心も足しています）。', en: 'Fixed Japanese left in the Chinese UI: category titles now read "〜清单", the back link and the whole Item Costs description are in Chinese, and the currency list mentions Season Hearts.', route: 'item', sub: 'cost' },

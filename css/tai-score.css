@@ -93,7 +93,7 @@
 .tai-score-view .card { background: var(--card); border-radius: var(--r); padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0.5px 1px rgba(0,0,0,0.04); margin-bottom: 14px; }
 .tai-score-view .card p { font-size: 13px; line-height: 1.8; color: var(--text); }
 .tai-score-view .card a { color: var(--pink-d); text-decoration: underline; text-underline-offset: 2px; }
-.tai-score-view .hint { font-size: 12px; color: var(--text-2); line-height: 1.7; }
+.tai-score-view .hint { font-size: 12.5px; color: var(--text-2); line-height: 1.7; }
 
 /* ── ヒーローバナー ── */
 .tai-score-view .banner {
@@ -129,6 +129,17 @@
   .tai-score-view .banner-nums { gap: 16px; }
   .tai-score-view .bnum-val { font-size: 22px; }
 }
+/* 数字2つ＋説明1行にまとめた低いバナー（ライブラリの曲リストを上へ寄せるため） */
+.tai-score-view .banner.banner-compact { padding: 12px 14px; margin-top: 0; }
+.tai-score-view .banner-compact .banner-inner { gap: 12px; }
+.tai-score-view .banner-compact .banner-icon-wrap { width: 44px; height: 44px; border-width: 1.5px; }
+.tai-score-view .banner-compact .banner-icon { font-size: 20px; display: inline-flex; }
+.tai-score-view .banner-compact .banner-icon .inline-icon { stroke: #fff; color: #fff; }
+.tai-score-view .banner-compact .banner-nums { gap: 16px; flex-wrap: wrap; row-gap: 2px; }
+.tai-score-view .banner-compact .bnum { display: flex; align-items: baseline; gap: 5px; }
+.tai-score-view .banner-compact .bnum-val { font-size: 22px; letter-spacing: -0.02em; }
+.tai-score-view .banner-compact .bnum-lbl { font-size: 12px; margin-top: 0; letter-spacing: 0.02em; opacity: 0.88; }
+.tai-score-view .banner-desc { font-size: 12.5px; line-height: 1.5; margin-top: 4px; opacity: 0.92; letter-spacing: 0.02em; }
 
 /* ── ページ見出し ── */
 
@@ -143,8 +154,27 @@
 .tai-score-view .view-section.active { display: block; }
 
 /* ── ライブラリ ── */
-.tai-score-view .lib-toolbar { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-.tai-score-view .lib-toolbar .lib-search { flex-basis: 100%; }
+.tai-score-view .lib-toolbar { display: flex; gap: 8px; margin-top: 12px; }
+.tai-score-view .lib-toolbar .lib-search { min-width: 0; }
+.tai-score-view .lib-toolbar .new-song-btn { flex-shrink: 0; }
+.tai-score-view .new-song-btn:active, .tai-score-view .lib-import-btn:active, .tai-score-view .song-card-del:active { transform: scale(0.97); }
+/* 2段目: 使う頻度の低い「読み込む」「全曲書き出し」は小さめのボタンに */
+.tai-score-view .lib-toolbar-sub { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.tai-score-view .lib-sub-btn { background: var(--card); border: 1px solid var(--sep); color: var(--text-2); }
+/* ほかの形式から作る（音声・動画／楽譜画像／MIDI） */
+.tai-score-view .lib-import { margin-top: 12px; background: var(--card); border-radius: var(--r-sm); box-shadow: 0 1px 4px rgba(0,0,0,0.05); overflow: hidden; }
+.tai-score-view .lib-import-label { font-size: 12.5px; font-weight: 700; color: var(--text-2); letter-spacing: 0.03em; padding: 9px 12px 3px; }
+.tai-score-view .lib-import-btn {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+  padding: 8px 12px; min-height: 40px; color: var(--text); border-top: 1px solid var(--sep);
+}
+.tai-score-view .lib-import-label + .lib-import-btn { border-top: 0; }
+.tai-score-view .lib-import-btn .inline-icon { flex-shrink: 0; }
+.tai-score-view .lib-import-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.tai-score-view .lib-import-desc { font-size: 12.5px; color: var(--text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .tai-score-view .new-song-btn:active, .tai-score-view .lib-import-btn:active, .tai-score-view .song-card-del:active { transform: none; opacity: 0.7; }
+}
 .tai-score-view .lib-search {
   flex: 1; background: var(--card); border: 1.5px solid var(--sep); border-radius: var(--r-sm);
   padding: 10px 12px; font-size: 16px; color: var(--text);
@@ -156,36 +186,35 @@
 }
 .tai-score-view .new-song-btn.secondary { background: var(--card); color: var(--text); border: 1px solid var(--sep); }
 .tai-score-view .lib-sort-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.tai-score-view .lib-sort-row select { flex: 1 1 0; min-width: 0; }
+.tai-score-view .lib-sort-row .mini-btn { background: var(--card); border: 1px solid var(--sep); color: var(--text-2); white-space: nowrap; }
 .tai-score-view .lib-sort-row label { font-size: 12.5px; color: var(--text-2); font-weight: 600; white-space: nowrap; }
 .tai-score-view .lib-sort-row select {
-  flex: 1; background: var(--card); border: 1.5px solid var(--sep); border-radius: var(--r-sm);
+  background: var(--card); border: 1.5px solid var(--sep); border-radius: var(--r-sm);
   padding: 8px 10px; font-size: 13px; font-weight: 600; color: var(--text);
 }
 .tai-score-view .lib-sort-row select:focus { outline: none; border-color: var(--pink); }
 .tai-score-view .lib-sort-row .mini-btn { flex-shrink: 0; }
-.tai-score-view .test-feature-details { margin-top: 10px; }
-.tai-score-view .test-feature-summary {
-  cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--text-2);
-  padding: 8px 12px; background: var(--card); border: 1px solid var(--sep); border-radius: var(--r-sm);
-  list-style: none; display: flex; align-items: center; gap: 6px; user-select: none;
-}
-.tai-score-view .test-feature-summary::-webkit-details-marker { display: none; }
-.tai-score-view .test-feature-summary::before {
-  content: ''; display: inline-block; width: 9px; height: 9px;
-  background-color: var(--text-3);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  -webkit-mask-size: contain; mask-size: contain;
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  transition: transform 0.15s;
-}
-.tai-score-view .test-feature-details[open] .test-feature-summary::before { transform: rotate(90deg); }
-.tai-score-view .test-feature-body { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .tai-score-view .song-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 .tai-score-view .song-card { background: var(--card); border-radius: var(--r); padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0.5px 1px rgba(0,0,0,0.04); }
-.tai-score-view .song-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tai-score-view .song-card { cursor: pointer; }
+.tai-score-view .song-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.tai-score-view .song-card-name { flex: 1; min-width: 0; }
+/* 削除は「開く」「複製」から離して右上の小さなアイコンに（押し間違い防止） */
+.tai-score-view .song-card-del {
+  flex-shrink: 0; width: 32px; height: 32px; margin: -5px -5px 0 0; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; color: var(--text-2);
+}
+.tai-score-view .song-card-del .inline-icon { stroke: var(--text-2); color: var(--text-2); }
+.tai-score-view .song-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.tai-score-view .song-chip {
+  display: inline-flex; align-items: baseline; gap: 4px; background: var(--bg); color: var(--text);
+  font-size: 12.5px; font-weight: 600; padding: 3px 8px; border-radius: 7px; font-variant-numeric: tabular-nums;
+}
+.tai-score-view .song-chip-k { color: var(--text-2); font-weight: 600; letter-spacing: 0.02em; }
+.tai-score-view .song-card-results { margin-top: 7px; font-size: 12.5px; color: var(--text-2); line-height: 1.6; }
 .tai-score-view .song-card-name { font-size: 15px; font-weight: 700; overflow-wrap: break-word; word-break: break-word; }
-.tai-score-view .song-card-meta { font-size: 12px; color: var(--text-2); margin-top: 3px; }
+.tai-score-view .song-card-meta { font-size: 12.5px; color: var(--text-2); margin-top: 3px; }
 .tai-score-view .song-card-btns { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 .tai-score-view .mini-btn {
   background: var(--bg); color: var(--text); font-size: 12.5px; font-weight: 600;
@@ -262,6 +291,35 @@
 .tai-score-view .frame-clipboard-hint { font-size: 12px; color: var(--text-2); }
 
 .tai-score-view .last-result-row { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; font-size: 12px; color: var(--text-2); }
+/* よく間違えるマス（苦手マスの記録）。押すとそのマスへ。「苦手なマスを練習」は同じ行の最後 */
+.tai-score-view .practice-section-select {
+  display: block; margin: 8px 0 12px; width: 100%; max-width: 280px; padding: 7px 10px; border: 1px solid var(--sep); border-radius: 8px;
+  background: var(--card); color: var(--text); font: inherit; font-size: 13px;
+}
+.tai-score-view .practice-section-select[hidden] { display: none; }
+.tai-score-view .weak-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 2px 0 6px; }
+.tai-score-view .weak-label { font-weight: 600; letter-spacing: 0.02em; }
+/* 試験の履歴（直近5回）。ノーミスは緑 */
+.tai-score-view .test-history-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 2px; }
+.tai-score-view .test-history-chip { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--sep); font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.tai-score-view .test-history-chip.pass { border-color: var(--green); color: color-mix(in srgb, var(--green) 55%, var(--text)); font-weight: 700; }
+/* ライブラリの「復習どき」 */
+.tai-score-view .song-chip.review-chip { background: var(--pink-btn); color: #fff; font-weight: 700; letter-spacing: 0.02em; }
+.tai-score-view .weak-chip {
+  border: 1px solid var(--sep); background: var(--card); color: var(--text); border-radius: 999px;
+  padding: 2px 8px; font: inherit; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.tai-score-view .weak-chip:active, .tai-score-view .weak-practice-btn:active, .tai-score-view .weak-reset-btn:active { transform: scale(0.95); }
+/* 記録をリセット（控えめな文字のボタン。押すと確認が出る） */
+.tai-score-view .weak-reset-btn {
+  border: 0; background: none; color: var(--text-2); padding: 3px 6px; border-radius: 999px;
+  font: inherit; font-size: 11.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.tai-score-view .weak-practice-btn {
+  border: 0; background: var(--pink-btn); color: #fff; border-radius: 999px;
+  padding: 3px 10px; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) { .tai-score-view .weak-chip:active, .tai-score-view .weak-practice-btn:active, .tai-score-view .weak-reset-btn:active { transform: none; } }
 
 /* 🎨 作曲モードのタイムライン専用トークン（.compose-overlayの中だけに閉じる） */
 .tai-score-view .compose-overlay {
@@ -281,7 +339,7 @@
   background: var(--timeline-lane-bg); border-radius: var(--r-sm);
 }
 .tai-score-view .frame-strip.view-tile {
-  flex-wrap: wrap; align-content: flex-start;
+  flex-wrap: wrap; align-content: flex-start; align-items: flex-start;
   row-gap: 20px; column-gap: 10px;
   padding: 14px 10px 16px;
   max-height: min(38vh, 320px);
@@ -292,7 +350,7 @@
   border: 1.5px solid var(--timeline-tile-border);
   border-radius: 12px; padding: 7px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; width: 82px; flex-shrink: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; width: 82px; flex-shrink: 0; box-sizing: border-box;
   position: relative; cursor: pointer;
   transition: background 0.1s, border-color 0.1s;
 }
@@ -328,8 +386,15 @@
   background: var(--pink-btn); color: #fff; font-size: 8.5px; font-weight: 700;
   border-radius: 8px; padding: 1px 5px; line-height: 1.3; white-space: nowrap; pointer-events: none;
 }
+.tai-score-view .frame-len-badge {
+  position: absolute; bottom: -8px; right: -6px;
+  background: var(--blue); color: #fff; font-size: 9px; font-weight: 800;
+  border-radius: 8px; padding: 1px 5px; line-height: 1.3; white-space: nowrap; pointer-events: none;
+}
+.tai-score-view .frame-box.len-short .frame-len-badge { background: var(--orange, #FF9500); }
+.tai-score-view .frame-box.column-mode .frame-len-badge { bottom: -9px; right: 50%; transform: translateX(50%); font-size: 7.5px; padding: 0 3px; }
 .tai-score-view .add-frame-btn {
-  width: 82px; min-height: 96px; flex-shrink: 0; border: 2px dashed var(--sep); border-radius: 12px;
+  width: 82px; min-height: 64px; align-self: stretch; flex-shrink: 0; border: 2px dashed var(--sep); border-radius: 12px; background: transparent; cursor: pointer;
   display: flex; align-items: center; justify-content: center; color: var(--text-2); font-size: 26px;
 }
 .tai-score-view .frame-strip.view-column {
@@ -352,6 +417,14 @@
   --col-sep-stroke: var(--sep); --col-off-fill: var(--note-off);
 }
 .tai-score-view .frame-column-svg { width: 100%; height: auto; display: block; }
+/* 縦列表示で長いマスは、拍数ぶん横に伸ばし、伸びた部分に音が続いていることを示す線を引く */
+.tai-score-view .frame-box.column-mode.len-long { width: calc(38px * var(--len, 1)); }
+.tai-score-view .frame-box.column-mode.len-long .frame-column-svg { width: 32px; }
+.tai-score-view .frame-box.column-mode.len-long:not(.is-empty) {
+  background-image: linear-gradient(var(--note-on), var(--note-on));
+  background-size: calc(100% - 42px) 3px; background-position: right 5px center; background-repeat: no-repeat;
+}
+.tai-score-view .frame-box.column-mode.len-long.selected:not(.is-empty) { background-image: linear-gradient(#fff, #fff); }
 .tai-score-view .frame-box.column-mode .frame-index {
   top: auto; bottom: -9px; left: 50%; transform: translateX(-50%);
   font-size: 8px; padding: 0 3px; background: transparent; color: var(--text-2);
@@ -383,6 +456,17 @@
   width: 100%; max-width: 680px;
 }
 .tai-score-view .current-frame-label { font-size: 12.5px; color: var(--text-2); font-weight: 600; margin-bottom: 10px; line-height: 1.5; }
+.tai-score-view .frame-len-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.tai-score-view .frame-len-label { font-size: 12.5px; font-weight: 700; color: var(--text-2); letter-spacing: 0.02em; flex-shrink: 0; cursor: help; }
+.tai-score-view .frame-len-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.tai-score-view .len-chip {
+  border: 0; background: var(--bg); color: var(--text); cursor: pointer;
+  min-width: 34px; height: 30px; padding: 0 6px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.tai-score-view .len-chip.base { box-shadow: inset 0 0 0 1.5px var(--sep); }
+.tai-score-view .len-chip.active { background: var(--pink-btn); color: #fff; box-shadow: none; }
+.tai-score-view .len-chip:active { transform: scale(0.92); }
 .tai-score-view .frame-bpm-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
 .tai-score-view .frame-bpm-toggle {
   display: flex; align-items: center; gap: 8px; font-size: 12.5px;
@@ -415,6 +499,14 @@
 .tai-score-view .piano-key .key-badge { top: 4px; left: 4px; right: auto; }
 .tai-score-view .piano-key.on .key-badge { color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.18); }
 [data-theme="dark"] .tai-score-view .key-badge { background: rgba(0,0,0,0.5); color: var(--text-2); }
+/* コントローラーのボタンの絵（controller-buttons.js）。文字の札より少し大きく、線は文字色 */
+.tai-score-view .key-badge.is-btn { padding: 1px; line-height: 0; color: var(--pink-d); }
+/* ツール全体の .inline-icon はピンク固定なので、ボタンの絵だけは置いた所の文字色に従わせる */
+.tai-score-view .ts-btn-glyph, .tai-score-view .sheet-n.btn .inline-icon { stroke: currentColor; color: inherit; }
+.tai-score-view .key-badge.is-btn .inline-icon { stroke-width: 2; }
+.tai-score-view .big-note.on .key-badge.is-btn, .tai-score-view .piano-key.on .key-badge.is-btn { color: #fff; background: rgba(0,0,0,0.16); }
+/* ひし形のマスは clip-path で角が切れるので、印は右上ではなく上の真ん中に置く（キーの文字も同じ） */
+.tai-score-view .big-note.diamond-shape .key-badge { top: 9%; right: auto; left: 50%; transform: translateX(-50%); }
 
 .tai-score-view .current-frame-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 .tai-score-view .current-frame-head .current-frame-label { margin-bottom: 0; }
@@ -477,6 +569,14 @@
 .tai-score-view .status-msg { font-size: 12.5px; color: var(--text-2); margin-top: 8px; line-height: 1.6; }
 .tai-score-view .status-msg.ok { color: var(--green); }
 .tai-score-view .status-msg.err { color: var(--red); }
+/* MIDIのパート選択 */
+.tai-score-view .midi-parts { margin-top: 12px; }
+.tai-score-view .midi-parts-list { display: flex; flex-direction: column; margin: 8px 0 12px; border: 1px solid var(--sep); border-radius: 12px; overflow: hidden; }
+.tai-score-view .midi-part-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; cursor: pointer; }
+.tai-score-view .midi-part-row + .midi-part-row { border-top: 1px solid var(--sep); }
+.tai-score-view .midi-part-row input[type=checkbox] { accent-color: var(--pink); width: 18px; height: 18px; flex-shrink: 0; margin: 0; }
+.tai-score-view .midi-part-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tai-score-view .midi-part-meta { flex-shrink: 0; font-size: 12px; color: var(--text-2); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
 
 .tai-score-view .sensitivity-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
 .tai-score-view .sensitivity-row label { font-size: 12.5px; color: var(--text-2); font-weight: 600; white-space: nowrap; }
@@ -484,9 +584,6 @@
 .tai-score-view .video-progress-bar { height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 12px 0 6px; }
 .tai-score-view .video-progress-fill { height: 100%; background: linear-gradient(90deg, var(--pink), #FF8FB3); width: 0%; transition: width 0.15s; }
 
-.tai-score-view footer { text-align: center; padding: 24px 16px; color: var(--text-2); font-size: 13px; border-top: 1px solid var(--sep); margin-top: 40px; line-height: 1.6; }
-.tai-score-view footer a { color: var(--pink-d); text-decoration: none; }
-.tai-score-view footer a.footer-inline-link { text-decoration: underline; text-underline-offset: 2px; }
 
 /* ── 演奏オーバーレイ（練習／試験／フリー演奏） ── */
 .tai-score-view .perf-overlay {
@@ -523,16 +620,180 @@
 }
 .tai-score-view .perf-key-label { font-size: clamp(15px, 5vw, 28px); font-weight: 700; line-height: 1; }
 .tai-score-view .perf-key-hint { font-size: clamp(9px, 2vw, 12px); font-weight: 700; opacity: 0.5; letter-spacing: 0.5px; }
+/* コントローラーのボタンの絵は、弾く時の手がかりなので文字の札より濃く・大きく出す */
+.tai-score-view .perf-key-hint.is-btn { opacity: 0.9; line-height: 0; color: var(--pink-d); }
+.tai-score-view .perf-key.hit .perf-key-hint.is-btn, .tai-score-view .perf-key.miss-flash .perf-key-hint.is-btn { color: inherit; }
+.tai-score-view .perf-key-hint.is-btn .inline-icon { width: clamp(16px, 5.5vw, 26px); height: clamp(16px, 5.5vw, 26px); stroke-width: 2; }
 .tai-score-view .perf-key:active, .tai-score-view .perf-key.pressed-flash { transform: scale(0.93); background: var(--pink-bg); color: var(--pink-d); }
 .tai-score-view .perf-key.target { background: var(--card); color: var(--pink-d); box-shadow: 0 0 0 3px var(--pink) inset; animation: tsPerfPulse 0.9s ease-in-out infinite; }
-.tai-score-view .perf-key.target.pr-dim { opacity: .45; animation: none; }
+/* ヒントの段階「うすい」「最初だけ」: 枠の濃さを「ふつう」のおよそ半分にし、文字はふだんの色のまま */
+.tai-score-view .perf-key.target.target-weak { color: var(--text-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pink) 45%, transparent) inset; animation-name: tsPerfPulseWeak; }
+@keyframes tsPerfPulseWeak {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--pink) 45%, transparent) inset; }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--pink) 45%, transparent) inset; }
+}
 .tai-score-view .perf-key.hit { background: var(--green); color: #fff; box-shadow: none; animation: none; }
 .tai-score-view .perf-key.miss-flash { background: var(--red); color: #fff; }
 @keyframes tsPerfPulse {
   0%, 100% { box-shadow: 0 0 0 3px var(--pink) inset; }
   50% { box-shadow: 0 0 0 7px var(--pink) inset; }
 }
+/* 練習モードの道具（ヒントの段階・次のマスを予告）。盤面と下の文言のあいだ */
+.tai-score-view .perf-practice-tools { flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; padding: 10px 4px 0; }
+.tai-score-view .perf-practice-tools[hidden], .tai-score-view .perf-preview[hidden] { display: none; }
+.tai-score-view .perf-hint-seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 10px; background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.tai-score-view .perf-hint-label { font-size: 11.5px; font-weight: 700; color: var(--text-2); letter-spacing: 0.04em; padding: 0 6px 0 8px; }
+.tai-score-view .perf-hint-btn {
+  border: 0; background: none; color: var(--text-2); border-radius: 8px; padding: 5px 9px; min-height: 30px;
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.tai-score-view .perf-hint-btn[aria-pressed="true"] { background: var(--pink-btn); color: #fff; }
+.tai-score-view .perf-hint-btn:active { transform: scale(0.95); }
+.tai-score-view .perf-preview-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); cursor: pointer; }
+.tai-score-view .perf-preview-toggle input { accent-color: var(--pink); width: 16px; height: 16px; margin: 0; }
+.tai-score-view .perf-preview { flex-shrink: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; padding: 8px 4px 0; font-size: 12px; color: var(--text-2); }
+.tai-score-view .perf-preview-label { font-weight: 700; letter-spacing: 0.04em; }
+.tai-score-view .perf-preview-chip { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--sep); background: var(--card); color: var(--text); font-weight: 600; }
+.tai-score-view .perf-tool-btn {
+  border: 1px solid var(--sep); background: var(--card); color: var(--text); border-radius: 999px;
+  padding: 5px 12px; min-height: 30px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.tai-score-view .perf-tool-btn[hidden] { display: none; }
+.tai-score-view .perf-tool-btn.active { border-color: var(--pink); color: var(--pink-d); }
+/* 練習を通し終えた後の「もう一周」などのボタン（下の文言のすぐ下） */
+.tai-score-view .perf-lap-actions { flex-shrink: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px 4px 0; }
+.tai-score-view .perf-lap-actions[hidden] { display: none; }
+.tai-score-view .perf-lap-btn {
+  border: 1px solid var(--sep); background: var(--card); color: var(--text); border-radius: 999px;
+  padding: 8px 14px; min-height: 36px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.tai-score-view .perf-lap-btn.primary { border-color: var(--pink-btn); background: var(--pink-btn); color: #fff; }
+.tai-score-view .perf-tool-btn:active, .tai-score-view .perf-lap-btn:active { transform: scale(0.95); }
+/* お手本の再生で今鳴っている音 */
+.tai-score-view .perf-key.demo-on { background: var(--pink-bg); color: var(--pink-d); }
+@media (prefers-reduced-motion: reduce) { .tai-score-view .perf-hint-btn:active, .tai-score-view .perf-tool-btn:active, .tai-score-view .perf-lap-btn:active { transform: none; } }
+@media (prefers-contrast: more) { .tai-score-view .perf-key.target.target-weak { box-shadow: 0 0 0 3px var(--pink) inset; animation-name: tsPerfPulse; } }
 .tai-score-view .perf-footer { flex-shrink: 0; text-align: center; font-size: 12.5px; color: var(--text-2); padding: 10px 4px 2px; }
+
+/* ── 譜面ビュー（全画面。曲の全マスを折り返して並べる。tai-score-sheet.js） ── */
+.tai-score-view .sheet-overlay {
+  display: none; flex-direction: column; position: fixed; inset: 0; z-index: 1170;
+  background: var(--bg);
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+           0 max(10px, env(safe-area-inset-left));
+  box-sizing: border-box;
+}
+.tai-score-view .sheet-overlay.open { display: flex; animation: tsSheetIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes tsSheetIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.tai-score-view .sheet-header { display: flex; align-items: center; gap: 10px; flex-shrink: 0; padding: 4px 4px 8px; }
+.tai-score-view .sheet-title-wrap { flex: 1; min-width: 0; }
+.tai-score-view .sheet-title { font-size: 17px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tai-score-view .sheet-meta { margin-top: 2px; font-size: 12px; color: var(--text-2); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tai-score-view .sheet-toolbar { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; flex-shrink: 0; padding: 0 4px 10px; }
+.tai-score-view .sheet-seg { display: inline-flex; padding: 2px; border-radius: 10px; background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.tai-score-view .sheet-seg-btn {
+  min-width: 40px; min-height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--text-2); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.tai-score-view .sheet-seg-btn[aria-pressed="true"] { background: var(--pink-btn); color: #fff; }
+.tai-score-view .sheet-collapse { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-size: 13px; color: var(--text); cursor: pointer; }
+.tai-score-view .sheet-collapse input { accent-color: var(--pink); width: 16px; height: 16px; margin: 0; }
+.tai-score-view .sheet-print-btn { margin-left: auto; padding: 7px 12px; }
+.tai-score-view .sheet-edit-btn { padding: 7px 12px; }
+.tai-score-view .sheet-body {
+  flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  /* 列の数は4の倍数（16分音符のグリッドなら4マス＝1拍）。tai-score-sheet.js が幅から --sheet-cols を決める */
+  display: grid; grid-template-columns: repeat(var(--sheet-cols, 4), minmax(0, 1fr)); align-content: start; gap: 14px 6px;
+  padding: 12px 4px calc(16px + env(safe-area-inset-bottom));
+  --sheet-w: 64px;
+}
+.tai-score-view .sheet-body.size-s { --sheet-w: 42px; gap: 11px 4px; }
+.tai-score-view .sheet-body.size-l { --sheet-w: 96px; gap: 18px 8px; }
+.tai-score-view .sheet-cell {
+  position: relative; min-width: 0; padding: 8%; border: 1px solid var(--sep); border-radius: 10px;
+  background: var(--card); cursor: pointer; font-family: inherit;
+}
+/* 4マスごとの区切り（拍の頭）を少しだけ強める */
+.tai-score-view .sheet-cell.beat { border-left: 2px solid var(--text-3); }
+.tai-score-view .sheet-cell:active { transform: scale(0.94); }
+.tai-score-view .sheet-cell.rest { background: transparent; }
+.tai-score-view .sheet-cell.selected { border-color: var(--pink-btn); box-shadow: 0 0 0 2px var(--pink-btn); }
+.tai-score-view .sheet-cell.playing { border-color: var(--green); box-shadow: 0 0 0 3px rgba(52,199,89,0.35); }
+.tai-score-view .sheet-dots { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, 1fr); aspect-ratio: 5 / 3; }
+/* 空いている15か所の薄い印（全マス共通なので1枚の mask で描く。2・4列目はひし形） */
+.tai-score-view .sheet-dots::before {
+  content: ''; position: absolute; inset: 0; background: var(--note-off);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 30'%3E%3Cg fill='%23000'%3E%3Ccircle cx='5' cy='5' r='3.6'/%3E%3Cpath d='M15 1.4 18.6 5 15 8.6 11.4 5z'/%3E%3Ccircle cx='25' cy='5' r='3.6'/%3E%3Cpath d='M35 1.4 38.6 5 35 8.6 31.4 5z'/%3E%3Ccircle cx='45' cy='5' r='3.6'/%3E%3Ccircle cx='5' cy='15' r='3.6'/%3E%3Cpath d='M15 11.4 18.6 15 15 18.6 11.4 15z'/%3E%3Ccircle cx='25' cy='15' r='3.6'/%3E%3Cpath d='M35 11.4 38.6 15 35 18.6 31.4 15z'/%3E%3Ccircle cx='45' cy='15' r='3.6'/%3E%3Ccircle cx='5' cy='25' r='3.6'/%3E%3Cpath d='M15 21.4 18.6 25 15 28.6 11.4 25z'/%3E%3Ccircle cx='25' cy='25' r='3.6'/%3E%3Cpath d='M35 21.4 38.6 25 35 28.6 31.4 25z'/%3E%3Ccircle cx='45' cy='25' r='3.6'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 30'%3E%3Cg fill='%23000'%3E%3Ccircle cx='5' cy='5' r='3.6'/%3E%3Cpath d='M15 1.4 18.6 5 15 8.6 11.4 5z'/%3E%3Ccircle cx='25' cy='5' r='3.6'/%3E%3Cpath d='M35 1.4 38.6 5 35 8.6 31.4 5z'/%3E%3Ccircle cx='45' cy='5' r='3.6'/%3E%3Ccircle cx='5' cy='15' r='3.6'/%3E%3Cpath d='M15 11.4 18.6 15 15 18.6 11.4 15z'/%3E%3Ccircle cx='25' cy='15' r='3.6'/%3E%3Cpath d='M35 11.4 38.6 15 35 18.6 31.4 15z'/%3E%3Ccircle cx='45' cy='15' r='3.6'/%3E%3Ccircle cx='5' cy='25' r='3.6'/%3E%3Cpath d='M15 21.4 18.6 25 15 28.6 11.4 25z'/%3E%3Ccircle cx='25' cy='25' r='3.6'/%3E%3Cpath d='M35 21.4 38.6 25 35 28.6 31.4 25z'/%3E%3Ccircle cx='45' cy='25' r='3.6'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.tai-score-view .sheet-cell.rest .sheet-dots::before { opacity: 0.45; }
+.tai-score-view .sheet-n { position: relative; display: block; margin: 14%; border-radius: 50%; background: var(--note-on); }
+.tai-score-view .sheet-n.dia { border-radius: 0; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); margin: 6%; }
+/* コントローラーのボタン表示（controller-buttons.js）。印の代わりにボタンの絵を出し、マスを一回り大きくする（sheet.js の SIZE_PX_BTN と同じ値） */
+.tai-score-view .sheet-body.btn-mode { --sheet-w: 96px; }
+.tai-score-view .sheet-body.btn-mode.size-s { --sheet-w: 64px; }
+.tai-score-view .sheet-body.btn-mode.size-l { --sheet-w: 128px; }
+.tai-score-view .sheet-n.btn { margin: 0; border-radius: 0; background: none; color: var(--note-on); font-style: normal; display: flex; align-items: center; justify-content: center; }
+/* 狭い画面でも読めるよう、位置の枠より少し大きく描く（隣の薄い印に少し掛かってもよい） */
+.tai-score-view .sheet-n.btn svg { flex: none; width: 118%; height: 118%; stroke-width: 2.1; overflow: visible; }
+.tai-score-view .sheet-idx {
+  position: absolute; top: -9px; left: -4px; padding: 0 4px; border-radius: 999px; background: var(--text-2); color: #fff;
+  font-size: 10px; font-weight: 700; line-height: 15px; letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
+}
+.tai-score-view .sheet-bpm {
+  position: absolute; bottom: -9px; right: -4px; padding: 0 4px; border-radius: 999px; background: var(--blue); color: #fff;
+  font-size: 9.5px; font-weight: 700; line-height: 15px;
+}
+.tai-score-view .sheet-len {
+  position: absolute; bottom: -9px; left: -4px; padding: 0 4px; border-radius: 999px; background: var(--text-2); color: var(--bg);
+  font-size: 9.5px; font-weight: 700; line-height: 15px;
+}
+.tai-score-view .sheet-body.size-s .sheet-idx { font-size: 9px; line-height: 13px; top: -8px; }
+.tai-score-view .sheet-rest-run {
+  align-self: center; justify-self: center; display: inline-flex; align-items: center; justify-content: center; max-width: 100%; min-height: 24px; padding: 2px 6px;
+  border: 1px dashed var(--sep); border-radius: 999px; color: var(--text-2); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden;
+}
+.tai-score-view .sheet-body.size-s .sheet-rest-run { font-size: 10px; padding: 1px 4px; }
+.tai-score-view .sheet-rest-run.playing { border-color: var(--green); color: var(--green); }
+@media (prefers-reduced-motion: reduce) {
+  .tai-score-view .sheet-overlay.open { animation: none; }
+  .tai-score-view .sheet-cell:active { transform: none; }
+}
+@media (prefers-contrast: more) {
+  .tai-score-view .sheet-cell { border-color: var(--text-2); }
+  .tai-score-view .sheet-cell.rest .sheet-dots::before { opacity: 1; }
+}
+
+/* ── 譜面ビューの印刷（#sheetPrintRoot は body の直下。tai-score-sheet.js の printSheet()）
+   画面では常に隠し、印刷の間（body.sheet-printing）だけ、ほかの要素を隠してこれだけを出す。色はテーマに関係なく白地 ── */
+.sheet-print-root { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 12mm 10mm; }
+  body.sheet-printing > *:not(#sheetPrintRoot) { display: none !important; }
+  body.sheet-printing { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  body.sheet-printing .sheet-print-root {
+    display: block; color: #1C1C1E; background: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet-print-root .sp-head { margin: 0 0 5mm; padding-bottom: 2.5mm; border-bottom: 0.4mm solid #1C1C1E; }
+  .sheet-print-root .sp-title { margin: 0; font-size: 18pt; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+  .sheet-print-root .sp-meta { margin: 1.5mm 0 0; font-size: 9pt; color: #48484A; letter-spacing: 0.02em; }
+  .sheet-print-root .sp-rows { display: flex; flex-direction: column; gap: 1.6mm; }
+  .sheet-print-root .sp-row { display: grid; grid-template-columns: repeat(var(--sp-cols), minmax(0, 1fr)); gap: 0 1.6mm; break-inside: avoid; page-break-inside: avoid; }
+  .sheet-print-root .sp-unit { display: flex; flex-direction: column; min-width: 0; }
+  .sheet-print-root .sp-lbl { display: flex; justify-content: space-between; height: 3mm; font-size: 6.5pt; font-weight: 700; line-height: 3mm; color: #48484A; letter-spacing: 0.02em; }
+  .sheet-print-root .sp-cell { padding: 1.2mm; border: 0.25mm solid #C7C7CC; border-radius: 1.6mm; }
+  .sheet-print-root .sp-cell.beat { border-left: 0.6mm solid #636366; }
+  .sheet-print-root .sp-cell svg { display: block; width: 100%; height: auto; }
+  .sheet-print-root .sp-off { fill: #D8D8DC; }
+  .sheet-print-root .sp-on { fill: #C8003C; }
+  /* コントローラーのボタンの絵（線で描く。文字・塗りの部分は currentColor） */
+  .sheet-print-root .sp-btn { fill: none; stroke: #C8003C; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: #C8003C; }
+  .sheet-print-root .sp-bpm { color: #0040DD; }
+  .sheet-print-root .sp-rest { flex: 1; margin: 22% 0; display: flex; align-items: center; justify-content: center; border: 0.25mm dashed #C7C7CC; border-radius: 99mm; font-size: 7pt; color: #48484A; white-space: nowrap; overflow: hidden; }
+  .sheet-print-root .sp-foot { margin-top: 6mm; font-size: 7.5pt; color: #8E8E93; text-align: right; }
+}
 
 /* ── 作曲モード（全画面オーバーレイ） ── */
 .tai-score-view .compose-overlay {
@@ -566,7 +827,7 @@
 .tai-score-view .compose-bpm-row.compact { margin-bottom: 0; gap: 6px; }
 .tai-score-view .compose-bpm-row.compact label { font-size: 11px; }
 .tai-score-view .compose-bpm-row.compact input[type=range] { width: 64px; flex: none; }
-.tai-score-view .compose-bpm-row.compact input[type=number] { width: 50px; padding: 4px 6px; font-size: 16px; }
+.tai-score-view .compose-bpm-row.compact input[type=number] { width: 64px; padding: 4px 6px; font-size: 16px; }
 .tai-score-view .compose-timeline-head {
   flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 6px;
   flex-wrap: wrap;
@@ -592,27 +853,102 @@
   align-items: safe center;
   gap: 10px; margin-bottom: 14px;
 }
-.tai-score-view .compose-side-rail { display: none; flex-direction: column; gap: 8px; flex-shrink: 0; }
-@media (min-width: 900px) {
-  .tai-score-view .compose-side-rail { display: flex; }
+/* ── 編集の操作バー（どの画面幅でも入力欄のすぐ下に出す。親指の届く位置） ── */
+.tai-score-view .compose-edit-bar {
+  flex-shrink: 0; display: flex; flex-direction: column; gap: 8px;
+  width: 100%; max-width: 680px; margin: 0 auto 10px;
 }
-.tai-score-view .rail-btn {
-  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
-  background: var(--card); color: var(--text); font-size: 15px;
+.tai-score-view .edit-bar-nav { display: flex; align-items: center; gap: 8px; }
+.tai-score-view .edit-nav-btn {
+  border: 0; background: var(--card); color: var(--text);
+  height: 44px; min-width: 52px; padding: 0 14px; border-radius: 999px; flex-shrink: 0;
   box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
 }
-.tai-score-view .rail-btn:disabled { opacity: 0.35; }
-.tai-score-view .rail-btn.danger { color: var(--red-d); }
+.tai-score-view .edit-nav-btn.primary { background: var(--pink-btn); color: #fff; margin-left: auto; min-width: 96px; }
+.tai-score-view .edit-nav-btn:active, .tai-score-view .edit-tool-btn:active:not(:disabled) { transform: scale(0.94); }
+.tai-score-view .edit-pos {
+  font-size: 13px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em; white-space: nowrap;
+}
+.tai-score-view .auto-advance-toggle {
+  display: flex; align-items: center; gap: 6px; margin-left: auto;
+  font-size: 12.5px; font-weight: 600; color: var(--text-2); cursor: pointer; white-space: nowrap; letter-spacing: 0.02em;
+}
+.tai-score-view .auto-advance-toggle input { accent-color: var(--pink); width: 16px; height: 16px; margin: 0; }
+.tai-score-view .auto-advance-toggle + .edit-nav-btn.primary { margin-left: 0; }
+.tai-score-view .edit-bar-tools {
+  display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px;
+  background: var(--card); box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  overflow-x: auto; scrollbar-width: none;
+}
+.tai-score-view .edit-bar-tools::-webkit-scrollbar { display: none; }
+.tai-score-view .edit-tool-btn {
+  border: 0; background: transparent; color: var(--text);
+  height: 38px; min-width: 38px; padding: 0 9px; border-radius: 999px; flex: 1 0 auto;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.tai-score-view .edit-tool-btn:hover:not(:disabled) { background: var(--bg); }
+.tai-score-view .edit-tool-btn:disabled { opacity: 0.35; cursor: default; }
+.tai-score-view .edit-tool-btn.danger { color: var(--red-d); }
+.tai-score-view .edit-tool-btn.active { background: var(--pink-btn); color: #fff; }
+.tai-score-view .edit-nav-btn.primary .inline-icon { stroke: #fff; color: #fff; }
+.tai-score-view .edit-tool-btn.active .inline-icon { stroke: #fff; color: #fff; }
+.tai-score-view .edit-tool-btn.danger .inline-icon { stroke: var(--red-d); color: var(--red-d); }
+.tai-score-view .edit-bar-sep { width: 1px; height: 22px; background: var(--sep); flex-shrink: 0; }
+/* スマホ幅: 譜面の高さを抑え、入力欄の見出しを省いて、音のボタンと操作バーが1画面に収まるようにする */
+@media (max-width: 600px) {
+  .tai-score-view .frame-strip.view-tile { max-height: min(24vh, 210px); row-gap: 16px; padding: 12px 8px 12px; }
+  .tai-score-view .frame-strip.view-column { max-height: min(30vh, 260px); }
+  .tai-score-view .current-frame-card { padding: 12px; }
+  .tai-score-view .current-frame-head { margin-bottom: 8px; }
+  .tai-score-view .current-frame-head .current-frame-label { display: none; }
+  .tai-score-view .frame-bpm-row { margin-bottom: 8px; }
+  .tai-score-view .frame-len-row { margin-bottom: 8px; gap: 6px; }
+  .tai-score-view .len-chip { min-width: 0; flex: 1 0 auto; height: 30px; padding: 0 5px; font-size: 13px; }
+  .tai-score-view .frame-len-chips { flex-wrap: nowrap; flex: 1; gap: 3px; }
+  .tai-score-view .big-grid { gap: 8px; max-width: 300px; }
+  .tai-score-view .compose-input-area { margin-bottom: 8px; min-height: 120px; }
+  .tai-score-view .compose-timeline-head { padding-bottom: 4px; }
+  .tai-score-view .compose-header { padding-bottom: 6px; }
+  .tai-score-view .edit-bar-tools { gap: 2px; padding: 5px; }
+  .tai-score-view .edit-tool-btn { min-width: 36px; padding: 0 7px; }
+}
+@media (max-width: 380px) {
+  .tai-score-view .edit-tool-label { display: none; }
+  .tai-score-view .edit-nav-btn { padding: 0 10px; }
+}
+
+/* なぞって範囲を選ぶ時に、長押しで文字の選択や画像のメニューが出ないようにする */
+.tai-score-view .frame-strip { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.tai-score-view .frame-strip.drag-selecting { cursor: crosshair; }
+.tai-score-view .frame-strip.drag-selecting .frame-box { transition: none; }
+.tai-score-view .frame-strip.drag-selecting .frame-box.in-sel { animation: tsSelPop 140ms ease-out; }
+@keyframes tsSelPop { from { transform: scale(0.96); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .tai-score-view .frame-strip.drag-selecting .frame-box.in-sel { animation: none; }
+}
+/* 範囲選択中のマス・4マスごとの区切り（番号の色を濃くする） */
+.tai-score-view .frame-box.in-sel { box-shadow: 0 0 0 2.5px var(--pink-btn); }
+.tai-score-view .frame-box.in-sel:not(.selected) { background: var(--pink-bg, rgba(255,45,85,0.10)); }
+.tai-score-view .frame-box.beat-start:not(.column-mode):not(.selected) .frame-index { background: var(--text); color: var(--bg); }
 
 /* ── 作曲ツールパネル・キーボード設定・共有モーダルは演奏オーバーレイより手前に出す ── */
 .tai-score-view #composeToolsModal, .tai-score-view #keyBindModal, .tai-score-view #shareModal { z-index: 1250; }
+/* 確認の画面は、作曲画面・演奏画面・上のモーダルのどれから開いても一番手前に出す（作曲画面の「記録をリセット」など） */
+.tai-score-view #confirmModal { z-index: 1300; }
 .tai-score-view .compose-tools-section { margin-bottom: 16px; }
 .tai-score-view .compose-tools-section:last-child { margin-bottom: 0; }
 .tai-score-view .compose-tools-section-label { font-size: 12px; font-weight: 700; color: var(--text-2); margin-bottom: 8px; }
 
 .tai-score-view .keybind-list { display: flex; flex-direction: column; gap: 6px; margin: 14px 0; max-height: 50vh; overflow-y: auto; }
 .tai-score-view .keybind-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-sm); background: var(--bg); }
+.tai-score-view .btn-style-block { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--sep); }
+.tai-score-view .btn-style-label { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.tai-score-view .btn-style-seg { align-self: flex-start; background: var(--bg); }
+.tai-score-view .btn-style-hint { margin: 0; }
 .tai-score-view .keybind-row.capturing { background: var(--pink-bg); box-shadow: 0 0 0 1.5px var(--pink) inset; animation: tsPerfPulse 0.9s ease-in-out infinite; }
 .tai-score-view .keybind-note { flex: 1; font-size: 13.5px; font-weight: 600; display: flex; align-items: baseline; gap: 5px; }
 .tai-score-view .keybind-note-idx { font-size: 10px; color: var(--text-2); font-weight: 500; }
@@ -643,4 +979,155 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tai-score-view *, .tai-score-view *::before, .tai-score-view *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* 作曲中は、トーストを操作バーより上に出す（「次へ」などを隠さないように） */
+.tai-score-view:has(.compose-overlay.open) .toast { bottom: calc(170px + env(safe-area-inset-bottom)); }
+
+/* ── 作曲ツール「範囲を変える」 ── */
+.tai-score-view .range-tools-target { font-size: 13px; font-weight: 700; color: var(--pink-d); margin: -2px 0 10px; letter-spacing: 0.02em; }
+.tai-score-view .range-tools-group { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 1px solid var(--sep); }
+.tai-score-view .range-tools-sub { font-size: 12.5px; font-weight: 700; color: var(--text); letter-spacing: 0.02em; }
+.tai-score-view .range-tools-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tai-score-view .range-tools-btns .mini-btn { min-height: 32px; min-width: 44px; }
+.tai-score-view .range-tools-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-2); }
+.tai-score-view .range-tools-inline select { font-size: 14px; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--sep); background: var(--bg); color: var(--text); }
+.tai-score-view .range-tools-inline input[type=radio] { accent-color: var(--pink); width: 16px; height: 16px; margin: 0; }
+.tai-score-view .range-tools-hint { font-size: 12px; color: var(--text-2); line-height: 1.6; margin: 0; }
+.tai-score-view #repeatCountInput { width: 64px; padding: 5px 8px; font-size: 16px; border-radius: 8px; border: 1.5px solid var(--sep); background: var(--bg); color: var(--text); }
+.tai-score-view .seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--bg); align-self: flex-start; }
+.tai-score-view .seg-btn { border: 0; background: transparent; color: var(--text-2); font-size: 13px; font-weight: 700; padding: 6px 16px; min-height: 30px; border-radius: 999px; cursor: pointer; }
+.tai-score-view .seg-btn[aria-pressed="true"] { background: var(--pink-btn); color: #fff; }
+.tai-score-view .frame-bpm-range-note { font-size: 12px; color: var(--pink-d); font-weight: 600; letter-spacing: 0.02em; }
+
+/* ── セクションの目印・マスへ移動（タイムラインの上の帯） ── */
+.tai-score-view .compose-nav-row:has(.section-chips[hidden]) { display: none; }
+.tai-score-view .compose-nav-row { flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 4px 6px; min-width: 0; }
+.tai-score-view .section-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; padding: 2px 0; }
+.tai-score-view .section-chips::-webkit-scrollbar { display: none; }
+.tai-score-view .section-chips[hidden] { display: none; }
+.tai-score-view .section-chip {
+  border: 0; background: var(--card); color: var(--text); cursor: pointer; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 11px 0 5px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; box-shadow: 0 1px 3px rgba(0,0,0,0.07); white-space: nowrap;
+}
+.tai-score-view .section-chip-n { font-size: 10.5px; font-weight: 800; color: var(--text-2); background: var(--bg); border-radius: 999px; padding: 2px 6px; font-variant-numeric: tabular-nums; }
+.tai-score-view .section-chip.active { background: var(--pink-btn); color: #fff; }
+.tai-score-view .section-chip.active .section-chip-n { background: rgba(255,255,255,0.25); color: #fff; }
+.tai-score-view .section-chip:active { transform: scale(0.95); }
+.tai-score-view .jump-box { display: flex; align-items: center; gap: 4px; flex-shrink: 0; margin: 0; }
+.tai-score-view .jump-box input { width: 64px; padding: 5px 8px; font-size: 16px; border-radius: 999px; border: 1.5px solid var(--sep); background: var(--card); color: var(--text); }
+.tai-score-view .jump-box .mini-btn { min-height: 30px; }
+/* 今のマス・演奏時間（操作バー） */
+.tai-score-view .edit-pos-stack { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.tai-score-view .edit-time { font-size: 11px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; letter-spacing: 0.03em; white-space: nowrap; }
+/* 作曲ツールのセクション一覧・空のマス */
+.tai-score-view #sectionLabelInput { flex: 1; min-width: 120px; padding: 6px 10px; font-size: 16px; border-radius: 8px; border: 1.5px solid var(--sep); background: var(--bg); color: var(--text); }
+.tai-score-view #blankCountInput { width: 64px; padding: 5px 8px; font-size: 16px; border-radius: 8px; border: 1.5px solid var(--sep); background: var(--bg); color: var(--text); }
+.tai-score-view .section-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.tai-score-view .section-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: var(--bg); }
+.tai-score-view .section-row-n { font-size: 11px; font-weight: 800; color: var(--text-2); min-width: 30px; font-variant-numeric: tabular-nums; }
+.tai-score-view .section-row-label { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tai-score-view .section-row .mini-btn { min-height: 30px; }
+.tai-score-view .mini-btn.danger-text { color: var(--red-d); }
+.tai-score-view .section-empty { font-size: 12px; color: var(--text-2); line-height: 1.6; }
+/* 譜面ビューのセクション名（マスの上の余白に、左から右へはみ出して出す） */
+.tai-score-view .sheet-sec {
+  position: absolute; top: -10px; left: 18px; z-index: 2; max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 0 6px; border-radius: 999px; background: var(--pink-btn); color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; pointer-events: none;
+}
+
+/* ── 弾いて録音 ── */
+.tai-score-view .rec-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+.tai-score-view .rec-open-btn { gap: 6px; }
+.tai-score-view .record-panel {
+  flex-shrink: 0; width: 100%; max-width: 680px; margin: 0 auto 10px; box-sizing: border-box;
+  background: var(--card); border-radius: var(--r); padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.tai-score-view .record-panel[hidden] { display: none; }
+.tai-score-view .rec-title { font-size: 13px; font-weight: 800; color: var(--text-2); letter-spacing: 0.04em; margin: 0; }
+.tai-score-view .rec-targets { display: flex; gap: 6px 16px; flex-wrap: wrap; }
+.tai-score-view .rec-target { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; min-height: 32px; cursor: pointer; }
+.tai-score-view .rec-target input { accent-color: var(--pink); width: 18px; height: 18px; margin: 0; }
+.tai-score-view .rec-bpm { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.tai-score-view .rec-bpm input { width: 76px; padding: 5px 8px; font-size: 16px; border-radius: 8px; border: 1.5px solid var(--sep); background: var(--bg); color: var(--text); }
+.tai-score-view .rec-hint { font-size: 12px; color: var(--text-2); line-height: 1.6; margin: 0; }
+.tai-score-view .rec-status { font-size: 16px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.tai-score-view .rec-status.live { color: var(--red-d); }
+.tai-score-view .rec-status.live .rec-dot { animation: tsRecBlink 1s ease-in-out infinite; }
+@keyframes tsRecBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.tai-score-view .rec-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tai-score-view .rec-btn {
+  border: 0; background: var(--bg); color: var(--text); cursor: pointer;
+  min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.tai-score-view .rec-btn.primary { background: var(--pink-btn); color: #fff; }
+.tai-score-view .rec-btn.primary .rec-dot { background: #fff; }
+.tai-score-view .rec-btn.primary .inline-icon { stroke: #fff; color: #fff; }
+.tai-score-view .rec-btn.danger { color: var(--red-d); }
+.tai-score-view .rec-btn:active { transform: scale(0.96); }
+/* 録音パネルが開いている間: 下の操作バーなどを隠し、譜面と他の操作は触れないようにする（音のボタンは使える） */
+.tai-score-view .compose-overlay.recording .compose-edit-bar,
+.tai-score-view .compose-overlay.recording .compose-nav-row,
+.tai-score-view .compose-overlay.recording .frame-len-row,
+.tai-score-view .compose-overlay.recording .frame-bpm-row,
+.tai-score-view .compose-overlay.recording .compose-bpm-footer { display: none; }
+.tai-score-view .compose-overlay.recording .frame-strip,
+.tai-score-view .compose-overlay.recording .compose-header-actions,
+.tai-score-view .compose-overlay.recording .compose-title-input,
+.tai-score-view .compose-overlay.recording .compose-timeline-actions { pointer-events: none; opacity: 0.45; }
+.tai-score-view .perf-overlay.recording #perfRecBtn,
+.tai-score-view .perf-overlay.recording .perf-instrument-row,
+.tai-score-view .perf-overlay.recording [data-act="open-key-bind-modal"] { pointer-events: none; opacity: 0.45; }
+.tai-score-view .perf-overlay .record-panel { margin-top: 10px; }
+/* 録音中に押した音のボタンを一瞬光らせる */
+.tai-score-view .rec-hit { animation: tsRecHit 180ms ease-out; }
+@keyframes tsRecHit { from { transform: scale(0.88); opacity: 0.6; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .tai-score-view .rec-status.live .rec-dot, .tai-score-view .rec-hit { animation: none; }
+}
+.tai-score-view .perf-close.rec-open-btn { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ── 読み込みの「確かめてから作る」・MIDIの調 ── */
+.tai-score-view .import-review { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--bg); display: flex; flex-direction: column; gap: 6px; }
+.tai-score-view .import-review[hidden] { display: none; }
+.tai-score-view .import-review-summary { margin: 0; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tai-score-view .import-review-extra { margin: 0; font-size: 12px; color: var(--text-2); line-height: 1.6; }
+.tai-score-view .import-review-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tai-score-view .import-review-actions .action-btn { flex: 1 1 140px; margin: 0; }
+.tai-score-view .midi-key-row { margin: 4px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.tai-score-view .midi-key-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--text); }
+.tai-score-view .midi-key-label select { flex: 1; min-width: 0; font-size: 15px; padding: 6px 8px; border-radius: 8px; border: 1.5px solid var(--sep); background: var(--bg); color: var(--text); }
+.tai-score-view .midi-key-note { margin: 0; font-size: 12px; color: var(--text-2); line-height: 1.6; }
+
+/* ── 和音ワンタップ・再生の速さ ── */
+.tai-score-view .triad-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.tai-score-view .triad-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.tai-score-view .triad-chip { font-size: 12.5px; }
+.tai-score-view .playback-rate { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: var(--text-2); margin-left: 6px; letter-spacing: 0.02em; }
+.tai-score-view .playback-rate select { font-size: 14px; padding: 3px 4px; border-radius: 8px; border: 1px solid var(--sep); background: var(--card); color: var(--text); }
+@media (max-width: 600px) {
+  .tai-score-view .triad-row { margin-bottom: 8px; gap: 6px; }
+  .tai-score-view .triad-chips { flex-wrap: nowrap; flex: 1; gap: 3px; }
+  .tai-score-view .triad-chip { flex: 1 0 auto; min-width: 0; padding: 0 4px; }
+}
+.tai-score-view .compose-overlay.recording .playback-rate { display: none; }
+@media (max-width: 600px) {
+  .tai-score-view .big-grid { max-width: 270px; gap: 7px; }
+  .tai-score-view .jump-box input { width: 54px; }
+}
+
+/* eu-fade の forwards が transform:translateY(0) を残すと、配下の position:fixed
+   （作曲モード・自由演奏のオーバーレイ）の包含ブロックになり、全画面にならない。
+   この画面だけアニメ終了後に transform を残さない。 */
+.tai-score-view { transform: none !important; animation: none !important; }
+
+/* 幅の狭い端末では編集バーの1行目が詰まる（位置表示・自動送り・次へが重なる）。
+   ラベルを縮め、入りきらない時は折り返す。 */
+@media (max-width: 380px) {
+  .tai-score-view .edit-bar-nav { flex-wrap: wrap; row-gap: 6px; }
+  .tai-score-view .edit-pos { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .tai-score-view .auto-advance-toggle { font-size: 11.5px; }
 }

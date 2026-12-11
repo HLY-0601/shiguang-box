@@ -16,6 +16,7 @@ import { initTheme } from './theme.js';
 import { initSheetEngine } from './sheet-engine.js';
 import { showRefreshedToastIfNeeded } from './refresh.js';
 import { CURRENT_LANG, pickLang } from './i18n.js';
+import { initGlass } from './glass.js';
 
 /** 起動の1段を実行する。失敗しても記録だけして次へ進む */
 function step(name, fn) {
@@ -43,6 +44,7 @@ step('dock', () => {
   applyProfileTint(activeProfile && activeProfile.color); // 🎨 起動時、選択中プロフィールのアカウントカラーを反映
 });
 
+step('liquid-glass', initGlass); // 🍎 液态玻璃材质（hyalite 真折射，非 Chromium 自动回退毛玻璃）
 step('router-init', () => initRouter(document.getElementById('app-root')));
 step('router-start', startRouter);
 

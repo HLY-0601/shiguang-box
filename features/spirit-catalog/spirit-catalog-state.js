@@ -67,7 +67,7 @@ export const SEASON_JA_MAP = {
   'Season of the Blue Bird': '青い鳥の季節', 'Season of The Two Embers - Part 1': 'ふたつの灯火の季節　前編',
   'Season of Migration': '渡りの季節', 'Season of Lightmending': '光の修繕者の季節',
   'Season of Carnival': 'カーニバルの季節', 'Dear Van Gogh': 'ゴッホの季節',
-  'Season of Pearl': '遥かなる真珠の季節',
+  'Season of Pearl': '遥かなる真珠の季節', 'Season of Gathering': '集いの季節',
 };
 export function seasonLabel(seasonKey) {
   if (!seasonKey) return seasonKey;
@@ -817,7 +817,7 @@ export const NODE_TYPE_ICON = {
   Special: 'i-star', Spell: 'i-sparkle', Stance: 'i-person', WingBuff: 'i-wing',
 };
 export const NODE_NAME_ICON_OVERRIDE = {
-  'ハート': 'i-heart', 'シーズンハート': 'i-heart', 'Heart': 'i-heart', 'Season Heart': 'i-heart',
+  'ハート': 'i-heart', 'シーズンハート': 'i-heart', 'Heart': 'i-heart', 'Season Heart': 'i-heart', '爱心': 'i-heart', '季之心': 'i-heart',
   'カットシーン': 'sc-i-question', 'Cutscene': 'sc-i-question',
 };
 export function nodeIconId(node, spirit, isQuest) {

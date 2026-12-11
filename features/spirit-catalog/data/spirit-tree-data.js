@@ -11918,7 +11918,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "NCVjZVkwSo",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "00xVeEcFGx",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -11945,7 +11947,7 @@ export const SPIRIT_TREE_DATA = [
       {
         "guid": "FZkpaBqCMz",
         "cost": {
-          "c": 3
+          "h": 3
         },
         "itemGuid": "WNhK6M9xLz",
         "itemName": "Cough",
@@ -11961,7 +11963,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "IA6zkzUKRC",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "tzmOxWzueh",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -12002,7 +12006,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "4ZLWhKCEEl",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "05wSj1dyAK",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -12029,7 +12035,7 @@ export const SPIRIT_TREE_DATA = [
       {
         "guid": "T7L-qU_idA",
         "cost": {
-          "c": 5
+          "h": 5
         },
         "itemGuid": "aJaAlY6zrA",
         "itemName": "Cough",
@@ -12046,7 +12052,7 @@ export const SPIRIT_TREE_DATA = [
       {
         "guid": "MGtepwSaTg",
         "cost": {
-          "c": 3
+          "h": 3
         },
         "itemGuid": "UNzV5t0pyZ",
         "itemName": "Despondent Stance",
@@ -12060,7 +12066,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "MH3rLTidMd",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "sJRgP2oxK6",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -12087,7 +12095,7 @@ export const SPIRIT_TREE_DATA = [
       {
         "guid": "xRKncXxnCs",
         "cost": {
-          "c": 3
+          "h": 3
         },
         "itemGuid": "Mra78XxrKT",
         "itemName": "Blue Bird Call",
@@ -12102,7 +12110,7 @@ export const SPIRIT_TREE_DATA = [
       {
         "guid": "REgNC3sJAq",
         "cost": {
-          "c": 18
+          "h": 18
         },
         "itemGuid": "nEc3TKQJST",
         "itemName": "Perch Tree",
@@ -13061,7 +13069,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "mGvgBL8hpn",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "cq-IJWqb7_",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -13141,7 +13151,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "-r5lQ3ZugZ",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "Jp6_7kTLS2",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -14117,7 +14129,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "en_VEKZitX",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "mfoVfazSNx",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -14195,7 +14209,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "tVXCCDv6Ll",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "1wQzUDtFrC",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -14249,7 +14265,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "m_CWBnno1c",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "jIgAsmOXcH",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -16277,7 +16295,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "mQ2jU8yZwP",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "kvggIFZaT3",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -16344,7 +16364,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "GpBPsEWVPr",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "mEvAN9gteG",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20726,7 +20748,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "Wr3ARpnOvj",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "RcY1hWSqz-",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20778,7 +20802,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "vS2pHP4Ua3",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "rzTxvn-C-L",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20791,7 +20817,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "11r56gZ035",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "SWbjGomlNC",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20843,7 +20871,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "_cofE3qPH8",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "7JfGJ7SciM",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20856,7 +20886,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "to7beOrL1r",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "Z10jNHU46P",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20908,7 +20940,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "JwqkysH0p7",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "sKT8LvMLjD",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -20921,7 +20955,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "RJbMDvqPFo",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "BliLw-6mPb",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23013,7 +23049,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "tzI9RG4290",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "0f_K0ZZDvt",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23026,7 +23064,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "NQLhGo3wVU",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "QGqFI8P5eX",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23065,7 +23105,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "CVZOVQxIn7",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "ylO_HPX6oM",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23078,7 +23120,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "0hGiGPNCzb",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "Q7fEICa0-8",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23117,7 +23161,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "8kcD2KTQ_x",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "52qGpxeSzO",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23130,7 +23176,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "L1I8Uo47XP",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "HuPhXSOb0L",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -23184,7 +23232,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "aLhY8eo_Vs",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "hpYRRuKPrf",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -26275,7 +26325,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "kpxZP8FnR0",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "zZECdGu82K",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -26301,7 +26353,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "Ver8cPlcgY",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "Fvw9PSl5Yc",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -26314,7 +26368,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "HbQTtrY71v",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "T4YhxmDLDx",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -26340,7 +26396,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "LCKeQCjXhH",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "Bqk5icCyoa",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -26366,7 +26424,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "wBzelEdUAQ",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "HpuikQ-KJz",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -27064,7 +27124,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "yxPPGH-woJ",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "vkEGa6fKaY",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -27090,7 +27152,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "2TXRk9FRs-",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "r62F4kbMp4",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -27131,7 +27195,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "ljL8xVlKd5",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "otoaOaPh_P",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -31603,7 +31669,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "Fd0D4EM66Q",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "sIl_d9jexO",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -31655,7 +31723,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "TvCYJrRv_Y",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "GYEdlq522n",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -31707,7 +31777,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "O__j9AyTix",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "WVmBnD7MoH",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -31761,7 +31833,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "e4zOJAc5up",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "A69vvaZvXD",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -39485,7 +39559,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "CooOSXEL7X",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "Pnwp-K4w06",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -39511,7 +39587,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "By1cVF2PA6",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "YH8MCFzTcf",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -39537,7 +39615,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "-7mzd9H_W6",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "ZqbtSzrvGp",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -39550,7 +39630,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "aN6Uh91VMM",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "d1rx4S5IP3",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -39591,7 +39673,9 @@ export const SPIRIT_TREE_DATA = [
       },
       {
         "guid": "wpRxW2OZO2",
-        "cost": {},
+        "cost": {
+          "c": 3
+        },
         "itemGuid": "3wr_nQ1GpD",
         "itemName": "Heart",
         "itemNameJa": "ハート",
@@ -43344,5 +43428,967 @@ export const SPIRIT_TREE_DATA = [
       }
     ],
     "nodeCount": 6
+  },
+  {
+    "guid": "gaths11800",
+    "name": "Gathering Guide",
+    "nameZh": "汇聚季向导",
+    "type": "Guide",
+    "season": "Season of Gathering",
+    "seasonOrderIndex": 0,
+    "area": null,
+    "imageUrl": null,
+    "treeGuid": "gatht11900",
+    "treeSource": "beta-chart",
+    "revisitDate": null,
+    "revisitName": null,
+    "isTiered": true,
+    "nodeCount": 6,
+    "nodes": [
+      {
+        "guid": "gathn10600",
+        "cost": {
+          "c": 32
+        },
+        "itemGuid": "gathi10700",
+        "itemName": "Gathering Guide Hat",
+        "itemNameJa": "集いの案内人の帽子",
+        "itemNameZh": "汇聚向导帽子",
+        "itemType": "HeadAccessory",
+        "itemCatKey": "head_accessory",
+        "itemCostId": "gathering_010",
+        "tier": 2,
+        "row": 0,
+        "col": 1
+      },
+      {
+        "guid": "gathn10800",
+        "cost": {},
+        "itemGuid": "gathi10900",
+        "itemName": "Heart",
+        "itemNameJa": "ハート",
+        "itemNameZh": "爱心",
+        "itemType": "Special",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "tier": 2,
+        "row": 1,
+        "col": 0
+      },
+      {
+        "guid": "gathn11000",
+        "cost": {},
+        "itemGuid": "gathi11100",
+        "itemName": "Heart",
+        "itemNameJa": "ハート",
+        "itemNameZh": "爱心",
+        "itemType": "Special",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "tier": 2,
+        "row": 1,
+        "col": 2
+      },
+      {
+        "guid": "gathn11200",
+        "cost": {
+          "sh": 2
+        },
+        "itemGuid": "gathi11300",
+        "itemName": "Gathering Ultimate Mask",
+        "itemNameJa": "集いの究極マスク",
+        "itemNameZh": "汇聚向导面具",
+        "itemType": "Mask",
+        "itemCatKey": "mask",
+        "itemCostId": "gathering_011",
+        "tier": 1,
+        "row": 0,
+        "col": 1
+      },
+      {
+        "guid": "gathn11400",
+        "cost": {
+          "sh": 2
+        },
+        "itemGuid": "gathi11500",
+        "itemName": "Gathering Ultimate Cape",
+        "itemNameJa": "集いの究極ケープ",
+        "itemNameZh": "汇聚向导披风",
+        "itemType": "Cape",
+        "itemCatKey": "cape",
+        "itemCostId": "gathering_009",
+        "tier": 1,
+        "row": 1,
+        "col": 1
+      },
+      {
+        "guid": "gathn11600",
+        "cost": {},
+        "itemGuid": "gathi11700",
+        "itemName": "Gathering Ultimate Pendant",
+        "itemNameJa": "集いのペンダント",
+        "itemNameZh": "汇聚季季卡项链（汇聚吊坠）",
+        "itemType": "Necklace",
+        "itemCatKey": "necklace",
+        "itemCostId": "gathering_pass",
+        "tier": 1,
+        "row": 2,
+        "col": 1
+      }
+    ],
+    "nameJa": "集いの季節の案内人",
+    "tiersIndependent": true,
+    "gridCols": 3,
+    "tierLabels": {
+      "1": {
+        "ja": "シーズンパスのツリー",
+        "en": "Season Pass tree",
+        "zh": "季节通行证树"
+      },
+      "2": {
+        "ja": "クエストツリー",
+        "en": "Quest Tree",
+        "zh": "任务树"
+      }
+    }
+  },
+  {
+    "guid": "gaths24000",
+    "name": "Humming Scaredy Cadet",
+    "nameZh": "哼唱怯懦学员",
+    "type": "Season",
+    "season": "Season of Gathering",
+    "seasonOrderIndex": 1,
+    "area": null,
+    "imageUrl": null,
+    "treeGuid": "gatht25000",
+    "treeSource": "beta-chart",
+    "revisitDate": null,
+    "revisitName": null,
+    "isTiered": false,
+    "nodeCount": 12,
+    "nodes": [
+      {
+        "guid": "gathn00000",
+        "cost": {},
+        "itemGuid": "gathi10000",
+        "itemName": "Call",
+        "itemNameJa": "呼びかけ",
+        "itemNameZh": "呼唤",
+        "itemType": "Call",
+        "nw": null,
+        "n": "gathn40000",
+        "ne": "gathn60000",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "call_gath_cadet"
+      },
+      {
+        "guid": "gathn20000",
+        "cost": {},
+        "itemGuid": "gathi30000",
+        "itemName": "Friendship",
+        "itemNameJa": "フレンドシップ",
+        "itemNameZh": "友谊",
+        "itemType": "Special",
+        "nw": "gathn60000",
+        "n": "gathn80000",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn40000",
+        "cost": {
+          "sc": 10
+        },
+        "itemGuid": "gathi50000",
+        "itemName": "Cadet Blessing",
+        "itemNameJa": "訓練生の祝福（小）",
+        "itemNameZh": "祝福",
+        "itemType": "Special",
+        "nw": null,
+        "n": "gathn10000",
+        "ne": "gathn12000",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn60000",
+        "cost": {
+          "sc": 10
+        },
+        "itemGuid": "gathi70000",
+        "itemName": "Cadet Droplet",
+        "itemNameJa": "訓練生のしずく（小）",
+        "itemNameZh": "水滴",
+        "itemType": "Special",
+        "nw": "gathn10000",
+        "n": "gathn12000",
+        "ne": "gathn14000",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn80000",
+        "cost": {},
+        "itemGuid": "gathi90000",
+        "itemName": "Humming Scaredy Cadet Mask",
+        "itemNameJa": "訓練生のマスク",
+        "itemNameZh": "哼唱怯懦学员面具",
+        "itemType": "Mask",
+        "nw": "gathn12000",
+        "n": "gathn14000",
+        "ne": null,
+        "itemCatKey": "mask",
+        "itemCostId": "gathering_001"
+      },
+      {
+        "guid": "gathn10000",
+        "cost": {
+          "sc": 26
+        },
+        "itemGuid": "gathi11000",
+        "itemName": "Humming Scaredy Cadet Prop Scroll",
+        "itemNameJa": "訓練生の巻物",
+        "itemNameZh": "哼唱怯懦学员卷轴",
+        "itemType": "Prop",
+        "nw": null,
+        "n": "gathn16000",
+        "ne": "gathn18000",
+        "itemCatKey": "portable_item",
+        "itemCostId": "gathering_003"
+      },
+      {
+        "guid": "gathn12000",
+        "cost": {
+          "sc": 12
+        },
+        "itemGuid": "gathi13000",
+        "itemName": "Cadet Droplet",
+        "itemNameJa": "訓練生のしずく（大）",
+        "itemNameZh": "水滴",
+        "itemType": "Special",
+        "nw": "gathn16000",
+        "n": "gathn18000",
+        "ne": "gathn20000",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn14000",
+        "cost": {},
+        "itemGuid": "gathi15000",
+        "itemName": "Cadet Prop Jar",
+        "itemNameJa": "訓練生の壺",
+        "itemNameZh": "学员陶罐",
+        "itemType": "Prop",
+        "nw": "gathn18000",
+        "n": "gathn20000",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn16000",
+        "cost": {
+          "sc": 14
+        },
+        "itemGuid": "gathi17000",
+        "itemName": "Cadet Blessing",
+        "itemNameJa": "訓練生の祝福（大）",
+        "itemNameZh": "祝福",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn18000",
+        "cost": {},
+        "itemGuid": "gathi19000",
+        "itemName": "Heart Exclaim",
+        "itemNameJa": "ハート（感嘆）",
+        "itemNameZh": "爱心感叹",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": "gathn22000",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn20000",
+        "cost": {},
+        "itemGuid": "gathi21000",
+        "itemName": "Humming Scaredy Cadet Shoes",
+        "itemNameJa": "訓練生の靴",
+        "itemNameZh": "哼唱怯懦学员鞋",
+        "itemType": "Shoes",
+        "nw": null,
+        "n": "gathn22000",
+        "ne": null,
+        "itemCatKey": "shoes",
+        "itemCostId": "gathering_004"
+      },
+      {
+        "guid": "gathn22000",
+        "cost": {
+          "sc": 3
+        },
+        "itemGuid": "gathi23000",
+        "itemName": "Season Heart",
+        "itemNameJa": "シーズンハート",
+        "itemNameZh": "季之心",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null
+      }
+    ],
+    "nameJa": "鼻歌の臆病な訓練生",
+    "rootNodeGuid": "gathn00000"
+  },
+  {
+    "guid": "gaths50000",
+    "name": "Fragrant Daydream Forester",
+    "nameZh": "芬芳白日梦林务员",
+    "type": "Season",
+    "season": "Season of Gathering",
+    "seasonOrderIndex": 2,
+    "area": null,
+    "imageUrl": null,
+    "treeGuid": "gatht51000",
+    "treeSource": "beta-chart",
+    "revisitDate": null,
+    "revisitName": null,
+    "isTiered": false,
+    "nodeCount": 12,
+    "nodes": [
+      {
+        "guid": "gathn26000",
+        "cost": {},
+        "itemGuid": "gathi27000",
+        "itemName": "Forester Emote",
+        "itemNameJa": "森林官のエモート",
+        "itemNameZh": "林务员动作",
+        "itemType": "Emote",
+        "nw": null,
+        "n": "gathn30000",
+        "ne": "gathn32000",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "emote_140",
+        "emoteLevel": 1
+      },
+      {
+        "guid": "gathn28000",
+        "cost": {},
+        "itemGuid": "gathi29000",
+        "itemName": "Friendship",
+        "itemNameJa": "フレンドシップ",
+        "itemNameZh": "友谊",
+        "itemType": "Special",
+        "nw": "gathn32000",
+        "n": "gathn34000",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn30000",
+        "cost": {
+          "sc": 22
+        },
+        "itemGuid": "gathi31000",
+        "itemName": "Fragrant Daydream Forester Shoes",
+        "itemNameJa": "森林官の靴",
+        "itemNameZh": "芬芳白日梦林务员鞋",
+        "itemType": "Shoes",
+        "nw": null,
+        "n": "gathn36000",
+        "ne": "gathn38000",
+        "itemCatKey": "shoes",
+        "itemCostId": "gathering_008"
+      },
+      {
+        "guid": "gathn32000",
+        "cost": {
+          "sc": 10
+        },
+        "itemGuid": "gathi33000",
+        "itemName": "Forester Blessing",
+        "itemNameJa": "森林官の祝福",
+        "itemNameZh": "祝福",
+        "itemType": "Special",
+        "nw": "gathn36000",
+        "n": "gathn38000",
+        "ne": "gathn40000",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn34000",
+        "cost": {},
+        "itemGuid": "gathi35000",
+        "itemName": "Forester Emote",
+        "itemNameJa": "森林官のエモート",
+        "itemNameZh": "林务员动作",
+        "itemType": "Emote",
+        "nw": "gathn38000",
+        "n": "gathn40000",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "emote_140",
+        "emoteLevel": 2
+      },
+      {
+        "guid": "gathn36000",
+        "cost": {
+          "sc": 36
+        },
+        "itemGuid": "gathi37000",
+        "itemName": "Forester Emote",
+        "itemNameJa": "森林官のエモート",
+        "itemNameZh": "林务员动作",
+        "itemType": "Emote",
+        "nw": null,
+        "n": "gathn42000",
+        "ne": "gathn44000",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "emote_140",
+        "emoteLevel": 3
+      },
+      {
+        "guid": "gathn38000",
+        "cost": {
+          "sc": 12
+        },
+        "itemGuid": "gathi39000",
+        "itemName": "Forester Prop Jar",
+        "itemNameJa": "森林官の壺",
+        "itemNameZh": "林务员陶罐",
+        "itemType": "Prop",
+        "nw": "gathn42000",
+        "n": "gathn44000",
+        "ne": "gathn46000",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn40000",
+        "cost": {},
+        "itemGuid": "gathi41000",
+        "itemName": "Fragrant Daydream Forester Prop Leaves",
+        "itemNameJa": "森林官の落葉",
+        "itemNameZh": "芬芳白日梦林务员落叶斗篷",
+        "itemType": "Cape",
+        "nw": "gathn44000",
+        "n": "gathn46000",
+        "ne": null,
+        "itemCatKey": "cape",
+        "itemCostId": "gathering_007"
+      },
+      {
+        "guid": "gathn42000",
+        "cost": {
+          "sc": 32
+        },
+        "itemGuid": "gathi43000",
+        "itemName": "Fragrant Daydream Forester Hair Wings",
+        "itemNameJa": "森林官の羽飾り",
+        "itemNameZh": "芬芳白日梦林务员发翼",
+        "itemType": "HairAccessory",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "hair_accessory",
+        "itemCostId": "gathering_005"
+      },
+      {
+        "guid": "gathn44000",
+        "cost": {},
+        "itemGuid": "gathi45000",
+        "itemName": "Heart Exclaim",
+        "itemNameJa": "ハート（感嘆）",
+        "itemNameZh": "爱心感叹",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": "gathn48000",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn46000",
+        "cost": {},
+        "itemGuid": "gathi47000",
+        "itemName": "Forester Emote",
+        "itemNameJa": "森林官のエモート",
+        "itemNameZh": "林务员动作",
+        "itemType": "Emote",
+        "nw": null,
+        "n": "gathn48000",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "emote_140",
+        "emoteLevel": 4
+      },
+      {
+        "guid": "gathn48000",
+        "cost": {
+          "sc": 3
+        },
+        "itemGuid": "gathi49000",
+        "itemName": "Season Heart",
+        "itemNameJa": "シーズンハート",
+        "itemNameZh": "季之心",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null
+      }
+    ],
+    "nameJa": "香る白昼夢の森林官",
+    "rootNodeGuid": "gathn26000"
+  },
+  {
+    "guid": "gaths78000",
+    "name": "Fiery Chuckling Scout",
+    "nameZh": "火爆轻笑斥候",
+    "type": "Season",
+    "season": "Season of Gathering",
+    "seasonOrderIndex": 3,
+    "area": null,
+    "imageUrl": null,
+    "treeGuid": "gatht79000",
+    "treeSource": "beta-chart",
+    "revisitDate": null,
+    "revisitName": null,
+    "isTiered": false,
+    "nodeCount": 13,
+    "nodes": [
+      {
+        "guid": "gathn52000",
+        "cost": {},
+        "itemGuid": "gathi53000",
+        "itemName": "Scout Emote",
+        "itemNameJa": "斥候のエモート",
+        "itemNameZh": "斥候动作",
+        "itemType": "Emote",
+        "nw": null,
+        "n": "gathn56000",
+        "ne": "gathn58000",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "emote_141",
+        "emoteLevel": 1
+      },
+      {
+        "guid": "gathn54000",
+        "cost": {},
+        "itemGuid": "gathi55000",
+        "itemName": "Friendship",
+        "itemNameJa": "フレンドシップ",
+        "itemNameZh": "友谊",
+        "itemType": "Special",
+        "nw": "gathn58000",
+        "n": "gathn60000",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn56000",
+        "cost": {
+          "sc": 22
+        },
+        "itemGuid": "gathi57000",
+        "itemName": "Fiery Chuckling Scout Necklace",
+        "itemNameJa": "斥候のネックレス",
+        "itemNameZh": "火爆轻笑斥候项链",
+        "itemType": "Necklace",
+        "nw": null,
+        "n": "gathn62000",
+        "ne": "gathn64000",
+        "itemCatKey": "necklace",
+        "itemCostId": "gathering_013"
+      },
+      {
+        "guid": "gathn58000",
+        "cost": {
+          "sc": 10
+        },
+        "itemGuid": "gathi59000",
+        "itemName": "Scout Droplet",
+        "itemNameJa": "斥候のしずく（小）",
+        "itemNameZh": "水滴",
+        "itemType": "Special",
+        "nw": "gathn62000",
+        "n": "gathn64000",
+        "ne": "gathn66000",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn60000",
+        "cost": {},
+        "itemGuid": "gathi61000",
+        "itemName": "Scout Emote",
+        "itemNameJa": "斥候のエモート",
+        "itemNameZh": "斥候动作",
+        "itemType": "Emote",
+        "nw": "gathn64000",
+        "n": "gathn66000",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "emote_141",
+        "emoteLevel": 2
+      },
+      {
+        "guid": "gathn62000",
+        "cost": {
+          "sc": 36
+        },
+        "itemGuid": "gathi63000",
+        "itemName": "Scout Emote",
+        "itemNameJa": "斥候のエモート",
+        "itemNameZh": "斥候动作",
+        "itemType": "Emote",
+        "nw": null,
+        "n": "gathn68000",
+        "ne": "gathn70000",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "emote_141",
+        "emoteLevel": 3
+      },
+      {
+        "guid": "gathn64000",
+        "cost": {
+          "sc": 12
+        },
+        "itemGuid": "gathi65000",
+        "itemName": "Scout Blessing",
+        "itemNameJa": "斥候の祝福",
+        "itemNameZh": "祝福",
+        "itemType": "Special",
+        "nw": "gathn68000",
+        "n": "gathn70000",
+        "ne": "gathn72000",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn66000",
+        "cost": {},
+        "itemGuid": "gathi67000",
+        "itemName": "Fiery Chuckling Scout Hair Utensils",
+        "itemNameJa": "斥候の髪飾り",
+        "itemNameZh": "火爆轻笑斥候发饰",
+        "itemType": "HairAccessory",
+        "nw": "gathn70000",
+        "n": "gathn72000",
+        "ne": null,
+        "itemCatKey": "hair_accessory",
+        "itemCostId": "gathering_012"
+      },
+      {
+        "guid": "gathn68000",
+        "cost": {
+          "sc": 14
+        },
+        "itemGuid": "gathi69000",
+        "itemName": "Scout Droplet",
+        "itemNameJa": "斥候のしずく（大）",
+        "itemNameZh": "水滴",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn70000",
+        "cost": {},
+        "itemGuid": "gathi71000",
+        "itemName": "Heart Exclaim",
+        "itemNameJa": "ハート（感嘆）",
+        "itemNameZh": "爱心感叹",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": "gathn74000",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn72000",
+        "cost": {},
+        "itemGuid": "gathi73000",
+        "itemName": "Scout Emote",
+        "itemNameJa": "斥候のエモート",
+        "itemNameZh": "斥候动作",
+        "itemType": "Emote",
+        "nw": null,
+        "n": "gathn74000",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "emote_141",
+        "emoteLevel": 4
+      },
+      {
+        "guid": "gathn74000",
+        "cost": {},
+        "itemGuid": "gathi75000",
+        "itemName": "Fiery Chuckling Scout Outfit",
+        "itemNameJa": "斥候のアウトフィット",
+        "itemNameZh": "火爆轻笑斥候套装",
+        "itemType": "Outfit",
+        "nw": null,
+        "n": "gathn76000",
+        "ne": null,
+        "itemCatKey": "outfit",
+        "itemCostId": "gathering_014"
+      },
+      {
+        "guid": "gathn76000",
+        "cost": {
+          "sc": 3
+        },
+        "itemGuid": "gathi77000",
+        "itemName": "Season Heart",
+        "itemNameJa": "シーズンハート",
+        "itemNameZh": "季之心",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null
+      }
+    ],
+    "nameJa": "燃える笑いの斥候",
+    "rootNodeGuid": "gathn52000"
+  },
+  {
+    "guid": "gaths10400",
+    "name": "Perfect Scolding Student",
+    "nameZh": "完美训斥学员",
+    "type": "Season",
+    "season": "Season of Gathering",
+    "seasonOrderIndex": 4,
+    "area": null,
+    "imageUrl": null,
+    "treeGuid": "gatht10500",
+    "treeSource": "beta-chart",
+    "revisitDate": null,
+    "revisitName": null,
+    "isTiered": false,
+    "nodeCount": 12,
+    "nodes": [
+      {
+        "guid": "gathn80000",
+        "cost": {},
+        "itemGuid": "gathi81000",
+        "itemName": "Student Emote",
+        "itemNameJa": "生徒のエモート",
+        "itemNameZh": "学员动作",
+        "itemType": "Emote",
+        "nw": null,
+        "n": "gathn84000",
+        "ne": "gathn86000",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "emote_142",
+        "emoteLevel": 1
+      },
+      {
+        "guid": "gathn82000",
+        "cost": {},
+        "itemGuid": "gathi83000",
+        "itemName": "Friendship",
+        "itemNameJa": "フレンドシップ",
+        "itemNameZh": "友谊",
+        "itemType": "Special",
+        "nw": "gathn86000",
+        "n": "gathn88000",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn84000",
+        "cost": {
+          "sc": 22
+        },
+        "itemGuid": "gathi85000",
+        "itemName": "Perfect Scolding Student Hair",
+        "itemNameJa": "生徒のヘアスタイル",
+        "itemNameZh": "完美训斥学员发型",
+        "itemType": "Hair",
+        "nw": null,
+        "n": "gathn90000",
+        "ne": "gathn92000",
+        "itemCatKey": "hairstyle",
+        "itemCostId": "gathering_015"
+      },
+      {
+        "guid": "gathn86000",
+        "cost": {
+          "sc": 10
+        },
+        "itemGuid": "gathi87000",
+        "itemName": "Student Blessing",
+        "itemNameJa": "生徒の祝福",
+        "itemNameZh": "祝福",
+        "itemType": "Special",
+        "nw": "gathn90000",
+        "n": "gathn92000",
+        "ne": "gathn94000",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn88000",
+        "cost": {},
+        "itemGuid": "gathi89000",
+        "itemName": "Student Emote",
+        "itemNameJa": "生徒のエモート",
+        "itemNameZh": "学员动作",
+        "itemType": "Emote",
+        "nw": "gathn92000",
+        "n": "gathn94000",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "emote_142",
+        "emoteLevel": 2
+      },
+      {
+        "guid": "gathn90000",
+        "cost": {
+          "sc": 36
+        },
+        "itemGuid": "gathi91000",
+        "itemName": "Student Emote",
+        "itemNameJa": "生徒のエモート",
+        "itemNameZh": "学员动作",
+        "itemType": "Emote",
+        "nw": null,
+        "n": "gathn96000",
+        "ne": "gathn98000",
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "emote_142",
+        "emoteLevel": 3
+      },
+      {
+        "guid": "gathn92000",
+        "cost": {
+          "sc": 12
+        },
+        "itemGuid": "gathi93000",
+        "itemName": "Student Prop Jar",
+        "itemNameJa": "生徒の壺",
+        "itemNameZh": "学员陶罐",
+        "itemType": "Prop",
+        "nw": "gathn96000",
+        "n": "gathn98000",
+        "ne": "gathn10000",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn94000",
+        "cost": {},
+        "itemGuid": "gathi95000",
+        "itemName": "Perfect Scolding Student Prop Gift",
+        "itemNameJa": "生徒の贈り物",
+        "itemNameZh": "完美训斥学员礼物",
+        "itemType": "Prop",
+        "nw": "gathn98000",
+        "n": "gathn10000",
+        "ne": null,
+        "itemCatKey": "portable_item",
+        "itemCostId": "gathering_017"
+      },
+      {
+        "guid": "gathn96000",
+        "cost": {
+          "sc": 32
+        },
+        "itemGuid": "gathi97000",
+        "itemName": "Perfect Scolding Student Outfit",
+        "itemNameJa": "生徒のアウトフィット",
+        "itemNameZh": "完美训斥学员套装",
+        "itemType": "Outfit",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": "outfit",
+        "itemCostId": "gathering_016"
+      },
+      {
+        "guid": "gathn98000",
+        "cost": {},
+        "itemGuid": "gathi99000",
+        "itemName": "Heart Exclaim",
+        "itemNameJa": "ハート（感嘆）",
+        "itemNameZh": "爱心感叹",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": "gathn10200",
+        "itemCatKey": null,
+        "itemCostId": null
+      },
+      {
+        "guid": "gathn10000",
+        "cost": {},
+        "itemGuid": "gathi10100",
+        "itemName": "Student Emote",
+        "itemNameJa": "生徒のエモート",
+        "itemNameZh": "学员动作",
+        "itemType": "Emote",
+        "nw": null,
+        "n": "gathn10200",
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null,
+        "emoteId": "emote_142",
+        "emoteLevel": 4
+      },
+      {
+        "guid": "gathn10200",
+        "cost": {
+          "sc": 3
+        },
+        "itemGuid": "gathi10300",
+        "itemName": "Season Heart",
+        "itemNameJa": "シーズンハート",
+        "itemNameZh": "季之心",
+        "itemType": "Special",
+        "nw": null,
+        "n": null,
+        "ne": null,
+        "itemCatKey": null,
+        "itemCostId": null
+      }
+    ],
+    "nameJa": "完璧に叱る生徒",
+    "rootNodeGuid": "gathn80000"
   }
 ];

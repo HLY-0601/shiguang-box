@@ -19,10 +19,10 @@
    ================================================================ */
 import { nsKey } from '../../js/state.js';
 import { CURRENT_LANG, pickLang } from '../../js/i18n.js';
+import { PRESET_SONGS } from './data/preset-songs.js';
 import { toolShareUrl } from '../../js/site-config.js';
 import { t } from './data/i18n-score.js';
 import { PITCHES, NOTE_ABC_CODES, instrumentCodeFromLabel, DEFAULT_KEY_BINDINGS } from './data/constants.js';
-import { PRESET_SONGS } from './data/preset-songs.js';
 
 /* ── localStorage キー（すべて nsKey() でプロフィール名前空間化） ── */
 export const SONGS_KEY = () => nsKey('taiScoreSongs_v1');
@@ -31,6 +31,7 @@ export const KEY_BINDINGS_KEY = () => nsKey('taiScoreKeyBindings_v1');
 export const LIBRARY_SORT_KEY = () => nsKey('taiScoreLibrarySort_v1');
 export const INPUT_MODE_KEY = () => nsKey('taiScoreInputMode_v1');
 export const TIMELINE_VIEW_KEY = () => nsKey('taiScoreTimelineView_v1');
+export const AUTO_ADVANCE_KEY = () => nsKey('taiScoreAutoAdvance_v1');
 export const FRAME_CLIPBOARD_KEY = () => nsKey('taiScoreFrameClipboard_v1');
 export const FREE_PLAY_INSTRUMENT_KEY = () => nsKey('taiScoreFreePlayInstrument_v1');
 export const METRONOME_KEY = () => nsKey('taiScoreMetronomeEnabled_v1');
@@ -40,10 +41,17 @@ export const LOOP_RANGE_KEY = () => nsKey('taiScoreLoopRangeEnabled_v1');
 /* ================================================================
    曲データの保存（localStorage）
    1曲 = { id, name, bpm, pitch, instrument, frames: [[noteIndex,...], ...],
-           bpmOverrides?: { [フレーム番号]: BPM }, updatedAt,
+           bpmOverrides?: { [フレーム番号]: BPM },
+           frameLengths?: { [フレーム番号]: 拍数（FRAME_LENGTHSのどれか。書いていないマスは1拍） },
+           sections?: [{ frame: 0始まりのマス番号, label: 20字まで }]（セクションの目印。frame昇順・最大50件・同じframeは1件。
+             無い曲は空として扱い、書き足さない。共有コード・ファイルには含めない）, updatedAt,
            practiceRangeStart?, practiceRangeEnd?: 練習・試験の範囲（1始まりのマス番号、
              未指定なら曲全体）、loopRangeEnabled?: その範囲をループ再生するか、
-           lastPracticeResult?: { at }、lastTestResult?: { at, mistakes } }
+           lastPracticeResult?: { at }、lastTestResult?: { at, mistakes },
+           frameMistakes?: { [0始まりのマス番号]: 間違えた回数 }（練習・試験で間違えた音を押した延べ回数。マスの増減・反転で番号をずらす）,
+           testHistory?: [{ at, mistakes, rangeStart, rangeEnd }]（試験の結果。新しい順・30件まで。範囲は0始まり）,
+           practiceHintLevel?: 練習モードのヒントの段階（0＝なし・1＝最初の1音だけ・2＝うすい・3＝ふつう。無ければ3） }
+           ※ frameMistakes・testHistory・practiceHintLevel も、無い曲は空として扱い書き足さない。共有コード・ファイルには含めない。
    （形状は移植元と完全に同一。詳細は移植元コメント参照）
    ================================================================ */
 // 旧サイトの楽譜づくりには保存枠（プロフィール）が無く、曲・称号・キー割り当ては1つの共通キーにあった
@@ -57,60 +65,48 @@ function readProfileOrShared(key, rawKey) {
 export function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 export function songNoteCount(s) { return s.frames.reduce((sum, f) => sum + f.length, 0); }
 
-/* ── 曲库损坏的备份键与一次性提示标记 ──
-   以前 loadSongs() 遇到解析失败只在 catch 里静默返回空数组，用户会以为
-   曲子凭空消失。改为：键存在但解析失败/不是数组＝真损坏时，先把原始坏值
-   备份到 .corrupt 键（只留最近一份），再把曲库键重置为空数组（下次打开
-   不再重复检出），并置一次性标记；view 在 mount 后 consume 一次显示提示条。
-   备份与标记都只做一次（标记未被 consume 前重复调用 loadSongs 不重刷）。 */
-export const SONGS_CORRUPT_KEY = () => SONGS_KEY() + '.corrupt';
-let songsCorruptionPending = false;
-export function consumeSongsCorruption() {
-  const pending = songsCorruptionPending;
-  songsCorruptionPending = false;
-  return pending;
+// 枯昼旧练习系统（practice/practice-core.js）把记录存在 'sgb.practice.'+songId，
+// 上游新版存进曲对象（frameMistakes/testHistory/practiceHintLevel）。
+// 首次加载时一次性迁移，旧键保留不删（回滚旧版仍可读）。
+// 注意提示等级语义相反：旧 0=全提示…3=无提示；新 0=无…3=全，取 3-hint。
+function migrateLegacyPracticeRecords(songs) {
+  let changed = false;
+  songs.forEach(s => {
+    if (!s || !s.id || s.frameMistakes || s.testHistory) return;
+    let rec = null;
+    try { rec = JSON.parse(localStorage.getItem('sgb.practice.' + s.id)); } catch (_) { /* 無視 */ }
+    if (!rec || typeof rec !== 'object') return;
+    if (rec.mistakes && Object.keys(rec.mistakes).length) s.frameMistakes = rec.mistakes;
+    if (Array.isArray(rec.exams) && rec.exams.length) {
+      s.testHistory = rec.exams.slice(-30).reverse().map(e => ({
+        at: e.at, mistakes: e.mistakes, rangeStart: e.rangeFrom, rangeEnd: e.rangeTo,
+      }));
+    }
+    if ([0, 1, 2, 3].includes(rec.hint) && rec.hint !== 0) s.practiceHintLevel = 3 - rec.hint;
+    if (rec.lastPracticeAt) s.lastPracticeResult = { at: rec.lastPracticeAt };
+    if (rec.lastTestAt) {
+      const last = Array.isArray(rec.exams) && rec.exams.length ? rec.exams[rec.exams.length - 1] : null;
+      s.lastTestResult = { at: rec.lastTestAt, mistakes: last ? last.mistakes : 0 };
+    }
+    changed = true;
+  });
+  if (changed) saveSongs(songs);
 }
-function noteSongsCorruption(raw) {
-  if (songsCorruptionPending) return;
-  songsCorruptionPending = true;
-  try {
-    localStorage.setItem(SONGS_CORRUPT_KEY(), raw);
-    saveSongs([]);
-  } catch (_) { /* 备份/重置失败也不挡住下面的空曲库降级 */ }
-}
-
 export function loadSongs() {
   try {
-    const raw = readProfileOrShared(SONGS_KEY(), 'taiScoreSongs_v1');
-    let songs = [];
-    if (raw !== null) {
-      let parsed = null;
-      try { parsed = JSON.parse(raw); } catch (_) { parsed = null; }
-      if (Array.isArray(parsed)) songs = parsed;
-      else noteSongsCorruption(raw);
-    }
-    // 首次打开时自动导入预置歌曲
+    let songs = JSON.parse(readProfileOrShared(SONGS_KEY(), 'taiScoreSongs_v1')) || [];
+    // 首次打开时自动导入预置歌曲（枯昼适配，勿删）
     if (songs.length === 0 && !localStorage.getItem('presetSongsImported_v1')) {
       songs = PRESET_SONGS.map(s => ({ ...s }));
       localStorage.setItem('presetSongsImported_v1', '1');
       saveSongs(songs);
     }
+    migrateLegacyPracticeRecords(songs);
     // 🧹 以前この端末に存在した2レイヤー機能(値0〜14=レイヤー1, 15〜29=レイヤー2の
     // オフセット方式)の名残りが保存済みの楽譜に残っていた場合、%15で正規化して
     // 単一レイヤーの音程に統合する(重複除去つき)。レイヤー機能を廃止した今、
     // 音を消さずに自動できれいな状態へ戻すための後方互換処理。
     songs.forEach(s => { s.frames = s.frames.map(f => [...new Set(f.map(n => n % 15))]); });
-    // 🩹 预置曲（data/preset-songs.js）只带了 id / name / frames，没有 bpm 和 updatedAt。
-    // 卡片按 new Date(s.updatedAt) 格式化 → Invalid Date（「更新: NaN/NaN/NaN」）、BPM 显示空，
-    // 默认「更新が新しい順」排序（b.updatedAt - a.updatedAt）也变成 NaN 而不稳定。
-    // 导入路径自己的默认值（data.bpm || 150）和当前时间补上，补过就存一次——
-    // 新用户导入即正常，老用户已存坏的图书馆下次打开也会自动修好。
-    let patched = false;
-    songs.forEach(s => {
-      if (!s.bpm) { s.bpm = 150; patched = true; }
-      if (!s.updatedAt) { s.updatedAt = Date.now(); patched = true; }
-    });
-    if (patched) saveSongs(songs);
     return songs;
   } catch (_) { return []; }
 }
@@ -233,6 +229,16 @@ export function getTimelineView() {
 }
 export function setTimelineView(view) { localStorage.setItem(TIMELINE_VIEW_KEY(), view); }
 
+/* ── 「入力したら次へ」（音を入れたら次のマスへ進む）。既定はオフ ── */
+export function autoAdvanceEnabled() {
+  try { return localStorage.getItem(AUTO_ADVANCE_KEY()) === '1'; } catch (e) { return false; }
+}
+export function setAutoAdvanceEnabled(on) {
+  try { localStorage.setItem(AUTO_ADVANCE_KEY(), on ? '1' : '0'); } catch (e) { /* noop */ }
+}
+
+
+
 /* ================================================================
    フレーム単位のテンポ変化（bpmOverrides）
    ================================================================ */
@@ -250,30 +256,303 @@ export function effectiveBpmAtFrame(song, idx) {
       if (typeof v === 'number' && v > 0) return v;
     }
   }
-  return song ? song.bpm : 150;
+  return song && song.bpm > 0 ? song.bpm : 150; // プリセット曲は bpm 未設定（旧データ）→ 既定テンポで計算
 }
-// fi番目のマスを削除する時、それより後ろのテンポ変化のインデックスを1つずつ詰める
+// マス番号をキーにした表（テンポ変化 bpmOverrides・マスの長さ frameLengths・苦手マスの記録 frameMistakes）は、
+// マスの削除・挿入に合わせて番号をずらす。下の2つの関数は名前に Bpm と付いているが、全部の表をまとめてずらす（呼び出し側を増やさないため）
+const PER_FRAME_MAPS = ['bpmOverrides', 'frameLengths', 'frameMistakes'];
+// fi番目のマスを削除する時、それより後ろのインデックスを1つずつ詰める
 export function shiftBpmOverridesForDelete(song, fi) {
-  if (!song.bpmOverrides) return;
-  const next = {};
-  Object.keys(song.bpmOverrides).forEach(k => {
-    const idx = parseInt(k, 10);
-    if (idx === fi) return; // このマスごと削除される
-    next[idx > fi ? idx - 1 : idx] = song.bpmOverrides[k];
+  PER_FRAME_MAPS.forEach(key => {
+    if (!song[key]) return;
+    const next = {};
+    Object.keys(song[key]).forEach(k => {
+      const idx = parseInt(k, 10);
+      if (idx === fi) return; // このマスごと削除される
+      next[idx > fi ? idx - 1 : idx] = song[key][k];
+    });
+    song[key] = next;
   });
-  song.bpmOverrides = next;
+  dropEmptyMistakes(song);
 }
-// at番目の位置にcount個のマスを挿入する時、それ以降のテンポ変化のインデックスを
-// 後ろへずらして空ける（挿入されたマス自体には既存のテンポ変化は付かない）
+// 苦手マスの記録が空になったら項目ごと消す（無い曲と同じ形に戻す）
+function dropEmptyMistakes(song) {
+  if (song.frameMistakes && !Object.keys(song.frameMistakes).length) delete song.frameMistakes;
+}
+// at番目の位置にcount個のマスを挿入する時、それ以降のインデックスを後ろへずらして空ける
+// （挿入されたマス自体には既存のテンポ変化・長さは付かない）
 export function shiftBpmOverridesForInsert(song, at, count) {
-  if (!song.bpmOverrides || count <= 0) return;
-  const next = {};
-  Object.keys(song.bpmOverrides).forEach(k => {
-    const idx = parseInt(k, 10);
-    next[idx >= at ? idx + count : idx] = song.bpmOverrides[k];
+  if (count <= 0) return;
+  PER_FRAME_MAPS.forEach(key => {
+    if (!song[key]) return;
+    const next = {};
+    Object.keys(song[key]).forEach(k => {
+      const idx = parseInt(k, 10);
+      next[idx >= at ? idx + count : idx] = song[key][k];
+    });
+    song[key] = next;
   });
-  song.bpmOverrides = next;
 }
+
+/* ================================================================
+   範囲の一括変換（作曲ツールの「範囲を変える」）。どれも曲データを直接書き換える純粋な処理で、
+   履歴（Undo）・保存・再描画は呼び出し側（tai-score-editor.js）が受け持つ。
+   ================================================================ */
+const NOTE_MAX = 14; // 音番号は0〜14（5×3の15音）。7ずらすと1オクターブ
+// 音の位置をずらす（調の変更ではなく、指使い＝音番号の移動）。mode:
+//   'wrap'  … 0〜14に収まるまで∓7（オクターブ）で折り返す
+//   'drop'  … はみ出した音だけ消す（マスは休符として残る）
+//   'abort' … 1音でもはみ出すなら何もしない（戻り値の overflow が true）
+// 戻り値: { frames（新しい配列）, overflow（はみ出す音があったか） }。各マスは重複を除いて昇順にそろえる
+export function shiftNotesInFrames(frames, delta, mode = 'wrap') {
+  let overflow = false;
+  const out = frames.map(frame => {
+    const set = new Set();
+    frame.forEach(idx => {
+      let v = idx + delta;
+      if (v < 0 || v > NOTE_MAX) {
+        overflow = true;
+        if (mode === 'drop') return;
+        while (v > NOTE_MAX) v -= 7;
+        while (v < 0) v += 7;
+      }
+      set.add(v);
+    });
+    return [...set].sort((a, b) => a - b);
+  });
+  if (overflow && mode === 'abort') return { frames: frames.map(f => f.slice()), overflow };
+  return { frames: out, overflow };
+}
+// 上下反転（音域の中心で裏返す）: idx → 14 − idx
+export function invertNotesInFrames(frames) {
+  return frames.map(frame => [...new Set(frame.map(idx => NOTE_MAX - idx))].sort((a, b) => a - b));
+}
+// start〜endのマスの並びを逆にする。マスに付いた長さ（frameLengths）とテンポ変化（bpmOverrides）も、
+// そのマスの鳴り方としてマスと一緒に動かす
+export function reverseFramesInSong(song, start, end) {
+  const mirror = i => start + end - i;
+  song.frames.splice(start, end - start + 1, ...song.frames.slice(start, end + 1).reverse());
+  // 苦手マスの記録（frameMistakes）もマスと一緒に動かす（そのマスで間違えた記録なので）
+  ['bpmOverrides', 'frameLengths', 'frameMistakes'].forEach(key => {
+    if (!song[key]) return;
+    const next = {};
+    Object.keys(song[key]).forEach(k => {
+      const i = parseInt(k, 10);
+      next[i >= start && i <= end ? mirror(i) : i] = song[key][k];
+    });
+    song[key] = next;
+  });
+}
+// start〜endの範囲を、コピーと同じ形 { frames, bpmOverrides, frameLengths }（後2者は範囲先頭からの相対位置）で取り出す
+export function clipFromRange(song, start, end) {
+  const frames = song.frames.slice(start, end + 1).map(f => f.slice());
+  const bpmOverrides = {}, frameLengths = {};
+  for (let i = start; i <= end; i++) {
+    const v = song.bpmOverrides ? song.bpmOverrides[i] : undefined;
+    if (typeof v === 'number' && v > 0) bpmOverrides[i - start] = v;
+    const len = frameLength(song, i);
+    if (len !== 1) frameLengths[i - start] = len;
+  }
+  return { frames, bpmOverrides, frameLengths };
+}
+// at番目の位置へ clip を挿入する（後ろのマスとその表はずらす）。戻り値は挿入したマス数
+export function insertClipAt(song, at, clip) {
+  const copied = clip.frames.map(f => f.slice());
+  song.frames.splice(at, 0, ...copied);
+  shiftBpmOverridesForInsert(song, at, copied.length);
+  shiftSectionsForInsert(song, at, copied.length);
+  Object.keys(clip.bpmOverrides || {}).forEach(k => {
+    if (!song.bpmOverrides) song.bpmOverrides = {};
+    song.bpmOverrides[at + parseInt(k, 10)] = clip.bpmOverrides[k];
+  });
+  Object.keys(clip.frameLengths || {}).forEach(k => setFrameLength(song, at + parseInt(k, 10), clip.frameLengths[k]));
+  return copied.length;
+}
+// at番目から clip の内容で上書きする。曲の末尾を超える分は足す。上書きした範囲の長さ・テンポ変化は、
+// clip に無い位置は消す（貼った内容がそのまま再現されるように）
+export function overwriteClipAt(song, at, clip) {
+  const n = clip.frames.length;
+  for (let j = 0; j < n; j++) {
+    const i = at + j;
+    if (i < song.frames.length) song.frames[i] = clip.frames[j].slice();
+    else song.frames.push(clip.frames[j].slice());
+    if (song.bpmOverrides) delete song.bpmOverrides[i];
+    setFrameLength(song, i, 1);
+    const v = clip.bpmOverrides ? clip.bpmOverrides[j] : undefined;
+    if (typeof v === 'number' && v > 0) { if (!song.bpmOverrides) song.bpmOverrides = {}; song.bpmOverrides[i] = v; }
+    const len = clip.frameLengths ? clip.frameLengths[j] : undefined;
+    if (len !== undefined) setFrameLength(song, i, len);
+  }
+  return n;
+}
+
+/* ================================================================
+   セクションの目印（sections）。長い曲で「ここからサビ」のように場所に名前を付ける。
+   マスの挿入・削除に合わせて frame をずらす（bpmOverrides・frameLengths をずらす関数とは別に、
+   マスを増減する全部の経路から呼ぶ）。削除したマスに付いていた目印は一緒に消える。
+   ================================================================ */
+export const SECTION_LABEL_MAX = 20;
+export const SECTIONS_MAX = 50;
+// 表示・編集用に、正しい形の目印だけを frame 昇順で返す（曲データ自体は書き換えない）
+export function getSections(song) {
+  if (!song || !Array.isArray(song.sections)) return [];
+  const seen = new Set();
+  return song.sections
+    .filter(sec => sec && Number.isInteger(sec.frame) && sec.frame >= 0 && sec.frame < song.frames.length && typeof sec.label === 'string')
+    .sort((a, b) => a.frame - b.frame)
+    .filter(sec => (seen.has(sec.frame) ? false : (seen.add(sec.frame), true)));
+}
+function writeSections(song, list) {
+  if (list.length) song.sections = list.map(sec => ({ frame: sec.frame, label: sec.label }));
+  else delete song.sections;
+}
+// frame に目印を付ける（同じマスにあれば名前を差し替える）。戻り値: 'added' | 'renamed' | 'full' | 'empty'
+export function setSection(song, frame, label) {
+  const text = String(label || '').trim().slice(0, SECTION_LABEL_MAX);
+  if (!text) return 'empty';
+  const list = getSections(song);
+  const hit = list.find(sec => sec.frame === frame);
+  if (hit) { hit.label = text; writeSections(song, list); return 'renamed'; }
+  if (list.length >= SECTIONS_MAX) return 'full';
+  list.push({ frame, label: text });
+  list.sort((a, b) => a.frame - b.frame);
+  writeSections(song, list);
+  return 'added';
+}
+export function removeSection(song, frame) {
+  writeSections(song, getSections(song).filter(sec => sec.frame !== frame));
+}
+// at番目にcount個のマスを挿入した時、それ以降の目印を後ろへずらす
+export function shiftSectionsForInsert(song, at, count) {
+  if (!song || !Array.isArray(song.sections) || count <= 0) return;
+  song.sections = song.sections.map(sec => (sec && sec.frame >= at ? Object.assign({}, sec, { frame: sec.frame + count }) : sec));
+}
+// fi番目のマスを削除した時、そのマスの目印は消し、後ろの目印を1つずつ詰める
+export function shiftSectionsForDelete(song, fi) {
+  if (!song || !Array.isArray(song.sections)) return;
+  const next = song.sections.filter(sec => !(sec && sec.frame === fi)).map(sec => (sec && sec.frame > fi ? Object.assign({}, sec, { frame: sec.frame - 1 }) : sec));
+  if (next.length) song.sections = next; else delete song.sections;
+}
+// 指定のマスが入っているセクション（そのマス以前で一番近い目印）。無ければ null
+export function sectionAt(song, fi) {
+  let cur = null;
+  getSections(song).forEach(sec => { if (sec.frame <= fi) cur = sec; });
+  return cur;
+}
+
+/* ── 録音した譜面を、別のBPMの曲へ追記できる形に直す ──
+   rec = { bpm, frames, frameLengths? }。各マスの長さを toBpm の拍で数え直し、どれも¼拍の倍数になるなら
+   その形で返す（例: 録音が BPM 240・曲が BPM 120 なら、1拍のマスは½拍になる）。¼拍の倍数にならない時は null
+   （呼び出し側は、追記する先頭のマスにテンポ変化を付けてそのまま足す）。 */
+export function retimeForBpm(rec, toBpm) {
+  if (!rec || !rec.frames.length) return null;
+  if (rec.bpm === toBpm) return { frames: rec.frames.map(f => f.slice()), frameLengths: Object.assign({}, rec.frameLengths || {}) };
+  const ratio = toBpm / rec.bpm;
+  let pos = 0;
+  const onsets = [];
+  for (let i = 0; i < rec.frames.length; i++) {
+    const q = pos * 4;
+    if (Math.abs(q - Math.round(q)) > 1e-6) return null;
+    if (rec.frames[i].length) onsets.push({ q: Math.round(q), notes: rec.frames[i] });
+    pos += frameLength(rec, i) * ratio;
+  }
+  const endQ = pos * 4;
+  if (Math.abs(endQ - Math.round(endQ)) > 1e-6 || !onsets.length) return null;
+  const grid = Array.from({ length: Math.round(endQ) }, () => []);
+  onsets.forEach(o => { grid[o.q] = o.notes.slice(); });
+  // 最後の音の長さも数え直した値を残すため、最後の音の後ろの休みは grid の長さで表し、compress の「最後は1拍」を補正する
+  const packed = compressWithLengths(grid.slice(0, onsets[onsets.length - 1].q + 1), 0.25);
+  const lastLenBeats = (Math.round(endQ) - onsets[onsets.length - 1].q) / 4;
+  // 最後の音のマスの長さを、元の最後の音の長さ（拍に直した値）にする
+  const tail = [];
+  let rest = lastLenBeats;
+  for (const l of FRAME_LENGTHS.slice().sort((a, b) => b - a)) { while (rest + 1e-9 >= l) { tail.push(l); rest = Math.round((rest - l) * 4) / 4; } }
+  if (rest > 1e-9 || !tail.length) return null;
+  const lastIdx = packed.frames.length - 1;
+  const frameLengths = Object.assign({}, packed.frameLengths);
+  delete frameLengths[lastIdx];
+  if (tail[0] !== 1) frameLengths[lastIdx] = tail[0];
+  const frames = packed.frames.slice();
+  for (let k = 1; k < tail.length; k++) { if (tail[k] !== 1) frameLengths[frames.length] = tail[k]; frames.push([]); }
+  return { frames, frameLengths };
+}
+
+/* ── 演奏時間の表示（譜面ビューと作曲画面で同じ書き方にする） ── */
+export function formatDuration(sec) {
+  const total = Math.max(0, Math.round(sec));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+}
+
+/* ── 範囲の時間の伸び縮み（マスの長さを2倍・½にする）。
+   全部のマスが FRAME_LENGTHS に収まる時だけ新しい長さの表を返す。収まらなければ { blocked: 最初に収まらないマス番号 }。
+   空のマスを挟んで調整する方式は使わない。 */
+export function stretchedLengths(song, start, end, factor) {
+  const next = {};
+  for (let i = start; i <= end; i++) {
+    const len = frameLength(song, i) * factor;
+    if (!FRAME_LENGTHS.includes(len)) return { blocked: i };
+    next[i] = len;
+  }
+  return { lengths: next };
+}
+/* ── 和音（三和音）: 根音 r に対して r・r+2・r+4（15音の上で1つ飛ばしに3つ重ねる） ── */
+export function triadNotes(root) { return [root, root + 2, root + 4].filter(i => i >= 0 && i <= 14); }
+
+/* ── 作曲画面の細かな選択（貼り付け方・ずらし方・繰り返しの元）。曲データにも既存のキーにも混ぜず、専用のキーに置く ── */
+export const UI_STATE_KEY = () => nsKey('taiScoreUiState_v1');
+// nextPreview: 練習モードで次のマスの音を予告するか、autoRepeat: 練習を通したら自動でもう一周するか（どちらも曲ごとではなく、この保存枠の設定）
+const UI_STATE_DEFAULTS = { pasteMode: 'insert', shiftMode: 'wrap', repeatSource: 'range', playbackRate: 1, nextPreview: false, autoRepeat: false };
+export const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5]; // チェック再生の速さの倍率（曲のBPMは変えない）
+export function loadUiState() {
+  try {
+    const v = JSON.parse(localStorage.getItem(UI_STATE_KEY()));
+    const out = Object.assign({}, UI_STATE_DEFAULTS);
+    if (v && typeof v === 'object') {
+      if (v.pasteMode === 'insert' || v.pasteMode === 'overwrite') out.pasteMode = v.pasteMode;
+      if (['wrap', 'drop', 'abort'].includes(v.shiftMode)) out.shiftMode = v.shiftMode;
+      if (v.repeatSource === 'range' || v.repeatSource === 'clipboard') out.repeatSource = v.repeatSource;
+      if (PLAYBACK_RATES.includes(v.playbackRate)) out.playbackRate = v.playbackRate;
+      if (typeof v.nextPreview === 'boolean') out.nextPreview = v.nextPreview;
+      if (typeof v.autoRepeat === 'boolean') out.autoRepeat = v.autoRepeat;
+    }
+    return out;
+  } catch (e) { return Object.assign({}, UI_STATE_DEFAULTS); }
+}
+export function saveUiState(patch) {
+  const next = Object.assign(loadUiState(), patch);
+  try { localStorage.setItem(UI_STATE_KEY(), JSON.stringify(next)); } catch (e) { /* noop */ }
+  return next;
+}
+
+/* ================================================================
+   マスごとの長さ（frameLengths）。1マス＝1拍（BPMの1拍）が基準で、
+   ½なら半分の時間で次のマスへ、2なら2拍ぶん待ってから次のマスへ進む。
+   ================================================================ */
+export const FRAME_LENGTHS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4];
+export function frameLength(song, fi) {
+  const v = song && song.frameLengths ? song.frameLengths[fi] : undefined;
+  return FRAME_LENGTHS.includes(v) ? v : 1;
+}
+export function setFrameLength(song, fi, len) {
+  if (!FRAME_LENGTHS.includes(len) || len === 1) {
+    if (song.frameLengths) delete song.frameLengths[fi];
+  } else {
+    if (!song.frameLengths) song.frameLengths = {};
+    song.frameLengths[fi] = len;
+  }
+  if (song.frameLengths && Object.keys(song.frameLengths).length === 0) delete song.frameLengths;
+}
+// fi番目のマスを鳴らしてから次のマスまでの時間（ミリ秒）
+export function frameDurationMs(song, fi) {
+  return (60000 / effectiveBpmAtFrame(song, fi)) * frameLength(song, fi);
+}
+export function songDurationSec(song) {
+  let ms = 0;
+  for (let i = 0; i < song.frames.length; i++) ms += frameDurationMs(song, i);
+  return ms / 1000;
+}
+const LENGTH_LABELS = { 0.25: '¼', 0.5: '½', 0.75: '¾', 1: '1', 1.5: '1½', 2: '2', 3: '3', 4: '4' };
+export function lengthLabel(len) { return LENGTH_LABELS[len] || String(len); }
 
 /* ================================================================
    フレーム範囲のコピー＆ペーストのクリップボード
@@ -325,9 +604,11 @@ export function loopRangeEnabled(song) {
 // 移植元と同じ挙動：出力ヘッダーの「曲名/BPM/調/楽器」ラベル自体は常に日本語）
 const INSTRUMENT_LABELS_JA_LOCAL = { Harp: '楽器A', Guitar: '楽器B', Bass: '楽器C', Flute: '楽器D', Bells: '楽器E' };
 export function songToTextSheet(song) {
-  const body = song.frames.map(frame => {
-    if (frame.length === 0) return '.';
-    return frame.slice().sort((a, b) => a - b).map(i => NOTE_ABC_CODES[i]).join('');
+  // テキスト譜面にはマスの長さを書く欄が無いので、2拍以上のマスは後ろに休み（.）を足して長さを残す
+  const body = [];
+  song.frames.forEach((frame, fi) => {
+    body.push(frame.length === 0 ? '.' : frame.slice().sort((a, b) => a - b).map(i => NOTE_ABC_CODES[i]).join(''));
+    for (let k = 1; k < Math.floor(frameLength(song, fi)); k++) body.push('.');
   });
   const lines = [];
   for (let i = 0; i < body.length; i += 8) lines.push(body.slice(i, i + 8).join(' '));
@@ -408,8 +689,25 @@ export function songToSpecyFormat(song) {
     instruments: [{ name: song.instrument || 'Harp', notes: [], volume: 100, pitch: song.pitch, baseNotes: [] }],
     breakpoints: [],
     reverb: false,
-    columns: song.frames.map(frame => [0, frame.map(idx => [idx, '1'])]),
+    columns: specyColumns(song),
   };
+}
+// Sky Music Nightly の列は「テンポの変え方」0=1拍・1=½・2=¼・3=¾ を持つ。1拍より長いマスは、
+// 1拍の列のあとに空の列を足して表す（1½なら 1拍＋空の½）
+const SPECY_TEMPO = { 1: 0, 0.5: 1, 0.25: 2, 0.75: 3 };
+const SPECY_TEMPO_LEN = [1, 0.5, 0.25, 0.75];
+function specyColumns(song) {
+  const cols = [];
+  song.frames.forEach((frame, fi) => {
+    const len = frameLength(song, fi);
+    const notes = frame.map(idx => [idx, '1']);
+    if (len <= 1) { cols.push([SPECY_TEMPO[len] || 0, notes]); return; }
+    cols.push([0, notes]);
+    let rest = len - 1;
+    while (rest >= 1) { cols.push([0, []]); rest -= 1; }
+    if (rest > 0) cols.push([SPECY_TEMPO[rest] || 0, []]);
+  });
+  return cols;
 }
 export function specyFormatToSong(data) {
   const columns = data.columns || [];
@@ -424,8 +722,17 @@ export function specyFormatToSong(data) {
       const indices = notes.map(n => (Array.isArray(n) ? n[0] : (n.index !== undefined ? n.index : n.key))).filter(n => typeof n === 'number' && n >= 0 && n < 15);
       return [...new Set(indices)];
     }),
+    ...specyFrameLengths(columns),
     updatedAt: Date.now(),
   };
+}
+function specyFrameLengths(columns) {
+  const map = {};
+  columns.forEach((col, fi) => {
+    const len = Array.isArray(col) ? SPECY_TEMPO_LEN[col[0]] : undefined;
+    if (len && len !== 1) map[fi] = len;
+  });
+  return Object.keys(map).length ? { frameLengths: map } : {};
 }
 export function isSpecyFormat(data) {
   return data && (data.type === 'composed' || data.type === 'recorded' || Array.isArray(data.columns) || Array.isArray(data.notes));
@@ -447,7 +754,104 @@ export function gcdInt(a, b) {
 // notes = [{idx, time(ミリ秒)}] から、実際の間隔のGCD（最大公約数）で最も細かい
 // マス単位を自動検出し、マス目の配列(frames)とBPMに変換する共通処理。
 // Sky Studio形式のインポート、音声解析、楽譜画像OMRのインポートで共通して使う。
-export function quantizeNoteEventsToFrames(notes, fallbackBpmHint) {
+/* ── 格子にそろえた譜面を、マスの長さを使って詰める（読み込み全般で共通） ──
+   音のあるマスに「次の音までの拍数」を長さとして付け、長さの選択肢（最大4拍）に収まらない分は
+   休みのマスを足して表す。unitBeats は格子1マスぶんの拍数（¼・½・1・2のどれか）。
+   鳴るタイミングは格子のままと完全に同じになる。戻り値: { frames, frameLengths } */
+const LENGTHS_DESC = FRAME_LENGTHS.slice().sort((a, b) => b - a);
+function splitBeats(beats) {
+  const pieces = [];
+  let rest = Math.round(beats * 4) / 4; // 格子は¼拍の倍数なので、誤差を丸めて止まらないようにする
+  while (rest > 1e-9) {
+    const len = LENGTHS_DESC.find(l => l <= rest + 1e-9) || LENGTHS_DESC[LENGTHS_DESC.length - 1];
+    pieces.push(len);
+    rest = Math.round((rest - len) * 4) / 4;
+  }
+  return pieces;
+}
+export function compressWithLengths(gridFrames, unitBeats) {
+  const onsets = [];
+  gridFrames.forEach((f, i) => { if (f.length) onsets.push(i); });
+  const frames = [];
+  const frameLengths = {};
+  const push = (notes, len) => {
+    if (len !== 1) frameLengths[frames.length] = len;
+    frames.push(notes);
+  };
+  onsets.forEach((idx, k) => {
+    // 最後の音は1拍ぶん鳴らして終わる
+    const beats = k + 1 < onsets.length ? (onsets[k + 1] - idx) * unitBeats : 1;
+    const pieces = splitBeats(beats);
+    push(gridFrames[idx], pieces[0]);
+    for (let j = 1; j < pieces.length; j++) push([], pieces[j]);
+  });
+  if (!frames.length) frames.push([]);
+  return { frames, frameLengths };
+}
+// 実際の時刻（ms）で並んだ音を、マスの長さを使った譜面にする（音声・楽譜画像・Sky Studioの読み込みで使う）。
+// 格子（GCD）を経由しないのは、揺れのある記録では格子が20ms程度まで細かくなったり、曲が長いと粗くまとめられたりして、
+// 拍の長さを正しく推し量れないため。
+//   1. 音の間隔の中央値を1拍の仮の長さにする（BPMが40〜999に入るよう2倍・半分で直す）
+//   2. 隣の音との間隔を¼拍に丸めて足し上げ、各音の位置を決める。位置と時刻に直線を当てはめて¼拍の長さを求め直す（3回）
+//   3. 次の音までの拍数をマスの長さにする（同じ位置の音は和音にまとめる）
+// 間隔ごとのずれは最大⅛拍。BPMは整数に丸めるので、曲全体の速さが最大で0.4%ほど変わる（音の並びはずれない）。
+export function packNoteTimesWithLengths(notes) {
+  const byTime = new Map();
+  notes.forEach(n => {
+    if (!byTime.has(n.time)) byTime.set(n.time, new Set());
+    byTime.get(n.time).add(n.idx);
+  });
+  const times = [...byTime.keys()].sort((x, y) => x - y);
+  if (times.length < 2) return null;
+  const gaps = [];
+  for (let i = 1; i < times.length; i++) if (times[i] - times[i - 1] >= 40) gaps.push(times[i] - times[i - 1]); // 和音のばらつき（40ms未満）は数えない
+  if (!gaps.length) return null;
+  gaps.sort((x, y) => x - y);
+  let beat = gaps[Math.floor(gaps.length / 2)];
+  while (beat < 60000 / 999) beat *= 2;
+  while (beat > 60000 / 40) beat /= 2;
+  // 各音の位置（¼拍単位）は、隣の音との間隔を¼拍に丸めて足し上げて決める。曲の頭からの時刻で一度に丸めると、
+  // 拍の推定のわずかな誤差が後半ほど積み重なって位置がずれるが、間隔ごとなら誤差は1つの間隔の中で収まる
+  let quarter = beat / 4;
+  let qs = [];
+  for (let iter = 0; iter < 3; iter++) {
+    qs = [0];
+    for (let i = 1; i < times.length; i++) qs.push(qs[i - 1] + Math.round((times[i] - times[i - 1]) / quarter));
+    // 位置と時刻に直線を当てはめて、¼拍の長さを求め直す
+    const n = qs.length;
+    const mq = qs.reduce((x, y) => x + y, 0) / n, mt = times.reduce((x, y) => x + y, 0) / n;
+    let num = 0, den = 0;
+    qs.forEach((q, i) => { num += (q - mq) * (times[i] - mt); den += (q - mq) * (q - mq); });
+    if (den <= 0 || !(num / den > 0)) break;
+    quarter = num / den;
+  }
+  const bpm = Math.round(60000 / (quarter * 4));
+  if (bpm < 40 || bpm > 999) return null;
+  const snapped = new Map();
+  times.forEach((tm, i) => {
+    const q = qs[i]; // 和音のばらつき（¼拍の半分未満の間隔）は同じ位置になり、和音にまとまる
+    if (!snapped.has(q)) snapped.set(q, new Set());
+    byTime.get(tm).forEach(idx => snapped.get(q).add(idx));
+  });
+  const last = qs[qs.length - 1];
+  const grid = [];
+  for (let q = 0; q <= last; q++) grid.push(snapped.has(q) ? [...snapped.get(q)].sort((x, y) => x - y) : []);
+  const packed = compressWithLengths(grid, 0.25);
+  return { frames: packed.frames, frameLengths: packed.frameLengths, bpm };
+}
+
+/* ── 読み込みで、音の間隔をマスの長さで表すか（MIDI・音声・楽譜画像・Sky Studio共通。既定はオン） ──
+   キー名は最初にMIDIだけで使っていた時のまま */
+export const IMPORT_USE_LENGTHS_KEY = () => nsKey('taiScoreMidiUseLengths_v1');
+export function importUseLengthsEnabled() {
+  try { return localStorage.getItem(IMPORT_USE_LENGTHS_KEY()) !== '0'; } catch (e) { return true; }
+}
+export function setImportUseLengthsEnabled(on) {
+  try { localStorage.setItem(IMPORT_USE_LENGTHS_KEY(), on ? '1' : '0'); } catch (e) { /* noop */ }
+}
+
+// opts.useLengths が true なら、量子化した後にマスの長さで詰める（戻り値に frameLengths・packedFrom が付く）
+export function quantizeNoteEventsToFrames(notes, fallbackBpmHint, opts = {}) {
   const fallbackBpm = Math.max(40, Math.round(fallbackBpmHint) || 150);
   if (notes.length === 0) {
     return { frames: [[]], bpm: fallbackBpm };
@@ -478,6 +882,14 @@ export function quantizeNoteEventsToFrames(notes, fallbackBpmHint) {
   for (let ti = 0; ti <= maxTick; ti++) {
     frames.push(frameNotes.has(ti) ? [...frameNotes.get(ti)].sort((a, b) => a - b) : []);
   }
+  if (opts.useLengths && frames.length > 1) {
+    const packed = packNoteTimesWithLengths(notes);
+    if (packed) {
+      const out = { frames: packed.frames, bpm: packed.bpm, packedFrom: frames.length };
+      if (Object.keys(packed.frameLengths).length) out.frameLengths = packed.frameLengths;
+      return out;
+    }
+  }
   const bpm = Math.max(40, Math.min(999, Math.round(60000 / unitMs)));
   return { frames, bpm };
 }
@@ -494,11 +906,13 @@ export function oldSkyStudioFormatToSong(data) {
     seen.add(dedupeKey);
     notes.push({ idx, time });
   });
-  const { frames, bpm } = quantizeNoteEventsToFrames(notes, Number(data.bpm));
+  const q = quantizeNoteEventsToFrames(notes, Number(data.bpm), { useLengths: importUseLengthsEnabled() });
   const pitch = PITCHES[Number.isInteger(data.pitchLevel) ? data.pitchLevel : 0] || 'C';
   let name = data.name || t('importedSongDefaultName');
   if (data.author) name += `（${data.author}）`;
-  return { id: genId(), name, bpm, pitch, instrument: 'Harp', frames, updatedAt: Date.now() };
+  const song = { id: genId(), name, bpm: q.bpm, pitch, instrument: 'Harp', frames: q.frames, updatedAt: Date.now() };
+  if (q.frameLengths) song.frameLengths = q.frameLengths;
+  return song;
 }
 
 // ファイルのバイト列からエンコーディング（BOM）を判定してデコードする。
@@ -585,5 +999,70 @@ export function stripPersonalPracticeData(song) {
   delete copy.loopRangeEnabled;
   delete copy.lastPracticeResult;
   delete copy.lastTestResult;
+  delete copy.sections; // セクションの目印は自分の作業用。共有の形は変えない
+  delete copy.frameMistakes; // 苦手マスの記録・試験の履歴も自分の練習の記録
+  delete copy.testHistory;
+  delete copy.practiceHintLevel;
   return copy;
+}
+
+/* ================================================================
+   苦手マスの記録（frameMistakes）と試験の履歴（testHistory）
+   ================================================================ */
+const TEST_HISTORY_LIMIT = 30;
+/** 1回の練習・試験で数えた { マス番号: 回数 } を曲の記録に足す（0回のマスは書かない） */
+export function addFrameMistakes(song, counts) {
+  const keys = Object.keys(counts || {}).filter(k => counts[k] > 0);
+  if (!keys.length) return;
+  const map = song.frameMistakes || {};
+  keys.forEach(k => { map[k] = (map[k] || 0) + counts[k]; });
+  song.frameMistakes = map;
+}
+/** 間違えた回数が多い順のマス [{ frame（0始まり）, count }]（同じ回数ならマスの順。曲に無いマスは除く） */
+export function topMistakeFrames(song, limit = 5) {
+  const map = song && song.frameMistakes;
+  if (!map) return [];
+  const total = song.frames.length;
+  return Object.keys(map)
+    .map(k => ({ frame: parseInt(k, 10), count: map[k] }))
+    .filter(x => Number.isInteger(x.frame) && x.frame >= 0 && x.frame < total && x.count > 0)
+    .sort((a, b) => b.count - a.count || a.frame - b.frame)
+    .slice(0, limit);
+}
+/** 苦手なマス（1回以上）の最初と最後（0始まり）。記録が無ければ null */
+export function mistakeFrameSpan(song) {
+  const all = topMistakeFrames(song, Infinity);
+  if (!all.length) return null;
+  const frames = all.map(x => x.frame);
+  return { min: Math.min(...frames), max: Math.max(...frames) };
+}
+/** 練習モードのヒントの段階（0〜3。無い・壊れた値は3＝ふつう） */
+export const HINT_LEVELS = [3, 2, 1, 0];
+export function practiceHintLevel(song) {
+  const v = song && song.practiceHintLevel;
+  return HINT_LEVELS.includes(v) ? v : 3;
+}
+/** 試験の履歴（新しい順。壊れた行は除く） */
+export function testHistoryOf(song) {
+  return (Array.isArray(song && song.testHistory) ? song.testHistory : [])
+    .filter(h => h && Number.isFinite(h.at) && Number.isFinite(h.mistakes))
+    .sort((a, b) => b.at - a.at);
+}
+const REVIEW_AFTER_MS = 7 * 86400000;
+/** 復習どきか: 試験にノーミスで合格した最新の日から7日以上たち、その後に練習も試験もしていない
+    （ミスの出た試験のやり直しも「復習した」と見なす。一度も合格していない曲は対象外） */
+export function needsReview(song, now = Date.now()) {
+  const hist = testHistoryOf(song);
+  const pass = hist.find(h => h.mistakes === 0);
+  if (!pass) return false;
+  if (now - pass.at < REVIEW_AFTER_MS) return false;
+  const pr = song.lastPracticeResult;
+  if (pr && Number.isFinite(pr.at) && pr.at > pass.at) return false; // その後に練習した
+  return !(hist[0] && hist[0].at > pass.at); // その後に試験をした（新しい順なので先頭が最新）
+}
+/** 試験の結果を履歴の先頭に足す（30件まで） */
+export function pushTestHistory(song, entry) {
+  const list = Array.isArray(song.testHistory) ? song.testHistory : [];
+  list.unshift(entry);
+  song.testHistory = list.slice(0, TEST_HISTORY_LIMIT);
 }

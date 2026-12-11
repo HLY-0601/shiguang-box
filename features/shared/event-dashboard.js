@@ -172,12 +172,13 @@ const SHARD_LOCATIONS = [
   { prairie: { ja: '鳥の巣', en: 'Bird Nest' }, forest: { ja: 'ツリーハウス', en: 'Treehouse' }, valley: { ja: '夢見の町', en: 'Village of Dreams' }, wasteland: { ja: '座礁船', en: 'Shipwreck' }, vault: { ja: '海月の入り江', en: 'Jellyfish Cove' } },
   { prairie: { ja: '楽園の島々', en: 'Sanctuary Islands' }, forest: { ja: '晴れ間', en: 'Clearing' }, valley: { ja: '隠者の峠', en: 'Hermit Valley' }, wasteland: { ja: '忘れられた方舟', en: 'Forgotten Ark' }, vault: { ja: '海月の入り江', en: 'Jellyfish Cove' } },
 ];
+// starts: 当天各场开始（PT 墙钟 [h,m]）；durationH: 持续小时。红石 2026-12-08 上游 #92 更新：4h→3h、场次重排
 const SHARD_GROUPS = [
-  { noShardWkDay: [6, 0], intervalH: 8, offsetH: 1, offsetM: 50 },
-  { noShardWkDay: [0, 1], intervalH: 8, offsetH: 2, offsetM: 10 },
-  { noShardWkDay: [1, 2], intervalH: 6, offsetH: 7, offsetM: 40 },
-  { noShardWkDay: [2, 3], intervalH: 6, offsetH: 2, offsetM: 20 },
-  { noShardWkDay: [3, 4], intervalH: 6, offsetH: 3, offsetM: 30 },
+  { noShardWkDay: [6, 0], starts: [[1, 50], [9, 50], [17, 50]], durationH: 4 },
+  { noShardWkDay: [0, 1], starts: [[2, 10], [10, 10], [18, 10]], durationH: 4 },
+  { noShardWkDay: [1, 2], starts: [[1, 30], [7, 30], [13, 30], [19, 30]], durationH: 3 },
+  { noShardWkDay: [2, 3], starts: [[2, 20], [8, 20], [14, 20], [19, 20]], durationH: 3 },
+  { noShardWkDay: [3, 4], starts: [[3, 30], [9, 30], [15, 30], [19, 30]], durationH: 3 },
 ];
 // dayOffset=0が「今日」。.icsエクスポートが向こう14日分をまとめて計算する
 // ために日付をずらせるよう一般化した（shardInfo()自体はdayOffset=0の呼び出し）。
@@ -195,11 +196,12 @@ function shardInfoForOffset(dayOffset) {
   const hasShard = !group.noShardWkDay.includes(dayOfWk);
   const realm = SHARD_REALMS[realmIdx];
   const location = SHARD_LOCATIONS[groupIdx][realm];
-  const firstStartFake = new Date(today);
-  firstStartFake.setHours(group.offsetH, group.offsetM, 0, 0);
-  const intervalMs = group.intervalH * 3600000;
-  const occurrences = [0, 1, 2].map(i => pacificFakeToReal(new Date(firstStartFake.getTime() + intervalMs * i)));
-  return { isRed, hasShard, realm, location, occurrences };
+  const occurrences = group.starts.map(([h, m]) => {
+    const fake = new Date(today);
+    fake.setHours(h, m, 0, 0);
+    return pacificFakeToReal(fake);
+  });
+  return { isRed, hasShard, realm, location, occurrences, durationH: group.durationH };
 }
 function shardInfo() { return shardInfoForOffset(0); }
 function nextShardTime() {
@@ -214,11 +216,10 @@ function nextShardTime() {
     const groupIdx = isRed ? (Math.floor((dayOfMth - 1) / 2) % 3) + 2 : Math.floor(dayOfMth / 2) % 2;
     const group = SHARD_GROUPS[groupIdx];
     if (group.noShardWkDay.includes(dayOfWk)) continue;
-    const firstStartFake = new Date(base);
-    firstStartFake.setHours(group.offsetH, group.offsetM, 0, 0);
-    const intervalMs = group.intervalH * 3600000;
-    for (let i = 0; i < 3; i++) {
-      const d = pacificFakeToReal(new Date(firstStartFake.getTime() + intervalMs * i));
+    for (const [h, m] of group.starts) {
+      const fake = new Date(base);
+      fake.setHours(h, m, 0, 0);
+      const d = pacificFakeToReal(fake);
       if (d.getTime() > Date.now()) return d;
     }
   }
@@ -229,12 +230,11 @@ function formatShardTime(d) {
   const hh = String(d.getHours()).padStart(2, '0'), mi = String(d.getMinutes()).padStart(2, '0');
   return `${mm}/${dd} ${hh}:${mi}`;
 }
-// 闇の破片は出現（開始）から4時間で終わる（星のキャンドル計算機の END_LAG_SEC と同じ規則）
-const SHARD_DURATION_MS = 4 * 3600000;
-function shardEnd(start) { return new Date(start.getTime() + SHARD_DURATION_MS); }
+// 闇の破片の終了：黒4時間・赤3時間（2026-12-08 上游 sky-shards #92 更新）
+function shardEnd(start, durationH = 4) { return new Date(start.getTime() + durationH * 3600000); }
 // 「10/27 14:40〜18:40」。日付をまたぐ時だけ終了側にも日付を付ける
-function formatShardRange(start) {
-  const end = shardEnd(start);
+function formatShardRange(start, durationH) {
+  const end = shardEnd(start, durationH);
   const sameDay = start.getDate() === end.getDate() && start.getMonth() === end.getMonth();
   const endLabel = sameDay
     ? `${String(end.getHours()).padStart(2, '0')}:${String(end.getMinutes()).padStart(2, '0')}`
@@ -951,7 +951,7 @@ function exportIcs(statusEl) {
         events.push(...icsBuildEvent({
           uid: `edb-shard-${occ.getTime()}@${uidHost}`,
           start: occ,
-          end: shardEnd(occ),
+          end: shardEnd(occ, info.durationH),
           summary: `${info.isRed ? t('赤闇', 'Red Shard') : t('黒闇', 'Black Shard')}${t('の出現', ' Eruption')}`,
           description: label,
           alarmTrigger: '-PT10M',
@@ -1170,7 +1170,7 @@ export function getTodayBrief() {
     quest: label(grandCandleRealm(-2, QUEST_CANDLE_ANCHOR_DATE, QUEST_CANDLE_ANCHOR_REALM_IDX)),
     shard: {
       has: s.hasShard, isRed: s.isRed, realm: label(s.realm), location: s.location,
-      occurrences: s.occurrences.map(start => ({ start, end: shardEnd(start) })),
+      occurrences: s.occurrences.map(start => ({ start, end: shardEnd(start, s.durationH) })),
     },
     nextGeyser: nextEvenHourEvent(5),
     nextGrandma: nextEvenHourEvent(35),

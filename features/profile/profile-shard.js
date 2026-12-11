@@ -28,23 +28,23 @@ const SHARD_WD_ISO = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
 // 黒い破片2種・赤い破片3種、それぞれの初回開始時刻（PT）・間隔・発生しない曜日（ISO: 月=1〜日=7）
 // maps は [草原, 雨林, 峡谷, 捨てられた地, 書庫] の順の場所名（9bit準拠）
 const SHARD_CONFIGS = [
-  { color: 'black', offsetSec: (1 * 3600 + 50 * 60), intervalSec: 8 * 3600, noShardWkDay: [6, 7],
+  { color: 'black', startsSec: [1.5, 9.5, 17.5].map(h => (h + 1 / 3) * 3600), durationSec: 4 * 3600, noShardWkDay: [6, 7],
     maps: ['蝶々の住処', '小川', 'スケートリンク', '最初のエリア', '星月夜の砂漠（バラ付近）'],
     mapsEn: ['Butterfly Fields', 'The Brook', 'Skating Rink', 'First Area', 'Starlight Desert (near the Roses)'] }, // 土・日は無し
-  { color: 'black', offsetSec: (2 * 3600 + 10 * 60), intervalSec: 8 * 3600, noShardWkDay: [7, 1],
+  { color: 'black', startsSec: [2, 10, 18].map(h => (h + 1 / 6) * 3600), durationSec: 4 * 3600, noShardWkDay: [7, 1],
     maps: ['草原の村', '開拓地', 'スケートリンク', '戦場', '星月夜の砂漠（バラ付近）'],
     mapsEn: ['Prairie Village', 'The Clearing', 'Skating Rink', 'Battlefield', 'Starlight Desert (near the Roses)'] }, // 日・月は無し
-  { color: 'red', offsetSec: (7 * 3600 + 40 * 60), intervalSec: 6 * 3600, noShardWkDay: [1, 2],
+  { color: 'red', startsSec: [1.5, 7.5, 13.5, 19.5].map(h => h * 3600), durationSec: 3 * 3600, noShardWkDay: [1, 2],
     maps: ['洞窟', '神殿奥', '夢見の町', '墓所', '星月夜の砂漠（舟のエリア）'],
     mapsEn: ['The Cave', 'Behind the Temple', 'Village of Dreams', 'Graveyard', 'Starlight Desert (near the boats)'] }, // 月・火は無し
-  { color: 'red', offsetSec: (2 * 3600 + 20 * 60), intervalSec: 6 * 3600, noShardWkDay: [2, 3],
+  { color: 'red', startsSec: [2, 8, 14, 19].map(h => (h + 1 / 3) * 3600), durationSec: 3 * 3600, noShardWkDay: [2, 3],
     maps: ['鳥の巣', 'ツリーハウス', '夢見の町', '座礁船', '星月夜の砂漠（舟のエリア）'],
     mapsEn: ['Bird Nest', 'Treehouse', 'Village of Dreams', 'Shipwreck', 'Starlight Desert (near the boats)'] }, // 火・水は無し
-  { color: 'red', offsetSec: (3 * 3600 + 30 * 60), intervalSec: 6 * 3600, noShardWkDay: [3, 4],
+  { color: 'red', startsSec: [3.5, 9.5, 15.5, 19.5].map(h => h * 3600), durationSec: 3 * 3600, noShardWkDay: [3, 4],
     maps: ['楽園の島々', '晴れ間', '隠者の峠', '忘れられた方舟', '星月夜の砂漠（舟のエリア）'],
     mapsEn: ['Paradise Islands', 'Sunny Break', "Hermit's Pass", 'Forgotten Ark', 'Starlight Desert (near the boats)'] }, // 水・木は無し
 ];
-const SHARD_DURATION_SEC = 4 * 3600; // 破片は出現から4時間で消える
+// 破片の持続：黒4時間・赤3時間（2026-12-08 上游 sky-shards #92 更新，场次时刻一并重排）
 
 function getZoneParts(zone, baseDate) {
   const parts = new Intl.DateTimeFormat('en-US', {
@@ -72,8 +72,8 @@ function computeShardForDay(dayOfMonth, weekdayIso) {
     realmIdx,
     place: cfg.maps[realmIdx],
     placeEn: (cfg.mapsEn && cfg.mapsEn[realmIdx]) || cfg.maps[realmIdx],
-    offsetSec: cfg.offsetSec,
-    intervalSec: cfg.intervalSec,
+    startsSec: cfg.startsSec,
+    durationSec: cfg.durationSec,
     hasShardToday: !cfg.noShardWkDay.includes(weekdayIso),
   };
 }
@@ -114,12 +114,11 @@ export function findShardStatus() {
   const today = computeShardForDay(Number(pt.d), SHARD_WD_ISO[pt.weekday]);
 
   if (today.hasShardToday) {
-    for (let i = 0; today.offsetSec + i * today.intervalSec < 86400; i++) {
-      const startSec = today.offsetSec + i * today.intervalSec;
-      const endSec = startSec + SHARD_DURATION_SEC;
+    for (const startSec of today.startsSec) {
+      const endSec = startSec + today.durationSec;
       if (secOfDayNow < endSec) {
         const start = ptDateFromSecOfDay(Number(pt.y), Number(pt.mo), Number(pt.d), startSec);
-        const end = new Date(start.getTime() + SHARD_DURATION_SEC * 1000);
+        const end = new Date(start.getTime() + today.durationSec * 1000);
         return { active: secOfDayNow >= startSec, color: today.color, place: today.place, placeEn: today.placeEn, realmIdx: today.realmIdx, start, end };
       }
     }
@@ -130,8 +129,8 @@ export function findShardStatus() {
     const fpt = getZoneParts(PT_ZONE, future);
     const info = computeShardForDay(Number(fpt.d), SHARD_WD_ISO[fpt.weekday]);
     if (info.hasShardToday) {
-      const start = ptDateFromSecOfDay(Number(fpt.y), Number(fpt.mo), Number(fpt.d), info.offsetSec);
-      const end = new Date(start.getTime() + SHARD_DURATION_SEC * 1000);
+      const start = ptDateFromSecOfDay(Number(fpt.y), Number(fpt.mo), Number(fpt.d), info.startsSec[0]);
+      const end = new Date(start.getTime() + info.durationSec * 1000);
       return { active: false, color: info.color, place: info.place, placeEn: info.placeEn, realmIdx: info.realmIdx, start, end };
     }
   }

@@ -28,22 +28,22 @@ export const MAP_ZH = {
   'vault.starlight': '星光沙漠', 'vault.jelly': '水母湾',
 };
 
-// 5 组配置：黑石 2 组（8 小时间隔），红石 3 组（6 小时间隔）
+// 5 组配置：黑石 2 组（3 场），红石 3 组（4 场）
 // noShard：这些星期几不落石（1=周一 … 7=周日）
-// offset：当天第一场开始时间（洛杉矶墙钟）；maps：5 个地图按区域顺序对应
+// starts：当天各场开始时间（洛杉矶墙钟）；endMin：开始后多少分钟结束
+// 红石规则 2026-12-08 上游更新（sky-shards #92）：持续 4h→3h，场次时刻重排
 const SHARD_CONFIGS = [
-  { noShard: [6, 7], intervalH: 8, offset: [1, 50], maps: ['prairie.butterfly', 'forest.brook', 'valley.rink', 'wasteland.temple', 'vault.starlight'] },
-  { noShard: [7, 1], intervalH: 8, offset: [2, 10], maps: ['prairie.village', 'forest.boneyard', 'valley.rink', 'wasteland.battlefield', 'vault.starlight'] },
-  { noShard: [1, 2], intervalH: 6, offset: [7, 40], maps: ['prairie.cave', 'forest.end', 'valley.dreams', 'wasteland.graveyard', 'vault.jelly'], defAC: 2 },
-  { noShard: [2, 3], intervalH: 6, offset: [2, 20], maps: ['prairie.bird', 'forest.tree', 'valley.dreams', 'wasteland.crab', 'vault.jelly'], defAC: 2.5 },
-  { noShard: [3, 4], intervalH: 6, offset: [3, 30], maps: ['prairie.island', 'forest.sunny', 'valley.hermit', 'wasteland.ark', 'vault.jelly'], defAC: 3.5 },
+  { noShard: [6, 7], starts: [[1, 50], [9, 50], [17, 50]], endMin: 240, maps: ['prairie.butterfly', 'forest.brook', 'valley.rink', 'wasteland.temple', 'vault.starlight'] },
+  { noShard: [7, 1], starts: [[2, 10], [10, 10], [18, 10]], endMin: 240, maps: ['prairie.village', 'forest.boneyard', 'valley.rink', 'wasteland.battlefield', 'vault.starlight'] },
+  { noShard: [1, 2], starts: [[1, 30], [7, 30], [13, 30], [19, 30]], endMin: 180, maps: ['prairie.cave', 'forest.end', 'valley.dreams', 'wasteland.graveyard', 'vault.jelly'], defAC: 2 },
+  { noShard: [2, 3], starts: [[2, 20], [8, 20], [14, 20], [19, 20]], endMin: 180, maps: ['prairie.bird', 'forest.tree', 'valley.dreams', 'wasteland.crab', 'vault.jelly'], defAC: 2.5 },
+  { noShard: [3, 4], starts: [[3, 30], [9, 30], [15, 30], [19, 30]], endMin: 180, maps: ['prairie.island', 'forest.sunny', 'valley.hermit', 'wasteland.ark', 'vault.jelly'], defAC: 3.5 },
 ];
 
 // 个别地点的升华烛奖励覆写
 const OVERRIDE_AC = { 'forest.end': 2.5, 'valley.dreams': 2.5, 'forest.tree': 3.5, 'vault.jelly': 3.5 };
 
 const LAND_OFFSET_MIN = 8 + 40 / 60; // 碎片落地 = 开始后 8 分 40 秒
-const END_OFFSET_MIN = 240;          // 结束 = 开始后 4 小时
 
 /* ── 洛杉矶日期 / 墙钟 ↔ UTC ── */
 
@@ -89,13 +89,12 @@ export function getShardInfo(date = new Date(), override = null) {
   const map = override?.map ?? cfg.maps[realmIdx];
   const rewardAC = isRed ? (OVERRIDE_AC[map] ?? cfg.defAC) : undefined;
 
-  const firstStart = laWallToDate(p.year, p.month, day, cfg.offset[0], cfg.offset[1]);
-  const occurrences = [0, 1, 2].map((i) => {
-    const start = new Date(firstStart.getTime() + i * cfg.intervalH * 3600 * 1000);
+  const occurrences = cfg.starts.map(([h, m]) => {
+    const start = laWallToDate(p.year, p.month, day, h, m);
     return {
       start,
       land: new Date(start.getTime() + LAND_OFFSET_MIN * 60 * 1000),
-      end: new Date(start.getTime() + END_OFFSET_MIN * 60 * 1000),
+      end: new Date(start.getTime() + cfg.endMin * 60 * 1000),
     };
   });
 
@@ -119,7 +118,7 @@ export function findNextShard(from = new Date(), only = undefined) {
     const d = new Date(from.getTime() + i * 24 * 3600 * 1000);
     const info = getShardInfo(d);
     if (info.hasShard && (!only || (only === 'red') === info.isRed)) {
-      const last = info.occurrences[2].end;
+      const last = info.occurrences[info.occurrences.length - 1].end;
       if (from < last) {
         const live = info.occurrences.find(o => from < o.end);
         return { info, next: live };

@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.11.7',
+    version: '2026.12.11.8',
     title: { ja: '楽譜づくりを新版に、精霊ツリーの価格を補正、画面にガラス感', en: 'Rebuilt sheet-music maker, corrected spirit-tree prices, a glassier chrome' },
     date: '2026-12-11',
     items: [
+      { type: 'fix', ja: 'GitHub Pages が1ファイルだけ 503 を返した時に、画面が真っ白のまま止まることがあるのを直しました。ガラス質感の読み込みは失敗しても他の画面を止めないようにし、初回キャッシュは1件ずつ取り直して 503 を再試行します。', en: 'Fixed the page getting stuck on a blank loader when GitHub Pages returns a 503 for a single file. The glass layer now loads separately so a failure cannot stop the app, and the first-time cache fills file by file with retries on 503.', route: '' },
       { type: 'improve', ja: '精霊ツリーの詳しい画面を「季節の交換図」風に見やすくしました。段ごとに残りのコストと進み具合（0/3 など）を出し、ノードにアイテム名を添え、季節パスのノードには ✦ の印を付けています。ハートと季之心のアイコンは実機のアイコンに差し替えました。', en: 'The spirit-tree detail view now reads like a season exchange chart: each tier shows its remaining cost and progress (0/3), nodes carry item names, Season Pass nodes get a ✦ mark, and the heart / Season Heart icons now use the in-game art.', route: 'spirit-catalog' },
       { type: 'new', ja: '楽譜づくりを作り直しました。ゲームパッドでの演奏と入力、弾いたフレーズの録音、譜面の全画面表示（PDF印刷）、演奏中の画面消灯防止、段落の目印、範囲のコピー・反転・上下反転・移調・繰り返し貼り付け、MIDI（複数楽器）の読み込みに対応しています。これまでの練習記録はそのまま引き継ぎます。', en: 'Rebuilt the sheet-music maker: gamepad play and input, recording your phrases into a new song, a full-screen sheet with PDF print, keeping the screen awake while playing, section markers, range tools (copy, reverse, flip, transpose, repeat paste) and MIDI import with multiple instruments. Existing practice records carry over.', route: 'tai-score' },
       { type: 'fix', ja: '精霊ツリーの価格を47か所直しました（42件のハートのノードにキャンドル3本を追加、Blue Birdの案内人の5件をハート払いに）。ノードのIDは変わっていないので、所持のチェックはそのまま使えます。あわせて「集いの季節」の5体の精霊ツリーを、他の季節と同じ3列の形で足しました（案内人の帽子はキャンドル32＋無料のハート、季節パスのツリーはマスクとマントが各シーズンハート2、ペンダントは無料）。', en: 'Corrected 47 spirit-tree prices (42 heart nodes now also cost 3 candles; five Blue Bird guide items are paid in hearts). Node IDs are unchanged, so your checkmarks still apply. Also added the five Season of Gathering spirit trees in the same 3-column layout as other seasons.', route: 'spirit-catalog' },

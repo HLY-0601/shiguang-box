@@ -16,7 +16,6 @@ import { initTheme } from './theme.js';
 import { initSheetEngine } from './sheet-engine.js';
 import { showRefreshedToastIfNeeded } from './refresh.js';
 import { CURRENT_LANG, pickLang } from './i18n.js';
-import { initGlass } from './glass.js';
 
 /** 起動の1段を実行する。失敗しても記録だけして次へ進む */
 function step(name, fn) {
@@ -44,7 +43,12 @@ step('dock', () => {
   applyProfileTint(activeProfile && activeProfile.color); // 🎨 起動時、選択中プロフィールのアカウントカラーを反映
 });
 
-step('liquid-glass', initGlass); // 🍎 液态玻璃材质（hyalite 真折射，非 Chromium 自动回退毛玻璃）
+// 🍎 液态玻璃材质（hyalite 真折射，非 Chromium 自动回退毛玻璃）。
+// GitHub Pages は 1ファイル単位で 503 を返すことがある。静的 import にすると
+// それだけで起動グラフ全体が落ちて画面が出なくなるため、ここだけ動的 import にして握りつぶす。
+step('liquid-glass', () => {
+  import('./glass.js').then((m) => m.initGlass()).catch((e) => console.error('[app] liquid glass skipped:', e));
+});
 step('router-init', () => initRouter(document.getElementById('app-root')));
 step('router-start', startRouter);
 

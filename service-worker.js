@@ -29,7 +29,7 @@
    ・ナビゲーションは現行版キャッシュの index.html を返す
      （ルートは # 以降なのでページ自体は常に 1 枚）。
    ================================================================ */
-const CACHE_VERSION = 'v201';
+const CACHE_VERSION = 'v202';
 const CACHE_NAME = 'tai-hub-' + CACHE_VERSION;
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -67,7 +67,24 @@ self.addEventListener('install', (event) => {
     try {
       // 1件でも欠けたら install を失敗させる（addAll は全件成功が前提）。
       // ブラウザの HTTP キャッシュ（GitHub Pages は最大10分）を経由せず取りに行く。
-      await cache.addAll(SHELL_ASSETS.map((u) => new Request(u, { cache: 'no-cache' })));
+      // GitHub Pages は 1ファイル単位で 503 を返すことがある。
+      // addAll は1件失敗で全部やり直しになるので、1件ずつ入れて 503 だけ再試行する。
+      const put = async (u) => {
+        let lastErr;
+        for (let attempt = 0; attempt < 4; attempt++) {
+          try {
+            const res = await fetch(new Request(u, { cache: 'no-cache' }));
+            if (!res.ok) throw new Error('status ' + res.status);
+            await cache.put(u, res);
+            return;
+          } catch (err) {
+            lastErr = err;
+            await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+          }
+        }
+        throw lastErr || new Error('failed: ' + u);
+      };
+      for (const u of SHELL_ASSETS) await put(u);
     } catch (err) {
       // 失敗した版の空キャッシュを残さない（次に成功した版の activate でも消えるが、念のため）。
       await caches.delete(CACHE_NAME);

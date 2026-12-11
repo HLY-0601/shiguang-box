@@ -571,7 +571,7 @@ function renderSeasons() {
           }).join('')}
         </div>`).join('')}
       ${undated.length ? `
-        <h2 class="sz-year">待公布</h2>
+        <h2 class="sz-year">测试中·待公布</h2>
         <div class="sz-cards">
           ${undated.map(s => {
             const no = ordered.indexOf(s) + 1;
@@ -579,10 +579,10 @@ function renderSeasons() {
             return `<article class="sz-card${cover ? ' has-cover' : ''}" data-g="${s.g}" id="sz-${s.g}"${cover ? ` data-bg="${escapeHtml(cover)}"` : ` data-bg="${escapeHtml(imgUrl(s.i) || '')}"`}>
               <div class="sz-cover"><span class="sz-badge">${seasonBadgeOr(s.i, s.g)}</span></div>
               <div class="sz-meta">
-                <span class="sz-kicker">第${no}季 · 新赛季</span>
+                <span class="sz-kicker">第${no}季 · ${s.beta ? '测试中' : '新赛季'}</span>
                 <h3 class="sz-name">${escapeHtml(s.n)}</h3>
-                <span class="sz-date">日期未公布 · 官方还没发</span>
-                <span class="sz-prog">先祖与兑换树待公开</span>
+                <span class="sz-date">${s.beta ? `测试服已开测（Beta ${escapeHtml(s.beta)}）· 正式日期未公布` : '日期未公布 · 官方还没发'}</span>
+                <span class="sz-prog">${s.beta ? '先祖与兑换树整理中' : '先祖与兑换树待公开'}</span>
               </div>
             </article>`;
           }).join('')}

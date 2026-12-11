@@ -12,7 +12,18 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.10.15',
+    version: '2026.12.11',
+    title: { ja: '身長計の新版・「集いの季節」の精霊立ち絵と予告', en: 'New height tool, Gathering season portraits and preview card' },
+    date: '2026-12-11',
+    items: [
+      { type: 'new', ja: '身長計を新しい版（SkyHeight 本体）に差し替えました。QR スクリーンショットの読み取り、初回ガイド、履歴がそのまま使えます。新版にあった初期化エラー（segEnhance 未定義）も直しています。', en: 'The height page now runs the new SkyHeight build: QR screenshot reading, first-run guide and history all work. Also fixed an initialization error in that build (segEnhance was undeclared).', route: 'height' },
+      { type: 'improve', ja: '「集いの季節（Season of Gathering）」の精霊5体の立ち絵を追加しました（ガイド・見習い・森番・斥候・生徒）。プランナーの「攻略図・ノード未入力」の精霊カードにも立ち絵が出ます。', en: 'Added portraits for all five Season of Gathering spirits (Guide, Cadet, Forester, Scout, Student). Spirit cards that only have a chart now show the portrait too.', route: 'planner' },
+      { type: 'new', ja: 'プランナーの四季に「集いの季節」のカードを追加し、公式の予告画像（Beta 36.0）を使っています。日付はまだ出ていないため「テストサーバーで開始済み（Beta 36.0）」と表示します。', en: 'The planner season list now has a Gathering card using the official Beta 36.0 key art. With no dates yet it reads "live on the test server (Beta 36.0)".', route: 'planner' },
+      { type: 'fix', ja: '「幸運の羊マント」を「集いの季節」から旧正月イベント（新春の日々）へ移しました。', en: 'Moved the Lucky Sheep cape from Season of Gathering to the Lunar New Year event.', route: 'outfit-catalog' },
+    ],
+  },
+  {
+    version: '2026.12.10.16',
     title: { ja: 'ゲーム内ショップ価格表・毎日のタスクの取得先', en: 'In-game shop price list; daily tasks from skydata' },
     date: '2026-12-10',
     items: [
@@ -31,6 +42,8 @@ export const CHANGELOG = [
       { type: 'new', ja: '「ゲーム内ショップ一覧」を追加しました。スペルショップ・アイテムショップ・プロップショップ・おもちゃ屋・染料屋の全960件を、ショップ・イベント・販売状態・通貨・種類・名前で絞り込めます（価格の安い順／高い順、名前順の並べ替え、無料の表示切替も）。各行に価格（キャンドル／ハート／シーズンキャンドル）、1回の購入上限、リセット周期、販売状態（常設・販売中・販売予定・終了）を出しています。', en: 'Added an In-game Shop List: all 960 entries from the spell shop, item shop, prop shop, toy shop and dye shop, filterable by shop, event, sale status, currency, type and name (plus price / name sorting and a toggle for free items). Each row shows the candle / heart / season-candle price, the per-cycle purchase limit, the reset cycle and the sale status (permanent, on sale, coming soon, ended).', route: 'in-game-shop' },
       { type: 'improve', ja: '毎日のタスク（グローバル版）の取得先を skydata（自分で運営している追跡サイト）のデータに切り替えました。これまでの取得先は外部からの参照を拒否していて、代理サーバー頼みで失敗しやすかったためです。取得に失敗したときは従来の取得先に戻ります。日付は端末の時計ではなくゲーム内の日付（今/明日）をそのまま表示します。', en: 'International daily tasks now load from skydata, a tracking site I run myself. The previous endpoint blocked cross-origin reads, so it depended on proxy servers and often failed; if fetching fails it falls back to the old endpoint. Dates come from the game day (today/tomorrow) instead of the device clock.', route: 'daily-quest' },
       { type: 'improve', ja: '12/18からの宴会節（〜2027/1/7）と「光に染まるイベント」（12/4〜12/17）をダッシュボードの予定に入れ、バージョン表示を 35.6（11/26 hotfix）に更新しました。イベントとショップの月次一覧にも反映されます。', en: 'Added Days of Feast (Dec 18 – Jan 7) and the Event of Radiant Light (Dec 4–17) to the dashboard schedule, and moved the client version to 35.6 (Nov 26 hotfix). The Events & Shops monthly list reflects them too.' },
+      { type: 'new', ja: '動作ページに「声（コール）」「立ち姿（スタンス）」を動作とは別の区画として足しました。声13件・立ち姿14件で、それぞれ所持にチェックできます（動作の達成率には入りません）。', en: 'The Emotes page now has separate "Calls" and "Stances" sections: 13 calls and 14 stances, each with its own owned checkbox (they do not count toward emote progress).', route: 'emote' },
+      { type: 'improve', ja: '試作中のツールを絞りました。バッジを残したのは「琴の窓」「インタラクティブマップ」「楽譜メーカー」の3つで、友だちツリー・友だちツリー生成・毎日のチェックリスト・作品管理・シーズン精霊計算機は一覧から外しました。', en: 'Trimmed the tools marked as in testing: only the Music Window, Interactive Map and Score Maker keep the beta badge, and the friendship tree, its generator, the daily checklist, creations and the season spirit calculator were removed from the list.' },
     ],
   },
   {

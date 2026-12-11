@@ -133,7 +133,6 @@ export const ITEMS = [
   { id: 'mask_120', img: '/shiguang-box/assets/kfc/mask.png', nameEn: "KFC Collab Mustache Mask", name: 'ケンタッキーコラボ　マスク', nameZh: '肯德基联名胡须面具', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'mask_121', img: '/shiguang-box/assets/collab/childlike-mask.png', nameEn: "Back to Childhood Mask", name: '童心に帰る　仮面', nameZh: '回归童心假面', event: '児童節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
   { id: 'mask_122', img: 'assets/sky-icons/CharSkyKid_Mask_ChildrenWhiteEyelash.png', nameEn: "Children White Eyelash Mask", name: '白いまつげのマスク', nameZh: '白色睫毛面具', event: '' },
-  { id: 'mask_123', img: 'assets/sky-icons/CharSkyKid_Mask_AP10SticksMask_01.png', nameEn: "Sticks Mask", name: '小枝のマスク', nameZh: '树枝面具', event: '' },
   // ── 集いの季節（ベータ）· 羊の仮面 ──
   { id: 'mask_124', img: 'assets/season-gathering/ram_mask.png', nameEn: "Ram Mask", name: '羊の仮面', nameZh: '羊头面具', event: '集いの季節', cost: '', dye: false, noReprint: false, src: 'season-gathering' },
 ];

@@ -44,6 +44,6 @@ export const ITEMS = [
   { id: 'head_accessory_032', img: 'assets/sky-icons/CharSkyKid_Horn_AP32Seastar.png', nameEn: "Seastar Hair Accessory", name: '海星の髪飾り', nameZh: '海星头饰', event: '遥かなる真珠の季節' },
   { id: 'head_accessory_033', img: 'assets/sky-icons/CharSkyKid_Horn_TuneBandMic_Silver.png', nameEn: "Tune Band Mic (Silver)", name: 'チューンバンド マイク　シルバー', nameZh: '音律乐团麦克风·银', event: '' },
   { id: 'head_accessory_034', img: 'assets/sky-icons/CharSkyKid_Horn_TuneBandMic_Gold.png', nameEn: "Tune Band Mic (Gold)", name: 'チューンバンド マイク　ゴールド', nameZh: '音律乐团麦克风·金', event: '' },
-  // ── 国服・プラットフォーム限定（iOS / Android）──
-  { id: 'head_accessory_035', img: 'assets/collab/white-earphones.png', nameEn: "White Earphones", name: 'ホワイトイヤホン', nameZh: '白耳机', event: '国服・iOS/Android', cost: 'free', dye: false, noReprint: true },
+  // ── 国服 iOS/Android 合服記念 ──
+  { id: 'head_accessory_035', img: 'assets/collab/hands-joined-heart.png', nameEn: "Hands Joined Heart Head Accessory", name: '手を繋ぐハート　ヘッドアクセサリー', nameZh: '携手同心头饰', event: '合服記念（国服・iOS/Android）', cost: 'free', dye: false, noReprint: true },
 ];

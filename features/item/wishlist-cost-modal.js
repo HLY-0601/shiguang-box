@@ -259,7 +259,7 @@ function computeTotals(rows) {
     else if (cost.type === 'starCandle') sumStarCandle += Number(cost.value) || 0;
     else if (cost.type === 'heart') sumHeart += Number(cost.value) || 0;
     else if (cost.type === 'money') sumMoney += Number(cost.value) || 0;
-    else unknownCount++; // ticket/na/unknown はまとめて「価格不明・対象外」扱い（元実装と同一）
+    else unknownCount++; // ticket/na/unknown・季節系/報酬/無料はまとめて「価格不明・対象外」扱い（元実装と同一）
   });
   return { sumCandle, sumStarCandle, sumHeart, sumMoney, unknownCount, ownedCount };
 }
@@ -278,6 +278,11 @@ function costHtml(cost) {
     case 'heart': return `<span class="wcm-cost"><svg class="inline-icon" width="16" height="16"><use href="#i-heart"/></svg> ${cost.value}</span>`;
     case 'money': return `<span class="wcm-cost money">¥${Number(cost.value).toLocaleString()}</span>`;
     case 'ticket': return `<span class="wcm-cost unknown">${pickLang('Ticket exchange', 'チケット交換')}</span>`;
+    case 'seasonCandle': return `<span class="wcm-cost"><svg class="inline-icon" width="16" height="16"><use href="#i-star-candle"/></svg> ${cost.value}${pickLang('', '本')}</span>`;
+    case 'seasonHeart': return `<span class="wcm-cost"><svg class="inline-icon" width="16" height="16"><use href="#i-heart"/></svg> ${cost.value}${pickLang(' Season Hearts', '個（シーズンハート）')}</span>`;
+    case 'point': return `<span class="wcm-cost"><svg class="inline-icon" width="16" height="16"><use href="#i-gem"/></svg> ${cost.value}${pickLang(' pt', 'pt')}</span>`;
+    case 'reward': return `<span class="wcm-cost unknown">${pickLang('Season Pass reward', 'シーズンパスの報酬')}</span>`;
+    case 'free': return `<span class="wcm-cost unknown">${pickLang('Free', '無料')}</span>`;
     case 'na': return `<span class="wcm-cost unknown">${pickLang('Pass/Ultimate item', 'パス・究極系')}</span>`;
     default: return `<span class="wcm-cost unknown">${pickLang('Unknown', '価格不明')}</span>`;
   }

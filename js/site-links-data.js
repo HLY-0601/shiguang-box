@@ -19,7 +19,7 @@ export const SITE_LINK_TOOLS = [
   { id: 'tai-nomacan',    path: 'tai-nomacan',      icon: 'i-candle',      ja: 'ノマキャン計算機',       en: 'Candle Calculator',        zh: '普通蜡烛计算器',   'zh-TW': '一般蠟燭計算機',   ko: '일반 초 계산기' },
   { id: 'star-candle',    path: 'star-candle',      icon: 'i-star-candle', ja: '星のキャンドル計算機',   en: 'Star Candle Calculator',   zh: '升华蜡烛计算器',   'zh-TW': '星之蠟燭計算機',   ko: '별의 초 계산기' },
   { id: 'companion',      path: 'companion',        icon: 'i-sparkle',     ja: '精霊同行ツール',         en: 'Spirit Companion Tool',    zh: '先祖同行工具',     'zh-TW': '精靈同行工具',     ko: '정령 동행 도구' },
-  { id: 'wings',          path: 'wings',            icon: 'i-wing',        ja: '羽トラッカー',           en: 'Wing Tracker',             zh: '翼数追踪器',       'zh-TW': '羽翼追蹤器',       ko: '날개 트래커' },
+  { id: 'wings',          path: 'wings',            icon: 'i-wing',        ja: '光の翼管理',           en: 'Wing Tracker',             zh: '光之翼管理',       'zh-TW': '羽翼追蹤器',       ko: '날개 트래커' },
   { id: 'spirit-catalog', path: 'tai-catalog',      icon: 'i-tree',        ja: '精霊ツリー管理',         en: 'Spirit Tree Catalog',      zh: '先祖树管理',       'zh-TW': '精靈樹管理',       ko: '정령 트리 관리' },
   { id: 'planner',        path: 'planner',          icon: 'i-sparkle',     ja: '光遇プランナー',         en: 'Sky Planner',              zh: '规划器',           'zh-TW': '規劃器',           ko: '플래너' },
   { id: 'height',          path: 'height',           icon: 'i-person',      ja: '身長チェック',           en: 'Height Checker',           zh: '身高查询',         'zh-TW': '身高查詢',         ko: '키 측정' },

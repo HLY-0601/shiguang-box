@@ -113,7 +113,12 @@ function applyRoute() {
   // 同じツールのサブルート再マウント時にも必ずunmount()を通し、
   // グローバルリスナー・タイマーの重複登録（リーク）を防ぐ。
   safeUnmount(currentEntry, currentRoute);
-  appRoot.innerHTML = '';
+  // ツールを描く外枠（#app-root の子）は、画面を切り替えるたびに新しい空の要素に取り替える。
+  // ツールが外枠そのものに付けた処理（addEventListener）は innerHTML='' では消えず、開き直すたびに重なって
+  // 1回のタップで2回動く不具合になっていた（精霊ツリー管理の「保留」など。2026-12-02）
+  const fresh = appRoot.cloneNode(false); // 子要素も処理も写さない（id・classだけ）
+  appRoot.replaceWith(fresh);
+  appRoot = fresh;
   // 実際に切り替えた先を先に記録しておく（mount が途中で失敗しても、
   // 次の unmount は「今の画面」に対して呼ばれる）
   currentEntry = entry;

@@ -12,10 +12,16 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.11.2',
-    title: { ja: '身長計の新版・「集いの季節」の精霊立ち絵と予告', en: 'New height tool, Gathering season portraits and preview card' },
+    version: '2026.12.11.3',
+    title: { ja: 'コスト表にシーズンハート、絞り込みを少ない手数に、ツール名を整理', en: 'Season Hearts in the cost list, fewer taps to filter, tidier tool names' },
     date: '2026-12-11',
     items: [
+      { type: 'improve', ja: '累計消費コストに「シーズンハート」を足しました。季節の案内人の「究極の贈り物」（ペンダント・服・楽譜など71件）をシーズンハートの個数で表示し、通貨の絞り込みにも「シーズンハート」を選べます。', en: 'Total Spent now has Season Hearts: the season guide\'s Ultimate Gifts (pendants, outfits, sheets — 71 items) show their Season Heart price, and the currency filter has a Season Hearts option.', route: 'item', sub: 'cost' },
+      { type: 'fix', ja: 'これまで「価格不明」「対象外」だった48件の無課金アイテムに、実際の価格を入れました（季節中の季節キャンドル価格・シーズンパスの報酬・精霊ツリーで無料・ロイヤリティクラブのポイントなど）。「価格不明」は残り1件だけです。', en: 'Filled in real prices for the 48 free items that were marked "unknown" or "N/A" (season-candle prices during the season, Season Pass rewards, free spirit-tree items, Loyalty Club points and so on). Only one item is still unconfirmed.', route: 'item', sub: 'cost' },
+      { type: 'improve', ja: '「課金/無課金」の絞り込みを、無課金の中の通貨（キャンドル・ハート・星のキャンドル・チケット・季節キャンドル・シーズンハート・シーズンパスの報酬・無料）で選べるようにしました。アイテム一覧・カテゴリ・検索の3か所で同じように使えます。', en: 'The paid/free filter can now pick a free currency (candles, hearts, ascended candles, tickets, season candles, season hearts, Season Pass rewards, free). The same options are on the item list, category pages and search.', route: 'item' },
+      { type: 'improve', ja: 'カテゴリ画面の絞り込みを、名前検索と所持の切り替え（すべて／未所持／所持）だけ常に出し、残りは「詳しい絞り込み・並び替え」に畳みました。条件別の達成率は既定で閉じ、精霊ツリー管理のコスト表示は既定で開きます。', en: 'Category pages now show just the name search and the ownership switch (All / Not owned / Owned); everything else folds under "More filters & sort". Condition rates start collapsed, and the spirit-tree cost display starts on.', route: 'item' },
+      { type: 'improve', ja: '「羽トラッカー」を「光の翼管理」に改名しました（URL・保存データ・英語名は変わりません）。', en: '"Wing Tracker" is now "光の翼管理" (the URL, saved data and English name are unchanged).', route: 'wings' },
+      { type: 'fix', ja: 'ツールを開き直した後に1回のタップが2回分に数えられることがあったのを直しました。あわせて、幅320pxほどの画面で精霊同行ツールの所持欄と再訪精霊データベースの「ツリーを管理」の行が横にはみ出さないようにし、再訪精霊データベースの普通の旅の精霊の期間を特別来訪（緑）と区別して灰色で出すようにしました。', en: 'Fixed taps counting twice after reopening a tool. On ~320px-wide screens the Owned bar in the Spirit Companion Tool and the "Manage tree" row in the Returning Spirits Database no longer run off the screen, and regular Traveling Spirit dates in the Returning Spirits Database are now gray instead of the special-visit green.', route: 'tai-revisit' },
       { type: 'new', ja: '身長計を新しい版（SkyHeight 本体）に差し替えました。QR スクリーンショットの読み取り、初回ガイド、履歴がそのまま使えます。新版にあった初期化エラー（segEnhance 未定義）も直しています。', en: 'The height page now runs the new SkyHeight build: QR screenshot reading, first-run guide and history all work. Also fixed an initialization error in that build (segEnhance was undeclared).', route: 'height' },
       { type: 'new', ja: 'ネックレス一覧に「集いの季節」の季節パスペンダント（集いのペンダント）を追加しました。あわせて集いの季節のイベント名を一覧の絞り込み・並び順に登録し、シーズン選択が正しく出るようにしました。', en: 'Added the Season of Gathering season-pass pendant to the necklace list, and registered the Gathering season in the filter and season ordering so it appears correctly.', route: 'item', sub: 'necklace' },
       { type: 'improve', ja: '「集いの季節（Season of Gathering）」の精霊5体の立ち絵を追加しました（ガイド・見習い・森番・斥候・生徒）。プランナーの「攻略図・ノード未入力」の精霊カードにも立ち絵が出ます。', en: 'Added portraits for all five Season of Gathering spirits (Guide, Cadet, Forester, Scout, Student). Spirit cards that only have a chart now show the portrait too.', route: 'planner' },
@@ -231,13 +237,13 @@ export const CHANGELOG = [
   },
   {
     version: '2026.11.13.7',
-    title: { ja: 'キャンドル計算機に節目の目安、羽トラッカーを見やすく', en: 'Candle calculator milestones, easier-to-read Wing Tracker' },
+    title: { ja: 'キャンドル計算機に節目の目安、光の翼管理を見やすく', en: 'Candle calculator milestones, easier-to-read Wing Tracker' },
     date: '2026-11-13',
     items: [
       { type: 'fix', ja: 'ノマキャン計算機の目標日の判定が、ハートを送る分を差し引かずに「間に合う」と出ていたのを直しました。「今のペースだと何日頃に届くか」も出るようになり、「ペースを設定に反映」ボタンもハートの分を上乗せした本数を入れます。', en: 'Candle Calculator: the target-date check now accounts for hearts you send, shows when you would reach the goal at your current pace, and the “apply pace” button includes the heart cost.', route: 'tai-nomacan' },
       { type: 'new', ja: 'ノマキャン計算機と星のキャンドル計算機に、25%・50%・75%・達成の節目まで「あと何本・いつ頃か」の目安を出すようにしました（星のキャンドルは羽のペースだけで計算します）。', en: 'Candle Calculator and Ascended Candle Calculator now show when you’ll reach 25%, 50%, 75% and your goal.', route: 'tai-nomacan' },
       { type: 'new', ja: '星のキャンドル計算機の目標日に、シーズン終了日・イベント終了日・1週間後などをワンタップで入れるボタンを付けました。', en: 'Ascended Candle Calculator: quick buttons for the target date (season end, event end, in 1 week, etc.).', route: 'star-candle' },
-      { type: 'improve', ja: '羽トラッカーを見やすくしました。取得済みの精霊は行の色と✓で分かるようにし、季節・地方ごとと全体に進捗バーを付けました。恒常精霊と光の子も地方ごとに折りたためるようになり、開閉は次に開いた時も残ります（コンプリート済みの所は最初から畳んでおきます）。上の説明と共有ボタンもコンパクトにしました。', en: 'Wing Tracker is easier to scan: owned spirits are marked, progress bars per season/realm and overall, collapsible Regular Spirit and Children of Light sections that remember their state, and a more compact top.', route: 'wings' },
+      { type: 'improve', ja: '光の翼管理を見やすくしました。取得済みの精霊は行の色と✓で分かるようにし、季節・地方ごとと全体に進捗バーを付けました。恒常精霊と光の子も地方ごとに折りたためるようになり、開閉は次に開いた時も残ります（コンプリート済みの所は最初から畳んでおきます）。上の説明と共有ボタンもコンパクトにしました。', en: 'Wing Tracker is easier to scan: owned spirits are marked, progress bars per season/realm and overall, collapsible Regular Spirit and Children of Light sections that remember their state, and a more compact top.', route: 'wings' },
       { type: 'improve', ja: 'コーデ日記で着ていたアイテムを選ぶ時、アイテム所持管理でお気に入り（☆）にしたアイテムを各カテゴリの先頭に並べ、星の印を付けました。', en: 'Outfit Diary: your favorite (☆) items from the Item Tracker now come first when picking what you wore.', route: 'coord-diary' },
       { type: 'improve', ja: 'アイテム所持管理の「達成率の推移」のグラフを、見出しを押して開け閉めできるようにしました。最初は閉じていて、開いておくと次に来た時も開いたままになります。', en: 'Item Tracker: the Completion Over Time graph now starts collapsed; tap the heading to open it (your choice is remembered).', route: 'item' },
       { type: 'fix', ja: '累計消費コスト・実額の共有ボタンを押してから画像ができるまで、十数秒かかって止まったように見えていたのを直しました（1秒かからなくなりました）。アイテム所持管理のほかの共有も速くなっています。画像を作っている間は「画像を作っています…」と表示します。', en: 'Sharing from Total Spent & Real Money no longer takes 10+ seconds; other Item Tracker shares are faster too, and a “Creating image…” indicator shows while it works.', route: 'item', sub: 'cost' },
@@ -260,7 +266,7 @@ export const CHANGELOG = [
       { type: 'new', ja: 'よく使うツールを4つまでピン留めして、画面の上からすぐ開けるようにしました（「他のツール」の一覧のピンから）。', en: 'Pin up to four tools to the top of the screen from the Other Tools list.' },
       { type: 'new', ja: '着せ替えに、草原・雨林・峡谷・捨てられた地・書庫・天界をイメージした見本を追加しました。', en: 'New realm-inspired themes: Prairie, Forest, Valley, Wasteland, Vault and Heaven.' },
       { type: 'improve', ja: 'しばらくバックアップしていない時に、ダッシュボードでお知らせするようにしました。', en: 'The dashboard now reminds you when you haven’t backed up for a while.' },
-      { type: 'fix', ja: '着せ替えの色によって読みにくかったボタンや文字（星紡ぎカードの投稿ボタン・ノマキャン計算機プロのボタン・羽トラッカーのボタン・デイリーチェックシートの日付など）を、読める濃さにしました。', en: 'Buttons and labels that were hard to read with some themes (Star-Spun Card, Candle Calculator Pro, Wing Tracker, Daily Checklist) are now readable.' },
+      { type: 'fix', ja: '着せ替えの色によって読みにくかったボタンや文字（星紡ぎカードの投稿ボタン・ノマキャン計算機プロのボタン・光の翼管理のボタン・デイリーチェックシートの日付など）を、読める濃さにしました。', en: 'Buttons and labels that were hard to read with some themes (Star-Spun Card, Candle Calculator Pro, Wing Tracker, Daily Checklist) are now readable.' },
     ],
   },
   {

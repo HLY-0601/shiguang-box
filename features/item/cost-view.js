@@ -268,6 +268,15 @@ function costHtml(cost, quantity) {
   if (cost.type === 'candle') return withQty('<svg class="inline-icon" width="15" height="15"><use href="#i-candle"/></svg>', '本');
   if (cost.type === 'starCandle') return withQty('<svg class="inline-icon" width="15" height="15"><use href="#i-star"/></svg>', '本');
   if (cost.type === 'heart') return withQty('<svg class="inline-icon" width="15" height="15"><use href="#i-heart"/></svg>', '個');
+  // 季節キャンドル（季節の開催中の価格。キャンドル・星のキャンドルとは別の通貨なので合計には入れない）
+  if (cost.type === 'seasonCandle') return withQty('<svg class="inline-icon" width="15" height="15"><use href="#i-star-candle"/></svg>', '本');
+  // シーズンハート（究極の贈り物の交換に使う。季節パスで集める通貨なので所持数は掛けない）
+  if (cost.type === 'seasonHeart') return `<svg class="inline-icon" width="15" height="15"><use href="#i-heart"/></svg> ${pickLang('', 'シーズンハート')} ${cost.value}${pickLang('', '個')}`;
+  // ロイヤリティクラブ（ウェブショップ）のポイント
+  if (cost.type === 'point') return withQty('<svg class="inline-icon" width="15" height="15"><use href="#i-gem"/></svg>', 'pt');
+  // 季節パスの報酬・精霊ツリーで無料（価格が無いことが分かっているもの）
+  if (cost.type === 'reward') return pickLang('Season Pass reward', 'シーズンパスの報酬');
+  if (cost.type === 'free') return pickLang('Free', '無料');
   if (cost.type === 'money') {
     if (qty > 1 && cost.value > 0) {
       const total = cost.value * qty;
@@ -278,6 +287,22 @@ function costHtml(cost, quantity) {
   if (cost.type === 'na') return pickLang('N/A', '対象外');
   if (cost.type === 'ticket') return pickLang('Ticket Exchange', 'チケット交換');
   return pickLang('Unknown', '不明');
+}
+
+/* 2026-12-11: 新しい価格メモ（季之心・季卡蜡烛・季票奖励・免费发放）は中国語辞書に無いので、
+   この画面だけで言い換える（辞書は完全一致なので、数字入りの文は置換で対応する）。 */
+function zhCostNote(note) {
+  if (!note || CURRENT_LANG !== 'zh') return note;
+  return String(note)
+    .replace(/季節の案内人のところでシーズンハート(\d+)個と交換する「究極の贈り物」です。シーズンハートは季節パスを買った人だけが集められます。/, '在季卡先祖处用 $1 个季之心兑换的「终极礼物」。只有买了季票的人才能收集季之心。')
+    .replace(/季節の開催中に季節キャンドルで交換した時の価格です。旅の精霊として再訪した時のキャンドル価格は未確認です。/, '季内用季卡蜡烛兑换时的价格。作为旅行先祖复刻时的蜡烛价未确认。')
+    .replace(/季節パス（アドベンチャーパス）の報酬で、キャンドル等での価格はありません。/, '季票（冒险通行证）的奖励，没有蜡烛之类的价格。')
+    .replace(/季節パス（アドベンチャーパス）を購入していれば、ハート等で無料交換できるアイテムのため、追加の価格は設定されていません。/, '买了季票（吊坠）后用爱心等可免费兑换的物品，因此不设额外价格。')
+    .replace(/ロイヤリティクラブ（ウェブショップ）のポイントで引き換えるアイテムです。/, '用会员俱乐部（网页商店）点数兑换的物品。')
+    .replace(/シーズンハートで交換する「究極の贈り物」のため、キャンドル等の価格は設定されていません。/, '这是用季之心兑换的「终极礼物」，因此没有蜡烛之类的价格。')
+    .replace(/コラボイベント「([^」]+)」内で無償配布されたアイテムのため、購入価格はありません。/, '联动活动「$1」内免费发放的物品，没有购买价格。')
+    .replace(/シーズンハート/g, '季之心')
+    .replace(/季節キャンドル/g, '季卡蜡烛');
 }
 
 function renderItemCard(item) {
@@ -305,7 +330,7 @@ function renderItemCard(item) {
         <button type="button" class="cost-acquire-btn ${useRevisit ? 'active' : ''}" onclick="window.__costViewSetSeasonAcquire('${item.id}', 'revisit')"><svg class="inline-icon" width="14" height="14"><use href="#i-sync"/></svg> ${t('復刻で入手（復刻の価格）', 'Obtained via revisit (revisit price)')}</button>
       </div>`;
   } else {
-    costClass = item.cost.type === 'money' ? 'money' : (['unknown', 'na', 'ticket'].includes(item.cost.type) ? 'unknown' : '');
+    costClass = item.cost.type === 'money' ? 'money' : (['unknown', 'na', 'ticket'].includes(item.cost.type) ? 'unknown' : (['reward', 'free'].includes(item.cost.type) ? 'free' : ''));
     const isFree = showPendantToggle && item.acquireMode === 'inSeason';
     costDisplay = isFree ? costHtml({ ...item.cost, value: 0 }) : costHtml(item.cost, item.quantity);
     acquireToggleHtml = showPendantToggle ? `
@@ -362,7 +387,7 @@ function renderItemCard(item) {
       ${badges.length ? `<div class="cost-item-badges">${badges.join('')}</div>` : ''}
       ${(() => {
         const noteObj = (showTicketToggle && item.acquireMode === 'revisit') ? item.revisitCost : item.cost;
-        const noteSource = noteObj && (pickLang((noteObj.noteEn || noteObj.note), noteObj.note));
+        const noteSource = noteObj && zhCostNote(pickLang((noteObj.noteEn || noteObj.note), noteObj.note));
         return noteSource ? `<div class="cost-item-note">※ ${escapeHtml(noteSource)}</div>` : '';
       })()}
       ${acquireToggleHtml}
@@ -1254,7 +1279,12 @@ function renderShell() {
               <option value="candle">${t('キャンドル', 'Candles')}</option>
               <option value="starCandle">${t('星のキャンドル', 'Season Candles')}</option>
               <option value="heart">${t('ハート', 'Hearts')}</option>
+              <option value="seasonCandle">${t('季節キャンドル', 'Season Candles (seasonal price)')}</option>
+              <option value="seasonHeart">${t('シーズンハート', 'Season Hearts (Ultimate Gifts)')}</option>
+              <option value="point">${t('ロイヤリティクラブのポイント', 'Loyalty Club points')}</option>
               <option value="money">${t('実額', 'Real Money')}</option>
+              <option value="reward">${t('報酬', 'Rewards')}</option>
+              <option value="free">${t('無料', 'Free')}</option>
             </select>
           </div>
           <div class="cost-jump-bar-row">

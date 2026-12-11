@@ -45,6 +45,7 @@ import { isSeasonLikeEvent } from './data/season-data.js';
 import { ITEM_YOMI } from './data/yomi-data.js';
 import { checkAndUnlockTitles } from './titles-panel.js';
 import { appendItemFooter } from './item-footer.js';
+import { costFilterOptionsHtml, matchCostFilter } from './cost-currency-filter.js';
 import { injectCategoryViewStyles, showCatViewToast, EVENT_ORDER } from './category-view.js';
 
 // 12種のウェアラブルカテゴリのみが対象（section:'special' の楽譜は別形状のデータのため対象外）
@@ -208,9 +209,7 @@ function renderShell() {
           <div class="cv-control-row" id="avAdvRow" style="display:none;">
             <span class="cv-control-label">${pickLang('Attributes', '属性・条件')}</span>
             <select class="cv-select-box" id="avCostType">
-              <option value="all">${pickLang('All (Free/Paid)', 'すべて（無課金・課金）')}</option>
-              <option value="free">${pickLang('Free Only', '無課金のみ')}</option>
-              <option value="premium">${pickLang('Paid Only', '課金のみ')}</option>
+              ${costFilterOptionsHtml({ allLabel: pickLang('All (Free/Paid)', 'すべて（無課金・課金）'), freeLabel: pickLang('Free Only', '無課金のみ'), premiumLabel: pickLang('Paid Only', '課金のみ') })}
             </select>
             <select class="cv-select-box" id="avReprint">
               <option value="all">${pickLang('All (Reprint)', 'すべて（復刻）')}</option>
@@ -397,7 +396,7 @@ function getFiltered() {
       if (fOwned === 'notOwned' && isOwned) return false;
     }
     if (fFav === 'fav' && !st(item.catKey).fav[item.id]) return false;
-    if (fCost !== 'all' && item.cost !== fCost) return false;
+    if (!matchCostFilter(item, fCost, () => { try { renderAll(); } catch (_) {} })) return false;
     if (fReprint === 'reprint' && item.noReprint) return false;
     if (fReprint === 'noReprint' && !item.noReprint) return false;
     if (fDye === 'dye' && !item.dye) return false;

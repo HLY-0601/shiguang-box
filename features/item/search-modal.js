@@ -46,6 +46,7 @@
 import { CURRENT_LANG, trEvent, trCat, trItem, escapeHtml, resetFilterPanel, pickLang } from '../../js/i18n.js';
 import { getCategoryState, saveCategoryState, recordItemAcquire, removeItemAcquireRecord, isWishItem, toggleWishItem } from '../../js/state.js';
 import { CATEGORY_REGISTRY } from './data/categories.js';
+import { costFilterOptionsHtml, matchCostFilter } from './cost-currency-filter.js';
 import { isSeasonLikeEvent, getCurrentEventNames, REVISIT_SPIRIT_SCHEDULES, isRevisitScheduleActive } from './data/season-data.js';
 import { REGULAR_ITEM_AREA, REGULAR_ELDER_IDS, REGULAR_AREA_ORDER, REGULAR_AREA_JA, REGULAR_AREA_EN } from './data/regular-areas.js';
 import { ITEM_YOMI } from './data/yomi-data.js';
@@ -272,9 +273,7 @@ function renderModalHtml() {
         </div>
         <div class="sm-row sm-row-multi sm-advanced-row" id="smAdvancedRow2" style="display:none;">
           <select class="sm-select" id="smCostType">
-            <option value="all">${pickLang('All (Free/Paid)', 'すべて（無課金・課金）')}</option>
-            <option value="free">${pickLang('Free Only', '無課金のみ')}</option>
-            <option value="premium">${pickLang('Paid Only', '課金のみ')}</option>
+            ${costFilterOptionsHtml({ allLabel: pickLang('All (Free/Paid)', 'すべて（無課金・課金）'), freeLabel: pickLang('Free Only', '無課金のみ'), premiumLabel: pickLang('Paid Only', '課金のみ') })}
           </select>
           <select class="sm-select" id="smReprint">
             <option value="all">${pickLang('All (Reprint)', 'すべて（復刻）')}</option>
@@ -498,7 +497,7 @@ function getFilteredItems(stateCache) {
       if (fOwned === 'owned' && !isOwned) return false;
       if (fOwned === 'notOwned' && isOwned) return false;
     }
-    if (fCostType !== 'all' && item.cost !== fCostType) return false;
+    if (!matchCostFilter(item, fCostType, () => { try { render(); } catch (_) {} })) return false;
     if (fReprint === 'reprint' && item.noReprint) return false;
     if (fReprint === 'noReprint' && !item.noReprint) return false;
     if (fDye === 'dye' && !item.dye) return false;

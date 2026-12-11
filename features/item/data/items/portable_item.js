@@ -2,6 +2,7 @@
 export const ITEMS = [
 
   // ── 汇聚季（Season of Gathering）· 图标来自 @Hung ǒyuan 素材包 ──
+  {id: "gathering_011", img: "assets/season-gathering/guide_mask.webp", nameEn: "Gathering Guide · Mask", name: "面具", nameZh: "汇聚向导面具", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
   {id: "gathering_003", img: "assets/season-gathering/cadet_prop_scroll.webp", nameEn: "Humming Scaredy Cadet · Prop Scroll", name: "卷轴", nameZh: "哼唱怯懦学员卷轴", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
   {id: "gathering_017", img: "assets/season-gathering/student_prop_gift.webp", nameEn: "Perfect Scolding Student · Prop Gift", name: "礼物", nameZh: "完美训斥学员礼物", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 

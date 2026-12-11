@@ -65,7 +65,7 @@ function readProfileOrShared(key, rawKey) {
 export function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 export function songNoteCount(s) { return s.frames.reduce((sum, f) => sum + f.length, 0); }
 
-// 枯昼旧练习系统（practice/practice-core.js）把记录存在 'sgb.practice.'+songId，
+// 旧练习系统（已删除的 practice/practice-core.js 実装）把记录存在 'sgb.practice.'+songId，
 // 上游新版存进曲对象（frameMistakes/testHistory/practiceHintLevel）。
 // 首次加载时一次性迁移，旧键保留不删（回滚旧版仍可读）。
 // 注意提示等级语义相反：旧 0=全提示…3=无提示；新 0=无…3=全，取 3-hint。

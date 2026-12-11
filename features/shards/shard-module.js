@@ -149,3 +149,72 @@ export function fmtHM(date, timeZone) {
 export function fmtMMDD(date, timeZone = LA) {
   return new Intl.DateTimeFormat('zh-CN', { timeZone, month: 'numeric', day: 'numeric' }).format(date);
 }
+
+/* ── 国服落石 ──
+   规则参考 YingLing3/skyshard_calendar（国服碎片日历，2025-08 版）：
+   按北京时间的星期排：周一/周四无；周二/周三黑石（普通烛火 200）；
+   周五/周六/周日红石（升华烛）；前半月（1-15 日）周三/周五再无，
+   后半月（16 日起）周二/周六再无。地点按 (日期+2)%5 取当周列表。
+   场次为北京时间墙钟，每场约 52 分钟（出现 :08 → 结束整点）。 */
+const CN_WEEK = {
+  // weekday: 0=周日 … 6=周六；times: [[开始h,m],[结束h,m]] ×3；places: 5 地点 [名, 奖励]
+  2: { isRed: false, times: [[[9, 8], [10, 0]], [[14, 8], [15, 0]], [[19, 8], [20, 0]]],
+       places: [['蝴蝶平原', 200], ['荧光森林', 200], ['滑冰场', 200], ['边陲荒漠', 200], ['星光沙漠', 200]] },
+  3: { isRed: false, times: [[[9, 8], [10, 0]], [[15, 8], [16, 0]], [[19, 8], [20, 0]]],
+       places: [['云中仙乡', 200], ['密林遗迹', 200], ['滑冰场', 200], ['远古战场', 200], ['星光沙漠', 200]] },
+  5: { isRed: true, times: [[[11, 8], [12, 0]], [[17, 8], [18, 0]], [[23, 8], [24, 0]]],
+       places: [['云顶浮岛', 2.5], ['大树屋', 3.5], ['圆梦村', 2.5], ['黑水港湾', 2.5], ['水母港湾', 3.5]] },
+  6: { isRed: true, times: [[[10, 8], [11, 0]], [[14, 8], [15, 0]], [[22, 8], [23, 0]]],
+       places: [['幽光山洞', 2], ['神殿后花园', 2.5], ['圆梦村', 2.5], ['巨兽荒原', 2], ['水母港湾', 3.5]] },
+  0: { isRed: true, times: [[[7, 8], [8, 0]], [[13, 8], [14, 0]], [[19, 8], [20, 0]]],
+       places: [['圣岛', 3.5], ['秘密花园', 3.5], ['雪隐峰', 3.5], ['遗忘方舟', 3.5], ['水母港湾', 3.5]] },
+};
+const CN_REALMS = ['云野', '雨林', '霞谷', '暮土', '禁阁'];
+
+function cnParts(date) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short',
+  }).formatToParts(date);
+  const p = {};
+  for (const x of parts) p[x.type] = x.value;
+  const weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+  return { year: +p.year, month: +p.month, day: +p.day, weekday };
+}
+
+/** 国服某一天的落石（按北京时间日期算） */
+export function getCnShardInfo(date = new Date()) {
+  const p = cnParts(date);
+  const cfg = CN_WEEK[p.weekday];
+  let hasShard = !!cfg;
+  if (p.day <= 15 && (p.weekday === 3 || p.weekday === 5)) hasShard = false;
+  if (p.day >= 16 && (p.weekday === 2 || p.weekday === 6)) hasShard = false;
+  const idx = (p.day + 2) % 5;
+  const at = ([h, m]) => new Date(Date.UTC(p.year, p.month - 1, p.day, h - 8, m));
+  return {
+    cnDate: `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`,
+    weekday: p.weekday === 0 ? 7 : p.weekday,
+    isRed: cfg ? cfg.isRed : false,
+    hasShard,
+    realmZh: CN_REALMS[idx],
+    mapZh: cfg ? cfg.places[idx][0] : '',
+    reward: cfg ? cfg.places[idx][1] : null,
+    occurrences: hasShard ? cfg.times.map(([s, e]) => ({ start: at(s), land: at(s), end: at(e) })) : [],
+  };
+}
+
+export function getCnShardDays(start = new Date(), n = 21) {
+  const out = [];
+  for (let i = 0; i < n; i += 1) out.push(getCnShardInfo(new Date(start.getTime() + i * 24 * 3600 * 1000)));
+  return out.filter((x, idx) => x.cnDate !== out[idx - 1]?.cnDate || idx === 0);
+}
+
+export function findNextCnShard(from = new Date(), only = undefined) {
+  for (let i = 0; i < 30; i += 1) {
+    const info = getCnShardInfo(new Date(from.getTime() + i * 24 * 3600 * 1000));
+    if (info.hasShard && (!only || (only === 'red') === info.isRed)) {
+      const live = info.occurrences.find(o => from < o.end);
+      if (live) return { info, next: live };
+    }
+  }
+  return null;
+}

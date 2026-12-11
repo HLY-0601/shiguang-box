@@ -5,11 +5,12 @@
    显示口径：默认访客本地时间，同时给出洛杉矶时间（游戏内口径）。
    ================================================================ */
 import { escapeHtml } from '../../js/i18n.js';
-import { getShardInfo, getShardDays, findNextShard, fmtHM, REALM_ZH } from './shard-module.js';
+import { getShardInfo, getShardDays, findNextShard, getCnShardDays, findNextCnShard, fmtHM, REALM_ZH } from './shard-module.js';
 
 let container = null;
 let timer = null;
 let activeFilter = 'all';
+let activeServer = 'intl';
 
 const LA = 'America/Los_Angeles';
 const DAY_ZH = { 1: '周一', 2: '周二', 3: '周三', 4: '周四', 5: '周五', 6: '周六', 7: '周日' };
@@ -38,10 +39,12 @@ function statusOf(occ, now) {
   return { key: 'end', text: '已结束' };
 }
 
-function cardHtml(info, now) {
+function cardHtml(info, now, cn = false) {
+  const dateStr = cn ? info.cnDate : info.laDate;
+  const weekday = cn ? info.weekday : info.laWeekday;
   if (!info.hasShard) {
     return `<div class="sh-card sh-card--off">
-      <div class="sh-head"><span class="sh-date">${info.laDate.slice(5).replace('-', '/')} ${DAY_ZH[info.laWeekday] || ''}</span>
+      <div class="sh-head"><span class="sh-date">${dateStr.slice(5).replace('-', '/')} ${DAY_ZH[weekday] || ''}</span>
       <span class="sh-tag sh-tag--off">无落石</span></div>
     </div>`;
   }
@@ -61,13 +64,13 @@ function cardHtml(info, now) {
   }).join('');
   return `<div class="sh-card${info.isRed ? ' sh-card--red' : ' sh-card--black'}">
     <div class="sh-head">
-      <span class="sh-date">${info.laDate.slice(5).replace('-', '/')} ${DAY_ZH[info.laWeekday] || ''}${todayLabel(info.laDate) ? ' <em class="sh-today">今天</em>' : ''}</span>
+      <span class="sh-date">${dateStr.slice(5).replace('-', '/')} ${DAY_ZH[weekday] || ''}${!cn && todayLabel(info.laDate) ? ' <em class="sh-today">今天</em>' : ''}</span>
       <span class="sh-tag">${info.isRed ? '红石' : '黑石'}</span>
     </div>
     <div class="sh-place">${escapeHtml(info.realmZh)} · ${escapeHtml(info.mapZh)}</div>
-    <div class="sh-reward">${info.isRed ? (info.rewardAC != null ? `升华烛 +${info.rewardAC}` : '升华烛') : '普通蜡烛'}</div>
+    <div class="sh-reward">${cn ? (info.isRed ? `升华烛 +${info.reward}` : `普通烛火 ${info.reward}`) : (info.isRed ? (info.rewardAC != null ? `升华烛 +${info.rewardAC}` : '升华烛') : '普通蜡烛')}</div>
     <div class="sh-times">${rows}</div>
-    <div class="sh-la">洛杉矶 ${info.occurrences.map(o => fmtHM(o.start, LA)).join(' / ')}</div>
+    <div class="sh-la">${cn ? '北京时间' : '洛杉矶'} ${info.occurrences.map(o => fmtHM(o.start, cn ? 'Asia/Shanghai' : LA)).join(' / ')}</div>
   </div>`;
 }
 
@@ -75,13 +78,15 @@ function render() {
   if (!container) return;
   const now = new Date();
   const tz = visitorTZ();
-  const next = findNextShard(now, activeFilter === 'all' ? undefined : activeFilter);
-  const days = getShardDays(now, 21).filter(d => activeFilter === 'all' || d.isRed === (activeFilter === 'red'));
+  const cn = activeServer === 'cn';
+  const only = activeFilter === 'all' ? undefined : activeFilter;
+  const next = cn ? findNextCnShard(now, only) : findNextShard(now, only);
+  const days = (cn ? getCnShardDays(now, 21) : getShardDays(now, 21)).filter(d => activeFilter === 'all' || d.isRed === (activeFilter === 'red'));
   const nextLine = next
     ? `<div class="sh-next">
-        <div class="sh-next-l">下一场 ${next.info.isRed ? '红石' : '黑石'} · ${escapeHtml(next.info.realmZh)} ${escapeHtml(next.info.mapZh)}<span class="sh-nd-d">${next.info.laDate}</span></div>
+        <div class="sh-next-l">下一场 ${next.info.isRed ? '红石' : '黑石'} · ${escapeHtml(next.info.realmZh)} ${escapeHtml(next.info.mapZh)}<span class="sh-nd-d">${cn ? next.info.cnDate : next.info.laDate}</span></div>
         <div class="sh-next-t">${fmtHM(next.next.start, tz)} 出现<em>·</em>${fmtHM(next.next.land, tz)} 落地<em>·</em>${fmtHM(next.next.end, tz)} 结束</div>
-        <div class="sh-next-d">${next.info.laDate}（洛杉矶）${next.info.isRed ? ` · 升华烛 +${next.info.rewardAC}` : ''}</div>
+        <div class="sh-next-d">${cn ? `${next.info.cnDate}（北京时间）${next.info.isRed ? ` · 升华烛 +${next.info.reward}` : ` · 普通烛火 ${next.info.reward}`}` : `${next.info.laDate}（洛杉矶）${next.info.isRed ? ` · 升华烛 +${next.info.rewardAC}` : ''}`}</div>
       </div>`
     : '<div class="sh-next"><div class="sh-next-l">最近 30 天没有符合条件的落石</div></div>';
 
@@ -129,21 +134,27 @@ function render() {
     </style>
     <div class="sh-wrap">
       <h1 class="sh-title">落石时间表</h1>
-      <p class="sh-sub">碎片喷发（红石 / 黑石）的预测时间，按游戏日（洛杉矶时间）排；你所在时区：${escapeHtml(tzLabel(tz))}。</p>
+      <p class="sh-sub">${cn ? '国服碎片按北京时间的星期排（周一/周四无，前后半月另有无碎片日）；' : '碎片喷发（红石 / 黑石）的预测时间，按游戏日（洛杉矶时间）排；'}你所在时区：${escapeHtml(tzLabel(tz))}。</p>
+      <div class="sh-seg">
+        <button class="sh-seg-btn${!cn ? ' is-on' : ''}" data-s="intl">国际服</button>
+        <button class="sh-seg-btn${cn ? ' is-on' : ''}" data-s="cn">国服</button>
+      </div>
       <div class="sh-seg">
         <button class="sh-seg-btn${activeFilter === 'all' ? ' is-on' : ''}" data-f="all">全部</button>
         <button class="sh-seg-btn${activeFilter === 'red' ? ' is-on' : ''}" data-f="red">只看红石</button>
         <button class="sh-seg-btn${activeFilter === 'black' ? ' is-on' : ''}" data-f="black">只看黑石</button>
       </div>
       ${nextLine}
-      <div class="sh-list">${days.map(d => cardHtml(d, now)).join('')}</div>
-      <p class="sh-foot">预测规则来自 PlutoyDev/sky-shards 的社区算法（代码可用、注明出处），不是官方数据，个别时候会偏一天。<br>
-      红石落在暮土/禁阁等地时升华烛数量按地点固定；黑石给普通蜡烛。</p>
+      <div class="sh-list">${days.map(d => cardHtml(d, now, cn)).join('')}</div>
+      <p class="sh-foot">${cn
+        ? '国服规则参考 YingLing3/skyshard_calendar（国服碎片日历），不是官方数据；时间若有调整以游戏内为准。'
+        : '预测规则来自 PlutoyDev/sky-shards 的社区算法（代码可用、注明出处），不是官方数据，个别时候会偏一天。<br>红石落在暮土/禁阁等地时升华烛数量按地点固定；黑石给普通蜡烛。'}</p>
     </div>`;
 
   container.querySelectorAll('.sh-seg-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      activeFilter = btn.dataset.f;
+      if (btn.dataset.s) activeServer = btn.dataset.s;
+      else activeFilter = btn.dataset.f;
       render();
     });
   });
@@ -152,6 +163,7 @@ function render() {
 export function mount(cont) {
   container = cont;
   activeFilter = 'all';
+  activeServer = 'intl';
   render();
   clearInterval(timer);
   timer = setInterval(render, 30000); // 状态（未开始/已落地）每 30 秒刷新

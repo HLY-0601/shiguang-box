@@ -141,6 +141,10 @@ function reorderRowHtml(group) {
 function renderReorderInto(nav) {
   nav._reorder?.destroy();
   const groups = getReorderGroups();
+  // 工具表还没取到时（刚打开就点排序）先取，取到再画
+  if (!groups.length) {
+    refreshSiteLinks().then(() => { if (nav.dataset.reordering === '1') renderReorderInto(nav); }).catch(() => {});
+  }
   const hasTest = (getSiteLinks() || []).some(tool => tool.badgeTest && !tool.child);
   nav.innerHTML = `<div class="pf-reorder"><div class="pf-reorder-head"><p class="pf-reorder-title">${t('ツールの並び替え', 'Reorder tools')}</p><button type="button" class="pf-reorder-done js-reorder-done">${t('完了', 'Done')}</button></div>
     <p class="pf-reorder-hint">${t('左のつまみを上下にドラッグするか、矢印で1つずつ動かします。並びはこの端末に保存されます。', 'Drag the handle on the left, or use the arrows to move one step. The order is saved on this device.')}</p>

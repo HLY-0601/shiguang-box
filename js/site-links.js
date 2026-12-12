@@ -36,11 +36,46 @@ export async function refreshSiteLinks() {
   return false;
 }
 
-/** 描画用の一覧（ハブ専用ツール込み）。未取得ならnull。
-    testの印が付いたツールは、作者プロフィールより下（一覧の最後）にまとめる（元の順番は保つ）。
-    ただし child（ほかのツールの兄弟機能）は、testの印があっても親のすぐ下に置く */
-export function getSiteLinks() {
-  if (!tools) return null;
+/* ── 関連ツールの端末別並び替え ── */
+export const TOOLS_ORDER_KEY = 'sky_hub_tools_order_v1';
+
+export function getToolOrder() {
+  try {
+    const value = JSON.parse(localStorage.getItem(TOOLS_ORDER_KEY));
+    return Array.isArray(value) ? value.filter(id => typeof id === 'string') : null;
+  } catch (e) { return null; }
+}
+
+export function setToolOrder(ids) {
+  try {
+    if (ids) localStorage.setItem(TOOLS_ORDER_KEY, JSON.stringify(ids));
+    else localStorage.removeItem(TOOLS_ORDER_KEY);
+  } catch (e) { /* noop */ }
+}
+
+function toGroups(list) {
+  const groups = [];
+  list.forEach(tool => {
+    if (tool.child && groups.length) groups[groups.length - 1].children.push(tool);
+    else groups.push({ id: tool.id, tool, children: [] });
+  });
+  return groups;
+}
+
+function applyOrder(groups, saved) {
+  if (!saved?.length) return groups;
+  const byId = new Map(groups.map(group => [group.id, group]));
+  const ordered = [];
+  saved.forEach(id => { const group = byId.get(id); if (group && !ordered.includes(group)) ordered.push(group); });
+  groups.forEach((group, index) => {
+    if (ordered.includes(group)) return;
+    const previous = index ? groups[index - 1] : null;
+    ordered.splice(previous ? ordered.indexOf(previous) + 1 : 0, 0, group);
+  });
+  return ordered;
+}
+
+function defaultParts() {
   const list = [];
   // afterIdで親の直後に差し込む（差し込んだツールの直後にさらに差し込めるよう、再帰的にたどる）
   const pushWithFollowers = (t) => {
@@ -49,7 +84,26 @@ export function getSiteLinks() {
   };
   tools.forEach(pushWithFollowers);
   const isTestGroup = t => t.badgeTest && !t.child;
-  return [...list.filter(t => !isTestGroup(t)), ...list.filter(isTestGroup)];
+  return { main: list.filter(t => !isTestGroup(t)), test: list.filter(isTestGroup) };
+}
+
+export function getReorderGroups() {
+  if (!tools) return [];
+  return applyOrder(toGroups(defaultParts().main), getToolOrder());
+}
+
+export function isToolOrderCustom() {
+  if (!tools) return false;
+  const defaults = toGroups(defaultParts().main).map(group => group.id).join(',');
+  return getReorderGroups().map(group => group.id).join(',') !== defaults;
+}
+
+/** 描画用の一覧（ハブ専用ツール込み）。testグループは従来どおり最後にまとめる。 */
+export function getSiteLinks() {
+  if (!tools) return null;
+  const { main, test } = defaultParts();
+  const ordered = applyOrder(toGroups(main), getToolOrder()).flatMap(group => [group.tool, ...group.children]);
+  return [...ordered, ...test];
 }
 
 /** リンク先: ハブ内ルートがあれば #/<id>、無ければ外部URL */

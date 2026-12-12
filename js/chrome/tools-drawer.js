@@ -6,7 +6,8 @@
 import { CURRENT_LANG, escapeHtml } from '../i18n.js';
 import { zhTr } from '../i18n-zh.js';
 import { navigate } from '../router.js';
-import { initSiteLinks, refreshSiteLinks, getSiteLinks, siteLinkHref, siteLinkName } from '../site-links.js';
+import { initSiteLinks, refreshSiteLinks, getSiteLinks, siteLinkHref, siteLinkName, getReorderGroups, setToolOrder, isToolOrderCustom, TOOLS_ORDER_KEY } from '../site-links.js';
+import { attachReorder } from './reorder-list.js';
 import { refreshToLatest } from '../refresh.js';
 import { versionBlockHtml, checkForUpdate, openChangelog, onUpdateChanged } from '../app-update.js';
 
@@ -45,11 +46,12 @@ export function init() {
   refreshSiteLinks().then(changed => { if (changed) renderNav(); }).catch(() => renderNav());
   onUpdateChanged(renderNav); // 确认到新版时，底部的版本栏跟着换
   checkForUpdate();           // 启动时确认一次（30 分钟内不重复）
+  window.addEventListener('storage', e => { if (e.key === TOOLS_ORDER_KEY || e.key === null) renderNav(); });
 }
 
 // 一覧の描画先は .js-tools-nav すべて（引き出し＋ワイド画面の左サイドパネル）
 export function renderNav() {
-  document.querySelectorAll('.js-tools-nav').forEach(renderNavInto);
+  document.querySelectorAll('.js-tools-nav').forEach(nav => { if (nav.dataset.reordering !== '1') renderNavInto(nav); });
 }
 
 function linkHtml(s) {
@@ -82,9 +84,9 @@ function renderNavInto(nav) {
     return;
   }
   nav.innerHTML = `
-    <button type="button" class="hub-search-open js-hub-search">
+    <div class="pf-drawer-head-row"><button type="button" class="hub-search-open js-hub-search">
       <svg class="inline-icon" width="17" height="17"><use href="#i-search"/></svg><span>${t('まとめてさがす', 'Search everything')}</span>
-    </button>` + links.filter(s => !s.badgeTest || s.child).map(linkHtml).join('') + testGroupHtml(links.filter(s => s.badgeTest && !s.child)) + `
+    </button><button type="button" class="pf-reorder-open js-tools-reorder"><svg class="inline-icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow-up-down"/></svg><span>${t('並び替え', 'Reorder')}</span></button></div>` + links.filter(s => !s.badgeTest || s.child).map(linkHtml).join('') + testGroupHtml(links.filter(s => s.badgeTest && !s.child)) + `
     ${versionBlockHtml()}`;
   nav.querySelector('.js-test-toggle')?.addEventListener('click', () => {
     const next = !testCollapsed();
@@ -94,6 +96,10 @@ function renderNavInto(nav) {
       g.classList.toggle('is-collapsed', next);
       g.querySelector('.js-test-toggle')?.setAttribute('aria-expanded', String(!next));
     });
+  });
+  nav.querySelector('.js-tools-reorder')?.addEventListener('click', () => {
+    nav.dataset.reordering = '1'; renderReorderInto(nav);
+    nav.querySelector('.js-reorder-done')?.focus({ preventScroll: true });
   });
   nav.querySelector('.js-hub-search').addEventListener('click', () => {
     close();
@@ -121,6 +127,40 @@ function renderNavInto(nav) {
   });
 }
 
+function reorderRowHtml(group) {
+  const name = siteLinkName(group.tool, CURRENT_LANG);
+  const kids = group.children.map(child => siteLinkName(child, CURRENT_LANG));
+  return `<li class="pf-reorder-row" data-reorder-id="${escapeHtml(group.id)}">
+    <span class="pf-reorder-grip" data-reorder-handle aria-hidden="true"><svg class="inline-icon" width="18" height="18"><use href="#i-grip"/></svg></span>
+    <svg class="inline-icon pf-reorder-icon" width="18" height="18" aria-hidden="true"><use href="#${escapeHtml(group.tool.icon)}"/></svg>
+    <span class="pf-reorder-name">${escapeHtml(name)}${kids.length ? `<small>${escapeHtml(t('兄弟機能も一緒', 'with related tools'))}</small>` : ''}</span>
+    <button type="button" class="pf-reorder-move" data-reorder-move="up" aria-label="${escapeHtml(t(`${name}を上へ`, `Move ${name} up`))}"><svg class="inline-icon" width="15" height="15"><use href="#i-chevron-up"/></svg></button>
+    <button type="button" class="pf-reorder-move" data-reorder-move="down" aria-label="${escapeHtml(t(`${name}を下へ`, `Move ${name} down`))}"><svg class="inline-icon" width="15" height="15"><use href="#i-chevron-down"/></svg></button></li>`;
+}
+
+function renderReorderInto(nav) {
+  nav._reorder?.destroy();
+  const groups = getReorderGroups();
+  const hasTest = (getSiteLinks() || []).some(tool => tool.badgeTest && !tool.child);
+  nav.innerHTML = `<div class="pf-reorder"><div class="pf-reorder-head"><p class="pf-reorder-title">${t('ツールの並び替え', 'Reorder tools')}</p><button type="button" class="pf-reorder-done js-reorder-done">${t('完了', 'Done')}</button></div>
+    <p class="pf-reorder-hint">${t('左のつまみを上下にドラッグするか、矢印で1つずつ動かします。並びはこの端末に保存されます。', 'Drag the handle on the left, or use the arrows to move one step. The order is saved on this device.')}</p>
+    <ul class="pf-reorder-list" aria-label="${t('ツールの並び', 'Tool order')}">${groups.map(reorderRowHtml).join('')}</ul>
+    ${hasTest ? `<p class="pf-reorder-hint">${t('テスト中のツールは、これまでどおり一覧の最後にまとめて出します。', 'Tools in testing stay grouped at the end of the list.')}</p>` : ''}
+    <button type="button" class="pf-reorder-reset js-reorder-reset"${isToolOrderCustom() ? '' : ' disabled'}>${t('最初の並びに戻す', 'Reset to default')}</button></div>`;
+  const list = nav.querySelector('.pf-reorder-list');
+  const reset = nav.querySelector('.js-reorder-reset');
+  nav._reorder = attachReorder(list, { onChange: ids => { setToolOrder(ids); reset.disabled = !isToolOrderCustom(); renderNav(); } });
+  nav.querySelector('.js-reorder-done').addEventListener('click', () => exitReorder(nav));
+  reset.addEventListener('click', () => { setToolOrder(null); renderReorderInto(nav); renderNav(); nav.querySelector('.js-reorder-reset')?.focus({ preventScroll: true }); });
+}
+
+function exitReorder(nav, focus = true) {
+  if (nav.dataset.reordering !== '1') return;
+  nav._reorder?.destroy(); nav._reorder = null; delete nav.dataset.reordering;
+  renderNavInto(nav);
+  if (focus) nav.querySelector('.js-tools-reorder')?.focus({ preventScroll: true });
+}
+
 export function open() {
   ensureDom();
   checkForUpdate(); // 打开时刷新版本栏（30 分钟内不重复）
@@ -129,6 +169,8 @@ export function open() {
 }
 
 export function close() {
+  const nav = document.querySelector('#toolsDrawerPanel .js-tools-nav');
+  if (nav) exitReorder(nav, false);
   document.getElementById('toolsDrawerOverlay')?.classList.remove('show');
   document.getElementById('toolsDrawerPanel')?.classList.remove('mobile-open');
 }

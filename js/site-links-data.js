@@ -14,13 +14,13 @@
    ================================================================ */
 export const SITE_LINK_TOOLS = [
   { id: 'item',           path: 'tai-item',         icon: 'i-folder',      ja: 'アイテム所持管理',       en: 'Item Collection Tracker',  zh: '道具持有管理',     'zh-TW': '道具持有管理',     ko: '아이템 보유 관리' },
+  { id: 'spirit-catalog', path: 'tai-catalog',      icon: 'i-tree',        ja: '精霊ツリー管理',         en: 'Spirit Tree Catalog',      zh: '先祖树管理',       'zh-TW': '精靈樹管理',       ko: '정령 트리 관리' },
   { id: 'emote',          path: 'tai-emote',        icon: 'i-masks',       ja: 'エモート所持率管理',     en: 'Emote Collection Tracker', zh: '动作持有率管理',   'zh-TW': '動作持有率管理',   ko: '감정표현 보유율 관리' },
   { id: 'share',          path: 'share',            icon: 'i-pin',         ja: '創作物管理ツール',       en: 'Creation Manager',         zh: '创作管理工具',     'zh-TW': '創作物管理工具',   ko: '창작물 관리 도구' },
   { id: 'tai-nomacan',    path: 'tai-nomacan',      icon: 'i-candle',      ja: 'ノマキャン計算機',       en: 'Candle Calculator',        zh: '普通蜡烛计算器',   'zh-TW': '一般蠟燭計算機',   ko: '일반 초 계산기' },
   { id: 'star-candle',    path: 'star-candle',      icon: 'i-star-candle', ja: '星のキャンドル計算機',   en: 'Star Candle Calculator',   zh: '升华蜡烛计算器',   'zh-TW': '星之蠟燭計算機',   ko: '별의 초 계산기' },
   { id: 'companion',      path: 'companion',        icon: 'i-sparkle',     ja: '精霊同行ツール',         en: 'Spirit Companion Tool',    zh: '先祖同行工具',     'zh-TW': '精靈同行工具',     ko: '정령 동행 도구' },
   { id: 'wings',          path: 'wings',            icon: 'i-wing',        ja: '光の翼管理',           en: 'Wing Tracker',             zh: '光之翼管理',       'zh-TW': '羽翼追蹤器',       ko: '날개 트래커' },
-  { id: 'spirit-catalog', path: 'tai-catalog',      icon: 'i-tree',        ja: '精霊ツリー管理',         en: 'Spirit Tree Catalog',      zh: '先祖树管理',       'zh-TW': '精靈樹管理',       ko: '정령 트리 관리' },
   { id: 'planner',        path: 'planner',          icon: 'i-sparkle',     ja: '光遇プランナー',         en: 'Sky Planner',              zh: '规划器',           'zh-TW': '規劃器',           ko: '플래너' },
   { id: 'height',          path: 'height',           icon: 'i-person',      ja: '身長チェック',           en: 'Height Checker',           zh: '身高查询',         'zh-TW': '身高查詢',         ko: '키 측정' },
   { id: 'music',           path: 'music',            icon: 'i-music-note',  ja: '琴窓',                   en: 'Music Piano',             zh: '琴窗',             'zh-TW': '琴窗',             ko: '피아노', badgeTest: true },

@@ -119,7 +119,7 @@ export async function mount(container) {
     <div class="cond-section${collapsed ? ' collapsed' : ''}">
       <button type="button" class="cond-toggle" aria-expanded="${!collapsed}">
         <span>${pickLang('Completion Rate by Condition', '条件別の達成率')}</span>
-        <svg class="inline-icon cond-chev" width="14" height="14" viewBox="0 0 24 24">${CHEVRON_PATH}</svg>
+        <svg class="inline-icon cond-chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">${CHEVRON_PATH}</svg>
       </button>
       <div class="cond-card"><div class="cond-loading">${pickLang('Loading…', '読み込み中…')}</div></div>
     </div>`;

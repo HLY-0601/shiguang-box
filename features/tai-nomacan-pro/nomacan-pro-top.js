@@ -25,6 +25,9 @@ import { t } from './data/i18n-nomacan-pro.js';
 import { displayAreaName as displayAreaNameRaw } from './data/area-names-en.js';
 import * as S from './nomacan-pro-state.js';
 import * as N from './nomacan-pro-notify.js';
+import * as P from './nomacan-pro-plan.js';
+import { readPlanSettings } from './nomacan-pro-plan-view.js';
+import { takeWishHandoff } from '../shared/wish-handoff.js';
 
 const CANDLE_PROJECTION_MAX_DAYS = 60;
 const SHARD_PREDICTION_COUNT = 3;
@@ -37,6 +40,7 @@ let showBreakdown = false;
 let draggingGauge = false;
 let shardStatusText = '';
 let dailyStatusText = '';
+let wishGoal = null; // ほしいもの計画から受け取った目標ライン { targetTotal, needCandle, itemName }（表示だけ。保存しない）
 
 function esc(str) { return String(str == null ? '' : str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function displayAreaName(ja) { return displayAreaNameRaw(CURRENT_LANG, ja); }
@@ -119,11 +123,37 @@ function projectionDaily(v, c) {
 }
 
 /* ================================================================
+   精算（デイリーリセット）の記録
+   lastDailyResetDate＝最後に精算したSkyの日付（pacificDateKey形式）。
+   ・今日の日付なら精算済み: ボタンを押せなくする（2回目は火種0で計算され、繰越が0に潰れるため）
+   ・今日より前で、選択か大キャンドル群が残っていれば未精算: カードの先頭に案内を出す
+   ・''（旧データ・まだ1度も押していない）は判断できないので、どちらにもしない
+   ================================================================ */
+function settleState(v) {
+  const today = S.pacificDateKey();
+  const last = v.lastDailyResetDate;
+  if (!S.isPacificDateKey(last)) return { doneToday: false, pending: false };
+  const cmp = S.comparePacificDateKey(last, today);
+  if (cmp >= 0) return { doneToday: true, pending: false }; // 未来の日付（端末の時計のずれ）も精算済みとして扱う
+  const hasPlay = S.hasAnySelection(v.areas) || (Number(v.dailyBonusArea) || 0) > 0;
+  return { doneToday: false, pending: hasPlay, last };
+}
+function fmtDateKey(key) {
+  const [, m, d] = key.split('-').map(Number);
+  return t('refine.settleDate', { m, d });
+}
+
+/* ================================================================
    「今日の精錬状況」カード
    ================================================================ */
 function refineHtml(v) {
   const hit = S.predictUpcomingBlackShard(SHARD_PREDICTION_COUNT);
   return `
+    <div class="nmp-settle-banner" id="nmpSettleBanner" role="status" hidden>
+      <div class="nmp-settle-title" id="nmpSettleTitle"></div>
+      <div class="nmp-hint" id="nmpSettleNote" style="padding-bottom:0;"></div>
+      <button type="button" class="nmp-btn nmp-btn-orange nmp-btn-block" id="nmpSettleBtn" style="margin-top:10px;">${esc(t('refine.settleBannerBtn'))}</button>
+    </div>
     <div class="nmp-box">
       <div class="nmp-box-row" style="flex-wrap:nowrap;">
         <span class="nmp-box-label" style="font-weight:500;">${esc(t('refine.dailyBonusLabel'))}</span>
@@ -162,6 +192,7 @@ function refineHtml(v) {
     <div class="nmp-row"><div>${esc(t('refine.totalTime'))}</div><div class="nmp-bold" style="color:var(--npb-blue);" id="nmpTotalTime"></div></div>
     <div class="nmp-row" id="nmpNextRow"><div>${esc(t('refine.nextThreshold'))}</div><div style="color:var(--npb-text-2);" id="nmpNextReq">0</div></div>
     <button type="button" class="nmp-btn nmp-btn-blue nmp-btn-block" id="nmpDailyResetBtn">${esc(t('refine.dailyResetBtn'))}</button>
+    <div class="nmp-hint" id="nmpDailyResetDoneNote" style="text-align:center; padding:6px 0 0;" hidden>${esc(t('refine.dailyResetDoneNote'))}</div>
 
     <div class="nmp-box-sep" style="margin-top:12px;">
       <label class="nmp-check-sm"><input type="checkbox" id="nmpDailyNotify" ${N.isDailyResetNotifyEnabled() ? 'checked' : ''}> ${esc(t('refine.dailyResetNotifyLabel'))}</label>
@@ -174,6 +205,14 @@ function refineHtml(v) {
    ================================================================ */
 function candleHtml(v) {
   return `
+    <div class="nmp-wish-goal" id="nmpWishGoal" role="status" hidden>
+      <div class="nmp-wish-goal-head">
+        <div class="nmp-wish-goal-title" id="nmpWishGoalTitle"></div>
+        <button type="button" class="nmp-wish-goal-close" id="nmpWishGoalClose" aria-label="${esc(t('candle.wishGoalClose'))}"><svg class="inline-icon" width="12" height="12"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="nmp-wish-goal-reach" id="nmpWishGoalReach"></div>
+      <div class="nmp-hint" style="padding:2px 0 0;">${esc(t('candle.wishGoalNote'))}</div>
+    </div>
     <div class="nmp-carry">
       <div style="display:flex; justify-content:space-between; width:100%;"><div>${esc(t('candle.carryOver'))}</div><div id="nmpCarryPct">0%</div></div>
       <div class="nmp-carry-gauge" id="nmpCarryGauge" role="slider" tabindex="0" aria-label="${esc(t('candle.carryGaugeAria'))}" aria-valuemin="0" aria-valuemax="99">
@@ -218,7 +257,8 @@ function candleHtml(v) {
         <span class="nmp-dim" id="nmpHeartInfo"></span>
       </div>
     </div>
-    <div class="nmp-row"><div>${esc(t('candle.eventEndDate'))}</div><input type="date" id="nmpTargetDate" value="${esc(v.targetDate)}" style="width:140px; text-align:left;"></div>
+    <div class="nmp-row"><div>${esc(t('candle.eventEndDate'))}<a class="nmp-goal-manage" href="#/tai-nomacan">${esc(t('candle.nomacanGoalManage'))}</a></div><input type="date" id="nmpTargetDate" value="${esc(v.targetDate)}" style="width:140px; text-align:left;"></div>
+    <a class="nmp-goal-row" id="nmpNomacanGoal" href="#/tai-nomacan" hidden></a>
     <div class="nmp-row"><div>${esc(t('candle.remainingDays'))}</div><div style="font-weight:bold;"><span id="nmpEventDays">0</span> <span style="font-weight:normal; font-size:0.8em; color:var(--npb-text-2);">${esc(t('candle.remainingDaysUnit'))}</span></div></div>
     <div class="nmp-row"><div>${esc(t('candle.projectedRemaining'))}</div><div class="nmp-bold"><span id="nmpProjected">0</span> <span class="nmp-unit">${esc(t('refine.candlesUnit'))}</span></div></div>
 
@@ -258,6 +298,22 @@ export function update() {
   const nextRow = q(refineEl, '#nmpNextRow');
   if (nextRow) nextRow.style.display = c.calc.candles < S.THRESHOLDS.length ? '' : 'none';
   setText(refineEl, '#nmpNextReq', String(c.calc.nextReq));
+  const st = settleState(v);
+  const banner = q(refineEl, '#nmpSettleBanner');
+  if (banner) {
+    banner.hidden = !st.pending;
+    if (st.pending) {
+      setText(refineEl, '#nmpSettleTitle', t('refine.settleBannerTitle', { date: fmtDateKey(st.last) }));
+      setText(refineEl, '#nmpSettleNote', t('refine.settleBannerNote'));
+    }
+  }
+  const resetBtn = q(refineEl, '#nmpDailyResetBtn');
+  if (resetBtn) {
+    resetBtn.disabled = st.doneToday;
+    setText(refineEl, '#nmpDailyResetBtn', st.doneToday ? t('refine.dailyResetDoneBtn') : t('refine.dailyResetBtn'));
+  }
+  const doneNote = q(refineEl, '#nmpDailyResetDoneNote');
+  if (doneNote) doneNote.hidden = !st.doneToday;
   setText(refineEl, '#nmpShardNotifyStatus', shardStatusText);
   setText(refineEl, '#nmpDailyNotifyStatus', dailyStatusText);
 
@@ -285,6 +341,8 @@ export function update() {
       : '';
   }
   setText(candleEl, '#nmpEventDays', String(c.eventDays));
+  renderNomacanGoal(v);
+  renderWishGoal(v, c);
   const projected = q(candleEl, '#nmpProjected');
   if (projected) { projected.textContent = fmtCandles(c.projected); projected.style.color = c.projected >= 0 ? '' : 'var(--npb-red)'; }
 
@@ -310,6 +368,56 @@ export function update() {
         ${c.eventDays > CANDLE_PROJECTION_MAX_DAYS ? `<div class="nmp-hint">${esc(t('candle.dailyBreakdownTruncatedNote', { days: CANDLE_PROJECTION_MAX_DAYS }))}</div>` : ''}`;
     }
   }
+}
+
+// ほしいもの計画から受け取った目標ライン。日割り見込みと同じ前提（今の選択で毎日精錬し、毎日ハートを送る）で、
+// 所持が targetTotal 以上になる最初の日を出す。見込みの計算そのもの（projection）には混ぜない
+function wishReach(v, c) {
+  if (v.currentCandles >= wishGoal.targetTotal) return { already: true };
+  if (c.calc.candles <= 0) return { noSelection: true };
+  const dailyDelta = c.calc.candles - c.dailyHeartCost;
+  if (dailyDelta <= 0) return null;
+  const d = Math.ceil((wishGoal.targetTotal - v.currentCandles) / dailyDelta);
+  if (d > CANDLE_PROJECTION_MAX_DAYS) return null;
+  const date = new Date(); date.setHours(0, 0, 0, 0); date.setDate(date.getDate() + d);
+  return { days: d, date };
+}
+function renderWishGoal(v, c) {
+  const el = q(candleEl, '#nmpWishGoal');
+  if (!el) return;
+  el.hidden = !wishGoal;
+  if (!wishGoal) return;
+  const setText = (sel, text) => { const x = q(candleEl, sel); if (x && x.textContent !== text) x.textContent = text; };
+  setText('#nmpWishGoalTitle', t('candle.wishGoalTitle', { name: wishGoal.itemName, need: fmtCandles(wishGoal.needCandle), total: fmtCandles(wishGoal.targetTotal) }));
+  const r = wishReach(v, c);
+  let text;
+  if (!r) text = t('candle.wishGoalNotWithin', { days: CANDLE_PROJECTION_MAX_DAYS });
+  else if (r.already) text = t('candle.wishGoalAlready');
+  else if (r.noSelection) text = t('candle.wishGoalNoSelection');
+  else text = t('candle.wishGoalReach', { m: r.date.getMonth() + 1, d: r.date.getDate(), days: r.days });
+  setText('#nmpWishGoalReach', text);
+}
+
+// 通常版ノマキャン計算機の進行中の目標（読むだけ）。目標が無い・読めない時は行ごと隠す
+function renderNomacanGoal(v) {
+  const el = q(candleEl, '#nmpNomacanGoal');
+  if (!el) return;
+  const g = S.readNomacanActiveGoal(v.currentCandles);
+  el.hidden = !g;
+  if (!g) return;
+  let detail;
+  if (g.remaining <= 0) detail = t('candle.nomacanGoalReached');
+  else {
+    detail = t('candle.nomacanGoalLeft', { n: fmtCandles(g.remaining) });
+    if (g.targetDate) {
+      const [, m, d] = g.targetDate.split('-').map(Number);
+      detail += t('candle.nomacanGoalBy', { m, d });
+    }
+  }
+  const html = `<span class="nmp-goal-label">${esc(t('candle.nomacanGoalLabel'))}</span>`
+    + `<span class="nmp-goal-body"><b>${esc(g.name || t('candle.nomacanGoalUnnamed'))}</b>（${esc(detail)}）</span>`
+    + `<span class="nmp-goal-arrow" aria-hidden="true">›</span>`;
+  if (el.innerHTML !== html) el.innerHTML = html;
 }
 
 // 入力欄の値を外部の変更（他タブ・共有通貨の同期）に合わせる。入力中の欄は触らない
@@ -343,6 +451,7 @@ export function syncDailyShardWithPrediction(force) {
 
 function dailyReset() {
   const v = ctx.get();
+  if (settleState(v).doneToday) return; // 同じ日の2回目は繰越が0に潰れるので受け付けない
   const c = compute(v);
   let leftoverPercent = 0;
   let gap = 94; // しきい値の段差は一定でないため、%算出に使った段差を保持して繰越時に再利用する
@@ -357,6 +466,7 @@ function dailyReset() {
     carryOverPercent: Math.min(99, Math.max(0, leftoverPercent * 100)),
     carryOverGap: gap,
     dailyBonusArea: 0,
+    lastDailyResetDate: S.pacificDateKey(),
   });
   syncDailyShardWithPrediction(true);
   ctx.onAreasChanged();
@@ -369,7 +479,9 @@ export function runOptimize(targetCandles) {
   const target = Math.max(1, Math.min(Math.round(targetCandles) || 1, S.THRESHOLDS.length));
   const bonusLight = (Number(v.dailyBonusArea) || 0) * 50 + (v.dailyShard === 'black' ? 200 : 0);
   const targetLightNeeded = S.THRESHOLDS[target - 1] - v.carryOverGap * (v.carryOverPercent / 100) - bonusLight;
-  S.optimize(v.areas, targetLightNeeded);
+  // 目標の火種にいちばん短い時間で届く組み合わせ（nomacan-pro-plan.js。移動時間・使うエリアは「道順の見積りと比較」の設定）
+  const ps = readPlanSettings();
+  P.optimizeSelection(v.areas, targetLightNeeded, ps.moveSec, ps.skipAreas);
   ctx.onAreasChanged();
   update();
 }
@@ -397,7 +509,7 @@ function wire() {
   });
   refineEl.addEventListener('click', (e) => {
     if (e.target.closest('#nmpShardSync')) { syncDailyShardWithPrediction(true); update(); }
-    else if (e.target.closest('#nmpDailyResetBtn')) dailyReset();
+    else if (e.target.closest('#nmpDailyResetBtn') || e.target.closest('#nmpSettleBtn')) dailyReset();
   });
 
   // ── キャンドル管理 ──
@@ -413,7 +525,8 @@ function wire() {
     update();
   });
   candleEl.addEventListener('click', (e) => {
-    if (e.target.closest('#nmpBreakdownToggle')) { showBreakdown = !showBreakdown; update(); }
+    if (e.target.closest('#nmpWishGoalClose')) { wishGoal = null; update(); } // 閉じたら受け渡しは破棄（キーはマウント時に消してある）
+    else if (e.target.closest('#nmpBreakdownToggle')) { showBreakdown = !showBreakdown; update(); }
     else if (e.target.closest('#nmpResetDataBtn')) ctx.requestResetData();
   });
 
@@ -451,6 +564,7 @@ export function mountTop(refineBody, candleBody, context) {
   draggingGauge = false;
   shardStatusText = '';
   dailyStatusText = '';
+  wishGoal = takeWishHandoff();
   const v = ctx.get();
   refineEl.innerHTML = refineHtml(v);
   candleEl.innerHTML = candleHtml(v);
@@ -461,5 +575,6 @@ export function mountTop(refineBody, candleBody, context) {
 }
 
 export function unmountTop() {
+  wishGoal = null;
   ctx = null; refineEl = null; candleEl = null;
 }

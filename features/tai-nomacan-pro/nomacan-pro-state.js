@@ -74,6 +74,39 @@ export function getDefaultAreas(timeMult) {
   });
 }
 
+/* ================================================================
+   ⏱️ 所要時間の倍率（慣れ具合）
+   既定の所要時間（DEFAULT_AREAS）×倍率で初期化している。倍率を変えた時は、
+   「今の時間＝Math.round(既定の時間×旧倍率)」のもの（＝一度も直していない時間）だけを新しい倍率で掛け直す。
+   手で直した時間・ストップウォッチやルートの実測（sub.measured）と、既定データに無いエリア（自分で足したもの）には触らない。
+   ================================================================ */
+export const TIME_MULT_CHOICES = [0.8, 1.0, 1.2, 1.5, 1.7, 2.0];
+export const DEFAULT_TIME_MULT = 1.7;
+export function applyTimeMultChange(areas, oldMult, newMult) {
+  let changed = 0;
+  const retime = (item, base) => {
+    if (!item || base === undefined) return;
+    if (Number(item.time) !== Math.round(base * oldMult)) return;
+    const next = Math.round(base * newMult);
+    if (item.time !== next) { item.time = next; changed++; }
+  };
+  (areas || []).forEach((area) => {
+    const defArea = area && DEFAULT_AREAS.find((d) => d.name === area.name);
+    if (!defArea) return;
+    retime(area, Number(defArea.time) || 0);
+    (area.subAreas || []).forEach((sub) => {
+      const defSub = sub && (defArea.subAreas || []).find((d) => d.name === sub.name);
+      if (!defSub) return;
+      if (!sub.measured) retime(sub, Number(defSub.time) || 0);
+      (sub.spots || []).forEach((sp) => {
+        const defSpot = sp && (defSub.spots || []).find((d) => d.name === sp.name);
+        if (defSpot) retime(sp, Number(defSpot.time) || 0);
+      });
+    });
+  });
+  return changed;
+}
+
 export function getAreaMode(mainArea) {
   if (!mainArea || !Array.isArray(mainArea.subAreas) || mainArea.subAreas.length === 0) return 'main';
   return 'sub';
@@ -111,15 +144,21 @@ export function enforceSpotGroupExclusivity(spots, keep) {
      （毎日選び直さなくても、その日の正しい火種になる）
    ・それ以外の組（最低値/最高値）は選んだものの値
    isSel(spot) で「選んでいるか」を決める（ルートの集計では route の id 一覧で判定する）
+   ・スポットの time は「寄り道の秒数」。サブエリアの時間（中を回る基本の時間）に、選んだスポットの分だけ足す
+     （既定は0なので、寄り道を入れていなければこれまでと同じ）
    ================================================================ */
+export function spotDetour(spot) {
+  const v = Number(spot && spot.time);
+  return Number.isFinite(v) && v > 0 ? v : 0;
+}
 function subSpotLight(sub, isSel) {
-  let light = 0; let any = false;
+  let light = 0; let any = false; let detour = 0;
   const groups = new Map();
   (sub.spots || []).forEach((sp) => {
     if (!sp) return;
     const g = spotGroupKey(sp);
     const sel = isSel(sp);
-    if (sel) any = true;
+    if (sel) { any = true; detour += spotDetour(sp); }
     if (!g) { if (sel) light += sp.light || 0; return; }
     if (!groups.has(g)) groups.set(g, { sel: [], all: [] });
     const e = groups.get(g);
@@ -135,7 +174,17 @@ function subSpotLight(sub, isSel) {
       light += Math.max(...e.sel.map((sp) => sp.light || 0));
     }
   });
-  return { light, any };
+  return { light, any, detour };
+}
+// 選んでいるスポットの寄り道の秒数の合計
+export function subSelectedDetour(sub) {
+  if (!sub || getSubMode(sub) === 'sub') return 0;
+  return subSpotLight(sub, (sp) => !!sp.isSelected).detour;
+}
+// サブエリアの今の時間（選んでいれば 基本の時間＋寄り道、選んでいなければ0）
+export function subSelectedTime(sub) {
+  if (!subHasSelection(sub)) return 0;
+  return (Number(sub.time) || 0) + subSelectedDetour(sub);
 }
 // 選んでいる分の火種
 export function subSelectedLight(sub) {
@@ -232,9 +281,11 @@ export function getMainAreaStats(mainArea) {
           if (sub.isSelected) light += sub.light || 0;
         } else if (Array.isArray(sub.spots)) {
           light += subSelectedLight(sub);
+          time += subSelectedDetour(sub);
         }
       });
-      if (light > 0) time = mainArea.time || 0;
+      if (light > 0) time += mainArea.time || 0;
+      else time = 0;
     } else {
       mainArea.subAreas.forEach((sub) => {
         const sMode = getSubMode(sub);
@@ -242,7 +293,7 @@ export function getMainAreaStats(mainArea) {
           if (sub && sub.isSelected) { light += sub.light || 0; time += sub.time || 0; }
         } else if (sub && Array.isArray(sub.spots)) {
           light += subSelectedLight(sub);
-          if (subHasSelection(sub)) time += sub.time || 0;
+          time += subSelectedTime(sub);
         }
       });
     }
@@ -287,9 +338,9 @@ export function getSubAreaStats(subArea) {
     if (subArea && subArea.isSelected) { light = subArea.light || 0; time = subArea.time || 0; }
   } else if (subArea && Array.isArray(subArea.spots)) {
     light = subSelectedLight(subArea);
-    if (subHasSelection(subArea)) time = subArea.time || 0;
+    time = subSelectedTime(subArea);
   }
-  return { light, eff: time > 0 ? (light / time) : 0.0 };
+  return { light, time, eff: time > 0 ? (light / time) : 0.0 };
 }
 
 /* ================================================================
@@ -332,6 +383,52 @@ export function clearAllSelections(areas) {
   });
 }
 
+// 選択状態（エリア・サブエリア・スポットのisSelected）だけを、idをキーに写し取る／戻す。
+// 最適化の「元に戻す」用（所要時間・火種などの編集内容には触らない）
+export function captureSelections(areas) {
+  const snap = new Map();
+  (areas || []).forEach((area) => {
+    if (!area) return;
+    snap.set(area.id, !!area.isSelected);
+    (area.subAreas || []).forEach((sub) => {
+      if (!sub) return;
+      snap.set(sub.id, !!sub.isSelected);
+      (sub.spots || []).forEach((sp) => { if (sp) snap.set(sp.id, !!sp.isSelected); });
+    });
+  });
+  return snap;
+}
+export function restoreSelections(areas, snap) {
+  (areas || []).forEach((area) => {
+    if (!area) return;
+    if (snap.has(area.id)) area.isSelected = snap.get(area.id);
+    (area.subAreas || []).forEach((sub) => {
+      if (!sub) return;
+      if (snap.has(sub.id)) sub.isSelected = snap.get(sub.id);
+      (sub.spots || []).forEach((sp) => { if (sp && snap.has(sp.id)) sp.isSelected = snap.get(sp.id); });
+    });
+  });
+}
+// 2つのスナップショットで選択が異なる件数
+export function countSelectionDiff(a, b) {
+  let n = 0;
+  a.forEach((val, id) => { if (b.get(id) !== val) n++; });
+  return n;
+}
+
+// 選択が1つでもあるか（clearAllSelectionsと同じく、モードごとに実際に使われる印だけを見る）
+export function hasAnySelection(areas) {
+  return (areas || []).some((area) => {
+    if (!area) return false;
+    if (getAreaMode(area) === 'main') return !!area.isSelected;
+    return (area.subAreas || []).some((sub) => {
+      if (!sub) return false;
+      if (getSubMode(sub) === 'sub') return !!sub.isSelected;
+      return (sub.spots || []).some((sp) => sp && sp.isSelected);
+    });
+  });
+}
+
 export function optimize(areas, targetLightNeeded) {
   if (!Array.isArray(areas)) return;
   clearAllSelections(areas);
@@ -352,7 +449,7 @@ export function optimize(areas, targetLightNeeded) {
           sub.spots.forEach((spot, spIdx) => {
             // 📅 曜日限定スポットは本日該当しないものを候補から除外する
             if (spot && isSpotActiveToday(spot)) {
-              const subTime = sub.time || 0;
+              const subTime = (sub.time || 0) + spotDetour(spot);
               refs.push({ type: 'spot', mIdx, sIdx, spIdx, eff: subTime > 0 ? spot.light / subTime : 0, light: spot.light });
             }
           });
@@ -540,6 +637,14 @@ export function pacificDateKey(d) {
   const p = pacificDateParts(d || new Date());
   return `${p.year}-${p.month}-${p.day}`;
 }
+export function isPacificDateKey(key) {
+  return typeof key === 'string' && /^\d{4}-\d{1,2}-\d{1,2}$/.test(key);
+}
+// pacificDateKeyどうしを比べる（ゼロ埋めしない形式なので文字列のままでは比べられない）。a<bで負、a>bで正
+export function comparePacificDateKey(a, b) {
+  const pa = a.split('-').map(Number); const pb = b.split('-').map(Number);
+  return (pa[0] - pb[0]) || (pa[1] - pb[1]) || (pa[2] - pb[2]);
+}
 // 今日(PT)に黒シャードが発生するか
 export function isBlackShardToday() {
   const p = shardPredictionForDate(new Date());
@@ -570,7 +675,7 @@ export function predictUpcomingBlackShard(count) {
 /* ================================================================
    👁️ 表示するカード（ダッシュボードの各セクションの表示/非表示設定）
    ================================================================ */
-export const DEFAULT_VISIBLE_SECTIONS = { candleManage: true, optimization: true, myRoutes: true, timed: true, efficiency: true, stopwatch: true };
+export const DEFAULT_VISIBLE_SECTIONS = { candleManage: true, optimization: true, myRoutes: true, timed: true, efficiency: true, stopwatch: true, plan: true, map: true };
 
 /* ================================================================
    💾 本体の保存/読込
@@ -590,6 +695,7 @@ export function saveState(state) {
       candleMemo: state.candleMemo,
       dailyBonusArea: state.dailyBonusArea,
       dailyShard: state.dailyShard,
+      lastDailyResetDate: state.lastDailyResetDate || '', // 最後にデイリーリセット（精算）した日（pacificDateKey形式）。未記録は''
       visibleSections: state.visibleSections,
       myRoutes: state.myRoutes.map((r) => ({
         id: r.id, name: r.name, memo: r.memo,
@@ -673,6 +779,8 @@ export function loadState() {
     targetCandlesForOptimization: Number(decoded.targetCandlesForOptimization) || 20,
     dailyBonusArea: normalizeDailyBonus(decoded.dailyBonusArea),
     dailyShard: decoded.dailyShard || 'none',
+    // 旧保存データには無い。''＝まだ記録が無い（「今日精算した」扱いにはせず、未精算の案内も出さない）
+    lastDailyResetDate: isPacificDateKey(decoded.lastDailyResetDate) ? decoded.lastDailyResetDate : '',
     // 旧保存データ（この設定が無かった頃）・一部キーだけ欠けた保存データのどちらでも
     // 全カード表示のデフォルトへフォールバックする（移植元のref({...})とwatchのマージと同じ考え方）
     visibleSections: { ...DEFAULT_VISIBLE_SECTIONS, ...(decoded.visibleSections && typeof decoded.visibleSections === 'object' ? decoded.visibleSections : {}) },
@@ -711,8 +819,43 @@ export function loadInitialData(timeMult) {
     targetCandlesForOptimization: 20,
     dailyBonusArea: 0,
     dailyShard: 'none',
+    lastDailyResetDate: '',
     visibleSections: { ...DEFAULT_VISIBLE_SECTIONS },
     myRoutes: [],
+  };
+}
+
+/* ================================================================
+   🎯 通常版ノマキャン計算機（#/tai-nomacan）の進行中の目標を読むだけ
+   目標の作成・編集は通常版の領分。ここからは通常版のキーへ一切書かない
+   （通常版のgoalEnsureInit()は空の目標を書き込むので使わず、自前で読む）。
+   ================================================================ */
+export const NOMACAN_GOALS_KEY = () => nsKey('skyNomacanGoals_v1');
+export const NOMACAN_CALC_KEY = () => nsKey('skyNomacanCalc_v1'); // 複数目標になる前の旧形式（目標1件ぶん）
+const NOMACAN_DEFAULT_GOAL_NAME = '目標'; // 通常版のGOAL_DEFAULT_NAME_MARKER（名前を付けていない目標）
+export function readNomacanActiveGoal(current) {
+  let goal = null;
+  try {
+    const parsed = JSON.parse(localStorage.getItem(NOMACAN_GOALS_KEY()));
+    if (parsed && Array.isArray(parsed.goals)) {
+      const goals = parsed.goals.filter((g) => g && typeof g.name === 'string');
+      goal = goals.find((g) => g.id === parsed.activeGoalId) || goals[0] || null;
+    }
+  } catch (e) { goal = null; }
+  if (!goal) {
+    try {
+      const legacy = JSON.parse(localStorage.getItem(NOMACAN_CALC_KEY()));
+      if (legacy && typeof legacy === 'object') goal = { name: NOMACAN_DEFAULT_GOAL_NAME, target: legacy.target, plannedUsage: legacy.plannedUsage, targetDate: legacy.targetDate };
+    } catch (e) { goal = null; }
+  }
+  if (!goal) return null;
+  const effectiveTarget = Math.max(0, parseFloat(goal.target) || 0) + Math.max(0, parseFloat(goal.plannedUsage) || 0);
+  if (effectiveTarget <= 0) return null;
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(goal.targetDate || '')) ? goal.targetDate : '';
+  return {
+    name: goal.name === NOMACAN_DEFAULT_GOAL_NAME ? '' : String(goal.name).slice(0, 60),
+    remaining: Math.max(0, Math.round((effectiveTarget - Math.max(0, Number(current) || 0)) * 100) / 100),
+    targetDate: date,
   };
 }
 
@@ -791,7 +934,7 @@ export function getRouteStats(areas, route) {
           if (Array.isArray(sub.spots)) {
             const r = subSpotLight(sub, (s) => route.selectedSpotIds.includes(s.id));
             light += r.light;
-            if (r.any) time += (sub.time || 0);
+            if (r.any) time += (sub.time || 0) + r.detour;
           }
         });
       }
@@ -823,6 +966,125 @@ export function getRouteAreaNames(areas, route, displayName) {
     }
   });
   return names.join(' → ');
+}
+
+// ルートの区間タイム（splitTimes＝スポットid→開始からの経過秒）から、サブエリアごとの実測秒数を求める。
+// 経由順に並べ、各「記録」の区間＝その記録の経過秒 − 1つ前の記録の経過秒 を、そのスポットのサブエリアに足す
+// （最初の記録はスタートからの移動も含む）。記録の無いスポットの時間は次の記録の区間に入るので、
+// 1つの区間が複数のサブエリアにまたがる時・経過秒が前の記録以下の時は、関わるサブエリアを丸ごと反映しない。
+export function routeSplitSubTimes(areas, route) {
+  const locate = (id) => {
+    for (let mIdx = 0; mIdx < areas.length; mIdx++) {
+      const area = areas[mIdx];
+      if (!area || !Array.isArray(area.subAreas)) continue;
+      for (let sIdx = 0; sIdx < area.subAreas.length; sIdx++) {
+        const sub = area.subAreas[sIdx];
+        if (!sub) continue;
+        if (sub.id === id || (Array.isArray(sub.spots) && sub.spots.some((sp) => sp && sp.id === id))) return { area, sub };
+      }
+    }
+    return null;
+  };
+  const splits = (route && route.splitTimes) || {};
+  const sums = new Map(); // sub.id -> { area, sub, sec }
+  const bad = new Map(); // sub.id -> { area, sub }
+  let prev = 0;
+  let pending = [];
+  (route && Array.isArray(route.selectedSpotIds) ? route.selectedSpotIds : []).forEach((id) => {
+    const loc = locate(id);
+    pending.push(loc);
+    const at = Number(splits[id]);
+    if (splits[id] == null || !Number.isFinite(at)) return;
+    const subs = new Map();
+    let unknown = false;
+    pending.forEach((l) => { if (l) subs.set(l.sub.id, l); else unknown = true; });
+    const seg = at - prev;
+    if (subs.size === 1 && !unknown && seg > 0) {
+      const l = [...subs.values()][0];
+      const cur = sums.get(l.sub.id) || { area: l.area, sub: l.sub, sec: 0 };
+      cur.sec += seg;
+      sums.set(l.sub.id, cur);
+    } else {
+      subs.forEach((l, sid) => bad.set(sid, l));
+    }
+    if (at > prev) prev = at;
+    pending = [];
+  });
+  const rows = [];
+  const ids = new Set((route && route.selectedSpotIds) || []);
+  sums.forEach((v, sid) => {
+    if (bad.has(sid)) return;
+    // 測った時間には寄り道も入っているので、ルートで寄ったスポットの寄り道を引いて「基本の時間」にする
+    const detour = Array.isArray(v.sub.spots) ? subSpotLight(v.sub, (sp) => ids.has(sp.id)).detour : 0;
+    rows.push({ area: v.area, sub: v.sub, oldTime: Number(v.sub.time) || 0, newTime: Math.max(1, Math.round(v.sec - detour)) });
+  });
+  return { rows, skipped: [...bad.values()] };
+}
+
+/* ---------- 区間ごとの自己ベスト（LiveSplitの「区間ベスト」「自己ベストとの差」の考え方） ---------- */
+// 区間＝そのスポットの記録の経過秒 − 1つ前のスポットの記録の経過秒（最初のスポットはスタートから）。
+// 1つ前のスポットに記録が無い時は、どこからの時間か分からないので区間にしない。
+// 区間ベストは「1つ前のスポット」と組で覚え、経由順を入れ替えたら、その区間は測り直しになる
+function splitAt(splits, id) {
+  const v = splits && splits[id] != null ? Number(splits[id]) : NaN;
+  return Number.isFinite(v) ? v : null;
+}
+export function routeSegments(route) {
+  const ids = (route && Array.isArray(route.selectedSpotIds)) ? route.selectedSpotIds : [];
+  const sp = (route && route.splitTimes) || {};
+  return ids.map((id, i) => {
+    const at = splitAt(sp, id);
+    const prevId = i ? ids[i - 1] : '';
+    const prevAt = i ? splitAt(sp, prevId) : 0;
+    const seg = at != null && prevAt != null && at > prevAt ? at - prevAt : null;
+    return { id, prevId, at, seg };
+  });
+}
+// 計測を止めた時に呼ぶ。区間ベストを更新し、最後のスポットまで記録した通しなら自己ベストも更新する
+export function updateRouteBests(route) {
+  if (!route) return { pb: false, golds: 0 };
+  const segs = routeSegments(route);
+  const best = (route.bestSegments && typeof route.bestSegments === 'object') ? route.bestSegments : {};
+  let golds = 0;
+  segs.forEach((s) => {
+    if (s.seg == null) return;
+    const cur = best[s.id];
+    const same = cur && cur.prev === s.prevId;
+    if (!same || s.seg < cur.sec) {
+      if (same) golds++;
+      best[s.id] = { prev: s.prevId, sec: s.seg };
+    }
+  });
+  route.bestSegments = best;
+  const last = segs[segs.length - 1];
+  if (last && last.at != null && last.at > 0 && (!route.pb || !(route.pb.seconds <= last.at))) {
+    route.pb = { seconds: last.at, splits: { ...(route.splitTimes || {}) }, time: Date.now() };
+    return { pb: true, golds };
+  }
+  return { pb: false, golds };
+}
+// 表示用: スポットごとの区間・区間ベスト・自己ベストとの差、区間ベストの合計
+export function routeSplitCompare(route) {
+  const segs = routeSegments(route);
+  const best = (route && route.bestSegments) || {};
+  const pbSplits = (route && route.pb && route.pb.splits) || {};
+  let sob = 0;
+  let sobOk = segs.length > 0;
+  const rows = segs.map((s) => {
+    const b = best[s.id] && best[s.id].prev === s.prevId ? Number(best[s.id].sec) : null;
+    if (b == null || !Number.isFinite(b)) sobOk = false; else sob += b;
+    const pbAt = splitAt(pbSplits, s.id);
+    return {
+      ...s,
+      best: b,
+      pbAt,
+      delta: s.at != null && pbAt != null ? s.at - pbAt : null,
+      gold: s.seg != null && b != null && s.seg <= b + 1e-6,
+    };
+  });
+  const pbSeconds = route && route.pb ? Number(route.pb.seconds) || null : null;
+  const sumOfBest = sobOk ? sob : null;
+  return { rows, pbSeconds, sumOfBest, possibleSave: sumOfBest != null && pbSeconds != null ? Math.max(0, pbSeconds - sumOfBest) : null };
 }
 
 export function getSpotNameById(areas, id, displayName, unknownLabel) {
@@ -943,7 +1205,12 @@ export function applyRouteSpell(areas, spellText, importedNamePrefix) {
 export const TEMPLATE_ROUTE_AREA_NAME = '20本ルート（ソロ・試練無し）';
 // 以前の名前。既に追加済みのエリア・ルートはこの名前なので、見つけたら新しい名前に揃える
 export const TEMPLATE_ROUTE_OLD_NAMES = ['20本ルート（ソロ・試練なし）'];
-export const TEMPLATE_ROUTE_CREDITS = [];
+export const TEMPLATE_ROUTE_CREDITS = [
+  { kind: 'tweet', ja: '参考にさせていただいたツイート', en: 'Original post on X', url: 'https://x.com/gmexNK/status/2102794759224123532?s=20' },
+  { kind: 'video', ja: '参考にさせていただいた動画', en: 'Reference video on YouTube', url: 'https://www.youtube.com/watch?v=VyzCXABi8ao' },
+  { kind: 'author', ja: '作成者様（YouTube）@kyohe', en: 'Creator (YouTube) @kyohe', url: 'https://www.youtube.com/@kyohe' },
+  { kind: 'author', ja: '作成者様（X）@gmexNK', en: 'Creator (X) @gmexNK', url: 'https://x.com/gmexNK' },
+];
 export function isTemplateRouteName(name) {
   return name === TEMPLATE_ROUTE_AREA_NAME || TEMPLATE_ROUTE_OLD_NAMES.includes(name);
 }

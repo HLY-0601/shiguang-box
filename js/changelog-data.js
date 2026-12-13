@@ -12,6 +12,24 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.13',
+    title: { ja: 'ノマキャン計算機プロに道順の見積り・区間ベスト・出発時刻・道順マップを追加', en: 'Route planning for Candle Calculator Pro: estimates, segment bests, departure times and a route map' },
+    date: '2026-12-13',
+    items: [
+      { type: 'new', ja: 'ノマキャン計算機プロに「道順」を足しました。今の選択で何分かかるかの見積り、マイルートとの比較、いちばん短い組み合わせの自動選択（移動の既定は2秒）ができます。', en: 'Candle Calculator Pro now plans routes: it estimates the time for your current selection, compares it with your saved routes and can pick the fastest combination (2s per area change by default).', route: 'tai-nomacan-pro' },
+      { type: 'new', ja: 'スポットごとに「寄り道」の秒数を入れられるようにしました。見積りと最短の組み合わせにも反映します。', en: 'Each spot can now carry a detour in seconds, which feeds both the estimate and the fastest combination.', route: 'tai-nomacan-pro' },
+      { type: 'new', ja: 'マイルートに区間ベスト・自己ベストとの差・区間ベストの合計を出すようにしました。', en: 'My Routes now show segment bests, the gap to your personal best and the sum of segment bests.', route: 'tai-nomacan-pro' },
+      { type: 'new', ja: 'ウニ・パン・ウミガメの時刻から、出発時刻と回る順を逆算できるようにしました。', en: 'From the sea-urchin, bread and turtle times it can now work backwards to a departure time and visiting order.', route: 'tai-nomacan-pro' },
+      { type: 'new', ja: 'ホームを真ん中にした道順マップを足しました。番号が回る順で、タップで選べます。', en: 'Added a route map with Home in the middle: the numbers are the visiting order and you can tap to select.', route: 'tai-nomacan-pro' },
+      { type: 'fix', ja: '再訪精霊データベースで、来訪日の表示が端末の時間帯によって1日ずれるのを直しました。', en: 'Fixed the returning-spirit visit dates drifting by a day depending on your device time zone.', route: 'tai-revisit' },
+      { type: 'improve', ja: '精霊ツリー管理・光の翼管理の精霊や光の子の画像が、Wikiの画像サーバーの都合で灰色の仮画像になるのを直しました。', en: 'Spirit and Child of Light images no longer fall back to grey placeholders because of the wiki image server.', route: 'spirit-catalog' },
+      { type: 'improve', ja: 'ツールを初めて開いたとき、見た目が整うまで白い画面ではなく読み込み中の表示を出すようにしました。読み込みに失敗した時は案内と「読み込み直す」ボタンを出します。', en: 'Opening a tool for the first time now shows a loading state instead of a blank screen, and a failure shows a message with a reload button.', route: '' },
+      { type: 'improve', ja: '達成率が10%未満のときに小数1桁まで表示するようにしました（1つ持っているのに0%と出るのを直しました）。', en: 'Completion rates under 10% now show one decimal place instead of rounding down to 0%.', route: 'titles' },
+      { type: 'improve', ja: '楽譜づくりで、曲が無いうちは並び替え・一括書き出しを隠し、絞り込んでいない時は「クリア」を隠すようにしました。', en: 'The sheet-music maker hides sorting and bulk export while there are no songs, and hides Clear when nothing is filtered.', route: 'tai-score' },
+      { type: 'improve', ja: '薄い文字を少し濃くして読みやすくしました。データ引継ぎには精霊ツリー管理を足し、星紡ぎカードや設定の説明にある古い「姉妹サイト」を今のツール名に直しました。', en: 'Faint text is a bit darker and easier to read. Data transfer lists the spirit-tree tool, and the old "sister site" wording now uses the current tool names.', route: 'data-transfer' },
+    ],
+  },
+  {
     version: '2026.12.11.9',
     title: { ja: '楽譜づくりを新版に、精霊ツリーの価格を補正、画面にガラス感', en: 'Rebuilt sheet-music maker, corrected spirit-tree prices, a glassier chrome' },
     date: '2026-12-11',

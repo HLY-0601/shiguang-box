@@ -25,6 +25,14 @@ import { CURRENT_LANG, pickLang } from './i18n.js';
 export const DEFAULT_ROUTE = 'item';
 
 const LOADING_HTML = '<div class="rt-loading"><div class="rt-spinner"></div></div>';
+// 読み込みに失敗したとき（通信が切れた・外部のライブラリが届かない など）。
+// 以前はくるくるが回り続けるだけで、待てばよいのか分からなかった（2026-12-12）
+function loadErrorHtml() {
+  return `<div class="rt-loading rt-load-error" role="alert">
+    <p>${CURRENT_LANG === 'en' ? 'This page could not be loaded. Check your connection and try again.' : 'このページを読み込めませんでした。通信状態を確かめて、もう一度お試しください。'}</p>
+    <button type="button" class="rt-retry-btn" onclick="location.reload()">${CURRENT_LANG === 'en' ? 'Reload' : '読み込み直す'}</button>
+  </div>`;
+}
 
 /* ── item専用エントリ：dashboard/category/cost/music_sheetの4サブビューを
    それぞれ独立して遅延読み込み・キャッシュする ── */
@@ -102,6 +110,32 @@ const itemEntry = {
   },
 };
 
+// 🎨 ツールの多くはmount()の中で自分のCSSを<link>で足す。初めて開いたときは
+// CSSが届く前に中身が描かれ、整っていない画面が一瞬見えていた（2026-12-12）。
+// mount()で新しく足された<link>がまだ読み込み中なら、届くまで中身を見えなくする。
+// 読み込みに失敗しても、遅くても1.5秒で必ず見せる（何も出ないままにはしない）。
+function holdUntilStylesLoaded(container, before) {
+  const pending = [...document.querySelectorAll('link[rel="stylesheet"]')]
+    .filter(l => !before.has(l) && !l.sheet);
+  if (!pending.length) return () => {};
+  // 中身は隠し、代わりに読み込み中のくるくるを出す（真っ白な画面で待たせない。2026-12-13）
+  container.classList.add('rt-style-pending');
+  let left = pending.length;
+  let shown = false;
+  const show = () => {
+    if (shown) return;
+    shown = true;
+    container.classList.remove('rt-style-pending');
+  };
+  pending.forEach(l => {
+    const done = () => { if (--left <= 0) show(); };
+    l.addEventListener('load', done, { once: true });
+    l.addEventListener('error', done, { once: true });
+  });
+  setTimeout(show, 1500);
+  return show;
+}
+
 // 単一ページ系ツール共通のROUTESエントリ。ビューモジュールは初回mount時に
 // 動的import()で遅延読み込みし、以後は使い回す。subは常にそのままビューへ渡す
 // （サブルートを持たないビューのmount(container)はJSの仕様上、余分な第2引数を
@@ -109,18 +143,35 @@ const itemEntry = {
 function lazyToolEntry(importFn, nameJa, nameEn) {
   let mod = null;
   let token = 0;
+  let reveal = () => {};
   return {
     async mount(container, sub) {
       const myToken = ++token;
       if (!mod) {
         container.innerHTML = LOADING_HTML;
-        mod = await importFn();
+        try {
+          mod = await importFn();
+        } catch (e) {
+          console.error('[router] failed to load view', e);
+          if (myToken === token) container.innerHTML = loadErrorHtml();
+          return;
+        }
       }
       if (myToken !== token) return; // 読み込み待ち中に別ルートへ遷移済み
-      mod.mount(container, sub);
+      const before = new Set(document.querySelectorAll('link[rel="stylesheet"]'));
+      const result = mod.mount(container, sub);
+      reveal = holdUntilStylesLoaded(container, before);
+      // mount()が非同期で失敗した（Vueなど外部のライブラリが届かなかった）ときも、案内を出す
+      if (result && typeof result.catch === 'function') {
+        result.catch(e => {
+          console.error('[router] failed to mount view', e);
+          if (myToken === token) { reveal(); container.innerHTML = loadErrorHtml(); }
+        });
+      }
     },
     unmount() {
       token++; // 進行中のmount()（動的import待ち）を無効化
+      reveal(); // CSS待ちで隠したまま別のページへ移るときは、隠したままにしない
       if (mod) mod.unmount();
     },
     title() { return `${pickLang(nameEn, nameJa)} - 枯昼`; },

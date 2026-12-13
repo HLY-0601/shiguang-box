@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.13',
+    version: '2026.12.13.2',
     title: { ja: 'ノマキャン計算機プロに道順の見積り・区間ベスト・出発時刻・道順マップを追加', en: 'Route planning for Candle Calculator Pro: estimates, segment bests, departure times and a route map' },
     date: '2026-12-13',
     items: [
+      { type: 'fix', ja: '活動カレンダーの「日々」一覧と季節アルバムに、聖なる星の日々（2026/12/18〜2027/1/7）が抜けていたので足しました。', en: 'The Days of Feast period (Dec 18, 2026 – Jan 7, 2027) was missing from the Days timeline in the event calendar and the season album; added it.', route: 'calendar' },
       { type: 'new', ja: 'ノマキャン計算機プロに「道順」を足しました。今の選択で何分かかるかの見積り、マイルートとの比較、いちばん短い組み合わせの自動選択（移動の既定は2秒）ができます。', en: 'Candle Calculator Pro now plans routes: it estimates the time for your current selection, compares it with your saved routes and can pick the fastest combination (2s per area change by default).', route: 'tai-nomacan-pro' },
       { type: 'new', ja: 'スポットごとに「寄り道」の秒数を入れられるようにしました。見積りと最短の組み合わせにも反映します。', en: 'Each spot can now carry a detour in seconds, which feeds both the estimate and the fastest combination.', route: 'tai-nomacan-pro' },
       { type: 'new', ja: 'マイルートに区間ベスト・自己ベストとの差・区間ベストの合計を出すようにしました。', en: 'My Routes now show segment bests, the gap to your personal best and the sum of segment bests.', route: 'tai-nomacan-pro' },

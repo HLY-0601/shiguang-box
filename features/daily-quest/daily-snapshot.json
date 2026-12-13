@@ -1,27 +1,7 @@
 {
-  "fetched_at": "2026-12-12T19:28:10Z",
+  "fetched_at": "2026-12-13T08:07:56Z",
   "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
-    {
-      "date": "2026-12-12",
-      "quest_id": "",
-      "quest_cn": "用烛光凝聚成一根蜡烛"
-    },
-    {
-      "date": "2026-12-12",
-      "quest_id": "",
-      "quest_cn": "抓住暮土之光"
-    },
-    {
-      "date": "2026-12-12",
-      "quest_id": "",
-      "quest_cn": "在暮土中重温一位先灵的记忆"
-    },
-    {
-      "date": "2026-12-12",
-      "quest_id": "",
-      "quest_cn": "在破旧神庙里冥想"
-    },
     {
       "date": "2026-12-13",
       "quest_id": "",
@@ -41,6 +21,26 @@
       "date": "2026-12-13",
       "quest_id": "",
       "quest_cn": "在禁阁神庙冥想"
+    },
+    {
+      "date": "2026-12-14",
+      "quest_id": "",
+      "quest_cn": "在蝴蝶原野与众多蝴蝶一同飞翔"
+    },
+    {
+      "date": "2026-12-14",
+      "quest_id": "",
+      "quest_cn": "抓住云野之光"
+    },
+    {
+      "date": "2026-12-14",
+      "quest_id": "",
+      "quest_cn": "乘着光鳐兜风"
+    },
+    {
+      "date": "2026-12-14",
+      "quest_id": "",
+      "quest_cn": "净化 10 处黑暗腐植"
     }
   ]
 }

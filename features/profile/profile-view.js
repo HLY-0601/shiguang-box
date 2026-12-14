@@ -1,7 +1,7 @@
 /* ================================================================
    作者プロフィール（自己紹介ページ）のtai-hub移植版。公開面は
    mount(container, sub)/unmount() の2関数のみ（js/router.js からマウント
-   される。profileはサブルートを持たない単一ページのため sub は無視する）。
+   される。share~ サブルートはURL内の公開スナップショットを閲覧専用で表示）。
 
    移植元: profile/index.html （~3680行のスタンドアロンページ、ライブ版
    https://taipak5000.github.io/skyzztai-profile/ ・ローカルチェックアウト
@@ -92,27 +92,148 @@ let els = {};
 let shardIntervalId = null;
 let toastTimer = null;
 let prefersReducedMotion = false;
+let visibleProfile = PROFILE;
+let visibleLinks = LINKS;
+let sharedView = false;
+let sharedToken = '';
+let sharedSummary = false;
+let mountSeq = 0;
+const MAX_SHARE_TOKEN = 6000;
+const MAX_SHARE_BYTES = 24000;
+const SHARE_FIELDS = ['name', 'tagline', 'taglineEn', 'mbti', 'ageStatus', 'ageStatusEn', 'gameName', 'bio', 'bioEn', 'extraInfo', 'extraInfoEn', 'label', 'footnote', 'footnoteEn'];
+
+function shareText(en, ja, zh) { return CURRENT_LANG === 'zh' ? zh : pickLang(en, ja); }
+
+function utf8ToBase64Url(bytes) {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+function base64UrlToBytes(value) {
+  const base64 = value.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - value.length % 4) % 4);
+  const binary = atob(base64);
+  return Uint8Array.from(binary, ch => ch.charCodeAt(0));
+}
+function safeShareUrl(value) {
+  if (typeof value !== 'string' || value.length > 2000 || !/^https?:\/\//i.test(value)) return false;
+  try { const url = new URL(value); return !!url.hostname && !url.username && !url.password; }
+  catch (_) { return false; }
+}
+async function readLimitedStream(stream, maxBytes) {
+  const reader = stream.getReader(), chunks = [];
+  let size = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > maxBytes) { await reader.cancel(); return null; }
+    chunks.push(value);
+  }
+  const result = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) { result.set(chunk, offset); offset += chunk.length; }
+  return result;
+}
+function sharePayload(profile, links, summaryOnly = false) {
+  const limits = { name: 120, tagline: 300, taglineEn: 300, bio: 500, bioEn: 500, label: 120 };
+  const data = {};
+  for (const key of SHARE_FIELDS) if (typeof profile[key] === 'string') {
+    data[key] = summaryOnly ? Array.from(profile[key]).slice(0, limits[key] || 120).join('') : profile[key];
+  }
+  // 头像可能是内嵌图片，既占 URL 空间也不属于摘要分享内容。
+  data.links = summaryOnly ? [] : links.filter(link => link && safeShareUrl(link.url)).slice(0, 30).map(link => {
+    const copy = {};
+    for (const key of ['title', 'titleEn', 'description', 'descriptionEn', 'url', 'badgeTest']) {
+      if (typeof link[key] === 'string') copy[key] = link[key];
+      else if (typeof link[key] === 'boolean') copy[key] = link[key];
+    }
+    return copy;
+  });
+  if (summaryOnly) { data.extraInfo = ''; data.extraInfoEn = ''; data.footnote = ''; data.footnoteEn = ''; }
+  return { v: 1, summary: summaryOnly, profile: data };
+}
+
+// Codec and view stay together; no persistence is involved in either direction.
+async function encodeSharedProfile(profile = PROFILE, links = LINKS) {
+  const encoder = new TextEncoder();
+  for (const summaryOnly of [false, true]) {
+    const json = JSON.stringify(sharePayload(profile, links, summaryOnly));
+    let bytes = encoder.encode(json), prefix = 'j';
+    if (bytes.length > MAX_SHARE_BYTES) continue;
+    if (typeof CompressionStream === 'function' && typeof DecompressionStream === 'function') {
+      const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+      prefix = 'g';
+    }
+    const token = prefix + utf8ToBase64Url(bytes);
+    if (token.length <= MAX_SHARE_TOKEN) return { token, summaryOnly };
+  }
+  throw new Error('Profile share data is too large');
+}
+
+async function decodeSharedProfile(token) {
+  if (typeof token !== 'string' || token.length > MAX_SHARE_TOKEN || !/^[gj][A-Za-z0-9_-]+$/.test(token)) return null;
+  try {
+    const mode = token[0], bytes = base64UrlToBytes(token.slice(1));
+    let decoded = bytes;
+    if (mode === 'g') {
+      if (typeof DecompressionStream !== 'function') return null;
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      decoded = await readLimitedStream(stream, MAX_SHARE_BYTES);
+      if (!decoded) return null;
+    } else if (mode !== 'j') return null;
+    if (decoded.length > MAX_SHARE_BYTES) return null;
+    const payload = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(decoded));
+    if (!payload || payload.v !== 1 || !payload.profile || Array.isArray(payload.profile) || typeof payload.profile.name !== 'string') return null;
+    const profile = {};
+    for (const key of SHARE_FIELDS) {
+      if (typeof payload.profile[key] === 'string') profile[key] = payload.profile[key];
+    }
+    const text = (link, field) => typeof link[field] === 'string' ? link[field] : '';
+    const links = Array.isArray(payload.profile.links) ? payload.profile.links.slice(0, 30).filter(link => link && safeShareUrl(link.url)).map(link => ({
+      title: text(link, 'title'), titleEn: text(link, 'titleEn'),
+      description: text(link, 'description'), descriptionEn: text(link, 'descriptionEn'), url: link.url, badgeTest: link.badgeTest === true,
+    })) : [];
+    return { profile, links, summaryOnly: payload.summary === true };
+  } catch (_) { return null; }
+}
 
 /* ================================================================
    公開API
    ================================================================ */
-export function mount(container /* , sub */) {
+export async function mount(container, sub = '') {
+  const seq = ++mountSeq;
   injectStylesheet();
   injectLocalIconSprite();
 
   prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   containerEl = container;
+  const wantsShared = typeof sub === 'string' && sub.startsWith('share~');
+  if (wantsShared) container.innerHTML = '';
+  const shared = wantsShared ? await decodeSharedProfile(sub.slice(6)) : null;
+  // Decoding may finish after the router has mounted another page/profile.
+  if (seq !== mountSeq) return;
+  sharedView = wantsShared;
+  sharedToken = wantsShared ? sub.slice(6) : '';
+  sharedSummary = shared?.summaryOnly || false;
+  visibleProfile = shared ? shared.profile : (sharedView ? { name: '' } : PROFILE);
+  visibleLinks = shared ? shared.links : (sharedView ? [] : LINKS);
+  if (sharedView && !shared) {
+    container.innerHTML = `<div class="profile-view"><p role="alert" style="text-align:center;color:var(--pv-text-muted);padding:48px 16px;">${shareText('This shared profile link is invalid, incomplete or unsupported by this browser.', '共有リンクが無効・不完全、またはこのブラウザーでは対応していません。', '分享链接无效、不完整，或当前浏览器不支持。')}</p></div>`;
+    return;
+  }
   container.innerHTML = renderShell();
   cacheEls();
   wireEvents();
 
   renderShardBadge();
   clearInterval(shardIntervalId);
-  shardIntervalId = setInterval(renderShardBadge, SHARD_REFRESH_MS);
+  if (!sharedView) shardIntervalId = setInterval(renderShardBadge, SHARD_REFRESH_MS);
 }
 
 export function unmount() {
+  ++mountSeq;
   clearInterval(shardIntervalId);
   shardIntervalId = null;
   clearTimeout(toastTimer);
@@ -124,6 +245,7 @@ export function unmount() {
   document.querySelectorAll('.pv-particle').forEach(el => el.remove());
   containerEl = null;
   els = {};
+  visibleProfile = PROFILE; visibleLinks = LINKS; sharedView = false; sharedToken = ''; sharedSummary = false;
 }
 
 /* ================================================================
@@ -157,23 +279,25 @@ function injectLocalIconSprite() {
    マークアップ
    ================================================================ */
 function renderShell() {
-  const initial = (PROFILE.name || '?').trim().charAt(0);
-  const avatarInner = PROFILE.avatarImage
-    ? `<img src="${escapeHtml(PROFILE.avatarImage)}" alt="${escapeHtml(PROFILE.name)}">`
+  const profile = visibleProfile;
+  const initial = (profile.name || '?').trim().charAt(0);
+  const avatarInner = profile.avatarImage
+    ? `<img src="${escapeHtml(profile.avatarImage)}" alt="${escapeHtml(profile.name)}">`
     : escapeHtml(initial);
   const year = new Date().getFullYear();
-  const footnoteText = localizedField(PROFILE, 'footnote') || `© 2024-${year} ${PROFILE.name}`;
+  const footnoteText = localizedField(profile, 'footnote') || `© 2024-${year} ${profile.name}`;
 
   return `
     <div class="profile-view">
-    <div class="pv-wrap">
+    <div class="pv-wrap" style="overflow-wrap:anywhere;">
       <header class="tool-nav-head"><h1><svg class="inline-icon" width="19" height="19"><use href="#i-person"/></svg> ${t('プロフィール', 'Profile')}</h1></header>
-      <div class="pv-dash-trigger-row">
+      ${sharedView ? '' : `<div class="pv-dash-trigger-row">
         <button type="button" class="pv-dash-trigger-btn" id="pvOpenDashBtn">
           <svg class="inline-icon" width="15" height="15"><use href="#i-calendar"/></svg>
           ${t('今日・今週・今月', 'Today / This Week / This Month')}
         </button>
-      </div>
+      </div>`}
+      ${sharedView ? `<p class="pv-share-notice" style="text-align:center;color:var(--pv-text-muted);margin:0 0 14px;font-size:13px;overflow-wrap:anywhere;">${shareText('Shared profile · read-only. Your local data is unchanged.', '共有プロフィール · 閲覧専用。ローカルデータは変更しません。', '公开档案 · 只读展示，不覆盖本地数据。')}${sharedSummary ? ' ' + shareText('Summary fields only.', '概要のみの共有です。', '此链接仅包含摘要字段。') : ''}</p>` : ''}
 
       <main class="card" id="pvCard">
         <div class="term-bar">
@@ -182,7 +306,7 @@ function renderShell() {
             <span class="term-dot"></span>
             <span class="term-dot"></span>
           </span>
-          <p class="card-label">${escapeHtml(PROFILE.label || '')}</p>
+          <p class="card-label">${escapeHtml(profile.label || '')}</p>
           <button type="button" class="lang-toggle" id="pvCopyLinkBtn" title="${escapeHtml(t('リンクをコピー', 'Copy link'))}" aria-label="${escapeHtml(t('プロフィールのリンクをコピー', 'Copy profile link'))}">
             <svg class="inline-icon" width="16" height="16"><use href="#pv-i-link"/></svg>
           </button>
@@ -190,27 +314,28 @@ function renderShell() {
 
         <div class="profile">
           <div class="avatar-row">
-            <div class="avatar-wrap" id="pvAvatarWrap" role="button" tabindex="0" title="${escapeHtml(t('タップしてみてね', 'Tap me!'))}">
+          <div class="avatar-wrap" id="pvAvatarWrap" ${sharedView ? 'style="cursor:default"' : `role="button" tabindex="0" title="${escapeHtml(t('タップしてみてね', 'Tap me!'))}"`}>
               <div class="avatar" id="pvAvatar">${avatarInner}</div>
+              ${sharedView ? '' : `
               <div class="shard-badge" id="pvShardBadge" role="button" tabindex="0">
                 <span class="shard-dot" id="pvShardDot"></span>
                 <span class="shard-realm" id="pvShardRealmText">--</span>
-              </div>
+              </div>`}
             </div>
           </div>
-          <h1 class="name">${escapeHtml(PROFILE.name)}</h1>
-          <p class="tagline">${escapeHtml(localizedField(PROFILE, 'tagline'))}</p>
+          <h1 class="name">${escapeHtml(profile.name)}</h1>
+          <p class="tagline">${escapeHtml(localizedField(profile, 'tagline'))}</p>
           <div class="badges-row">
-            ${PROFILE.mbti ? `<div class="info-badge" id="pvMbtiBadge"><span class="info-badge-label">MBTI</span><span class="info-badge-value">${escapeHtml(PROFILE.mbti)}</span></div>` : ''}
-            ${PROFILE.ageStatus ? `<div class="info-badge" id="pvAgeBadge"><span class="info-badge-label">AGE</span><span class="info-badge-value">${escapeHtml(localizedField(PROFILE, 'ageStatus'))}</span></div>` : ''}
-            ${PROFILE.gameName ? `<div class="info-badge" id="pvGameNameBadge"><span class="info-badge-label">GAME</span><span class="info-badge-value">${escapeHtml(PROFILE.gameName)}</span></div>` : ''}
+            ${profile.mbti ? `<div class="info-badge" id="pvMbtiBadge"><span class="info-badge-label">MBTI</span><span class="info-badge-value">${escapeHtml(profile.mbti)}</span></div>` : ''}
+            ${profile.ageStatus ? `<div class="info-badge" id="pvAgeBadge"><span class="info-badge-label">AGE</span><span class="info-badge-value">${escapeHtml(localizedField(profile, 'ageStatus'))}</span></div>` : ''}
+            ${profile.gameName ? `<div class="info-badge" id="pvGameNameBadge"><span class="info-badge-label">GAME</span><span class="info-badge-value">${escapeHtml(profile.gameName)}</span></div>` : ''}
           </div>
-          <p class="bio">${escapeHtml(localizedField(PROFILE, 'bio'))}</p>
+          <p class="bio">${escapeHtml(localizedField(profile, 'bio'))}</p>
 
-          ${PROFILE.extraInfo ? `
+          ${profile.extraInfo ? `
           <details class="more-info" id="pvMoreInfo">
             <summary class="more-info-summary">${escapeHtml(t('興味を持ってくれた方へ', 'For those curious to know more'))}</summary>
-            <p class="more-info-content">${escapeHtml(localizedField(PROFILE, 'extraInfo'))}</p>
+            <p class="more-info-content">${escapeHtml(localizedField(profile, 'extraInfo'))}</p>
           </details>` : ''}
         </div>
 
@@ -223,7 +348,7 @@ function renderShell() {
       </main>
 
         <p class="footnote">${escapeHtml(footnoteText)}</p>
-        <p class="footnote" style="margin-top:6px;"><a href="#/tai-info" class="pv-footnote-link">${escapeHtml(t('設定・クレジット・プライバシーポリシー', 'Settings, Credits & Privacy Policy'))}</a></p>
+        ${sharedView ? '' : `<p class="footnote" style="margin-top:6px;"><a href="#/tai-info" class="pv-footnote-link">${escapeHtml(t('設定・クレジット・プライバシーポリシー', 'Settings, Credits & Privacy Policy'))}</a></p>`}
     </div>
     <div class="pv-toast" id="pvToast" role="status" aria-live="polite"></div>
     </div>
@@ -233,7 +358,7 @@ function renderShell() {
 // リンクはX(Twitter)・お題箱の2件だけ（姉妹ツールの一覧は「関連ツール」と重複するため2026-10-28に削除）。
 // hubRouteを持つ項目を足した場合はSPA内遷移、無ければ外部リンクとして開く。
 function renderLinksHtml() {
-  return LINKS.map(link => {
+  return visibleLinks.map(link => {
     const titleHtml = link.badgeTest ? `<span class="tool-badge-test">test</span>${escapeHtml(localizedField(link, 'title'))}` : escapeHtml(localizedField(link, 'title'));
     const attrs = link.hubRoute
       ? `href="${link.hubRoute}" data-hub-route="${link.hubRoute}"`
@@ -265,13 +390,13 @@ function cacheEls() {
 }
 
 function wireEvents() {
-  setupAvatarEasterEgg();
+  if (!sharedView) setupAvatarEasterEgg();
 
-  els.shardBadge.addEventListener('click', ev => {
+  if (!sharedView) els.shardBadge.addEventListener('click', ev => {
     ev.stopPropagation();
     els.shardBadge.classList.toggle('tap-open');
   });
-  els.shardBadge.addEventListener('keydown', ev => {
+  if (!sharedView) els.shardBadge.addEventListener('keydown', ev => {
     if (ev.key === 'Enter' || ev.key === ' ') {
       ev.preventDefault();
       ev.stopPropagation();
@@ -280,7 +405,7 @@ function wireEvents() {
   });
 
   els.copyLinkBtn.addEventListener('click', copyProfileLink);
-  els.openDashBtn.addEventListener('click', openDashboardModal);
+  if (els.openDashBtn) els.openDashBtn.addEventListener('click', openDashboardModal);
 
   // hubRoute付きのLinksエントリ（tai-hub内蔵済みの姉妹ツール）はSPA内遷移に
   // する（tai-info-view.js/tools-drawer.jsと同じ方式。通常の<a href>による
@@ -340,7 +465,7 @@ function fmtSkyRemain(ms) {
   return t('あと{n}秒', '{n}s').replace('{n}', Math.max(0, Math.floor(ms / 1000)));
 }
 function renderShardBadge() {
-  if (!els.shardBadge) return;
+  if (!els.shardBadge || sharedView) return;
   const status = findShardStatus();
   if (!status) { els.shardBadge.style.display = 'none'; return; }
 
@@ -352,7 +477,7 @@ function renderShardBadge() {
     const toParts = d => new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
     if (toParts(now) !== toParts(status.start)) {
       els.shardDot.className = 'shard-dot';
-      els.shardRealmText.textContent = PROFILE.name;
+      els.shardRealmText.textContent = visibleProfile.name;
       els.shardBadge.classList.add('upcoming');
       els.shardBadge.title = t('本日（日本時間）はこの後、闇の破片の出現予定はありません', 'No more Shard Eruptions are expected today (Japan time).');
       els.shardBadge.style.display = '';
@@ -364,7 +489,7 @@ function renderShardBadge() {
   const remain = fmtSkyRemain(status.active ? (status.end - now) : (status.start - now));
 
   els.shardDot.className = `shard-dot ${status.color} ${status.active ? 'active' : ''}`;
-  els.shardRealmText.textContent = PROFILE.name;
+  els.shardRealmText.textContent = visibleProfile.name;
   els.shardBadge.classList.toggle('upcoming', !status.active);
   els.shardBadge.title = status.active
     ? tpl(t('{color}が来ています（{realm}・{place}）／終了まで{remain}', '{color} is here ({realm} · {place}) / Ends in {remain}'), { color: colorName, realm: realmName(CURRENT_LANG, SHARD_REALMS[status.realmIdx]), place, remain })
@@ -385,32 +510,54 @@ function showToast(msg) {
 }
 
 /* ================================================================
-   🔗 このページ自身のURLをコピーする（プロフィールをシェアしたい人向け）
+   🔗 公開スナップショットのURLをコピーする（保存データは変更しない）
    ================================================================ */
 async function copyProfileLink() {
-  const url = window.location.href;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    try {
-      await navigator.clipboard.writeText(url);
-      showToast(t('リンクをコピーしました！', 'Link copied!'));
-      return;
-    } catch (e) {
-      // 下のフォールバックへ
-    }
-  }
+  const seq = mountSeq, button = els.copyLinkBtn;
+  if (!button || button.disabled) return;
+  button.disabled = true;
+  let url, summaryOnly;
   try {
-    const ta = document.createElement('textarea');
+    const encoded = sharedView ? { token: sharedToken, summaryOnly: sharedSummary } : await encodeSharedProfile(visibleProfile, visibleLinks);
+    if (seq !== mountSeq) return;
+    url = new URL(window.location.href);
+    url.hash = '/profile/share~' + encoded.token;
+    url = url.href;
+    summaryOnly = encoded.summaryOnly;
+  } catch (_) {
+    if (seq === mountSeq) showToast(shareText('Could not create the link. Try shortening the profile.', 'リンクを生成できませんでした。プロフィールを短くしてお試しください。', '无法生成链接，请缩短档案内容后重试。'));
+    button.disabled = false;
+    return;
+  }
+  const success = () => {
+    if (seq === mountSeq) showToast(summaryOnly
+      ? shareText('Summary link copied; long details and links were omitted.', '概要リンクをコピーしました。長い詳細とリンクは含みません。', '摘要链接已复制，较长详情和链接已省略。')
+      : shareText('Public profile link copied!', '公開プロフィールのリンクをコピーしました！', '公开档案链接已复制！'));
+  };
+  let ta;
+  const focused = document.activeElement;
+  try {
+    if (navigator.clipboard?.writeText) {
+      try { await navigator.clipboard.writeText(url); success(); return; }
+      catch (_) { /* Fall back to selection-based copying. */ }
+    }
+    if (seq !== mountSeq) return;
+    ta = document.createElement('textarea');
     ta.value = url;
+    ta.readOnly = true;
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.focus();
     ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    showToast(t('リンクをコピーしました！', 'Link copied!'));
-  } catch (e) {
-    showToast(t('コピーに失敗しました', 'Failed to copy the link'));
+    if (!document.execCommand('copy')) throw new Error('Copy failed');
+    success();
+  } catch (_) {
+    if (seq === mountSeq) showToast(shareText('Failed to copy the link.', 'リンクをコピーできませんでした。', '链接复制失败。'));
+  } finally {
+    ta?.remove();
+    if (ta && seq === mountSeq) focused?.focus();
+    button.disabled = false;
   }
 }
 

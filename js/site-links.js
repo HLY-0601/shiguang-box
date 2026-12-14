@@ -22,6 +22,7 @@ const HUB_ONLY_TOOLS = [
   { id: 'price-compare', afterId: 'season-calc', icon: 'i-cart', ja: 'ショップ価格比較', en: 'Shop Price Compare', zh: '商城定价对照' },
   { id: 'account', afterId: 'data-transfer', icon: 'i-person', ja: 'ローカルアカウント', en: 'Local Account', zh: '本地账号', child: true },
   { id: 'profile', afterId: 'tai-info', icon: 'i-person', ja: '作者プロフィール', en: 'Creator Profile', zh: '作者简介' },
+  { id: 'sky-strings', afterId: 'outfit-catalog', icon: 'i-search', ja: 'ゲーム内テキスト検索', en: 'In-game Text Search', zh: '游戏内文本查询' },
 ];
 
 let tools = null;

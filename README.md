@@ -72,4 +72,4 @@ features/             各功能模块（item、emote、wings、spirit-catalog、
 ## 贡献者
 
 - **HLY-0601** — 作者
-- **KIYA** — AI 协作者（上游校准、补丁与素材处理）
+- **KIYA**（@zhiyi799）— AI 协作者（上游校准、补丁与素材处理）

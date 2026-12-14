@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.14',
+    title: { ja: '赤い破片（1:40 グループ）の開始時刻を 10 分前倒しで修正', en: 'Fixed the red shard 1:40 group start times (10 minutes earlier than shown)' },
+    date: '2026-12-14',
+    items: [
+      { type: 'fix', ja: '落石の時間表で、赤い破片の 1 番目のグループが「1:30 / 7:30 / 13:30 / 19:30」になっていたのを、正しい「1:40 / 7:40 / 13:40 / 19:40」（ロサンゼルス時間）に直しました。ほかの 2 グループ（2:20・3:30）は変更ありません。', en: 'The shard timetable showed the first red shard group as 1:30 / 7:30 / 13:30 / 19:30; it is now 1:40 / 7:40 / 13:40 / 19:40 (Los Angeles time). The other two groups (2:20 and 3:30) are unchanged.', route: 'shards' },
+    ],
+  },
+  {
     version: '2026.12.13.2',
     title: { ja: 'ノマキャン計算機プロに道順の見積り・区間ベスト・出発時刻・道順マップを追加', en: 'Route planning for Candle Calculator Pro: estimates, segment bests, departure times and a route map' },
     date: '2026-12-13',

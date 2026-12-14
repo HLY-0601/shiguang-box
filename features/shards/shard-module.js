@@ -35,7 +35,7 @@ export const MAP_ZH = {
 const SHARD_CONFIGS = [
   { noShard: [6, 7], starts: [[1, 50], [9, 50], [17, 50]], endMin: 240, maps: ['prairie.butterfly', 'forest.brook', 'valley.rink', 'wasteland.temple', 'vault.starlight'] },
   { noShard: [7, 1], starts: [[2, 10], [10, 10], [18, 10]], endMin: 240, maps: ['prairie.village', 'forest.boneyard', 'valley.rink', 'wasteland.battlefield', 'vault.starlight'] },
-  { noShard: [1, 2], starts: [[1, 30], [7, 30], [13, 30], [19, 30]], endMin: 180, maps: ['prairie.cave', 'forest.end', 'valley.dreams', 'wasteland.graveyard', 'vault.jelly'], defAC: 2 },
+  { noShard: [1, 2], starts: [[1, 40], [7, 40], [13, 40], [19, 40]], endMin: 180, maps: ['prairie.cave', 'forest.end', 'valley.dreams', 'wasteland.graveyard', 'vault.jelly'], defAC: 2 },
   { noShard: [2, 3], starts: [[2, 20], [8, 20], [14, 20], [19, 20]], endMin: 180, maps: ['prairie.bird', 'forest.tree', 'valley.dreams', 'wasteland.crab', 'vault.jelly'], defAC: 2.5 },
   { noShard: [3, 4], starts: [[3, 30], [9, 30], [15, 30], [19, 30]], endMin: 180, maps: ['prairie.island', 'forest.sunny', 'valley.hermit', 'wasteland.ark', 'vault.jelly'], defAC: 3.5 },
 ];

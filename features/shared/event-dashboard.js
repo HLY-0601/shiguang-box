@@ -176,7 +176,7 @@ const SHARD_LOCATIONS = [
 const SHARD_GROUPS = [
   { noShardWkDay: [6, 0], starts: [[1, 50], [9, 50], [17, 50]], durationH: 4 },
   { noShardWkDay: [0, 1], starts: [[2, 10], [10, 10], [18, 10]], durationH: 4 },
-  { noShardWkDay: [1, 2], starts: [[1, 30], [7, 30], [13, 30], [19, 30]], durationH: 3 },
+  { noShardWkDay: [1, 2], starts: [[1, 40], [7, 40], [13, 40], [19, 40]], durationH: 3 },
   { noShardWkDay: [2, 3], starts: [[2, 20], [8, 20], [14, 20], [19, 20]], durationH: 3 },
   { noShardWkDay: [3, 4], starts: [[3, 30], [9, 30], [15, 30], [19, 30]], durationH: 3 },
 ];

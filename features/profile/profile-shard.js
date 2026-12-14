@@ -34,7 +34,7 @@ const SHARD_CONFIGS = [
   { color: 'black', startsSec: [2, 10, 18].map(h => (h + 1 / 6) * 3600), durationSec: 4 * 3600, noShardWkDay: [7, 1],
     maps: ['草原の村', '開拓地', 'スケートリンク', '戦場', '星月夜の砂漠（バラ付近）'],
     mapsEn: ['Prairie Village', 'The Clearing', 'Skating Rink', 'Battlefield', 'Starlight Desert (near the Roses)'] }, // 日・月は無し
-  { color: 'red', startsSec: [1.5, 7.5, 13.5, 19.5].map(h => h * 3600), durationSec: 3 * 3600, noShardWkDay: [1, 2],
+  { color: 'red', startsSec: [1, 7, 13, 19].map(h => (h + 2 / 3) * 3600), durationSec: 3 * 3600, noShardWkDay: [1, 2],
     maps: ['洞窟', '神殿奥', '夢見の町', '墓所', '星月夜の砂漠（舟のエリア）'],
     mapsEn: ['The Cave', 'Behind the Temple', 'Village of Dreams', 'Graveyard', 'Starlight Desert (near the boats)'] }, // 月・火は無し
   { color: 'red', startsSec: [2, 8, 14, 19].map(h => (h + 1 / 3) * 3600), durationSec: 3 * 3600, noShardWkDay: [2, 3],

@@ -1,5 +1,5 @@
 /* ================================================================
-   ワイド画面（幅1280px以上）の常設サイドパネル。
+   ワイド画面の常設サイドパネル（左の関連ツールは幅1000px以上、右のダッシュボードは1280px以上）。
    ・左端: 「関連ツール」一覧（ドックの「他のツール」で開く引き出しと同じ一覧。js/chrome/tools-drawer.js）
    ・右端: 「今日・今週・今月」ダッシュボード（ドックの「ダッシュボード」で開くモーダルと同じ中身。
           features/shared/event-dashboard.js を persistent でマウント）
@@ -14,8 +14,9 @@ import { getSidePanelEnabled, setSidePanelEnabled, SKY_SIDE_TOOLS_KEY, SKY_SIDE_
 import * as toolsDrawer from './tools-drawer.js';
 import * as eventDashboard from '../../features/shared/event-dashboard.js';
 
-// css/chrome.css のメディアクエリと同じ幅にすること
+// css/chrome.css のメディアクエリと同じ幅にすること（左=1000px／右=1280px）
 const WIDE = window.matchMedia('(min-width: 1280px)');
+const WIDE_LEFT = window.matchMedia('(min-width: 1000px)');
 let leftMounted = false;
 let rightMounted = false;
 
@@ -69,7 +70,7 @@ export function sync() {
   const root = document.documentElement.classList;
   root.toggle('side-panels-on', tools);
   root.toggle('side-dash-on', dash);
-  if (tools && WIDE.matches) mountLeft(); else unmountLeft();
+  if (tools && WIDE_LEFT.matches) mountLeft(); else unmountLeft();
   if (dash && WIDE.matches) mountRight(); else unmountRight();
   // 侧栏关了就显示边缘的重新打开按钮
   ensureReopenBtns();
@@ -98,13 +99,15 @@ function ensureReopenBtns() {
     btnR.addEventListener('click', () => { setSidePanelEnabled('dash', true); sync(); });
     document.body.appendChild(btnR);
   }
-  btnL.style.display = (!tools && WIDE.matches) ? 'flex' : 'none';
+  btnL.style.display = (!tools && WIDE_LEFT.matches) ? 'flex' : 'none';
   btnR.style.display = (!dash && WIDE.matches) ? 'flex' : 'none';
 }
 
 export function init() {
   if (WIDE.addEventListener) WIDE.addEventListener('change', sync);
   else if (WIDE.addListener) WIDE.addListener(sync); // 古いSafari
+  if (WIDE_LEFT.addEventListener) WIDE_LEFT.addEventListener('change', sync);
+  else if (WIDE_LEFT.addListener) WIDE_LEFT.addListener(sync);
   // 単体ツール（別タブ・同じ端末）で設定を変えた時も追従する
   window.addEventListener('storage', (e) => { if (e.key === SKY_SIDE_TOOLS_KEY || e.key === SKY_SIDE_DASH_KEY) sync(); });
   sync();

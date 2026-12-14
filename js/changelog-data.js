@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.14.2',
+    version: '2026.12.14.3',
     title: { ja: 'ほしいもの計画の期限に再訪・日々イベント・来訪団を追加（ゲームの日付で数える）／赤い破片 1:40 グループの開始時刻を修正', en: 'Wishlist deadlines for Traveling Spirits, Days events and Spirit Troupes (counted in game days), plus the red shard 1:40 start-time fix' },
     date: '2026-12-14',
     items: [
+      { type: 'improve', ja: '左の「関連ツール」パネルを、幅1000px以上の画面でも出すようにしました（これまでは1280px以上）。狭いノートでも、道具の一覧が常に左に出ます。右の「今日・今週・今月」は1280px以上のままです。', en: "The Related Tools panel on the left now appears from 1000px wide (it used to need 1280px), so laptops with narrower windows keep the tool list on the left. The Today / This Week / This Month panel on the right still needs 1280px." },
       { type: 'new', ja: 'ほしいもの計画の「期限」に、再訪の精霊・日々イベント・来訪団を足しました。期限はゲームの日付（太平洋時間の0:00で切り替わる1日）で数え、「最後にキャンドルを稼げる日」を期限にします。再訪は月曜の更新で帰るので期限は前の日曜日、日々イベントのボタンにはその終わりの日を添えてあります。', en: "The Wishlist Plan deadline can now use a Traveling Spirit, a Days event or a Spirit Troupe. Deadlines count in game days (the day changes at midnight Pacific) and point at the last day you can still earn candles: a Traveling Spirit leaves at Monday's reset, so its deadline is the Sunday before, and each Days event button shows its last day.", route: 'wish-plan' },
       { type: 'fix', ja: '落石の時間表で、赤い破片の 1 番目のグループが「1:30 / 7:30 / 13:30 / 19:30」になっていたのを、正しい「1:40 / 7:40 / 13:40 / 19:40」（ロサンゼルス時間）に直しました。ほかの 2 グループ（2:20・3:30）は変更ありません。', en: 'The shard timetable showed the first red shard group as 1:30 / 7:30 / 13:30 / 19:30; it is now 1:40 / 7:40 / 13:40 / 19:40 (Los Angeles time). The other two groups (2:20 and 3:30) are unchanged.', route: 'shards' },
     ],

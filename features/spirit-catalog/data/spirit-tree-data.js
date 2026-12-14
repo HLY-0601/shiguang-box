@@ -43969,7 +43969,7 @@ export const SPIRIT_TREE_DATA = [
     "season": "Season of Gathering",
     "seasonOrderIndex": 3,
     "area": null,
-    "imageUrl": "assets/season-gathering/cards/scout.webp",
+    "imageUrl": "assets/season-gathering/spirits/scout.webp",
     "treeGuid": "gatht79000",
     "treeSource": "beta-chart",
     "revisitDate": null,

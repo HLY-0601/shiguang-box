@@ -1,1 +1,75 @@
-IyDmnq/mmLwKCj4g6IO96YeN5p2l5ZCX44CC5L2g6K+05Zac5qyi5oiR55qE6YKj5aSp44CCCj4KPiDlhajkuJbnlYznmoTmsLTpg73kvJrlvqrnjq/jgILmiJHlnKjov5nlhL/lrZjkuIvnmoTpgqPngrnlhYnvvIzkvJrkuI3kvJrkuZ/okL3liLDkvaDpgqPovrnjgIIKCuOAilNree+8muWFiemBh+OAi++8iFNreTogQ2hpbGRyZW4gb2YgdGhlIExpZ2h077yJ77yM54mp5ZOB44CB6KGo5oOF44CB5YWJ57+844CB5YWI56WW5qCR44CB5aSN5Yi75YWI56WW44CB5LmQ6LCx44CB6Jyh54Ob6K6h566X44CB5Yib5L2c566h55CG77yM6IO95oOz5Yiw55qE6YO95pS25Zyo6L+Z6YeM5LqG44CCCgrmnInkupvkuJzopb/plJnov4fkuoblsLHnnJ/nmoTmsqHkuobvvIzmiYDku6XlgZrkuoborrDlvZXjgILmnInkupvorrDlvZXmmK/kuLrkuobkuI3lho3lv5jvvIzmnInkupvmmK/kuLrkuobnu4jkuo7og73mlL7kuIvjgIIKCuaXoOmcgOaehOW7uu+8jOe6r+WOn+eUnyBIVE1MIC8gQ1NTIC8gSmF2YVNjcmlwdO+8jOS9v+eUqOWOn+eUnyBFUyBNb2R1bGVzIOS4juWTiOW4jOi3r+eUse+8jOWPr+ebtOaOpemDqOe9suWIsOS7u+aEj+mdmeaAgeaJmOeuoeOAggoKIyMg5Yqf6IO95LiA6KeICgotICoq54mp5ZOB566h55CGKirvvJrku6rooajnm5jjgIExMyDkuKrnsbvliKvnmoTmjIHmnIkv5pS26JeP566h55CG44CB5oiQ5pys5rGH5oC744CB5YWo54mp5ZOB5pCc57Si44CB5oS/5pyb5Y2V5LiO5omA6ZyA5oiQ5pys6K6h566X44CB6I635Y+W6K6w5b2V44CB56m/5pCt77yI6ZqP5py656m/5pCtIC8g5oiR55qE56m/5pCtIC8g6KGj5qmx5ou85Zu+77yJ44CB6L6+5oiQ546H5LiO5pS26JeP5YiG5Lqr5Zu+44CCCi0gKirooajmg4XnrqHnkIYqKu+8muihqOaDheWIl+ihqOOAgeWIhue6p+aMgeacieWIh+aNouOAgeensOWPt+OAgeiOt+WPluWOhuWPsuOAgeOAjOS4gOW5tOWJjeeahOS7iuWkqeOAjeOAggotICoq5YWJ57+8566h55CGKirvvJrlhYnnv7zkuI7lhYnnv7zplIHnu5/orqHjgIIKLSAqKuWFiOelluebruW9lSoq77ya5YWI56WW5qCR44CB6IqC54K55LiO5YWR5o2i6Lev5b6E5p+l55yL44CCCi0gKirlpI3liLvlhYjnpZYqKu+8muWkjeWIu+S/oeaBr+S4juebuOWFs+W3peWFt+OAggotICoq6Jyh54Ob6K6h566XKirvvJrnm67moIforqHnrpfjgIHnuqLmmpfnoo7niYfoh6rliqjpooTmtYvjgIHmnIjljobjgIHojrflj5bljoblj7LjgIHmj5DphpLjgIIKLSAqKuaZrumAmuicoeeDm+iuoeeul+WZqO+8iOWQq+S4k+S4mueJiO+8iSoq77ya5aSa55uu5qCH44CB6IqC5aWP6K6h566X44CB6I635Y+W6K6w5b2V44CB5pel5bi45Lu75Yqh44CB6Lev57q/5Y+C6ICD44CCCi0gKirkuZDosLEqKu+8muS5kOiwseaUtumbhueuoeeQhuS4juWcqOe6v+S5kOiwsee8lui+keOAggotICoq5Yib5L2c566h55CGKirvvJrml6XljobkuI7kvZzlk4HnmoTlop7liKDmlLnmn6XjgIHmibnph4/mk43kvZzvvIjor6XmqKHlnZfln7rkuo4gVnVlIDMgQ0RO77yM5YWN5p6E5bu677yJ44CCCi0gKirmlbDmja7ov4Hnp7sqKu+8muS4jeS+nei1luWklumDqOacjeWKoe+8jOmAmui/h+aWh+S7tuaIluWkjeWItueymOi0tOWcqOiuvuWkh+mXtOi/geenu+aVsOaNruOAggotICoq5Li76aKY5o2i6KOFKirvvJrlhoXnva7lpJrnp43phY3oibLjgIHlj6/oh6rlrprkuYnkuLvoibIv6IOM5pmvL+Wjgee6uC/pl6rng4Ev5Y2h54mH6LSo5oSfL+Wchuinki/lrZfkvZPvvIzlubblj6/kv53lrZjkuLrmlLbol4/jgIHpgJrov4fliIbkuqvnoIHkuqTmjaLjgIIKCiMjIOaKgOacr+eJueeCuQoKLSDml6DmnoTlu7rlt6XlhbfvvIzljp/nlJ8gRVMgTW9kdWxlc++8iGA8c2NyaXB0IHR5cGU9Im1vZHVsZSI+YO+8ie+8jOWTiOW4jOi3r+eUsSBTUEHjgIIKLSDmlK/mjIHlpJror63oqIDliIfmjaLvvIzpu5jorqTkuK3mlofvvJvor63oqIDjgIHkuLvpopjjgIHmoaPmoYjnrYnpgJrov4cgYHN0b3JhZ2VgIOS6i+S7tuWcqOWkmuagh+etvumhteWQjOatpeOAggotIOWkmuaho+ahiO+8iOWkmuS4quS/neWtmOanve+8ieacuuWItu+8jOaVsOaNruS/neWtmOWcqOa1j+iniOWZqCBsb2NhbFN0b3JhZ2XjgIIKLSBQV0Eg5pSv5oyB77yaYG1hbmlmZXN0Lmpzb25g44CB5bqU55So5Zu+5qCH44CBYHNlcnZpY2Utd29ya2VyLmpzYO+8iHN0YWxlLXdoaWxlLXJldmFsaWRhdGXvvJvmnKzlnLAgbG9jYWxob3N0IOS7heWcqOWKoCBgP3N3PTFgIOaXtuazqOWGjO+8ieOAggotIOaJgOacieW8ueeql+WFseeUqOW6lemDqOaKveWxie+8jOaUr+aMgeaLluaLvS/mu5HliqjlhbPpl63kuI7nhKbngrnplIHlrprjgIIKCiMjIOacrOWcsOi/kOihjAoKRVMgTW9kdWxlcyDml6Dms5XpgJrov4cgYGZpbGU6Ly9gIOebtOaOpeaJk+W8gO+8iOa1j+iniOWZqCBDT1JTIOmZkOWItu+8ie+8jOivt+S9v+eUqOacrOWcsOmdmeaAgeacjeWKoeWZqO+8mgoKYGBgYmFzaAojIOS7u+mAieWFtuS4gO+8jOWcqOS7k+W6k+agueebruW9leWQr+WKqApweXRob24zIC1tIGh0dHAuc2VydmVyIDgwMDAKbnB4IHNlcnZlIC4KYGBgCgrnhLblkI7lnKjmtY/op4jlmajmiZPlvIAgYGh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC9g44CC5aaC6ZyA5rWL6K+V56a757q/L1NlcnZpY2UgV29ya2Vy77yM6K6/6ZeuIGBodHRwOi8vbG9jYWxob3N0OjgwMDAvP3N3PTFg44CCCgojIyDml6XljoborqLpmIXvvIguaWNz77yJCgpgY2FsZW5kYXIvYCDkuIvnmoQgYHNlYXNvbnMuaWNzYCAvIGBldmVudHMuaWNzYCAvIGB0cmF2ZWxpbmcuaWNzYCAvIGBzaGFyZHMuaWNzYCAvIGBhbGwuaWNzYArmmK/lj6/nm7TmjqXorqLpmIXnmoTml6Xljobmlofku7bvvIhHaXRIdWIgUGFnZXMg55u05o6l5omY566h77yMVVJMIOWNs+iuoumYheWcsOWdgO+8ieOAggrmlbDmja7lv6vnhafmm7TmlrDlkI7ph43mlrDnlJ/miJDvvJoKCmBgYGJhc2gKbm9kZSB0b29scy9idWlsZC1pY3MubWpzCmBgYAoKVUlEIOeos+Wumu+8jOaXpeWOhuerr+S4jeS8mumHjeWkjeW7uuaXpeeoi++8m+eql+WPo+S4uuOAjOe7k+adn+aXpSDiiaUg5LuK5aSpKFBUKSDiiJIgNyDlpKnjgI3vvIzokL3nn7Plj5bmnKrmnaUgOTAg5aSp44CCCgojIyDnm67lvZXnu5PmnoQKCmBgYAppbmRleC5odG1sICAgICAgICAgICAg5bqU55So5aSW5aOzCm1hbmlmZXN0Lmpzb24gICAgICAgICBQV0Eg5riF5Y2VCnNlcnZpY2Utd29ya2VyLmpzICAgICDnprvnur/nvJPlrZgKY3NzLyAgICAgICAgICAgICAgICAgIHRva2Vucy5jc3PvvIjlhajlsYDlj5jph4/vvInjgIFjaHJvbWUuY3Nz77yI5Z2eL+W8ueeql++8ieOAgeWQhOW3peWFt+S4k+Wxnuagt+W8jwpqcy8gICAgICAgICAgICAgICAgICAgcm91dGVy44CBc3RhdGXjgIFpMThu44CBdGhlbWXjgIFpY29uLXNwcml0ZSDkuI4gY2hyb21lLyog562J5YWx5Lqr6YC76L6RCmZlYXR1cmVzLyAgICAgICAgICAgICDlkITlip/og73mqKHlnZfvvIhpdGVt44CBZW1vdGXjgIF3aW5nc+OAgXNwaXJpdC1jYXRhbG9n44CBc3Rhci1jYW5kbGXjgIEKICAgICAgICAgICAgICAgICAgICAgICB0YWktbm9tYWNhbuOAgXRhaS1zY29yZeOAgXNoYXJl44CBZGF0YS10cmFuc2ZlciDnrYnvvIkKYGBgCgoKIyMg6LSh54yu6ICFCgotICoqSExZLTA2MDEqKiDigJQg5L2c6ICFCi0gKipLSVlBKiog4oCUIEFJIOWNj+S9nOiAhe+8iOS4iua4uOagoeWHhuOAgeihpeS4geS4jue0oOadkOWkhOeQhu+8iQo=
+# 枯昼
+
+> 能重来吗。你说喜欢我的那天。
+>
+> 全世界的水都会循环。我在这儿存下的那点光，会不会也落到你那边。
+
+《Sky：光遇》（Sky: Children of the Light），物品、表情、光翼、先祖树、复刻先祖、乐谱、蜡烛计算、创作管理，能想到的都收在这里了。
+
+有些东西错过了就真的没了，所以做了记录。有些记录是为了不再忘，有些是为了终于能放下。
+
+无需构建，纯原生 HTML / CSS / JavaScript，使用原生 ES Modules 与哈希路由，可直接部署到任意静态托管。
+
+## 功能一览
+
+- **物品管理**：仪表盘、13 个类别的持有/收藏管理、成本汇总、全物品搜索、愿望单与所需成本计算、获取记录、穿搭（随机穿搭 / 我的穿搭 / 衣橱拼图）、达成率与收藏分享图。
+- **表情管理**：表情列表、分级持有切换、称号、获取历史、「一年前的今天」。
+- **光翼管理**：光翼与光翼锁统计。
+- **先祖目录**：先祖树、节点与兑换路径查看。
+- **复刻先祖**：复刻信息与相关工具。
+- **蜡烛计算**：目标计算、红暗碎片自动预测、月历、获取历史、提醒。
+- **普通蜡烛计算器（含专业版）**：多目标、节奏计算、获取记录、日常任务、路线参考。
+- **乐谱**：乐谱收集管理与在线乐谱编辑。
+- **创作管理**：日历与作品的增删改查、批量操作（该模块基于 Vue 3 CDN，免构建）。
+- **数据迁移**：不依赖外部服务，通过文件或复制粘贴在设备间迁移数据。
+- **主题换装**：内置多种配色、可自定义主色/背景/壁纸/闪烁/卡片质感/圆角/字体，并可保存为收藏、通过分享码交换。
+
+## 技术特点
+
+- 无构建工具，原生 ES Modules（`<script type="module">`），哈希路由 SPA。
+- 支持多语言切换，默认中文；语言、主题、档案等通过 `storage` 事件在多标签页同步。
+- 多档案（多个保存槽）机制，数据保存在浏览器 localStorage。
+- PWA 支持：`manifest.json`、应用图标、`service-worker.js`（stale-while-revalidate；本地 localhost 仅在加 `?sw=1` 时注册）。
+- 所有弹窗共用底部抽屉，支持拖拽/滑动关闭与焦点锁定。
+
+## 本地运行
+
+ES Modules 无法通过 `file://` 直接打开（浏览器 CORS 限制），请使用本地静态服务器：
+
+```bash
+# 任选其一，在仓库根目录启动
+python3 -m http.server 8000
+npx serve .
+```
+
+然后在浏览器打开 `http://localhost:8000/`。如需测试离线/Service Worker，访问 `http://localhost:8000/?sw=1`。
+
+## 日历订阅（.ics）
+
+`calendar/` 下的 `seasons.ics` / `events.ics` / `traveling.ics` / `shards.ics` / `all.ics`
+是可直接订阅的日历文件（GitHub Pages 直接托管，URL 即订阅地址）。
+数据快照更新后重新生成：
+
+```bash
+node tools/build-ics.mjs
+```
+
+UID 稳定，日历端不会重复建日程；窗口为「结束日 ≥ 今天(PT) − 7 天」，落石取未来 90 天。
+
+## 目录结构
+
+```
+index.html            应用外壳
+manifest.json         PWA 清单
+service-worker.js     离线缓存
+css/                  tokens.css（全局变量）、chrome.css（坞/弹窗）、各工具专属样式
+js/                   router、state、i18n、theme、icon-sprite 与 chrome/* 等共享逻辑
+features/             各功能模块（item、emote、wings、spirit-catalog、star-candle、
+                       tai-nomacan、tai-score、share、data-transfer 等）
+```
+
+
+## 贡献者
+
+- **HLY-0601** — 作者
+- **KIYA** — AI 协作者（上游校准、补丁与素材处理）

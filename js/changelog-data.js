@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.14.14',
+    version: '2026.12.14.15',
     title: { ja: 'ほしいもの計画の期限に再訪・日々イベント・来訪団を追加（ゲームの日付で数える）／赤い破片 1:40 の開始時刻・精霊ツリーの画像・プロフィール共有リンク・集いの季節の交換ツリーを整備', en: 'Wishlist deadlines for Traveling Spirits, Days events and Spirit Troupes (counted in game days), plus the red shard fix, spirit-tree art and the gathering-season trees in the planner' },
     date: '2026-12-14',
     items: [
+      { type: 'fix', ja: '再訪精霊データベースの来訪履歴が古くなっていたのを直しました。12月3日の旅の精霊（ダブルタッチの光採取者）と特別来訪の終了日を反映し、次回の旅の精霊の最有力候補（引っ込み思案な読書家、12月17日予定）も点線チップで表示します。', en: 'Fixed stale visit history in the Revisit Spirit Database: the Dec 3 Traveling Spirit (Doublefive Light Catcher) and the Returning Spirits end date are now reflected, and the most likely next Traveling Spirit (Timid Bookworm, expected Dec 17) shows as a dashed chip.', route: 'tai-revisit' },
       { type: 'new', ja: '楽譜づくりに「オンライン楽譜ライブラリ」を追加しました。Sky1984-Sheets-Collection の16,090曲を曲名で検索し、選んだ曲だけその場で取得して取り込めます（楽譜はサイトに同梱していません）。', en: 'Added a remote sheet library to the score maker: search 16,090 sheets from Sky1984-Sheets-Collection by name and import just the one you pick, fetched on demand (sheets are not bundled with the site).', route: 'tai-score' },
       { type: 'new', ja: '「ゲーム内テキスト検索」を追加しました。ゲーム内の文言をキーワードで探すと、同じ文の14言語版が並びます（国際版のデータで、国服の文言は含まれません）。', en: 'Added In-game Text Search: search in-game wording by keyword and see the same line in 14 languages (global version data; China server wording is not included).', route: 'sky-strings' },
       { type: 'new', ja: 'プランナーの精霊一覧で,集いの季節（テスト版）の4体（訓練生・森林官・斥候・生徒）が「攻略図・ノード未入力」の状態から、ノードごとの交換ツリーに変わりました。ノードのアイコンはすべてサイト内に保存した実機画像で、価格・動作のレベル・季の心もゲーム内の攻略図どおりで、季の心はツリーの真上に揃え、アイコンも400pxで作り直してぼやけないようにしました。', en: 'In the planner, the four Season of Gathering (beta) spirits — Cadet, Forester, Scout and Student — now open as full node-by-node exchange trees instead of a “chart only, nodes missing” card. Every node icon is in-game art stored on the site, with costs, emote levels and season hearts matching the in-game charts; the season heart now sits straight above its branch, and its icon is redrawn at 400px so it no longer looks blurry.', route: 'planner' },

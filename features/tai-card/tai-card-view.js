@@ -169,7 +169,7 @@ function renderShell() {
  <div class="tc-sec-head"><div class="tc-sec-title">${t('secAvatarTitle')}</div></div>
  <label class="tc-upload-btn"><span>${t('uploadImageBtn')}</span><input type="file" accept="image/*" id="tcAvatarFileInput"></label>
  <div class="tc-crop-tool" id="tcCropTool" style="display:none;">
- <div class="tc-crop-box" id="tcCropBox"><img id="tcCropImg" src="" alt=""></div>
+ <div class="tc-crop-box" id="tcCropBox"><img id="tcCropImg" alt=""></div>
  <div class="tc-crop-controls">
  <label>${t('zoomLabel')}</label>
  <input type="range" id="tcZoomSlider" min="100" max="300" value="100">
@@ -183,7 +183,7 @@ function renderShell() {
  <div class="tc-sec-head"><div class="tc-sec-title">${t('secBgImageTitle')}</div></div>
  <label class="tc-upload-btn"><span>${t('uploadImageBtn')}</span><input type="file" accept="image/*" id="tcBgFileInput"></label>
  <div class="tc-crop-tool" id="tcBgCropTool" style="display:none;">
- <div class="tc-crop-box tc-crop-box-wide" id="tcBgCropBox"><img id="tcBgCropImg" src="" alt=""></div>
+ <div class="tc-crop-box tc-crop-box-wide" id="tcBgCropBox"><img id="tcBgCropImg" alt=""></div>
  <div class="tc-crop-controls">
  <label>${t('zoomLabel')}</label>
  <input type="range" id="tcBgZoomSlider" min="100" max="300" value="100">
@@ -245,7 +245,7 @@ function renderShell() {
  <div class="tc-f"><textarea id="tcInCustomNoteText" rows="3" maxlength="200" placeholder="${escapeHtml(t('customNoteTextPlaceholder'))}"></textarea></div>
  <label class="tc-upload-btn"><span>${t('addImageBtn')}</span><input type="file" accept="image/*" id="tcCustomNoteFileInput"></label>
  <div class="tc-custom-note-preview" id="tcCustomNotePreview" style="display:none;">
- <img id="tcCustomNoteImgPreview" src="" alt="">
+ <img id="tcCustomNoteImgPreview" alt="">
  <button type="button" class="tc-remove-img-btn" id="tcRemoveCustomNoteImgBtn">${t('removeImageBtn')}</button>
  </div>
  </div>

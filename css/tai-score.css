@@ -172,6 +172,11 @@
 .tai-score-view .lib-import-btn .inline-icon { flex-shrink: 0; }
 .tai-score-view .lib-import-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
 .tai-score-view .lib-import-desc { font-size: 12.5px; color: var(--text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 远程曲库搜索面板（Sky1984 按需导入） */
+.tai-score-view #remoteLibraryPanel { padding: 8px 12px 12px; border-top: 1px solid var(--sep); }
+.tai-score-view #remoteLibraryPanel .lib-search { width: 100%; box-sizing: border-box; }
+.tai-score-view #remoteLibraryResults .lib-import-btn { padding-left: 0; padding-right: 0; }
+.tai-score-view #remoteLibraryResults .lib-import-name { white-space: normal; }
 @media (prefers-reduced-motion: reduce) {
   .tai-score-view .new-song-btn:active, .tai-score-view .lib-import-btn:active, .tai-score-view .song-card-del:active { transform: none; opacity: 0.7; }
 }

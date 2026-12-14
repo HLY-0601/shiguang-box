@@ -51,6 +51,7 @@ import * as P from './tai-score-perf.js';
 import * as AudioImport from './import/audio-import.js';
 import * as ImageImport from './import/image-import.js';
 import * as MidiImport from './import/midi-import.js';
+import * as RemoteLibrary from './import/remote-library.js';
 import * as Sheet from './tai-score-sheet.js';
 import * as R from './tai-score-recorder.js';
 import { BUTTON_SYMBOLS_HTML, getButtonStyle, setButtonStyle } from './controller-buttons.js';
@@ -234,6 +235,7 @@ function renderShell() {
               <span class="lib-import-desc">${escapeHtml(t('midiImportShort'))}</span>
             </button>
           </div>
+          ${RemoteLibrary.remoteLibraryPanelHtml()}
           <div class="lib-sort-row">
             <label>${escapeHtml(t('librarySortLabel'))}</label>
             <select id="librarySortSelect">
@@ -1508,6 +1510,7 @@ async function loadSharedSongFromSub(encoded) {
 function wireStaticEvents() {
   const $ = id => document.getElementById(id);
   $('librarySearch').addEventListener('input', () => renderLibrary());
+  $('remoteLibrarySearch').addEventListener('input', e => RemoteLibrary.onRemoteSearchInput(e.target.value));
   $('librarySortSelect').addEventListener('change', e => onLibrarySortChange(e.target.value));
   $('importFileInput').addEventListener('change', importFromFile);
   $('audioFileInput').addEventListener('change', onAudioFileSelected);
@@ -1621,6 +1624,8 @@ function onContainerClick(e) {
     case 'open-audio-import': openAudioImportModal(); break;
     case 'open-image-import': openImageImportModal(); break;
     case 'open-midi-import': openMidiImportModal(); break;
+    case 'toggle-remote-library': RemoteLibrary.toggleRemoteLibrary(); break;
+    case 'import-remote-song': RemoteLibrary.importRemoteSongAt(parseInt(el.dataset.remoteIdx, 10), S.pickImportableSongs, finishImport); break;
     case 'close-audio-import': closeAudioImportModal(); break;
     case 'close-image-import': closeImageImportModal(); break;
     case 'close-midi-import': closeMidiImportModal(); break;

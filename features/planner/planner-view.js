@@ -177,6 +177,8 @@ function imgUrl(x) {
   if (!x) return '';
   const v = String(x);
   if (v.startsWith('http')) return v;
+  // 站内相对路径（如 assets/season-gathering/xxx.webp）直接按站点根解析
+  if (v.startsWith('assets/')) return new URL('../../' + v, import.meta.url).href;
   // 只认打包进来的 hash 文件名，避免把原始 wikia 文件名当本地路径
   return /\.webp$/.test(v) ? IMG_BASE + v : '';
 }
@@ -816,7 +818,7 @@ function treeGrid(lay, levels) {
     const got = hasNode(n.g);
     const icon = nodeIcon(n.i);
     const c = n.cost || {};
-    const lv = n.t === 'Emote' ? levelOf(n.g) : 0;
+    const lv = n.t === 'Emote' ? (n.lv || levelOf(n.g)) : 0;
     const left = PAD + n.x * CW + (CW - BOX) / 2;
     const top = PADY + n.y * CH;
     return `<button class="tr-node${got ? ' is-got' : ''}" data-g="${escapeHtml(n.g)}" data-prev="${(prevOf.get(n.g) || []).join(',')}"

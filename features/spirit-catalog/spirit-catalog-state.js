@@ -867,6 +867,11 @@ const TYPE_TO_CATKEYS = {
 
 let itemImgMapByCat = null; // {catKey: {itemId: img}}（直接ID参照用）
 let itemListByCatForImg = null; // {catKey: [{id,name,nameEn,img}, ...]}（名前照合用）
+// カテゴリ跨ぎの索引。ツリーデータ側のitemCatKeyが実際の収録カテゴリと
+// ずれているノード（例: 集いの季節のマスクがportable_item/hairstyle側に
+// 入っている）でも実機画像を拾えるようにするための保険。
+let itemImgByIdAll = null; // {itemId: img}
+let itemAllListForImg = null; // [{id,name,nameEn,img}, ...]
 let itemImgMapLoadingPromise = null;
 function loadItemImgMapForTree() {
   if (itemImgMapByCat) return Promise.resolve(itemImgMapByCat);
@@ -882,11 +887,16 @@ function loadItemImgMapForTree() {
   })).then((entries) => {
     itemImgMapByCat = {};
     itemListByCatForImg = {};
+    itemImgByIdAll = {};
+    itemAllListForImg = [];
     entries.forEach(([catKey, list]) => {
       const idMap = {};
-      list.forEach((it) => { if (it.img) idMap[it.id] = it.img; });
+      list.forEach((it) => {
+        if (it.img) { idMap[it.id] = it.img; itemImgByIdAll[it.id] = it.img; }
+      });
       itemImgMapByCat[catKey] = idMap;
       itemListByCatForImg[catKey] = list;
+      itemAllListForImg.push(...list);
     });
     itemImgMapLoadingPromise = null;
     return itemImgMapByCat;
@@ -915,13 +925,18 @@ function resolveNodeImgByName(n) {
       if (found?.img) return found.img;
     }
   }
+  // 推定カテゴリに無い場合の最終手段: 全カテゴリを名前で照合
+  if (itemAllListForImg) {
+    const found = itemAllListForImg.find((it) => it.img && ((n.itemNameJa && it.name === n.itemNameJa) || (n.itemName && it.nameEn === n.itemName)));
+    if (found) return found.img;
+  }
   return null;
 }
-const QUEST_IMG = 'https://images.weserv.nl/?url=static.wikia.nocookie.net/sky-children-of-the-light/images/8/8b/Exclamation-mark-Ray.png/revision/latest/scale-to-width-down/51';
+const QUEST_IMG = 'assets/tree-icons/exclamation_mark_ray.png/revision/latest/scale-to-width-down/51';
 export function resolveNodeImg(n) {
   if (n.itemGuid && EVENT_NODE_IMG[n.itemGuid]) return EVENT_NODE_IMG[n.itemGuid];
   if (n.itemCatKey && n.itemCostId && itemImgMapByCat) {
-    const img = itemImgMapByCat[n.itemCatKey]?.[n.itemCostId];
+    const img = itemImgMapByCat[n.itemCatKey]?.[n.itemCostId] || itemImgByIdAll?.[n.itemCostId];
     if (img) return img;
   }
   if (n.emoteId && emoteImgMap[n.emoteId]) return emoteImgMap[n.emoteId];

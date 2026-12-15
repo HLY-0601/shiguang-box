@@ -435,6 +435,7 @@ function loadSeasonData() {
         spirit.items.forEach((item, itemIndex) => {
             item.spiritKey = uniqueSpiritKey; 
             item.spiritName = spirit.name;
+            item.spiritNameJa = spirit.nameJa || '';
             item.spiritImage = spirit.image; 
             item.key = `season_data_s${spiritIndex}_lv${item.level}_i${itemIndex}`;
             items.push(item);
@@ -624,6 +625,8 @@ rowCount += nonSeasonRows + seasonRows;
         const header = document.createElement('div');
         header.className='spirit-header';
         header.textContent = spiritName;
+        const spiritNameJa = spiritItems[0].spiritNameJa;
+        if (spiritNameJa && spiritNameJa !== spiritName) { const sub = document.createElement('div'); sub.style.cssText='font-size:12px;color:#888;font-weight:normal;'; sub.textContent = spiritNameJa; header.appendChild(sub); }
         ancDiv.appendChild(header);
 
         const controlsDiv = document.createElement('div');

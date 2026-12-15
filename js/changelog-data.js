@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.15.10',
+    version: '2026.12.15.11',
     title: { ja: '画面の動きを統一（入場・ボタン反応）', en: 'Unified UI motion (entrances and button feedback)' },
     date: '2026-12-15',
     items: [
+      { type: 'improve', ja: '季節精霊計算機の全240精霊に中国語名を表示するようになりました（日本語名は副題）。', en: 'All 240 spirits in the spirit calculator now show Chinese names, with the Japanese name as a subtitle.', route: 'season-calc' },
       { type: 'improve', ja: '季節精霊計算機に常駐・長老・全シーズン・イベントの全240精霊が入りました。画像はサイト内のローカル画像です。', en: 'The spirit calculator now includes all 240 spirits: regular, elders, every season and events, with local images.', route: 'season-calc' },
       { type: 'improve', ja: '季節精霊計算機を skydata-lab/skydata の原版そのままに差し替えました（MIT、Huaji 氏）。', en: 'The Season Spirit Calculator is now the original skydata-lab/skydata page, copied as-is (MIT, by Huaji).', route: 'season-calc' },
       { type: 'improve', ja: 'フレンドツリーが計画ツールになりました。ノードを押して解放済みにでき、好感度は「火付け+1／ハート+5／ギフト+10」で加算、手持ちキャンドルが残りを相殺し、全解放プレビューも切り替えられます。季節精霊計算機は陪伴好感度の+1日／+7日ボタンと、解放できないときに不足分を表示するようになりました。', en: 'The Friendship Tree is now a planner: tap nodes to mark them unlocked, add affection with Light +1 / Heart +5 / Gift pack +10, let your candle stock offset the remainder, and toggle a preview of everything unlocked. The Season Spirit Calculator gained +1d / +7d companion-affection buttons and now shows how much affection you are short when a node cannot unlock yet.', route: 'friendship-tree' },

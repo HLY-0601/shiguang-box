@@ -97,7 +97,7 @@ export const ITEMS = [
   { id: 'mask_088', img: 'assets/item-icons/lightmending_light_catcher_mask_icon-1d524e.webp', nameEn: "Lightmending Light Catcher Mask", name: '光修繕する光採取者　マスク', nameZh: '补光光之采集者面具', event: '光の修繕者の季節', cost: 'free', dye: false, noReprint: false },
   { id: 'mask_089', img: 'assets/item-icons/carnival_juggler_mask_icon-79362a.webp', nameEn: "Carnival Juggler Mask", name: 'カーニバルの曲芸師　マスク', nameZh: '嘉年华杂技师面具', event: 'カーニバルの季節', cost: 'free', dye: true, noReprint: false },
   { id: 'mask_090', img: 'assets/item-icons/carnival_athletic_dancer_mask_icon-1473d2.webp', nameEn: "Carnival Athletic Dancer Mask", name: 'カーニバルの旋舞家　マスク', nameZh: '嘉年华旋舞家面具', event: 'カーニバルの季節', cost: 'free', dye: true, noReprint: false },
-  { id: 'mask_090b', img: '/shiguang-box/assets/collab/star-stream-mask.png', nameEn: "Starry Night's Visage", name: '星月夜の面影', nameZh: '星月夜的面影', event: '親愛なるファン・ゴッホへ', cost: 'premium', dye: true, noReprint: false },
+  { id: 'mask_090b', img: 'assets/collab/star-stream-mask.png', nameEn: "Starry Night's Visage", name: '星月夜の面影', nameZh: '星月夜的面影', event: '親愛なるファン・ゴッホへ', cost: 'premium', dye: true, noReprint: false },
   { id: 'mask_091', img: 'assets/item-icons/icon_mask_blush-fafdab.webp', nameEn: "Days of Fortune Blushing Mask", name: '来福ほっぺマスク', nameZh: '福运腮红面具', event: '来福の日々', cost: 'premium', dye: true, noReprint: false },
   { id: 'mask_092', img: 'assets/item-icons/icon_mask_ox-9aede1.webp', nameEn: "Days of Fortune Bull Mask", name: '来福の日々丑マスク', nameZh: '福运丑牛面具', event: '来福の日々', cost: 'free', dye: true, noReprint: false },
   { id: 'mask_093', img: 'assets/item-icons/days_of_fortune_tiger_mask_head_icon-a0af4a.webp', nameEn: "Days of Fortune Tiger Mask", name: '来福の日々寅マスク', nameZh: '福运寅虎面具', event: '来福の日々', cost: 'free', dye: true, noReprint: false },
@@ -127,9 +127,9 @@ export const ITEMS = [
   { id: 'mask_118', img: 'assets/item-icons/cuddly_rolling_child_mask_icon-8a8b57.webp', nameEn: "Cuddly Rolling Child Mask", name: '転げまわる幼子　マスク', nameZh: '翻滚幼童面具', event: '遥かなる真珠の季節', cost: 'free', dye: false, noReprint: false },
   { id: 'mask_116', img: 'assets/item-icons/moonlight_floral_veil_icon-3cab39.webp', nameEn: "Moonlight Veil", name: '月灯りベール', nameZh: '月光面纱', event: '月灯りの日々', cost: 'premium', dye: false, noReprint: false },
   // ── お洒落な日々（テスト版） ──
-  { id: 'mask_119', img: '/shiguang-box/assets/fashion-day/mask.png', nameEn: "Style Mask", name: 'スタイル　仮面', nameZh: '时尚假面', event: 'お洒落な日々', cost: 'free', dye: true, noReprint: false },
-  { id: 'mask_120', img: '/shiguang-box/assets/kfc/mask.png', nameEn: "KFC Collab Mustache Mask", name: 'ケンタッキーコラボ　マスク', nameZh: '肯德基联名胡须面具', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
-  { id: 'mask_121', img: '/shiguang-box/assets/collab/childlike-mask.png', nameEn: "Back to Childhood Mask", name: '童心に帰る　仮面', nameZh: '回归童心假面', event: '児童節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
+  { id: 'mask_119', img: 'assets/fashion-day/mask.png', nameEn: "Style Mask", name: 'スタイル　仮面', nameZh: '时尚假面', event: 'お洒落な日々', cost: 'free', dye: true, noReprint: false },
+  { id: 'mask_120', img: 'assets/kfc/mask.png', nameEn: "KFC Collab Mustache Mask", name: 'ケンタッキーコラボ　マスク', nameZh: '肯德基联名胡须面具', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'mask_121', img: 'assets/collab/childlike-mask.png', nameEn: "Back to Childhood Mask", name: '童心に帰る　仮面', nameZh: '回归童心假面', event: '児童節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
   { id: 'mask_122', img: 'assets/sky-icons/CharSkyKid_Mask_ChildrenWhiteEyelash.png', nameEn: "Children White Eyelash Mask", name: '白いまつげのマスク', nameZh: '白色睫毛面具', event: '' },
   // ── 集いの季節（ベータ）· 羊の仮面 ──
   { id: 'mask_124', img: 'assets/season-gathering/ram_mask.png', nameEn: "Ram Mask", name: '羊の仮面', nameZh: '羊头面具', event: '集いの季節', cost: '', dye: false, noReprint: false, src: 'season-gathering' },

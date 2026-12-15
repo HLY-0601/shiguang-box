@@ -11,7 +11,7 @@ export const ITEMS = [
   {id: "beta_002", img: "assets/beta-shop/cake_roll.webp", nameEn: "Cake Roll", name: "", nameZh: "蛋糕卷", event: "", cost: "", dye: false, noReprint: false, src: "beta-shop", dark: false },
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 { id: 'portable_item_001', img: 'assets/item-icons/laughinglightcatcher_2-242eec.webp', nameEn: "Harp", name: 'ハープ', nameZh: '竖琴', event: '恒常精霊', cost: 'free', dye: false, noReprint: false, type: '楽器' },
-  { id: 'portable_item_002', img: '/shiguang-box/assets/collab/fledgling-harp.png', nameEn: "Fledgling Harp", name: '巣立ちのハープ', nameZh: '初阶竖琴', event: '奏の音楽堂', cost: 'premium', dye: false, noReprint: false, type: '楽器' },
+  { id: 'portable_item_002', img: 'assets/collab/fledgling-harp.png', nameEn: "Fledgling Harp", name: '巣立ちのハープ', nameZh: '初阶竖琴', event: '奏の音楽堂', cost: 'premium', dye: false, noReprint: false, type: '楽器' },
   { id: 'portable_item_003', img: 'assets/item-icons/frightenedrefugee_3-d794b2.webp', nameEn: "Contrabass", name: 'ベース', nameZh: '低音提琴', event: '恒常精霊', cost: 'free', dye: false, noReprint: false, type: '楽器' },
   { id: 'portable_item_004', img: 'assets/item-icons/cheerfulspectator_piano_credit_ed-a4fa90.webp', nameEn: "Piano Keyboard", name: 'ピアノ', nameZh: '键盘琴', event: '恒常精霊', cost: 'free', dye: false, noReprint: false, type: '楽器' },
   { id: 'portable_item_005', img: 'assets/item-icons/lookoutscout_2-ec128d.webp', nameEn: "Horn", name: '角笛', nameZh: '号角', event: '恒常精霊', cost: 'free', dye: false, noReprint: false, type: '楽器' },
@@ -20,7 +20,7 @@ export const ITEMS = [
   { id: 'portable_item_008', img: 'assets/item-icons/mimi_4117_03_doublefive_light_catcher_instrument-d2acc2.webp', nameEn: "Flute", name: 'フルート', nameZh: '长笛', event: '光の探求者の季節', cost: 'free', dye: false, noReprint: false, type: '楽器' },
   { id: 'portable_item_009', img: 'assets/item-icons/mimi_4117_03_twirling_champion_instrument-85df2b.webp', nameEn: "Panflute", name: 'パンフルート', nameZh: '排箫', event: '光の探求者の季節', cost: 'free', dye: false, noReprint: false, type: '楽器' },
   { id: 'portable_item_010', img: 'assets/item-icons/mimi_4117_04_pleaful_parent_instrument-2c8bca.webp', nameEn: "Guitar", name: 'ギター', nameZh: '吉他', event: '想いを編む季節', cost: 'free', dye: false, noReprint: false, type: '楽器' },
-  { id: 'portable_item_011', img: '/shiguang-box/assets/collab/rhythm-guitar.png', nameEn: "Rhythm Guitar", name: '律動のギター', nameZh: '节奏吉他', event: '奏の音楽堂', cost: 'premium', dye: false, noReprint: false, type: '楽器' },
+  { id: 'portable_item_011', img: 'assets/collab/rhythm-guitar.png', nameEn: "Rhythm Guitar", name: '律動のギター', nameZh: '节奏吉他', event: '奏の音楽堂', cost: 'premium', dye: false, noReprint: false, type: '楽器' },
   { id: 'portable_item_012', img: 'assets/item-icons/mimi_4117_04_hairtousle_teen_instrument-8043ef.webp', nameEn: "Ukulele", name: 'ウクレレ', nameZh: '尤克里里', event: '想いを編む季節', cost: 'free', dye: false, noReprint: false, type: '楽器' },
   { id: 'portable_item_013', img: 'assets/item-icons/mimi_4117_05_thoughtful_director_instrument-25b86c.webp', nameEn: "Xylophone", name: '石琴', nameZh: '石琴', event: 'リズムが弾ける季節', cost: 'free', dye: false, noReprint: false, type: '楽器' },
   { id: 'portable_item_014', img: 'assets/item-icons/mimi_4117_05_respectful_pianist_instrument-15df31.webp', nameEn: "Winter Piano", name: 'ウィンターピアノ', nameZh: '冬日钢琴', event: 'リズムが弾ける季節', cost: 'free', dye: false, noReprint: false, type: '楽器' },
@@ -75,9 +75,9 @@ export const ITEMS = [
   { id: 'portable_item_061c', img: 'assets/item-icons/mischief_magic_wand_icon-108b68.webp', nameEn: "Mischief Wand", name: 'いたずら魔法杖', nameZh: '顽皮魔法杖', event: 'いたずらな日々', cost: 'free', dye: false, noReprint: false, type: '持ち運び' },
   { id: 'portable_item_062', img: 'assets/item-icons/skyfest_popcorn_prop_icon-ac5387.webp', nameEn: "Anniversary Popcorn Prop", name: 'アニバーサリーポップコーン', nameZh: '周年爆米花', event: 'Skyアニバーサリー', cost: 'premium', dye: false, noReprint: false, type: '持ち運び/装飾' },
   { id: 'portable_item_063', img: 'assets/item-icons/winter_feast_snowboard_icon-323852.webp', nameEn: "Winter Feast Snowboard", name: '聖なるスノーボード', nameZh: '宴会滑雪板', event: '聖なる星の日々', cost: 'free', dye: false, noReprint: false, type: '持ち運び/装飾/乗る' },
-  { id: 'portable_item_064', img: '/shiguang-box/assets/collab/starry-night-umbrella.png', nameEn: "Starry Night's Canopy", name: '星月夜の傘', nameZh: '星月夜伞', event: '親愛なるファン・ゴッホへ', cost: 'premium', dye: false, noReprint: false, type: '持ち運び/カバー' },
+  { id: 'portable_item_064', img: 'assets/collab/starry-night-umbrella.png', nameEn: "Starry Night's Canopy", name: '星月夜の傘', nameZh: '星月夜伞', event: '親愛なるファン・ゴッホへ', cost: 'premium', dye: false, noReprint: false, type: '持ち運び/カバー' },
   { id: 'portable_item_065', img: 'assets/item-icons/moonlight_pipa_icon-8c0409.webp', nameEn: "Moonlight Lute", name: '月灯りリュート', nameZh: '月光鲁特琴', event: '月灯りの日々', cost: 'premium', dye: false, noReprint: false, type: '楽器' },
   // ── 遥かなる真珠の季節 パック（テスト版） ──
-  { id: 'portable_item_066', img: '/shiguang-box/assets/fashion-day/the-pearl.png', nameEn: "The Pearl", name: 'ザ・パール', nameZh: '珍珠', event: '遥かなる真珠の季節', cost: 'premium', dye: false, noReprint: true, type: '乗る/船' },
-  { id: 'portable_item_067', img: '/shiguang-box/assets/collab/bird-paper-umbrella.png', nameEn: "Bird Paper Umbrella", name: '飛鳥の紙傘', nameZh: '飞鸟纸伞', event: '七夕節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
+  { id: 'portable_item_066', img: 'assets/fashion-day/the-pearl.png', nameEn: "The Pearl", name: 'ザ・パール', nameZh: '珍珠', event: '遥かなる真珠の季節', cost: 'premium', dye: false, noReprint: true, type: '乗る/船' },
+  { id: 'portable_item_067', img: 'assets/collab/bird-paper-umbrella.png', nameEn: "Bird Paper Umbrella", name: '飛鳥の紙傘', nameZh: '飞鸟纸伞', event: '七夕節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
 ];

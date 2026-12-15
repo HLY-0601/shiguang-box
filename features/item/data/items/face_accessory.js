@@ -34,7 +34,7 @@ export const ITEMS = [
   { id: 'face_accessory_032', img: 'assets/item-icons/fortune_token_glasses_icon-6dfa9c.webp', nameEn: "Fortune Token Glasses", name: '来福古銭グラス', nameZh: '福运古钱眼镜', event: '来福の日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'face_accessory_033', img: 'assets/item-icons/migrating_bellmaker_face_accessory_icon-5d6ddf.webp', nameEn: "Migrating Bellmaker Face Accessory", name: '渡りの鐘職人　フェイスアクセサリー', nameZh: '迁徙钟匠面饰', event: '渡りの季節', cost: 'free', dye: true, noReprint: false },
   // ── お洒落な日々（テスト版） ──
-  { id: 'face_accessory_036', img: '/shiguang-box/assets/kfc/sunglasses.png', nameEn: "KFC Collab Sunglasses", name: 'ケンタッキーコラボ　サングラス', nameZh: '肯德基联名墨镜', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'face_accessory_036', img: 'assets/kfc/sunglasses.png', nameEn: "KFC Collab Sunglasses", name: 'ケンタッキーコラボ　サングラス', nameZh: '肯德基联名墨镜', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'face_accessory_037', img: 'assets/items-extra/aviator-moth-face.webp', nameEn: "Aviator Moth Face", name: '飛行士蛾の顔飾り', nameZh: '飞行员蛾面饰', event: '聖なる星の日々' },
   { id: 'face_accessory_040', img: 'assets/items-extra/face-blush.webp', nameEn: "Style Blush Accessory", name: 'お洒落ハートのフェイスペイントアクセサリー', nameZh: '腮红面饰', event: 'お洒落な日々', cost: 'free', dye: false, noReprint: false },
 ];

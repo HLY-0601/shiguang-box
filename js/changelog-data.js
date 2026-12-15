@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.15.24',
+    version: '2026.12.15.25',
     title: { ja: '画面の動きを統一（入場・ボタン反応）', en: 'Unified UI motion (entrances and button feedback)' },
     date: '2026-12-15',
     items: [
+      { type: 'fix', ja: '改名後の旧アドレスを指していたアイテム画像75点と、共有文・プロフィール・カレンダー購読の旧URLを直しました。画像は相対パスにしたので、今後アドレスが変わっても壊れません。', en: 'Fixed 75 item images that still pointed at the old pre-rename address, plus old URLs in share text, profiles and the calendar subscription page. Images now use relative paths, so they will not break if the address changes again.' },
       { type: 'improve', ja: '交換ツリーに一鍵全選／全不選を付けました。季節精霊計算機は現在のグループ全体と精霊ごと、精霊ツリーの詳細はそのツリー全体を、ワンタップで全部解放済みにしたり全部戻したりできます。好感度の条件では止まりません。', en: 'Exchange trees now have one-tap Select all / Deselect all: in the spirit calculator for the whole current group or a single spirit, and in spirit-tree details for the whole tree. Affection requirements do not block it.', route: 'season-calc' },
       { type: 'fix', ja: '季節精霊計算機の季節精霊を全件点検しました（再訪済みの価格は Sky Wiki の再訪価格とも照合）。ノード名の末尾に付いていたハート・昇華キャンドル・シーズンハートの費用が、名前の省略で隠れて「キャンドル: 0」とだけ出ていたのを、費用行に全部出すようにし、精霊ごとの合計にも含めました。常駐・再訪済み・案内人のように好感度が付かない精霊では、陪伴好感度の操作と「好感: 0」の行を出さなくしました。未再訪シーズンの精霊はシーズン中の並びと季節キャンドル価格のままです。', en: 'Audited every seasonal spirit in the calculator (returning prices also checked against the Sky Wiki traveling-spirit prices). Heart, ascended-candle and season-heart costs that were appended to node names could be hidden by name truncation, leaving only “Candles: 0”; they now appear in the cost line and in each spirit’s total. Spirits with no affection nodes (regular, already-returned and guides) no longer show companion-affection controls or “Affection: 0” lines. Spirits that have not returned yet keep their in-season layout and season-candle prices.', route: 'season-calc' },
       { type: 'fix', ja: '季節精霊計算機を全件点検しました。Lv.6 のノードが好感度を満たしても解放できなかったのを直し、イベント通貨で買うノードには必要なイベント通貨数を表示するようにしました。', en: 'Audited the whole spirit calculator: Lv.6 nodes can now unlock once affection is met (they never could), and nodes bought with event currency now show how much event currency they need.', route: 'season-calc' },

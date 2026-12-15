@@ -139,7 +139,7 @@ function render() {
         <h3>说明</h3>
         <p>季节与活动按 Sky 时间（太平洋时间）的日期记为全天事件；落石为精确到分钟的事件，时间为北京时间显示。复刻先祖的远期窗口按 14 天周期推算，具体先祖以官方公布为准，临近时本站数据更新后订阅会自动修正。</p>
         <h3>链接</h3>
-        <p>订阅地址固定为 <b>https://hly-0601.github.io/shiguang-box/calendar/</b> 下的 .ics 文件；数据更新后在仓库根目录重跑 <code>node tools/build-ics.mjs</code> 即可，UID 稳定，重复生成不会在日历里出现重复日程。</p>
+        <p>订阅地址固定为 <b>https://hly-0601.github.io/voidborn/calendar/</b> 下的 .ics 文件；数据更新后在仓库根目录重跑 <code>node tools/build-ics.mjs</code> 即可，UID 稳定，重复生成不会在日历里出现重复日程。</p>
       </div>
     </div>
     <div class="cs-toast" id="csToast">链接已复制</div>

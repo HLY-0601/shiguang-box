@@ -61,13 +61,13 @@ export const ITEMS = [
   { id: 'necklace_042', img: 'assets/item-icons/roving_snufkin_scarf_icon-972f16.webp', nameEn: "Roving Snufkin Scarf", name: 'スナフキンのスカーフ', nameZh: '史力奇围巾', event: 'ムーミンの季節', cost: 'premium', dye: false, noReprint: true },
   { id: 'necklace_043', img: 'assets/item-icons/inspiration_of_inclusion_neck_accessory_icon-5c46c6.webp', nameEn: "Inspiration of Inclusion Neck Accessory", name: '包容力の源 ネックレス', nameZh: '包容之源项链', event: 'ムーミンの季節', cost: 'free', dye: false, noReprint: false },
   { id: 'necklace_044', img: 'assets/item-icons/carnival_juggler_neck_accessory_icon-2e5b35.webp', nameEn: "Carnival Juggler Neck Accessory", name: 'カーニバルの曲芸師 ネックレス', nameZh: '嘉年华杂技师项链', event: 'カーニバルの季節', cost: 'free', dye: true, noReprint: false },
-  { id: 'necklace_044b', img: '/shiguang-box/assets/collab/starry-scarf.png', nameEn: "Starry Night's Scarf", name: '星月夜の外套', nameZh: '星月夜围巾', event: '親愛なるファン・ゴッホへ', cost: 'premium', dye: true, noReprint: false },
+  { id: 'necklace_044b', img: 'assets/collab/starry-scarf.png', nameEn: "Starry Night's Scarf", name: '星月夜の外套', nameZh: '星月夜围巾', event: '親愛なるファン・ゴッホへ', cost: 'premium', dye: true, noReprint: false },
   { id: 'necklace_045', img: 'assets/item-icons/days_of_love_neck_bow_icon_morybel_0146-ea716d.webp', nameEn: "Days of Love Classy Cravat", name: '愛しみの装いクラバット', nameZh: '爱怜典雅领巾', event: '愛しみの日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'necklace_046', img: 'assets/item-icons/icon_pendant_shell_pendant-e4dd2f.webp', nameEn: "Ocean Necklace", name: 'オーシャンネックレス', nameZh: '海洋项链', event: '自然の日々', cost: 'premium', dye: true, noReprint: false },
   { id: 'necklace_047', img: 'assets/item-icons/days_of_nature_2022_turtle_accessory_icon_morybel_0146-f8b058.webp', nameEn: "Nature Turtle Accessory", name: '自然のウミガメアクセサリー', nameZh: '自然海龟挂饰', event: '自然の日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'necklace_048', img: 'assets/item-icons/ocean_blue_scarf_icon-23f262.webp', nameEn: "Nature Wave Scarf", name: 'オーシャン・ブルースカーフ', nameZh: '海洋蓝围巾', event: '自然の日々', cost: 'free', dye: true, noReprint: false },
   { id: 'necklace_049', img: 'assets/item-icons/days_of_sunlight_jellyfish_neck_accessory_morybel_0146-011bcb.webp', nameEn: "Jelly Shoulder Buddy", name: '陽光の肩乗り海月', nameZh: '阳光肩上水母', event: '陽光の日々', cost: 'premium', dye: false, noReprint: false },
-  { id: 'necklace_049b', img: '/shiguang-box/assets/collab/feline-necklace.png', nameEn: "Mischief Feline Friend", name: 'いたずら肩乗り猫', nameZh: '顽皮肩猫', event: 'いたずらな日々', cost: 'premium', dye: false, noReprint: false },
+  { id: 'necklace_049b', img: 'assets/collab/feline-necklace.png', nameEn: "Mischief Feline Friend", name: 'いたずら肩乗り猫', nameZh: '顽皮肩猫', event: 'いたずらな日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'necklace_050', img: 'assets/item-icons/style_dapper_necktie_icon-346d34.webp', nameEn: "Style Dapper Necktie", name: 'お洒落スタイリッシュタイ', nameZh: '时尚领带', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: false },
   { id: 'necklace_051', img: 'assets/item-icons/icon_pendant_holly_pendant-a77e62.webp', nameEn: "Feast Necktie", name: '聖なる木の葉タイ', nameZh: '宴会叶纹领带', event: '聖なる星の日々', cost: 'free', dye: false, noReprint: false },
   { id: 'necklace_052', img: 'assets/item-icons/days_of_feast_scarf_icon-48ca0c.webp', nameEn: "Winter Feast Scarf", name: '冬編むマフラー', nameZh: '冬织围巾', event: '聖なる星の日々', cost: 'free', dye: true, noReprint: false },
@@ -80,11 +80,11 @@ export const ITEMS = [
   { id: 'necklace_059', img: 'assets/item-icons/days_of_mischief_feline_accessory_tail_icon-1146ad.webp', nameEn: "Mischief Feline Tail Accessory", name: '猫ねこしっぽアクセサリー', nameZh: '顽皮猫尾挂饰', event: 'いたずらな日々', cost: 'premium', dye: true, noReprint: false },
   { id: 'necklace_060', img: 'assets/item-icons/moonlight_bunny_tail_icon-63327e.webp', nameEn: "Moonlight Tufted Tail Accessory", name: '月灯りしっぽアクセサリー', nameZh: '月光绒尾挂饰', event: '月灯りの日々', cost: 'free', dye: false, noReprint: false },
   // ── お洒落な日々（テスト版） ──
-  { id: 'necklace_062', img: '/shiguang-box/assets/fashion-day/bow-tie.png', nameEn: "Style Bow Tie", name: 'スタイル　リボンタイ', nameZh: '时尚蝴蝶结领结', event: 'お洒落な日々', cost: 'free', dye: true, noReprint: false },
-  { id: 'necklace_063', img: '/shiguang-box/assets/fashion-day/necklace.png', nameEn: "Style Necklace", name: 'スタイル　ネックレス', nameZh: '时尚项链', event: 'お洒落な日々', cost: 'free', dye: false, noReprint: false },
+  { id: 'necklace_062', img: 'assets/fashion-day/bow-tie.png', nameEn: "Style Bow Tie", name: 'スタイル　リボンタイ', nameZh: '时尚蝴蝶结领结', event: 'お洒落な日々', cost: 'free', dye: true, noReprint: false },
+  { id: 'necklace_063', img: 'assets/fashion-day/necklace.png', nameEn: "Style Necklace", name: 'スタイル　ネックレス', nameZh: '时尚项链', event: 'お洒落な日々', cost: 'free', dye: false, noReprint: false },
   // ── 聖なる星の日々 2026（テスト版） ──
-  { id: 'necklace_065', img: '/shiguang-box/assets/kfc/necklace.png', nameEn: "KFC Collab Bow Tie", name: 'ケンタッキーコラボ　タイ', nameZh: '肯德基联名领结', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
-  { id: 'necklace_066', img: '/shiguang-box/assets/collab/bird-shoulder-strap.png', nameEn: "Bird Shoulder Strap", name: '飛鳥の肩帯', nameZh: '飞鸟肩带', event: '七夕節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
+  { id: 'necklace_065', img: 'assets/kfc/necklace.png', nameEn: "KFC Collab Bow Tie", name: 'ケンタッキーコラボ　タイ', nameZh: '肯德基联名领结', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
+  { id: 'necklace_066', img: 'assets/collab/bird-shoulder-strap.png', nameEn: "Bird Shoulder Strap", name: '飛鳥の肩帯', nameZh: '飞鸟肩带', event: '七夕節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
   { id: 'necklace_076', img: 'assets/items-extra/sunflower-neck-tie.webp', nameEn: "Sunflower Neck Tie", name: 'ひまわりクロスタイ', nameZh: '向日葵领结', event: 'ロイヤリティクラブ', cost: 'premium', dye: true, noReprint: false },
 
   // ── リスト末尾：季節に属さない小物（吊坠は上の季節順の中に置く） ──

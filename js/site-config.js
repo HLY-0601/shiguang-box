@@ -7,7 +7,7 @@
      移行する日にここを true にするだけで、全ツールの共有文が tai-hub のURL
      （例: https://taipak5000.github.io/tai-hub/#/emote）に切り替わる。
    ================================================================ */
-export const HUB_BASE_URL = 'https://hly-0601.github.io/shiguang-box/';
+export const HUB_BASE_URL = 'https://hly-0601.github.io/voidborn/';
 export const USE_HUB_SHARE_URLS = true;
 
 // ツールID（ルート名）→ 旧サイトのURL

@@ -43,7 +43,7 @@ export const LINKS = [
     icon: '<svg class="inline-icon" width="20" height="20"><use href="#pv-i-link"/></svg>',
     title: 'Voidborn · 光遇工具合集',
     titleEn: 'Voidborn · Sky Fan Tools',
-    url: 'https://hly-0601.github.io/shiguang-box/',
+    url: 'https://hly-0601.github.io/voidborn/',
     description: '物品、表情、光翼、先祖树、复刻先祖、乐谱、蜡烛计算等整合在一个 PWA 里，数据保存在本机。',
     descriptionEn: 'Items, emotes, wings, spirit trees, visits, music sheets and candle calculators in one PWA; data stays local.',
   },

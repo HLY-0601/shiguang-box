@@ -196,6 +196,21 @@ function countUp(root) {
     requestAnimationFrame(step);
   }
 }
+/* 入場アニメが inline に残す transform の形。これが祖先に残ると
+   position:fixed の子孫（モーダル等）の包含ブロックがその祖先になり、
+   inset:0 がページ全高に広がってカードが画面外中央に置かれる
+   （2026-12-15 精霊ツリー詳細が暗転だけになる不具合）。終了時・
+   ユーザー操作時に必ず剥がす。 */
+const ENTER_TRANSFORM_RE = /^translateY\([^)]*\) scale\([^)]*\)$/;
+let enterSeq = 0;
+function clearEnterStyles(els) {
+  for (const el of els) {
+    if (el.style && ENTER_TRANSFORM_RE.test(el.style.transform)) {
+      el.style.transform = '';
+      el.style.opacity = '';
+    }
+  }
+}
 /** ルート切替後の入場：整页淡入上移 + 子要素 stagger（幅度加大版）。 */
 export async function animateEnter(root) {
   if (!root || prefersReducedMotion()) return;
@@ -205,31 +220,59 @@ export async function animateEnter(root) {
   countUp(root);
   const animate = await loadAnime();
   if (!root.isConnected) return;
+  const seq = ++enterSeq;
+  const els = [root, ...targets];
+  const anims = [];
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    document.removeEventListener('pointerdown', interrupt, true);
+    if (seq === enterSeq) clearEnterStyles(els);
+  };
+  /* 入場の途中で触られたら即終了させる。click より先に走るので、
+     そのクリックで開くモーダルが変形中の祖先に捕まらない。 */
+  const interrupt = () => {
+    for (const a of anims) { try { a.cancel(); } catch { /* noop */ } }
+    cleanup();
+  };
+  document.addEventListener('pointerdown', interrupt, true);
+  const watch = (a) => {
+    if (!a) return;
+    anims.push(a);
+    const done = a.finished || (typeof a.then === 'function' ? a : null);
+    if (done) Promise.resolve(done).then(() => {
+      if (anims.every((x) => x === a || x.playState === 'finished' || x.completed)) cleanup();
+    }, () => {});
+  };
   if (animate) {
     try {
-      animate(root, { opacity: [0, 1], translateY: [36, 0], scale: [.985, 1], duration: 620, ease: 'outCubic' });
-      animate(targets, {
+      watch(animate(root, { opacity: [0, 1], translateY: [36, 0], scale: [.985, 1], duration: 620, ease: 'outCubic' }));
+      watch(animate(targets, {
         opacity: [0, 1], translateY: [34, 0], scale: [.97, 1],
         duration: 680, delay: (el, i) => 60 + i * 65, ease: 'outBack(1.4)',
-      });
+      }));
+      /* stagger 全体の完了を待つ保険（then が解決しない実装でも剥がす）。 */
+      setTimeout(cleanup, 60 + targets.length * 65 + 680 + 120);
       return;
     } catch { /* WAAPI へ */ }
   }
   try {
-    root.animate(
+    watch(root.animate(
       [{ opacity: 0, transform: 'translateY(36px) scale(.985)' }, { opacity: 1, transform: 'none' }],
-      { duration: 620, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+      { duration: 620, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
   } catch { /* noop */ }
   targets.forEach((el, i) => {
     try {
-      el.animate(
+      watch(el.animate(
         [{ opacity: 0, transform: 'translateY(34px) scale(.97)' },
          { opacity: 1, transform: 'translateY(-3px) scale(1.005)', offset: .7 },
          { opacity: 1, transform: 'none' }],
         { duration: 680, delay: 60 + i * 65, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' },
-      );
+      ));
     } catch { /* 無アニメで通常表示 */ }
   });
+  setTimeout(cleanup, 60 + targets.length * 65 + 680 + 120);
 }
 /** ボタン押下 feedback：深く沈んで回弹（委譲・一度だけ登録）。 */
 let feedbackBound = false;

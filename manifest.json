@@ -1,7 +1,7 @@
 {
-  "name": "枯昼（Sky 光遇粉丝工具合集）",
-  "short_name": "枯昼",
-  "description": "枯昼 · Sky 光遇粉丝站。规划器（复刻先祖 / 四季 / 衣柜图鉴 / 花费计算）+ 先祖树、乐谱、蜡烛计算器等工具，纯静态托管，进度存在本机。",
+  "name": "Voidborn（Sky 光遇粉丝工具合集）",
+  "short_name": "Voidborn",
+  "description": "Voidborn · Sky 光遇工具站。复刻先祖、先祖树、衣柜图鉴、乐谱、蜡烛计算、落石时间、每日任务。规划器（复刻先祖 / 四季 / 衣柜图鉴 / 花费计算）+ 先祖树、乐谱、蜡烛计算器等工具，纯静态托管，进度存在本机。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

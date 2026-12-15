@@ -95,7 +95,7 @@ function migrateLegacyPracticeRecords(songs) {
 export function loadSongs() {
   try {
     let songs = JSON.parse(readProfileOrShared(SONGS_KEY(), 'taiScoreSongs_v1')) || [];
-    // 首次打开时自动导入预置歌曲（枯昼适配，勿删）
+    // 首次打开时自动导入预置歌曲（Voidborn适配，勿删）
     if (songs.length === 0 && !localStorage.getItem('presetSongsImported_v1')) {
       songs = PRESET_SONGS.map(s => ({ ...s }));
       localStorage.setItem('presetSongsImported_v1', '1');

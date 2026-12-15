@@ -93,7 +93,7 @@ function renderError(seq, toolKey) {
   retry.addEventListener('click', () => location.reload());
   view.append(icon, title, msg, retry);
   appRoot.appendChild(view);
-  document.title = `${t.title} - 枯昼`;
+  document.title = `${t.title} - Voidborn`;
 }
 
 function applyRoute() {
@@ -125,7 +125,7 @@ function applyRoute() {
   currentEntry = entry;
   currentRoute = { toolKey, sub };
 
-  document.title = safeTitle(entry, sub, '枯昼');
+  document.title = safeTitle(entry, sub, 'Voidborn');
 
   let ret;
   try { ret = entry.mount(appRoot, sub); }

@@ -2,7 +2,7 @@
   "name": "shiguang-box-server",
   "version": "1.0.0",
   "private": true,
-  "description": "拾光匣（Shiguang Box）后端：自有账号与身高/好友/装扮/跑图数据的 REST API",
+  "description": "Voidborn 后端：自有账号与身高/好友/装扮/跑图数据的 REST API",
   "type": "module",
   "main": "server.js",
   "engines": {

@@ -40,7 +40,7 @@ const TEXTS = {
     bingoCustomAdd: '加题', bingoFree: 'FREE', bingoHistory: '往周记录',
     bingoConfirmShuffle: '换一盘新卡？本周已打的勾会清零。',
     bingoConfirmSize: '切换盘面大小会重建本周卡片，已打的勾会清零。继续？',
-    foot: '枯昼 · 每日检查表',
+    foot: 'Voidborn · 每日检查表',
   },
   ja: {
     title: 'デイリーチェックシート', resetIn: 'リセットまで', streak: '連続コンプリート', days: '日',
@@ -58,7 +58,7 @@ const TEXTS = {
     bingoCustomAdd: '追加', bingoFree: 'FREE', bingoHistory: '過去の週',
     bingoConfirmShuffle: '盤面を作り直しますか？今週のチェックは消えます。',
     bingoConfirmSize: 'マスの数を変えると今週の盤面が作り直され、チェックが消えます。続けますか？',
-    foot: '枯昼 · デイリーチェックシート',
+    foot: 'Voidborn · デイリーチェックシート',
   },
   en: {
     title: 'Daily Checklist', resetIn: 'Resets in', streak: 'Full-clear streak', days: 'days',

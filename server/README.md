@@ -1,9 +1,9 @@
-# 拾光匣后端（Shiguang Box Server）
+# Voidborn 后端（Voidborn Server）
 
-拾光匣的后端服务，提供**自有账号体系**与「身高 / 好友 / 装扮 / 跑图」数据的 REST API。
+Voidborn的后端服务，提供**自有账号体系**与「身高 / 好友 / 装扮 / 跑图」数据的 REST API。
 纯 Node.js + Express，无原生依赖，可在任意支持 Node 的主机运行。
 
-> 说明：本服务是拾光匣自己的账号与数据系统，**不连接、也无法登录 Sky 游戏官方账号**。
+> 说明：本服务是Voidborn自己的账号与数据系统，**不连接、也无法登录 Sky 游戏官方账号**。
 > 官方 `thatgamecompany.com` 仅允许其第一方客户端使用、不向第三方开放且无 CORS，
 > 因此这里的账号由用户在本系统内注册，数据由用户自行记录。
 
@@ -50,7 +50,7 @@ GitHub Pages 只能托管静态文件，无法运行本后端，需要一个 Nod
 1. 注册并登录 [render.com](https://render.com)。
 2. New → **Blueprint**，选择本仓库，会自动识别仓库根目录的 `render.yaml`。
 3. 等待部署完成，得到形如 `https://shiguang-box-api.onrender.com` 的地址。
-4. 把该地址填入拾光匣「本地账号」页的「后端地址」即可。
+4. 把该地址填入Voidborn「本地账号」页的「后端地址」即可。
 
 也可手动 New → Web Service，Root Directory 填 `server`，Build `npm install`，Start `npm start`。
 

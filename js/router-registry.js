@@ -100,13 +100,13 @@ const itemEntry = {
     Object.values(itemMods).forEach(mod => mod && mod.unmount && mod.unmount());
   },
   title(sub) {
-    if (!sub || sub.startsWith('coord=')) return '枯昼';
-    if (sub === 'cost') return pickLang('Cost Calculator - 枯昼', 'コスト集計 - 枯昼');
-    if (sub === 'all') return pickLang('All Items - 枯昼', '全アイテム一覧 - 枯昼');
-    if (sub === 'nesting') return CURRENT_LANG === 'en' ? 'Nesting Workshop Rotation - 枯昼' : CURRENT_LANG === 'zh' ? '筑巢工房 周替一览 - 枯昼' : '巣づくり工房の週替わり - 枯昼';
+    if (!sub || sub.startsWith('coord=')) return 'Voidborn';
+    if (sub === 'cost') return pickLang('Cost Calculator - Voidborn', 'コスト集計 - Voidborn');
+    if (sub === 'all') return pickLang('All Items - Voidborn', '全アイテム一覧 - Voidborn');
+    if (sub === 'nesting') return CURRENT_LANG === 'en' ? 'Nesting Workshop Rotation - Voidborn' : CURRENT_LANG === 'zh' ? '筑巢工房 周替一览 - Voidborn' : '巣づくり工房の週替わり - Voidborn';
     const cat = CATEGORY_REGISTRY.find(c => c.key === sub);
-    if (cat) return `${pickLang(cat.nameEn, cat.name)} - 枯昼`;
-    return '枯昼';
+    if (cat) return `${pickLang(cat.nameEn, cat.name)} - Voidborn`;
+    return 'Voidborn';
   },
 };
 
@@ -174,7 +174,7 @@ function lazyToolEntry(importFn, nameJa, nameEn) {
       reveal(); // CSS待ちで隠したまま別のページへ移るときは、隠したままにしない
       if (mod) mod.unmount();
     },
-    title() { return `${pickLang(nameEn, nameJa)} - 枯昼`; },
+    title() { return `${pickLang(nameEn, nameJa)} - Voidborn`; },
   };
 }
 

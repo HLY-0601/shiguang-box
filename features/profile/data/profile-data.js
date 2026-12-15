@@ -6,7 +6,7 @@
  ================================================================ */
 
 export const PROFILE = {
-  name: '枯昼',
+  name: 'Voidborn',
   tagline: '我不想恨海情天，我想我的生活如日中天',
   taglineEn: 'I do not want a love-torn sky; I want my life in full daylight.',
   mbti: 'INTJ',
@@ -41,8 +41,8 @@ export const LINKS = [
   },
   {
     icon: '<svg class="inline-icon" width="20" height="20"><use href="#pv-i-link"/></svg>',
-    title: '时光盒 · 光遇工具合集',
-    titleEn: 'Kuzhou · Sky Fan Tools',
+    title: 'Voidborn · 光遇工具合集',
+    titleEn: 'Voidborn · Sky Fan Tools',
     url: 'https://hly-0601.github.io/shiguang-box/',
     description: '物品、表情、光翼、先祖树、复刻先祖、乐谱、蜡烛计算等整合在一个 PWA 里，数据保存在本机。',
     descriptionEn: 'Items, emotes, wings, spirit trees, visits, music sheets and candle calculators in one PWA; data stays local.',

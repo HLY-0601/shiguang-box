@@ -1,7 +1,7 @@
 /* ================================================================
    远程曲库搜索（Sky1984-Sheets-Collection 按需导入）
    上游 Ai-Vonie/Sky1984-Sheets-Collection（许可证 Other）共 16,090 首
-   txt、无现成索引。本模块不把曲库塞进枯昼：打开面板时拉一次 GitHub
+   txt、无现成索引。本模块不把曲库塞进Voidborn：打开面板时拉一次 GitHub
    git trees 目录做本地缓存索引，按歌名搜索，选中后才按需拉该首 txt
    解析导入现有乐谱格式。预置 30 首（data/preset-songs.js）保留精选，
    与本模块无关、不会被覆盖。

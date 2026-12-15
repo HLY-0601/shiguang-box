@@ -230,13 +230,18 @@
    transform が非 none の要素はその子孫の position: fixed の包含块になる。
    そのため本 view では transform を伴う入场アニメーションを切り、opacity のみで
    フェードさせる（fixed 包含块をビューポートに戻す）。 */
-.spirit-catalog-view { animation: viewFadeIn 0.4s ease both !important; }
+/* fill:both にするとアニメーション終了後も opacity が適用され続け、
+   view が重ね合わせコンテキストを作ってモーダル(z-index:1002)がサイドパネル(900)の
+   下に沈む。fill なしなら終了後に重ね合わせコンテキストが消え、モーダルが最前面に出る。 */
+.spirit-catalog-view { animation: viewFadeIn 0.4s ease !important; }
 @keyframes viewFadeIn { from { opacity: 0; } to { opacity: 1; } }
-.spirit-catalog-view .sc-detail-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1002; align-items: flex-start; justify-content: center; padding: 0; overflow-y: auto; }
+/* 開いた瞬間に画面の正中央へ出す。カード自体がスクロール容器で、
+   高さはビューポート内に収める（長いツリーはカード内でスクロール）。 */
+.spirit-catalog-view .sc-detail-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1002; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; overflow: hidden; }
 .spirit-catalog-view .sc-detail-overlay.open { display: flex; animation: scDetailFade 0.2s ease; }
 @keyframes scDetailFade { from { opacity: 0; } to { opacity: 1; } }
-.spirit-catalog-view .sc-detail-card { width: 100%; max-width: 560px; min-height: 100%; background: var(--sc-bg); box-sizing: border-box; }
-@media (min-width: 620px) { .spirit-catalog-view .sc-detail-card { min-height: 0; margin: 30px auto; border-radius: var(--sc-r); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4); } }
+.spirit-catalog-view .sc-detail-card { width: 100%; max-width: 560px; max-height: calc(100dvh - 32px); overflow-y: auto; overflow-x: hidden; background: var(--sc-bg); box-sizing: border-box; border-radius: var(--sc-r); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+@media (min-width: 620px) { .spirit-catalog-view .sc-detail-overlay { padding: 24px; } .spirit-catalog-view .sc-detail-card { max-height: calc(100dvh - 48px); } }
 @media (min-width: 900px) { .spirit-catalog-view .sc-detail-card { max-width: 880px; } }
 .spirit-catalog-view .detail-head { background: var(--sc-card); padding: 16px; display: flex; align-items: center; gap: 12px; border-bottom: 0.5px solid var(--sc-sep); position: sticky; top: 0; z-index: 2; }
 .spirit-catalog-view .detail-thumb { width: 56px; height: 56px; border-radius: 14px; overflow: hidden; background: var(--sc-bg); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; }

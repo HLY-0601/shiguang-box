@@ -762,9 +762,8 @@ function openDetail(guid) {
  markAllConfirming = false; resetTreeConfirming = false; markQuestsConfirming = false; markHeartsConfirming = false;
  renderDetail(guid);
  els.detailOverlay.classList.add('open');
- // オーバーレイ自体がスクロール容器なので、前回ツリーを下まで見て閉じると
- // scrollTop が残り、次に開いたときカードが画面の上へ流れた状態で始まる。
- // 開くたびに必ず先頭（ツリーの上）から見せる。
+ // カード自体がスクロール容器（画面中央に固定）なので、前回ツリーを
+ // 下まで見て閉じると scrollTop が残る。開くたびに必ず先頭から見せる。
  els.detailOverlay.scrollTop = 0;
  els.detailCard.scrollTop = 0;
 }

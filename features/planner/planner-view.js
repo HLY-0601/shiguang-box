@@ -235,10 +235,22 @@ function render() {
 }
 
 /* 先祖计算器：直接替代原复刻先祖页，嵌入 season-calc 的 skydata 原版（240位全先祖） */
+let spiritCalcResize = null;
+function fitSpiritCalcFrame(frame) {
+  if (!frame || !frame.isConnected) return;
+  const top = frame.getBoundingClientRect().top;
+  frame.style.height = Math.max(420, window.innerHeight - top - 76) + 'px';
+}
 function renderSpiritCalc() {
   const body = el().querySelector('.pl-body');
   body.innerHTML = `<iframe src="features/season-calc/skydata/spirit.html" title="先祖计算器"
-    style="width:100%;height:calc(100dvh - 180px);min-height:600px;border:0;display:block;border-radius:12px;background:#fff"></iframe>`;
+    style="width:100%;height:calc(100dvh - 230px);min-height:420px;border:0;display:block;border-radius:12px;background:#fff"></iframe>`;
+  const frame = body.querySelector('iframe');
+  requestAnimationFrame(() => fitSpiritCalcFrame(frame));
+  setTimeout(() => fitSpiritCalcFrame(frame), 1300);
+  if (spiritCalcResize) window.removeEventListener('resize', spiritCalcResize);
+  spiritCalcResize = () => fitSpiritCalcFrame(frame);
+  window.addEventListener('resize', spiritCalcResize);
 }
 
 function tabBtn(id, label) {

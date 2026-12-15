@@ -913,7 +913,7 @@ function renderTreeDiagram(spirit) {
  if (!layout) return `<div class="tier-grid-row">${spirit.nodes.map((n) => treeNodeHtml(spirit, n, '')).join('')}</div>`;
 
  const scale = getTreeScale();
- const unitW = 62 * scale, unitH = 82 * scale, pad = 24 * scale, nodeR = 20 * scale;
+ const unitW = 58 * scale, unitH = 60 * scale, pad = 14 * scale, nodeR = 20 * scale;
  const width = layout.leafCount * unitW + pad * 2;
  const height = (layout.maxDepth + 1) * unitH + pad * 2;
  const cx = (guid) => layout.xOf[guid] * unitW + unitW / 2 + pad;

@@ -250,8 +250,8 @@
 .spirit-catalog-view .detail-sub { font-size: 12px; color: var(--sc-text-2); margin-top: 2px; }
 .spirit-catalog-view .detail-close { margin-left: auto; flex-shrink: 0; padding: 10px; background: none; border: none; cursor: pointer; color: var(--sc-text-2); border-radius: 50%; min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
 .spirit-catalog-view .detail-close:active { background: var(--sc-sep); color: var(--sc-text); }
-.spirit-catalog-view .detail-body { padding: 14px 16px calc(84px + env(safe-area-inset-bottom)); }
-.spirit-catalog-view .detail-summary { background: var(--sc-card); border-radius: var(--sc-r); padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0.5px 1px rgba(0,0,0,0.04); margin-bottom: 14px; font-size: 12.5px; color: var(--sc-text-2); display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.spirit-catalog-view .detail-body { padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); }
+.spirit-catalog-view .detail-summary { background: var(--sc-card); border-radius: var(--sc-r); padding: 10px 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0.5px 1px rgba(0,0,0,0.04); margin-bottom: 10px; font-size: 12.5px; color: var(--sc-text-2); display: flex; flex-wrap: wrap; gap: 10px 18px; }
 .spirit-catalog-view .detail-summary b { color: var(--sc-text); }
 .spirit-catalog-view .tier-label { font-size: 12px; font-weight: 700; color: var(--sc-text-2); padding: 12px 2px 6px; }
 
@@ -270,7 +270,7 @@
 [data-theme="dark"] .spirit-catalog-view .cost-ec { background: rgba(191,90,242,0.16); color: #BF5AF2; }
 
 /* ── ツリー図 ── */
-.spirit-catalog-view .tree-scroll { overflow-x: auto; margin: 0 -16px 6px; padding: 4px 16px 10px; }
+.spirit-catalog-view .tree-scroll { overflow-x: auto; margin: 0 -16px 0; padding: 2px 16px 4px; }
 .spirit-catalog-view .tree-canvas { position: relative; margin: 0 auto; }
 .spirit-catalog-view .tree-lines { position: absolute; top: 0; left: 0; pointer-events: none; }
 .spirit-catalog-view .tree-node-wrap { position: absolute; display: flex; flex-direction: column; align-items: center; }
@@ -401,7 +401,7 @@
 
 /* ── 段階ツリーの充実表示（向导三列树等、節点が少ない段でも空に見せない） ── */
 .spirit-catalog-view .tier-block {
-  position: relative; border-radius: var(--sc-r); padding: 6px 10px 12px; margin-bottom: 12px;
+  position: relative; border-radius: var(--sc-r); padding: 6px 10px 8px; margin-bottom: 8px;
   background:
     radial-gradient(120% 90% at 50% 0%, rgba(255, 217, 122, 0.14), transparent 55%),
     radial-gradient(rgba(38, 66, 139, 0.10) 1px, transparent 1.4px),
@@ -416,7 +416,7 @@
   background: linear-gradient(rgba(255, 217, 122, 0.0), rgba(255, 217, 122, 0.55) 18%, rgba(255, 217, 122, 0.55) 82%, rgba(255, 217, 122, 0.0));
   pointer-events: none;
 }
-.spirit-catalog-view .tier-head { display: flex; align-items: center; gap: 8px; padding: 8px 2px 10px; position: relative; }
+.spirit-catalog-view .tier-head { display: flex; align-items: center; gap: 8px; padding: 4px 2px 6px; position: relative; }
 .spirit-catalog-view .tier-head .tier-label { padding: 0; font-size: 13px; color: var(--sc-text); }
 .spirit-catalog-view .tier-progress {
   font-size: 11px; font-weight: 700; color: var(--sc-text-2);
@@ -427,7 +427,7 @@
 /* 段階ツリーでは節点名ラベルを表示する */
 .spirit-catalog-view .tier-grid-row .tree-node-label {
   display: block; font-size: 11px; line-height: 1.3; color: var(--sc-text-2);
-  margin-top: 5px; max-width: 92px; text-align: center; word-break: break-word;
+  margin-top: 3px; max-width: 92px; text-align: center; word-break: break-word;
 }
 .spirit-catalog-view .tier-grid-row { position: relative; margin-bottom: 14px; }
 .spirit-catalog-view .tier-grid-row .tree-node {
@@ -446,7 +446,7 @@
 .spirit-catalog-view .tier-block {
   background: linear-gradient(165deg, #46545e 0%, #333f47 55%, #2a343b 100%);
   border: 1.5px solid rgba(255,255,255,0.55);
-  border-radius: 18px; padding: 10px 14px 16px 44px; color: #fff;
+  border-radius: 18px; padding: 6px 14px 8px 44px; color: #fff;
   box-shadow: 0 6px 20px rgba(20,30,38,0.35);
 }
 .spirit-catalog-view .tier-block::before { display: none; }
@@ -463,17 +463,17 @@
 .spirit-catalog-view .tier-rail-heart { color: #ffb3c2; font-size: 17px; }
 .spirit-catalog-view .tier-head .tier-label { color: #fff; font-size: 14px; letter-spacing: 0.04em; }
 .spirit-catalog-view .tier-progress { background: rgba(255,255,255,0.16); color: #fff; }
-.spirit-catalog-view .tier-grid-row { border-top: 1px solid rgba(255,255,255,0.45); padding-top: 14px; margin-bottom: 4px; }
+.spirit-catalog-view .tier-grid-row { border-top: 1px solid rgba(255,255,255,0.45); padding-top: 8px; margin-bottom: 2px; }
 .spirit-catalog-view .tier-grid-row:first-of-type { border-top: none; }
 .spirit-catalog-view .tier-grid-row .tree-node {
-  width: 58px; height: 58px; border-radius: 12px;
+  width: 48px; height: 48px; border-radius: 12px;
   background: #1b2025; border: 1.5px solid rgba(255,255,255,0.14);
   box-shadow: 0 3px 8px rgba(0,0,0,0.45);
 }
 .spirit-catalog-view .tier-grid-row .tree-node.checked { background: #274435; border-color: rgba(160,230,160,0.85); }
 .spirit-catalog-view .tier-grid-row .tree-node.next-available { border-color: #ffd97a; box-shadow: 0 0 0 2px rgba(255,217,122,0.5), 0 3px 8px rgba(0,0,0,0.45); }
-.spirit-catalog-view .tier-grid-row .tree-node-icon img { width: 40px; height: 40px; }
-.spirit-catalog-view .tier-grid-row .tree-node-icon svg { width: 32px; height: 32px; color: #fff; }
+.spirit-catalog-view .tier-grid-row .tree-node-icon img { width: 34px; height: 34px; }
+.spirit-catalog-view .tier-grid-row .tree-node-icon svg { width: 27px; height: 27px; color: #fff; }
 .spirit-catalog-view .tier-grid-row .tree-node-label { color: rgba(255,255,255,0.75); }
 .spirit-catalog-view .tier-grid-row .tree-node-cost { margin-top: -14px; position: relative; z-index: 2; }
 .spirit-catalog-view .tier-grid-row .tree-node-cost .cost-chip {
@@ -494,7 +494,7 @@
 .spirit-catalog-view .tier-grid-row .tree-node-wrap { position: relative; }
 .spirit-catalog-view .tier-grid-row .tree-node-cost {
   position: absolute; left: 50%; transform: translateX(-50%);
-  top: 40px; margin-top: 0; pointer-events: none;
+  top: 32px; margin-top: 0; pointer-events: none;
 }
 
 /* 背景去掉：面板透明，文字回主题色 */

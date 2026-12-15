@@ -17,6 +17,7 @@ import { initSheetEngine } from './sheet-engine.js';
 import { showRefreshedToastIfNeeded } from './refresh.js';
 import { CURRENT_LANG, pickLang } from './i18n.js';
 import { initButtonFeedback } from './motion.js';
+import { CHANGELOG } from './changelog-data.js';
 
 /** 起動の1段を実行する。失敗しても記録だけして次へ進む */
 function step(name, fn) {
@@ -92,28 +93,92 @@ step('refreshed-toast', () => showRefreshedToastIfNeeded(pickLang('Updated to th
 
 // 📲 Service Worker（オフライン対応・起動の高速化。service-worker.js、stale-while-revalidate方式）。
 // 開発中に「更新したのに古い画面が出る」混乱を避けるため、localhost系では ?sw=1 を付けた時だけ登録する。
+// 🔁 強制更新：新版公開後は開いている全端末を即座に新版へ切り替える（待たせない）。
+//  ・ページ表示/フォーカス/復帰/オンライン復帰のたび＋5分ごとに更新確認し、
+//    待機中・インストール中の新 SW があれば即 SKIP_WAITING → 有効化で全ページ再読込。
+//  ・版号校验：index 内嵌版号・実行中 changelog 版号と、ネットワーク直行で取った
+//    最新 changelog 版号を比べ、古ければキャッシュを消して1回だけ強制再読込
+//    （sessionStorage の版号ガードでループ防止）。
 step('service-worker', () => {
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
   const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   if (isLocal && !/[?&]sw=1\b/.test(location.search)) return;
-  // 新 SW 激活（service-worker.js 内 skipWaiting + clients.claim）后自动刷新一次，
-  // 避免旧缓存一直显示旧界面；用标志位防止重复刷新
   let refreshing = false;
+  const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
+    if (refreshing || !hadController) return;
     refreshing = true;
     window.location.reload();
   });
+
+  const cmpVer = (a, b) => {
+    const pa = String(a || '').split('.').map(Number), pb = String(b || '').split('.').map(Number);
+    for (let i = 0; i < Math.max(pa.length, pb.length); i += 1) {
+      const d = (pa[i] || 0) - (pb[i] || 0);
+      if (d) return d;
+    }
+    return 0;
+  };
+  const forceReloadOnce = async (remoteVersion) => {
+    try {
+      if (sessionStorage.getItem('voidborn-force-update') === remoteVersion) return;
+      sessionStorage.setItem('voidborn-force-update', remoteVersion);
+    } catch (e) { /* sessionStorage 不可でも1回は更新する */ }
+    try {
+      const names = await caches.keys();
+      await Promise.all(names.filter((n) => n.startsWith('tai-hub-')).map((n) => caches.delete(n)));
+    } catch (e) { /* 消せなくても再読込はする */ }
+    if (!refreshing) { refreshing = true; window.location.reload(); }
+  };
+  let lastVersionCheck = 0;
+  const checkVersion = async () => {
+    const now = Date.now();
+    if (now - lastVersionCheck < 60 * 1000) return;
+    lastVersionCheck = now;
+    try {
+      const res = await fetch('js/changelog-data.js?fresh=' + now, { cache: 'no-store' });
+      if (!res.ok) return;
+      const m = (await res.text()).match(/version:\s*'([^']+)'/);
+      if (!m) return;
+      const remote = m[1];
+      const embedded = (document.querySelector('meta[name="app-version"]') || {}).content || '';
+      const running = (CHANGELOG[0] && CHANGELOG[0].version) || '';
+      if (cmpVer(remote, running) > 0 || (embedded && cmpVer(remote, embedded) > 0)) {
+        await forceReloadOnce(remote);
+      }
+    } catch (e) { /* オフライン時は次回確認に任せる */ }
+  };
+
   const registerSw = () => navigator.serviceWorker
     .register('service-worker.js', { updateViaCache: 'none' })
     .then((reg) => {
-      reg.update();
-      // 開きっぱなしのタブ/PWAでも新版に気付けるよう、定期＋復帰時に更新確認する。
-      // 新 SW が有効化されれば上の controllerchange で自動リロードされる。
-      setInterval(() => { reg.update().catch(() => {}); }, 30 * 60 * 1000);
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') reg.update().catch(() => {});
+      const kickWaiting = () => {
+        if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      };
+      reg.addEventListener('updatefound', () => {
+        const installing = reg.installing;
+        if (!installing) return;
+        installing.addEventListener('statechange', () => {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller) kickWaiting();
+        });
       });
+      let lastCheck = 0;
+      const checkUpdate = () => {
+        const now = Date.now();
+        if (now - lastCheck < 10 * 1000) return;
+        lastCheck = now;
+        kickWaiting();
+        reg.update().then(kickWaiting).catch(() => {});
+        checkVersion();
+      };
+      checkUpdate();
+      setInterval(checkUpdate, 5 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkUpdate();
+      });
+      window.addEventListener('focus', checkUpdate);
+      window.addEventListener('pageshow', checkUpdate);
+      window.addEventListener('online', checkUpdate);
     })
     .catch(err => console.warn('service worker registration failed', err));
   if (document.readyState === 'complete') registerSw();

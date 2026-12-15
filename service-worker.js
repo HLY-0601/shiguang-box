@@ -29,7 +29,7 @@
    ・ナビゲーションは現行版キャッシュの index.html を返す
      （ルートは # 以降なのでページ自体は常に 1 枚）。
    ================================================================ */
-const CACHE_VERSION = 'v240';
+const CACHE_VERSION = 'v242';
 const CACHE_NAME = 'tai-hub-' + CACHE_VERSION;
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -104,11 +104,22 @@ self.addEventListener('install', (event) => {
   })());
 });
 
+// 強制更新：ページ側が待機中 SW を見つけたら即座に有効化させる。
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const names = await caches.keys();
     await Promise.all(names.filter((n) => n.startsWith('tai-hub-') && n !== CACHE_NAME).map((n) => caches.delete(n)));
+    // 旧版に制御されていたページだけを対象にする（claim 前に拾う）。
+    // 初回インストール時の未制御ページを navigate すると読み込みが卡まる。
+    const clients = await self.clients.matchAll({ type: 'window' });
     await self.clients.claim();
+    // 新版が有効化されたら開いている全ページを即座に新版へ切り替える
+    // （旧版 JS の controllerchange 待ちに頼らない強制更新）。
+    await Promise.all(clients.map((c) => c.navigate(c.url).catch(() => {})));
   })());
 });
 
@@ -116,6 +127,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // 版号の強制校验（?fresh=）は SW を通さずネットワーク直行させる。
+  if (url.searchParams.has('fresh')) return;
   const sameOrigin = url.origin === self.location.origin;
   if (!sameOrigin && !CDN_HOSTS.includes(url.hostname)) return;
   // プランナーの大量アイテム画像は SW を通さずブラウザのHTTPキャッシュに任せる

@@ -346,12 +346,33 @@ function updateUIText() {
     document.getElementById('ui-import').textContent = t.import;
 }
 
+// 分组顺序：常驻/长老在前，季节从感恩季（第一季）起按年代排到最新汇聚季，活动/特殊在后。
+// spirits.json 里的键是字母序，下拉顺序只由这张表决定；新季节出来时往汇聚季前面加一行。
+const GROUP_ORDER = [
+    '常駐先祖', '長老',
+    'Season of Gratitude', 'Season of Lightseekers', 'Season of Belonging',
+    'Season of Rhythm', 'Season of Enchantment', 'Season of Sanctuary',
+    'Season of Prophecy', 'Season of Dreams', 'Season of Assembly',
+    'Season of The Little Prince', 'Season of Flight', 'Season of Abyss',
+    'Season of Performance', 'Season of Shattering', 'Season of AURORA',
+    'Season of Remembrance', 'Season of Passage', 'Season of Moments',
+    'Season of Revival', 'Season of the Nine-Colored Deer', 'Season of Nesting',
+    'Season of Duets', 'Season of Moomin', 'Season of Radiance',
+    'Season of the Blue Bird', 'Season of The Two Embers - Part 1',
+    'Season of Migration', 'Season of Lightmending', 'Season of Carnival',
+    'Dear Van Gogh', 'Season of Pearl', 'Season of Gathering',
+    '活動', '特殊'
+];
+
 function loadLangData() {
     allSeasonsData = rawJSONData[currentLang] || rawJSONData['zh-hant'] || rawJSONData['en'] || {};
     const seasonSelect = document.getElementById('seasonSelect');
-    seasonSelect.innerHTML = ''; 
+    seasonSelect.innerHTML = '';
 
-    const seasons = Object.keys(allSeasonsData);
+    const seasons = Object.keys(allSeasonsData).sort((a, b) => {
+        const ia = GROUP_ORDER.indexOf(a), ib = GROUP_ORDER.indexOf(b);
+        return (ia === -1 ? GROUP_ORDER.length : ia) - (ib === -1 ? GROUP_ORDER.length : ib);
+    });
     if(seasons.length > 0) {
         seasons.forEach(seasonName => {
             const option = document.createElement('option');

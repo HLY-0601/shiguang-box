@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.15',
+    title: { ja: '画面の動きを統一（入場・ボタン反応）', en: 'Unified UI motion (entrances and button feedback)' },
+    date: '2026-12-15',
+    items: [
+      { type: 'improve', ja: '画面を切り替えたときの入場とボタンの反応を統一しました。「動きを減らす」設定の端末では動きません。', en: 'Page entrances and button feedback are now unified. Nothing moves if your device prefers reduced motion.' },
+    ],
+  },
+  {
     version: '2026.12.14.15',
     title: { ja: 'ほしいもの計画の期限に再訪・日々イベント・来訪団を追加（ゲームの日付で数える）／赤い破片 1:40 の開始時刻・精霊ツリーの画像・プロフィール共有リンク・集いの季節の交換ツリーを整備', en: 'Wishlist deadlines for Traveling Spirits, Days events and Spirit Troupes (counted in game days), plus the red shard fix, spirit-tree art and the gathering-season trees in the planner' },
     date: '2026-12-14',

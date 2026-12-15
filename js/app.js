@@ -16,6 +16,7 @@ import { initTheme } from './theme.js';
 import { initSheetEngine } from './sheet-engine.js';
 import { showRefreshedToastIfNeeded } from './refresh.js';
 import { CURRENT_LANG, pickLang } from './i18n.js';
+import { initButtonFeedback } from './motion.js';
 
 /** 起動の1段を実行する。失敗しても記録だけして次へ進む */
 function step(name, fn) {
@@ -49,6 +50,7 @@ step('dock', () => {
 step('liquid-glass', () => {
   import('./glass.js').then((m) => m.initGlass()).catch((e) => console.error('[app] liquid glass skipped:', e));
 });
+step('button-feedback', initButtonFeedback);
 step('router-init', () => initRouter(document.getElementById('app-root')));
 step('router-start', startRouter);
 

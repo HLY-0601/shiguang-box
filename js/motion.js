@@ -119,3 +119,64 @@ export function velocityFromHistory(history, windowMs = 80) {
   if (dt <= 0) return 0;
   return (last.v - base.v) / dt;
 }
+
+/* ================================================================
+   統一動效層（2026-12-15）：anime.js CDN ESM を動的 import し、
+   ページ入場・リスト stagger・ボタン feedback・ルート切替を一元化。
+   CDN 失敗時は WAAPI フォールバック、それも無ければ無アニメで通常表示。
+   prefers-reduced-motion では一切動かさない。
+   ================================================================ */
+const ANIME_CDN = 'https://cdn.jsdelivr.net/npm/animejs@4/+esm';
+let animePromise = null;
+export function prefersReducedMotion() {
+  try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
+}
+function loadAnime() {
+  if (!animePromise) {
+    animePromise = import(/* @vite-ignore */ ANIME_CDN)
+      .then((m) => m.animate || m.default?.animate || null)
+      .catch(() => null);
+  }
+  return animePromise;
+}
+/** ルート切替後の入場：直下要素を stagger で fade+rise。 */
+export async function animateEnter(root) {
+  if (!root || prefersReducedMotion()) return;
+  const targets = [...root.children].slice(0, 24);
+  if (!targets.length) return;
+  const animate = await loadAnime();
+  if (!root.isConnected) return;
+  if (animate) {
+    try {
+      animate(targets, {
+        opacity: [0, 1], translateY: [14, 0],
+        duration: 420, delay: (el, i) => i * 45, ease: 'outCubic',
+      });
+      return;
+    } catch { /* WAAPI へ */ }
+  }
+  targets.forEach((el, i) => {
+    try {
+      el.animate(
+        [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 420, delay: i * 45, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' },
+      );
+    } catch { /* 無アニメで通常表示 */ }
+  });
+}
+/** ボタン押下 feedback（委譲・一度だけ登録）。 */
+let feedbackBound = false;
+export function initButtonFeedback() {
+  if (feedbackBound || prefersReducedMotion()) return;
+  feedbackBound = true;
+  document.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest?.('button, [role="button"], a.card, .dock-item');
+    if (!btn || btn.disabled) return;
+    try {
+      btn.animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(.96)' }, { transform: 'scale(1)' }],
+        { duration: 220, easing: 'ease-out' },
+      );
+    } catch { /* noop */ }
+  }, { passive: true });
+}

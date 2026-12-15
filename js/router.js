@@ -19,6 +19,7 @@
 import { ROUTES, DEFAULT_ROUTE } from './router-registry.js';
 import { getStartRoute } from './state.js';
 import { CURRENT_LANG } from './i18n.js';
+import { animateEnter } from './motion.js';
 
 let appRoot = null;
 let currentRoute = null; // { toolKey, sub }
@@ -135,7 +136,10 @@ function applyRoute() {
   }
   // 遅延ロードのビューは Promise を返す（読み込み失敗を画面に出す）
   if (ret && typeof ret.then === 'function') {
-    ret.then(null, err => { console.error('[router] mount rejected:', toolKey, err); renderError(seq, toolKey); });
+    ret.then(() => { if (seq === navSeq) animateEnter(appRoot); },
+      err => { console.error('[router] mount rejected:', toolKey, err); renderError(seq, toolKey); });
+  } else {
+    animateEnter(appRoot);
   }
 }
 

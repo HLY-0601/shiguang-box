@@ -106,7 +106,15 @@ step('service-worker', () => {
   });
   const registerSw = () => navigator.serviceWorker
     .register('service-worker.js', { updateViaCache: 'none' })
-    .then((reg) => { reg.update(); })
+    .then((reg) => {
+      reg.update();
+      // 開きっぱなしのタブ/PWAでも新版に気付けるよう、定期＋復帰時に更新確認する。
+      // 新 SW が有効化されれば上の controllerchange で自動リロードされる。
+      setInterval(() => { reg.update().catch(() => {}); }, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') reg.update().catch(() => {});
+      });
+    })
     .catch(err => console.warn('service worker registration failed', err));
   if (document.readyState === 'complete') registerSw();
   else window.addEventListener('load', registerSw);

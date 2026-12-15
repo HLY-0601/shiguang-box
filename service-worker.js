@@ -29,7 +29,7 @@
    ・ナビゲーションは現行版キャッシュの index.html を返す
      （ルートは # 以降なのでページ自体は常に 1 枚）。
    ================================================================ */
-const CACHE_VERSION = 'v234';
+const CACHE_VERSION = 'v235';
 const CACHE_NAME = 'tai-hub-' + CACHE_VERSION;
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -73,7 +73,11 @@ self.addEventListener('install', (event) => {
         let lastErr;
         for (let attempt = 0; attempt < 4; attempt++) {
           try {
-            const res = await fetch(new Request(u, { cache: 'no-cache' }));
+            // 版号クエリで CDN の古いエッジキャッシュを避ける（保存キーは素の URL）。
+            // これが無いと、公開直後に古い index/changelog を新キャッシュへ
+            // 取り込んでしまい、次の bump まで旧版表示のまま固定される。
+            const bust = u + (u.includes('?') ? '&' : '?') + 'swv=' + CACHE_VERSION;
+            const res = await fetch(new Request(bust, { cache: 'no-cache' }));
             if (!res.ok) throw new Error('status ' + res.status);
             await cache.put(u, res);
             return;
@@ -84,7 +88,12 @@ self.addEventListener('install', (event) => {
         }
         throw lastErr || new Error('failed: ' + u);
       };
-      for (const u of SHELL_ASSETS) await put(u);
+      // 並列取得（同時6件）：直列だと殼57件で install が長引き、
+      // 完了前にタブを閉じられると新版がいつまでも有効化されない。
+      const queue = [...SHELL_ASSETS];
+      await Promise.all(Array.from({ length: 6 }, async () => {
+        while (queue.length) await put(queue.shift());
+      }));
     } catch (err) {
       // 失敗した版の空キャッシュを残さない（次に成功した版の activate でも消えるが、念のため）。
       await caches.delete(CACHE_NAME);
@@ -116,6 +125,34 @@ self.addEventListener('fetch', (event) => {
 
   const isNav = req.mode === 'navigate';
   const isShell = sameOrigin && (isNav || SHELL_URLS.has(url.href));
+  // 版号の要（index と changelog）はネットワーク優先：
+  // 新版公開後はキャッシュの旧版に固定されず、次に開いた時点で必ず最新を取りに行く。
+  // 2.5秒で応答が無ければキャッシュへ落とす（オフライン・低速回線でも開ける）。
+  const isVersionKey = sameOrigin && (isNav || url.href === INDEX_URL
+    || url.pathname.endsWith('/js/changelog-data.js'));
+  if (isVersionKey) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const key = isNav ? INDEX_URL : req.url;
+      const cached = await cache.match(key);
+      try {
+        const res = await Promise.race([
+          fetch(new Request(req, { cache: 'no-cache' })),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2500)),
+        ]);
+        if (res && res.ok) {
+          cache.put(key, res.clone());
+          return res;
+        }
+        if (cached) return cached;
+        return res;
+      } catch (err) {
+        if (cached) return cached;
+        throw err;
+      }
+    })());
+    return;
+  }
 
   if (isShell) {
     // 殼：現行バージョンのキャッシュからのみ返す（混在を作らない）。

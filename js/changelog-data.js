@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.15.11',
+    version: '2026.12.15.12',
     title: { ja: '画面の動きを統一（入場・ボタン反応）', en: 'Unified UI motion (entrances and button feedback)' },
     date: '2026-12-15',
     items: [
+      { type: 'fix', ja: '新しいバージョンを公開しても、開きっぱなしの画面や古いキャッシュのせいで旧版のまま表示されることがあったのを直しました。開くたび・30分ごと・画面に戻るたびに更新を確認し、新版があれば自動で切り替わります。', en: 'Fixed new releases sometimes not showing up because of a long-open tab or a stale cache. The site now checks for updates on open, every 30 minutes and whenever you return to the tab, and switches to the new version automatically.' },
       { type: 'improve', ja: '季節精霊計算機の全240精霊に中国語名を表示するようになりました（日本語名は副題）。', en: 'All 240 spirits in the spirit calculator now show Chinese names, with the Japanese name as a subtitle.', route: 'season-calc' },
       { type: 'improve', ja: '季節精霊計算機に常駐・長老・全シーズン・イベントの全240精霊が入りました。画像はサイト内のローカル画像です。', en: 'The spirit calculator now includes all 240 spirits: regular, elders, every season and events, with local images.', route: 'season-calc' },
       { type: 'improve', ja: '季節精霊計算機を skydata-lab/skydata の原版そのままに差し替えました（MIT、Huaji 氏）。', en: 'The Season Spirit Calculator is now the original skydata-lab/skydata page, copied as-is (MIT, by Huaji).', route: 'season-calc' },

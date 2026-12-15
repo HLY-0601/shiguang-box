@@ -1,7 +1,7 @@
 /* ================================================================
    planner-view.js — 光遇规划器（#/planner）
    数据：skygame-data 1.5.3（Silverfeelin/SkyGame-Data，MIT）
-   功能：复刻先祖兑换树 / 衣柜图鉴 / 花费计算 / 进度备份
+   功能：先祖计算器（240位全先祖，skydata原版）/ 衣柜图鉴 / 花费计算 / 进度备份
    ================================================================ */
 import { escapeHtml } from '../../js/i18n.js';
 import {
@@ -214,7 +214,7 @@ function render() {
       </div>
       <nav class="pl-tabs">
         ${tabBtn('today', '今日')}
-        ${tabBtn('spirits', '复刻先祖')}
+        ${tabBtn('spirits', '先祖计算器')}
         ${tabBtn('seasons', '四季')}
         ${tabBtn('closet', '衣柜图鉴')}
         ${tabBtn('calc', '花费计算')}
@@ -227,11 +227,18 @@ function render() {
     tab = b.dataset.tab; openSpirit = null; render();
   }));
   if (tab === 'today') renderToday();
-  else if (tab === 'spirits') renderSpirits();
+  else if (tab === 'spirits') renderSpiritCalc();
   else if (tab === 'seasons') renderSeasons();
   else if (tab === 'closet') renderCloset();
   else if (tab === 'calc') renderCalc();
   else renderBackup();
+}
+
+/* 先祖计算器：直接替代原复刻先祖页，嵌入 season-calc 的 skydata 原版（240位全先祖） */
+function renderSpiritCalc() {
+  const body = el().querySelector('.pl-body');
+  body.innerHTML = `<iframe src="features/season-calc/skydata/spirit.html" title="先祖计算器"
+    style="width:100%;height:calc(100dvh - 180px);min-height:600px;border:0;display:block;border-radius:12px;background:#fff"></iframe>`;
 }
 
 function tabBtn(id, label) {

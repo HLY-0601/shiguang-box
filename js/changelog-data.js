@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.15.16',
+    version: '2026.12.15.17',
     title: { ja: '画面の動きを統一（入場・ボタン反応）', en: 'Unified UI motion (entrances and button feedback)' },
     date: '2026-12-15',
     items: [
+      { type: 'improve', ja: '季節精霊計算機のノードを詰めました。カードとアイコンを小さくし、精霊ごとに無い段や行揃えの空白を描かなくなったので、一体の精霊が一画面に収まります。', en: 'The spirit calculator nodes are compact now: smaller cards and icons, and empty tiers or alignment padding are no longer drawn, so one spirit fits on one screen.', route: 'season-calc' },
       { type: 'improve', ja: '季節精霊計算機のグループの並びを、常駐・長老のあと感謝の季節（最初のシーズン）から集いの季節まで年代順にしました。イベントと特殊は最後です。', en: 'The spirit calculator groups now run in chronological order: regular spirits and elders first, then seasons from Gratitude (the first season) to Gathering, with events and special spirits last.', route: 'season-calc' },
       { type: 'fix', ja: '季節精霊計算機の費用の数え方を直しました。常駐精霊は現在の価格、まだ再訪していない季節精霊はシーズン中の価格（季節キャンドル）、再訪済みの精霊は再訪時の価格（通常キャンドルなど）で計算し、合計もキャンドルと季節キャンドルを分けて表示します。', en: 'Fixed how the spirit calculator prices spirits: regular spirits use current prices, season spirits that have not returned yet use their in-season prices (season candles), and spirits that have already returned use their returning prices (regular candles and so on). Totals now show candles and season candles separately.', route: 'season-calc' },
       { type: 'improve', ja: '精霊ツリーの節点の縦間隔と下の余白を詰めて、一画面で見やすくしました。季節精霊計算機の高さも画面に合わせて下の空白をなくしました。', en: 'Spirit trees are more compact with tighter node spacing and less empty space below, and the spirit calculator now fits the screen height with no blank area underneath.', route: 'spirit-catalog' },

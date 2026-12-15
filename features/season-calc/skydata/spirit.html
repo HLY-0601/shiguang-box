@@ -48,7 +48,7 @@ body { font-family: "Segoe UI", -apple-system, sans-serif; background-color: var
 /* --- 頂部導航列 (Flexbox 修復手機版重疊問題) --- */
 header { 
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; 
-    background: var(--header-bg); color: #fff; padding: 15px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); gap: 10px;
+    background: var(--header-bg); color: #fff; padding: 8px 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); gap: 10px;
 }
 .header-title { flex: 1; font-size: 20px; font-weight: bold; letter-spacing: 1px; text-align: center; min-width: 200px; order: 0;}
 .top-controls, .top-left-controls { display: flex; gap: 8px; align-items: center; }
@@ -58,59 +58,52 @@ header {
 .top-select option { background: #333; color: #fff; }
 
 /* --- 主控台面版 --- */
-.dashboard { background-color: var(--card-bg); padding: 20px; margin: 20px auto; width: 95%; max-width: 850px; border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--border-color); transition: 0.3s; }
-.profile-section { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; }
+.dashboard { background-color: var(--card-bg); padding: 10px 14px; margin: 10px auto; width: 95%; max-width: 850px; border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--border-color); transition: 0.3s; }
+.profile-section { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; }
 .profile-section select { padding: 8px; border-radius: 8px; border: 1px solid var(--border-color); outline: none; background: var(--bg-color); color: var(--text-color); font-weight: bold; }
 
 /* --- 優化數據面板 (標籤化) --- */
-.totals { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; font-size: 13px; font-weight: bold; margin-bottom: 15px; color: var(--text-muted);}
+.totals { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; font-size: 12px; font-weight: bold; margin-bottom: 8px; color: var(--text-muted);}
 .total-tag { display: flex; align-items: center; background: var(--bg-color); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-color); }
 .totals span { font-weight: 900; color: var(--success-color); font-size: 15px; margin-left: 6px; }
 
 /* 進度條 */
-.progress-container { width: 100%; height: 10px; background: var(--border-color); border-radius: 5px; overflow: hidden; margin: 15px 0; }
+.progress-container { width: 100%; height: 7px; background: var(--border-color); border-radius: 5px; overflow: hidden; margin: 8px 0; }
 .progress-bar { height: 100%; background: var(--success-color); width: 0%; transition: width 0.5s ease; }
 
 .global-controls { display: flex; justify-content: center; gap: 10px; align-items: center; flex-wrap: wrap; padding-top: 10px; border-top: 1px dashed var(--border-color); }
 .global-controls select { padding: 8px; border-radius: 8px; border: 1px solid var(--border-color); font-size: 14px; outline: none; background: var(--bg-color); color: var(--text-color); font-weight: bold; }
 
-button, .btn-secondary { background-color: var(--primary-color); color: white; border: none; border-radius: 8px; padding: 8px 12px; font-size: 13px; cursor: pointer; transition: 0.2s; font-weight: bold; text-decoration: none; }
+button, .btn-secondary { background-color: var(--primary-color); color: white; border: none; border-radius: 7px; padding: 5px 9px; font-size: 12px; cursor: pointer; transition: 0.2s; font-weight: bold; text-decoration: none; }
 button:hover, .btn-secondary:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
 button:active, .btn-secondary:active { transform: translateY(0); }
 .btn-secondary { background-color: #888; }
 .btn-reset { background-color: var(--danger-color); }
 
 /* --- 先祖卡片區塊 --- */
-#spiritsContainer { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 15px; max-width: 1200px; margin: 0 auto; } 
-.spirit { display: flex; flex-direction: column; align-items: center; border: 1px solid var(--border-color); border-radius: 16px; padding: 12px; width: 100%; max-width: 240px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); background-color: var(--card-bg); transition: 0.3s; }
+#spiritsContainer { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 8px; max-width: 1400px; margin: 0 auto; align-items: flex-start; } 
+.spirit { display: flex; flex-direction: column; align-items: center; border: 1px solid var(--border-color); border-radius: 12px; padding: 8px; width: 100%; max-width: 344px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); background-color: var(--card-bg); transition: 0.3s; }
 .spirit:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--primary-color); }
-.spirit-image { width: 85px; height: 85px; border-radius: 50%; margin-bottom: 10px; border: 3px solid var(--border-color); object-fit: cover; background: rgba(0,0,0,0.05); }
-.spirit-header { font-size: 16px; font-weight: bold; margin-bottom: 8px; color: var(--text-color); text-align: center; } 
-.spirit-footer { font-size: 12px; margin-top: 12px; color: var(--text-muted); text-align: center; line-height: 1.6; background: var(--bg-color); padding: 8px; border-radius: 8px; width: 100%; } 
+.spirit-image { width: 52px; height: 52px; border-radius: 50%; margin-bottom: 4px; border: 2px solid var(--border-color); object-fit: cover; background: rgba(0,0,0,0.05); }
+.spirit-header { font-size: 14px; font-weight: bold; margin-bottom: 2px; line-height:1.25; color: var(--text-color); text-align: center; } 
+.spirit-footer { font-size: 11px; margin-top: 6px; color: var(--text-muted); text-align: center; line-height: 1.45; background: var(--bg-color); padding: 5px; border-radius: 8px; width: 100%; } 
 
-.spirit-controls { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0; border-top: 1px dashed var(--border-color); width: 100%; font-size: 13px; }
-.input-group { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%;}
+.spirit-controls { display: flex; flex-direction: row; flex-wrap: wrap; justify-content:center; align-items: center; gap: 4px 6px; padding: 5px 0; border-top: 1px dashed var(--border-color); width: 100%; font-size: 13px; }
+.input-group { display: flex; align-items: center; justify-content: center; gap: 4px; width: auto;}
 .spirit-controls input[type="number"] { width: 45px; padding: 4px; font-size: 13px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-color); color: var(--text-color); text-align: center; }
 
-.level-row { display: flex; flex-direction: column-reverse; align-items: center; margin-bottom: 6px; border-top: 1px solid var(--border-color); padding-top: 8px; width: 100%; }
-.level-label { font-weight: bold; font-size: 12px; margin-top: 4px; color: var(--text-muted); }
+.level-row { display: flex; flex-direction: column-reverse; align-items: center; margin-bottom: 2px; border-top: 1px solid var(--border-color); padding-top: 3px; width: 100%; }
+.levels-grid { display:grid; grid-template-columns:1fr 1fr; column-gap:8px; align-items:start; width:100%; }
+.level-label { font-weight: bold; font-size: 10px; margin-top: 1px; line-height:1.2; color: var(--text-muted); }
 
-.items-row { 
-    display: flex; 
-    justify-content: flex-start; 
-    gap: 6px; 
-    margin-bottom: 4px; 
-    width: 198px; /* 固定寬度：3個圖示(62*3) + 2個間距(6*2) */
-    margin-left: auto;
-    margin-right: auto;
-}
-.item { width: 62px; text-align: center; cursor: pointer; border: 2px solid var(--border-color); border-radius: 10px; padding: 4px; transition: 0.2s; background-color: var(--item-bg); flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; user-select: none; }
+.items-row { display: flex; justify-content: center; gap: 4px; margin-bottom: 3px; width: 100%; }
+.item { width: 52px; text-align: center; cursor: pointer; border: 2px solid var(--border-color); border-radius: 8px; padding: 3px 2px; transition: 0.2s; background-color: var(--item-bg); flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; user-select: none; }
 .item:hover { border-color: var(--primary-color); transform: scale(1.05); }
 .item.unlocked { border-color: var(--success-color); background-color: var(--success-bg); }
 .item.season { border-color: var(--season-color); background-color: var(--season-bg); }
 .item.unlocked.season { border-color: var(--success-color); background-color: var(--success-bg); }
-.item img { width: 100%; height: auto; border-radius: 6px; aspect-ratio: 1; object-fit: contain; }
-.item div { font-size: 10px; margin-top: 3px; line-height: 1.2; word-break: break-all; font-weight: 500;}
+.item img { width: 26px; height: 26px; border-radius: 5px; object-fit: contain; margin: 0 auto; }
+.item div { font-size: 9px; margin-top: 1px; line-height: 1.15; word-break: break-all; font-weight: 500; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
 
 /* Toast 提示條 */
 #toastContainer { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1001; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
@@ -662,7 +655,7 @@ rowCount += nonSeasonRows + seasonRows;
         header.className='spirit-header';
         header.textContent = spiritName;
         const spiritNameJa = spiritItems[0].spiritNameJa;
-        if (spiritNameJa && spiritNameJa !== spiritName) { const sub = document.createElement('div'); sub.style.cssText='font-size:12px;color:#888;font-weight:normal;'; sub.textContent = spiritNameJa; header.appendChild(sub); }
+        if (spiritNameJa && spiritNameJa !== spiritName) { const sub = document.createElement('div'); sub.style.cssText='font-size:10px;color:#888;font-weight:normal;line-height:1.2;'; sub.textContent = spiritNameJa; header.appendChild(sub); }
         ancDiv.appendChild(header);
 
         const controlsDiv = document.createElement('div');
@@ -701,14 +694,14 @@ rowCount += nonSeasonRows + seasonRows;
         ancDiv.appendChild(controlsDiv);
 
         const itemsContainer = document.createElement('div');
-        itemsContainer.style.width = '100%';
+        itemsContainer.className = 'levels-grid';
 
         const lvGroups = {};
         for(let lv=1; lv<=6; lv++){ lvGroups[lv] = spiritItems.filter(i=>i.level===lv); }
 
         // 由上往下繪製 (固定從 Lv.6 到 Lv.1)
         [6, 5, 4, 3, 2, 1].forEach(level => {
-            if (maxRowsPerLevel[level] === 0) return; // 這個等級所有先祖都沒有，直接跳過
+            if (!lvGroups[level] || lvGroups[level].length === 0) return; // 这位先祖没有这个等级就整段不画，不留空白
 
             const levelItems = lvGroups[level] || [];
 
@@ -782,28 +775,6 @@ rowCount += nonSeasonRows + seasonRows;
                 // 如果這個先祖沒有這個 Level，把線條和字隱藏，但保留 DOM 結構
                 label.style.visibility = 'hidden';
                 levelRowWrapper.style.borderTopColor = 'transparent';
-            }
-
-            // --- 核心：補齊缺失的行數 (Invisible Padding) ---
-            const paddingRowsNeeded = maxRowsPerLevel[level] - actualRowsRendered;
-            const imgPlaceholder = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==';
-
-            for(let r = 0; r < paddingRowsNeeded; r++) {
-                const emptyRow = document.createElement('div');
-                emptyRow.className = 'items-row';
-                emptyRow.style.visibility = 'hidden'; // 設為隱形
-                emptyRow.style.pointerEvents = 'none'; // 防止誤觸
-
-                // 塞入透明假節點撐開高度
-                emptyRow.innerHTML = `
-                    <div class="item" style="border-color:transparent; background:transparent; box-shadow:none;">
-                        <img src="${imgPlaceholder}">
-                        <div>_</div>
-                        <div>_</div>
-                        <div>_</div>
-                    </div>
-                `;
-                levelRowWrapper.insertBefore(emptyRow, label);
             }
 
             itemsContainer.appendChild(levelRowWrapper);

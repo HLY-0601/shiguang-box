@@ -12,11 +12,12 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.15.2',
+    version: '2026.12.15.3',
     title: { ja: '画面の動きを統一（入場・ボタン反応）', en: 'Unified UI motion (entrances and button feedback)' },
     date: '2026-12-15',
     items: [
       { type: 'improve', ja: '画面を切り替えたときの入場（整页上移・カード stagger・数字カウントアップ）、カードの hover 浮上、ボタンの回弹を強くしました。「動きを減らす」設定の端末では動きません。', en: 'Page entrances (whole-page rise, card stagger, number count-up), card hover lift and button rebound are now much more pronounced. Nothing moves if your device prefers reduced motion.' },
+      { type: 'fix', ja: 'アニメーション用ライブラリの読み込みが遅いとき、画面が一度見えてから入場アニメーションでちらつくことがあったのを直しました。読み込みを待たずにすぐ動き始めます。', en: 'Fixed a flicker where the page could appear once and then restart its entrance animation when the animation library loaded slowly; entrances now start right away.' },
     ],
   },
   {

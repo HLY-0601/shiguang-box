@@ -25,3 +25,8 @@
 - 数字滚动计数：纯数字/百分比叶子元素 0→目标值 900ms（如达成率、件数）。
 - 守 prefers-reduced-motion（样式注入与动画全跳过）、CDN 失败降级 WAAPI；未改颜色 token 与 storage key；缓存 v224→v225，更新日志 2026.12.15.2。
 - 验证：本地 Chromium 首页→落石页切换，入场中途截图可见 stagger 透明度梯度，稳定后正常，无页面报错。
+
+## 闪烁修复（加强版已推 main 17860a5 后）
+- 问题：`animateEnter` 先 await CDN 的 anime.js 再开动画；CDN 慢时内容已完全可见，之后被打回 opacity 0 重新淡入（二次入场闪烁）。每次缓存 bump 后的首次访问都会暴露。
+- 修复：`loadAnime` 加 150ms 超时竞速（`Promise.race`），超时返回 null 走现有 WAAPI 降级立即入场；底层 import 不取消，加载完成后后续路由 race 立即解决、照常使用 anime。
+- `js/motion.js` 补进 service-worker `SHELL_ASSETS`（此前静态 import 却不在清单，原子性缺口）；缓存 v225→v226；更新日志 2026.12.15.2→.3 并加 fix 一条。

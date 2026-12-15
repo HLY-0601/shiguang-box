@@ -29,7 +29,7 @@
    ・ナビゲーションは現行版キャッシュの index.html を返す
      （ルートは # 以降なのでページ自体は常に 1 枚）。
    ================================================================ */
-const CACHE_VERSION = 'v225';
+const CACHE_VERSION = 'v226';
 const CACHE_NAME = 'tai-hub-' + CACHE_VERSION;
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -49,7 +49,7 @@ const SHELL_ASSETS = [
   'js/chrome/settings-modal.js', 'js/chrome/side-panels.js', 'js/chrome/site-dock.js',
   'js/chrome/tools-drawer.js',
   'js/i18n-zh-companion.js', 'js/i18n-zh-extra.js', 'js/i18n-zh-runtime.js', 'js/i18n-zh.js',
-  'js/i18n.js', 'js/icon-sprite.js', 'js/notices.js', 'js/pacific-time.js', 'js/refresh.js',
+  'js/i18n.js', 'js/icon-sprite.js', 'js/motion.js', 'js/notices.js', 'js/pacific-time.js', 'js/refresh.js',
   'js/router-registry.js', 'js/router.js', 'js/sheet-engine.js', 'js/shortcuts.js',
   'js/site-links-data.js', 'js/site-links.js', 'js/sky-data.js', 'js/state.js',
   'js/theme-fx.js', 'js/theme.js',

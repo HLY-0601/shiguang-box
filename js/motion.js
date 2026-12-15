@@ -127,6 +127,11 @@ export function velocityFromHistory(history, windowMs = 80) {
    prefers-reduced-motion では一切動かさない。
    ================================================================ */
 const ANIME_CDN = 'https://cdn.jsdelivr.net/npm/animejs@4/+esm';
+/* CDN を待つ上限。これを超えたら今回は WAAPI で即開始する。
+   待たせ続けると、内容が一度見えた後に opacity 0 へ戻して再入場する
+   「二次入場」のちらつきになる（初回・キャッシュ更新直後に顕著）。
+   下層の import 自体は続くので、読み込み終われば次のルートから anime を使う。 */
+const ANIME_WAIT_MS = 150;
 let animePromise = null;
 export function prefersReducedMotion() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
@@ -137,7 +142,11 @@ function loadAnime() {
       .then((m) => m.animate || m.default?.animate || null)
       .catch(() => null);
   }
-  return animePromise;
+  // 既に読み込み済みなら race は即解決し、タイマーは発火前に捨てられる。
+  return Promise.race([
+    animePromise,
+    new Promise((resolve) => setTimeout(() => resolve(null), ANIME_WAIT_MS)),
+  ]);
 }
 /** hover 系の常駐スタイルを一度だけ注入（色 token は使わず影・変位のみ）。 */
 let styleInjected = false;

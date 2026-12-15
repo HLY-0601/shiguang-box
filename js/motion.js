@@ -139,43 +139,103 @@ function loadAnime() {
   }
   return animePromise;
 }
-/** ルート切替後の入場：直下要素を stagger で fade+rise。 */
+/** hover 系の常駐スタイルを一度だけ注入（色 token は使わず影・変位のみ）。 */
+let styleInjected = false;
+function injectMotionStyles() {
+  if (styleInjected || prefersReducedMotion()) return;
+  styleInjected = true;
+  const st = document.createElement('style');
+  st.id = 'motion-layer-styles';
+  st.textContent = `
+@media (hover:hover) and (prefers-reduced-motion: no-preference) {
+  #app-root .card, #app-root [class*="-card"], #app-root [class*="tile"] {
+    transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease;
+  }
+  #app-root .card:hover, #app-root [class*="-card"]:hover, #app-root [class*="tile"]:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 34px rgba(30,27,75,.20), 0 3px 10px rgba(30,27,75,.12);
+  }
+  aside a, aside button, nav a, nav button, .dock-tools a, .dock-tools button {
+    transition: transform .28s cubic-bezier(.22,1,.36,1), background-color .28s ease;
+  }
+  aside a:hover, aside button:hover, nav a:hover, nav button:hover,
+  .dock-tools a:hover, .dock-tools button:hover { transform: translateX(7px); }
+  button, [role="button"] { transition: transform .18s ease, box-shadow .25s ease; }
+  button:hover, [role="button"]:hover { transform: translateY(-1px); }
+}`;
+  document.head.appendChild(st);
+}
+/** 数字だけの表示（達成率・件数等）を 0 から数え上げる。 */
+function countUp(root) {
+  const els = [...root.querySelectorAll('*')].filter((el) =>
+    !el.children.length && /^\d{1,6}(\.\d+)?%?$/.test(el.textContent.trim())).slice(0, 40);
+  for (const el of els) {
+    const raw = el.textContent.trim();
+    const pct = raw.endsWith('%');
+    const target = parseFloat(raw);
+    if (!isFinite(target) || target === 0) continue;
+    const dec = (raw.split('.')[1] || '').replace('%', '').length;
+    const t0 = performance.now(), dur = 900;
+    const step = (now) => {
+      if (!el.isConnected) return;
+      const k = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = (target * eased).toFixed(dec) + (pct ? '%' : '');
+      if (k < 1) requestAnimationFrame(step);
+      else el.textContent = raw;
+    };
+    requestAnimationFrame(step);
+  }
+}
+/** ルート切替後の入場：整页淡入上移 + 子要素 stagger（幅度加大版）。 */
 export async function animateEnter(root) {
   if (!root || prefersReducedMotion()) return;
-  const targets = [...root.children].slice(0, 24);
+  injectMotionStyles();
+  const targets = [...root.querySelectorAll(':scope > *, :scope > * > *')].slice(0, 36);
   if (!targets.length) return;
+  countUp(root);
   const animate = await loadAnime();
   if (!root.isConnected) return;
   if (animate) {
     try {
+      animate(root, { opacity: [0, 1], translateY: [36, 0], scale: [.985, 1], duration: 620, ease: 'outCubic' });
       animate(targets, {
-        opacity: [0, 1], translateY: [14, 0],
-        duration: 420, delay: (el, i) => i * 45, ease: 'outCubic',
+        opacity: [0, 1], translateY: [34, 0], scale: [.97, 1],
+        duration: 680, delay: (el, i) => 60 + i * 65, ease: 'outBack(1.4)',
       });
       return;
     } catch { /* WAAPI へ */ }
   }
+  try {
+    root.animate(
+      [{ opacity: 0, transform: 'translateY(36px) scale(.985)' }, { opacity: 1, transform: 'none' }],
+      { duration: 620, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+  } catch { /* noop */ }
   targets.forEach((el, i) => {
     try {
       el.animate(
-        [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 420, delay: i * 45, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' },
+        [{ opacity: 0, transform: 'translateY(34px) scale(.97)' },
+         { opacity: 1, transform: 'translateY(-3px) scale(1.005)', offset: .7 },
+         { opacity: 1, transform: 'none' }],
+        { duration: 680, delay: 60 + i * 65, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' },
       );
     } catch { /* 無アニメで通常表示 */ }
   });
 }
-/** ボタン押下 feedback（委譲・一度だけ登録）。 */
+/** ボタン押下 feedback：深く沈んで回弹（委譲・一度だけ登録）。 */
 let feedbackBound = false;
 export function initButtonFeedback() {
   if (feedbackBound || prefersReducedMotion()) return;
   feedbackBound = true;
+  injectMotionStyles();
   document.addEventListener('pointerdown', (e) => {
     const btn = e.target.closest?.('button, [role="button"], a.card, .dock-item');
     if (!btn || btn.disabled) return;
     try {
       btn.animate(
-        [{ transform: 'scale(1)' }, { transform: 'scale(.96)' }, { transform: 'scale(1)' }],
-        { duration: 220, easing: 'ease-out' },
+        [{ transform: 'scale(1)' }, { transform: 'scale(.90)', offset: .35 },
+         { transform: 'scale(1.05)', offset: .7 }, { transform: 'scale(1)' }],
+        { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' },
       );
     } catch { /* noop */ }
   }, { passive: true });

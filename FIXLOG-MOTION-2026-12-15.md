@@ -17,3 +17,11 @@
 - CDN 失败自动降级 WAAPI，再失败无动画正常显示；`prefers-reduced-motion` 时完全不动。
 - `js/router.js` mount 成功后调用 animateEnter；`js/app.js` 注册按钮反馈。
 - 未改颜色 token 与 storage key；缓存 v223→v224；更新日志 2026.12.15。
+
+## 加强版（用户反馈「没什么区别」后）
+- 路由切换整页过渡：opacity 0→1、translateY 36→0、scale .985→1，620ms。
+- 卡片 stagger：范围扩到二级子元素（最多 36 个），translateY 34→0、scale .97→1、outBack 回弹，680ms、间隔 65ms。
+- 卡片 hover 上浮 5px + 阴影；侧栏/导航菜单项 hover 右移 7px；按钮 hover 微上浮、按压 scale .90→1.05 回弹。
+- 数字滚动计数：纯数字/百分比叶子元素 0→目标值 900ms（如达成率、件数）。
+- 守 prefers-reduced-motion（样式注入与动画全跳过）、CDN 失败降级 WAAPI；未改颜色 token 与 storage key；缓存 v224→v225，更新日志 2026.12.15.2。
+- 验证：本地 Chromium 首页→落石页切换，入场中途截图可见 stagger 透明度梯度，稳定后正常，无页面报错。

@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.15.7',
+    version: '2026.12.15.8',
     title: { ja: '画面の動きを統一（入場・ボタン反応）', en: 'Unified UI motion (entrances and button feedback)' },
     date: '2026-12-15',
     items: [
+      { type: 'improve', ja: 'フレンドツリーが計画ツールになりました。ノードを押して解放済みにでき、好感度は「火付け+1／ハート+5／ギフト+10」で加算、手持ちキャンドルが残りを相殺し、全解放プレビューも切り替えられます。季節精霊計算機は陪伴好感度の+1日／+7日ボタンと、解放できないときに不足分を表示するようになりました。', en: 'The Friendship Tree is now a planner: tap nodes to mark them unlocked, add affection with Light +1 / Heart +5 / Gift pack +10, let your candle stock offset the remainder, and toggle a preview of everything unlocked. The Season Spirit Calculator gained +1d / +7d companion-affection buttons and now shows how much affection you are short when a node cannot unlock yet.', route: 'friendship-tree' },
       { type: 'improve', ja: 'サイト名を「Voidborn」に変更しました。アドレスと保存データはそのままです。', en: 'The site is now called Voidborn. The address and your saved data are unchanged.' },
       { type: 'improve', ja: '画面を切り替えたときの入場（整页上移・カード stagger・数字カウントアップ）、カードの hover 浮上、ボタンの回弹を強くしました。「動きを減らす」設定の端末では動きません。', en: 'Page entrances (whole-page rise, card stagger, number count-up), card hover lift and button rebound are now much more pronounced. Nothing moves if your device prefers reduced motion.' },
       { type: 'fix', ja: '精霊ツリーの詳細を開いたとき、前回下までスクロールした位置のまま始まってツリーが見えないことがあったのを直しました。開くたびに必ず先頭から表示します。', en: 'Fixed spirit-tree details sometimes opening at the scroll position where you last left them, with the tree off-screen; they now always open at the top.', route: 'spirit-catalog' },

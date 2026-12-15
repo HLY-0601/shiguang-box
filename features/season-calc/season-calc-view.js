@@ -190,6 +190,7 @@ function onClick(e) {
   if (el.id === 'sc-import') return root().querySelector('#sc-import-file').click();
   if (act === 'item') return toggleItem(el.dataset.key);
   if (act === 'add-exp') return addExp(el.dataset.spirit);
+  if (act === 'add-exp-days') return addExpDays(el.dataset.spirit, parseInt(el.dataset.days, 10) || 1);
   if (act === 'reset-spirit') return resetSpirit(el.dataset.spirit);
 }
 function onChange(e) {
@@ -554,6 +555,15 @@ function renderSpiritCard(container, spiritKey, spiritItems, totals, maxRowsPerL
     btnAdd.dataset.act = 'add-exp';
     btnAdd.dataset.spirit = spiritKey;
     actionRow.append(input, btnAdd);
+    [1, 7].forEach(d => {
+      const b = document.createElement('button');
+      b.className = 'fun-btn small';
+      b.textContent = t(d === 1 ? 'addDay1' : 'addDay7');
+      b.dataset.act = 'add-exp-days';
+      b.dataset.spirit = spiritKey;
+      b.dataset.days = String(d);
+      actionRow.appendChild(b);
+    });
     controls.appendChild(actionRow);
   }
 
@@ -706,6 +716,16 @@ function renderFooter(anc, spiritKey, spiritItems, totals) {
   expLine.textContent = `${t('totalExp')} ${Math.round(totalExp)}`;
   footer.appendChild(expLine);
 
+  const levelsExp = calcSpiritLevels(spiritItems);
+  const maxLv = calcMaxLevel(spiritKey, spiritItems);
+  if (levelsExp[maxLv + 1] !== undefined) {
+    const short = Math.max(0, Math.ceil(levelsExp[maxLv + 1] - totalExp));
+    if (short > 0) {
+      const nl = document.createElement('div');
+      nl.textContent = `${t('nextTier')} ${short}`;
+      footer.appendChild(nl);
+    }
+  }
   const sp = SPIRITS_DATA[currentSeason] && SPIRITS_DATA[currentSeason].spirits[spiritItems[0].spiritCode];
   if (sp && sp.tier) {
     const tierLine = document.createElement('div');
@@ -755,8 +775,17 @@ function toggleItem(key) {
     saveState();
     updateUI();
   } else {
-    toast(`${t('errReq')} ${item.spiritName} (Lv.${item.level})。${t('errReq2')} ${calcSpiritLevels(spiritItems)[item.level] || '??'}`);
+    const need = calcSpiritLevels(spiritItems)[item.level];
+    const cur = calcSpiritCurrentExp(item.spiritKey, spiritItems);
+    const short = Number.isFinite(need) ? Math.max(0, Math.ceil(need - cur)) : null;
+    toast(`${t('errReq')} ${item.spiritName} (Lv.${item.level})。${t('errReq2')} ${need ?? '??'}${short !== null ? `，${t('errShort')} ${short}` : ''}`);
   }
+}
+
+function addExpDays(spiritKey, days) {
+  spiritExpMap[spiritKey] = (spiritExpMap[spiritKey] || 0) + days * EXP_PER_ITEM;
+  saveState();
+  updateUI();
 }
 
 function addExp(spiritKey) {

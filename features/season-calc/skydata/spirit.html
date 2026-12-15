@@ -691,7 +691,9 @@ rowCount += nonSeasonRows + seasonRows;
         controlsDiv.appendChild(inputGroup);
         controlsDiv.appendChild(actionRow);
         controlsDiv.appendChild(btnReset);
-        ancDiv.appendChild(controlsDiv);
+        // 好感度が付くノードが無い精霊（常駐・再訪済み・案内人など）は陪伴好感度の操作自体が不要。
+        // 未再訪シーズンの精霊だけ出す（常駐と同じ並び・費用表記に揃える）。
+        if (spiritItems.some(i => (parseFloat(i.exp) || 0) > 0)) ancDiv.appendChild(controlsDiv);
 
         const itemsContainer = document.createElement('div');
         itemsContainer.className = 'levels-grid';
@@ -788,11 +790,28 @@ rowCount += nonSeasonRows + seasonRows;
 
         const footer = document.createElement('div');
         footer.className='spirit-footer';
-        footer.innerHTML = `<b>${t.t1}</b> ${spiritTotalRequiredCost} <br> <b>${t.t2}</b> ${Math.round(totalspiritExp * 100) / 100}<br><b>${t.t3}</b> ${fmtCur(t, spT.byCur)}`;
+        const extraTotals = extraCostTotals(spiritItems);
+        const extraText = Object.keys(extraTotals).map(sym => `${sym} ${extraTotals[sym]}`).join(' / ');
+        const hasExp = spiritItems.some(i => (parseFloat(i.exp) || 0) > 0);
+        footer.innerHTML = `<b>${t.t1}</b> ${spiritTotalRequiredCost}${extraText ? ' / ' + extraText : ''} <br>${hasExp ? `<b>${t.t2}</b> ${Math.round(totalspiritExp * 100) / 100}<br>` : ''}<b>${t.t3}</b> ${fmtCur(t, spT.byCur)}`;
         ancDiv.appendChild(footer);
 
         container.appendChild(ancDiv);
     });
+}
+
+// ノード名末尾の通貨表記（♥N=ハート、✦N=昇華キャンドル、季心N=シーズンハート、🎟N=イベント通貨）を
+// 名前から切り離す。名前は1行省略表示なので、末尾に付けたままだと長い名前で通貨が隠れてしまう。
+// 常駐・再訪済み・未再訪シーズンのどれでも、費用は費用行に全部出す。
+function splitCostSuffix(nm){
+    const extra = [];
+    const name = String(nm || '').replace(/\s*(♥|✦|季心|🎟)(\d+)\s*$/, (m, sym, n) => { extra.push({ sym, n: parseInt(n, 10) }); return ''; });
+    return { name: name.trim(), extra };
+}
+function extraCostTotals(spiritItems){
+    const totals = {};
+    spiritItems.forEach(i => splitCostSuffix(i.nm).extra.forEach(e => { totals[e.sym] = (totals[e.sym] || 0) + e.n; }));
+    return totals;
 }
 
 function createItemDiv(item, spiritItems, spiritKey, t){
@@ -803,11 +822,16 @@ function createItemDiv(item, spiritItems, spiritKey, t){
 
     const placeholder = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2RkZCIvPjxwYXRoIGQ9Ik0yNSAxNWwtMTAgMTBoMjB6IiBmaWxsPSIjOTk5Ii8+PC9zdmc+';
 
+    const split = splitCostSuffix(item.nm);
+    const costParts = [];
+    if (item.cst > 0 || split.extra.length === 0) costParts.push(`${item.cur === 'sc' ? t.cstSeason : t.cst}: ${item.cst}`);
+    split.extra.forEach(e => costParts.push(`${e.sym}${e.n}`));
+    div.title = item.nm;
     div.innerHTML=`
         <img class="item-img" src="${item.image || placeholder}" onerror="this.src='${placeholder}'">
-        <div>${item.nm}</div>
-        <div>${item.cur === 'sc' ? t.cstSeason : t.cst}: ${item.cst}</div>
-        <div>${t.exp}: ${item.exp}</div>
+        <div>${split.name}</div>
+        <div>${costParts.join(' · ')}</div>
+        ${item.exp > 0 ? `<div>${t.exp}: ${item.exp}</div>` : ''}
     `;
 
     div.addEventListener('click', ()=>{

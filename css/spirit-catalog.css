@@ -276,16 +276,16 @@
 .spirit-catalog-view .tree-node-wrap { position: absolute; display: flex; flex-direction: column; align-items: center; }
 .spirit-catalog-view .tree-node-circle-holder { position: relative; }
 .spirit-catalog-view .tree-node {
-  width: calc(40px * var(--tree-scale, 1)); height: calc(40px * var(--tree-scale, 1)); border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.35);
+  width: calc(46px * var(--tree-scale, 1)); height: calc(46px * var(--tree-scale, 1)); border-radius: 50%; background: radial-gradient(120% 120% at 50% 30%, #3a4753 0%, #1c262f 72%); border: 2px solid rgba(255,255,255,0.55);
   display: flex; align-items: center; justify-content: center; font-size: calc(18px * var(--tree-scale, 1)); flex-shrink: 0;
   box-shadow: 0 1px 3px rgba(0,0,0,0.2); cursor: pointer; font-family: inherit; padding: 0; color: #fff;
 }
-.spirit-catalog-view .tree-node.checked { background: rgba(120,200,120,0.35); border-color: rgba(160,230,160,0.9); color: #fff; }
+.spirit-catalog-view .tree-node.checked { background: radial-gradient(120% 120% at 50% 30%, #2f6b4a 0%, #1d4530 72%); border-color: rgba(160,230,160,0.9); color: #fff; }
 .spirit-catalog-view .tree-node.next-available { border-color: #ffd97a; box-shadow: 0 0 0 3px rgba(255,217,122,0.35), 0 1px 3px rgba(0,0,0,0.2); }
 .spirit-catalog-view .tree-node-excluded { opacity: 0.45; border-style: dashed; cursor: default; box-shadow: none; }
 .spirit-catalog-view .tree-node-icon { line-height: 1; display: flex; align-items: center; justify-content: center; }
-.spirit-catalog-view .tree-node-icon svg { width: calc(22px * var(--tree-scale, 1)); height: calc(22px * var(--tree-scale, 1)); }
-.spirit-catalog-view .tree-node-icon img { width: calc(26px * var(--tree-scale, 1)); height: calc(26px * var(--tree-scale, 1)); object-fit: contain; }
+.spirit-catalog-view .tree-node-icon svg { width: calc(31px * var(--tree-scale, 1)); height: calc(31px * var(--tree-scale, 1)); color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+.spirit-catalog-view .tree-node-icon img { width: calc(37px * var(--tree-scale, 1)); height: calc(37px * var(--tree-scale, 1)); object-fit: contain; filter: saturate(1.2) contrast(1.12) drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
 .spirit-catalog-view .tree-node-tier-badge {
   position: absolute; top: -6px; left: -6px; font-size: calc(9px * var(--tree-scale, 1));
   font-weight: 800; padding: 1px 5px; border-radius: 999px; line-height: 1.4;
@@ -389,7 +389,7 @@
 .spirit-catalog-view .planter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 6px; }
 .spirit-catalog-view .planter-item { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .spirit-catalog-view .planter-item .tree-node-circle-holder { display: flex; justify-content: center; }
-.spirit-catalog-view .planter-item .tree-node-planter { background: rgba(0,0,0,0.05); border-color: var(--sc-sep); opacity: 1; box-shadow: none; }
+.spirit-catalog-view .planter-item .tree-node-planter { background: radial-gradient(120% 120% at 50% 30%, #3a4753 0%, #1c262f 72%); border-color: var(--sc-sep); opacity: 1; box-shadow: none; }
 [data-theme="dark"] .spirit-catalog-view .planter-item .tree-node-planter { background: rgba(255,255,255,0.08); }
 .spirit-catalog-view .planter-item .tree-node-label { display: block !important; position: static; font-size: 11.5px; color: var(--sc-text); margin-top: 6px; line-height: 1.25; }
 .spirit-catalog-view .planter-item .tree-node-cost { position: static !important; display: flex !important; justify-content: center; gap: 3px; margin-top: 4px; }
@@ -466,14 +466,14 @@
 .spirit-catalog-view .tier-grid-row { border-top: 1px solid rgba(255,255,255,0.45); padding-top: 8px; margin-bottom: 2px; }
 .spirit-catalog-view .tier-grid-row:first-of-type { border-top: none; }
 .spirit-catalog-view .tier-grid-row .tree-node {
-  width: 48px; height: 48px; border-radius: 12px;
-  background: #1b2025; border: 1.5px solid rgba(255,255,255,0.14);
+  width: 58px; height: 58px; border-radius: 14px;
+  background: radial-gradient(120% 120% at 50% 30%, #3a4753 0%, #161f27 72%); border: 1.5px solid rgba(255,255,255,0.4);
   box-shadow: 0 3px 8px rgba(0,0,0,0.45);
 }
-.spirit-catalog-view .tier-grid-row .tree-node.checked { background: #274435; border-color: rgba(160,230,160,0.85); }
+.spirit-catalog-view .tier-grid-row .tree-node.checked { background: radial-gradient(120% 120% at 50% 30%, #2f6b4a 0%, #1d4530 72%); border-color: rgba(160,230,160,0.85); }
 .spirit-catalog-view .tier-grid-row .tree-node.next-available { border-color: #ffd97a; box-shadow: 0 0 0 2px rgba(255,217,122,0.5), 0 3px 8px rgba(0,0,0,0.45); }
-.spirit-catalog-view .tier-grid-row .tree-node-icon img { width: 34px; height: 34px; }
-.spirit-catalog-view .tier-grid-row .tree-node-icon svg { width: 27px; height: 27px; color: #fff; }
+.spirit-catalog-view .tier-grid-row .tree-node-icon img { width: 48px; height: 48px; }
+.spirit-catalog-view .tier-grid-row .tree-node-icon svg { width: 38px; height: 38px; color: #fff; }
 .spirit-catalog-view .tier-grid-row .tree-node-label { color: rgba(255,255,255,0.75); }
 .spirit-catalog-view .tier-grid-row .tree-node-cost { margin-top: -14px; position: relative; z-index: 2; }
 .spirit-catalog-view .tier-grid-row .tree-node-cost .cost-chip {
@@ -494,7 +494,7 @@
 .spirit-catalog-view .tier-grid-row .tree-node-wrap { position: relative; }
 .spirit-catalog-view .tier-grid-row .tree-node-cost {
   position: absolute; left: 50%; transform: translateX(-50%);
-  top: 32px; margin-top: 0; pointer-events: none;
+  top: 43px; margin-top: 0; pointer-events: none;
 }
 
 /* 背景去掉：面板透明，文字回主题色 */

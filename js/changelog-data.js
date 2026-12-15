@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.15.19',
+    version: '2026.12.15.20',
     title: { ja: '画面の動きを統一（入場・ボタン反応）', en: 'Unified UI motion (entrances and button feedback)' },
     date: '2026-12-15',
     items: [
+      { type: 'improve', ja: '精霊ツリーと季節精霊計算機のノードの動作・アイテムアイコンを大きくし、濃い色の台座を敷いて見やすくしました。白っぽいアイコンも背景に沈みません。', en: 'Emote and item icons on spirit-tree and calculator nodes are now much larger, set on a dark plate so pale icons no longer wash out against the background.', route: 'spirit-catalog' },
       { type: 'fix', ja: '更新は強制適用になりました。新版を公開したら、開いている画面も次に表示・フォーカスした時点で即座に新版へ切り替わり、古いキャッシュのまま残りません。', en: 'Updates are now forced: once a new version is published, open pages switch to it immediately the next time they are shown or focused, instead of staying on a stale cache.' },
       { type: 'improve', ja: '再訪精霊データベースの精霊一覧を、横長の行から縦向きカードの多列グリッドに変えました。来訪中・次回の精霊も同じ並びで、名前や来訪履歴は折り返して全部表示します。', en: 'Spirit lists in the Revisit Spirit Database are now a multi-column grid of vertical cards instead of wide horizontal rows, including ongoing and upcoming visits; names and visit history wrap in full.', route: 'tai-revisit' },
       { type: 'improve', ja: '季節精霊計算機のノードを詰めました。カードとアイコンを小さくし、精霊ごとに無い段や行揃えの空白を描かなくなったので、一体の精霊が一画面に収まります。', en: 'The spirit calculator nodes are compact now: smaller cards and icons, and empty tiers or alignment padding are no longer drawn, so one spirit fits on one screen.', route: 'season-calc' },

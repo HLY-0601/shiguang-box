@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.15.21',
+    version: '2026.12.15.22',
     title: { ja: '画面の動きを統一（入場・ボタン反応）', en: 'Unified UI motion (entrances and button feedback)' },
     date: '2026-12-15',
     items: [
+      { type: 'fix', ja: '季節精霊計算機を全件点検しました。Lv.6 のノードが好感度を満たしても解放できなかったのを直し、イベント通貨で買うノードには必要なイベント通貨数を表示するようにしました。', en: 'Audited the whole spirit calculator: Lv.6 nodes can now unlock once affection is met (they never could), and nodes bought with event currency now show how much event currency they need.', route: 'season-calc' },
       { type: 'fix', ja: '季節精霊計算機のノードアイコンを直しました。動作ノードにはその動作のアイコン、アイテムノードにはアイテムの画像が出ます（以前は多くがハートの画像になっていました）。ハート／シーズンハートのノードだけ通貨アイコンです。', en: 'Fixed calculator node icons: emote nodes now show their emote icon and item nodes their item image (many previously showed a heart). Only heart and season-heart nodes show currency icons.', route: 'season-calc' },
       { type: 'improve', ja: '精霊ツリーと季節精霊計算機のノードの動作・アイテムアイコンを大きくし、濃い色の台座を敷いて見やすくしました。白っぽいアイコンも背景に沈みません。', en: 'Emote and item icons on spirit-tree and calculator nodes are now much larger, set on a dark plate so pale icons no longer wash out against the background.', route: 'spirit-catalog' },
       { type: 'fix', ja: '更新は強制適用になりました。新版を公開したら、開いている画面も次に表示・フォーカスした時点で即座に新版へ切り替わり、古いキャッシュのまま残りません。', en: 'Updates are now forced: once a new version is published, open pages switch to it immediately the next time they are shown or focused, instead of staying on a stale cache.' },

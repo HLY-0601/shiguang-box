@@ -543,7 +543,7 @@ function calcTotals(){
 
 function calcspiritLevels(spiritItems){
     const levelsExp = {};
-    for(let lv=2; lv<=5; lv++){
+    for(let lv=2; lv<=6; lv++){
         const prevItems = spiritItems.filter(i=>i.level<lv);
         const cumExp = prevItems.reduce((sum,i)=>sum+(parseFloat(i.exp)||0),0);
         levelsExp[lv]=cumExp;
@@ -560,7 +560,7 @@ function calcMaxLevel(spiritKey, spiritItems){
     const levelsExp = calcspiritLevels(spiritItems);
     const currentTotalExp = calcspiritCurrentExp(spiritKey, spiritItems); 
     let maxLevel=1;
-    for(let lv=2; lv<=5; lv++){
+    for(let lv=2; lv<=6; lv++){
         if(currentTotalExp >= levelsExp[lv]) maxLevel=lv; 
         else break;
     }

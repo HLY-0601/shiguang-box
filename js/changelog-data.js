@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.15.14',
+    version: '2026.12.15.15',
     title: { ja: '画面の動きを統一（入場・ボタン反応）', en: 'Unified UI motion (entrances and button feedback)' },
     date: '2026-12-15',
     items: [
+      { type: 'fix', ja: '季節精霊計算機の費用の数え方を直しました。常駐精霊は現在の価格、まだ再訪していない季節精霊はシーズン中の価格（季節キャンドル）、再訪済みの精霊は再訪時の価格（通常キャンドルなど）で計算し、合計もキャンドルと季節キャンドルを分けて表示します。', en: 'Fixed how the spirit calculator prices spirits: regular spirits use current prices, season spirits that have not returned yet use their in-season prices (season candles), and spirits that have already returned use their returning prices (regular candles and so on). Totals now show candles and season candles separately.', route: 'season-calc' },
       { type: 'improve', ja: '精霊ツリーの節点の縦間隔と下の余白を詰めて、一画面で見やすくしました。季節精霊計算機の高さも画面に合わせて下の空白をなくしました。', en: 'Spirit trees are more compact with tighter node spacing and less empty space below, and the spirit calculator now fits the screen height with no blank area underneath.', route: 'spirit-catalog' },
       { type: 'improve', ja: 'プランナーの「再訪精霊」タブを、全240精霊の季節精霊計算機に差し替えました。', en: 'The planner’s Returning Spirits tab is now the 240-spirit calculator.', route: 'planner' },
       { type: 'fix', ja: '新しいバージョンを公開しても、開きっぱなしの画面や古いキャッシュのせいで旧版のまま表示されることがあったのを直しました。開くたび・30分ごと・画面に戻るたびに更新を確認し、新版があれば自動で切り替わります。', en: 'Fixed new releases sometimes not showing up because of a long-open tab or a stale cache. The site now checks for updates on open, every 30 minutes and whenever you return to the tab, and switches to the new version automatically.' },

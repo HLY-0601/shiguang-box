@@ -196,9 +196,9 @@ button:active, .btn-secondary:active { transform: translateY(0); }
 
 <script>
 const uiDict = {
-    'zh-hant': { langLabel: '語言', title: '季節先祖解鎖計算器', home: '🏠 首頁', addProf: '➕ 新增方案', delProf: '刪除', t1: '總需求季蠟:', t2: '總好感度:', t3: '目前已花:', t4: '還需天數:', resetSeason: '重置當前季節', compExp: '陪伴好感度', resetSpirit: '重置進度', cst: '季蠟', exp: '好感', profPrompt: '請輸入自定義解鎖方案名稱：', errReq: '你還不能解鎖', errReq2: '需要總好感度達到', export: '📥 匯出', import: '📤 匯入', addExp: '增加' },
-    'zh': { langLabel: '语言', title: '季节先祖解锁计算器', home: '🏠 首页', addProf: '➕ 新增方案', delProf: '删除', t1: '总需求季蜡:', t2: '总好感度:', t3: '目前已花:', t4: '还需天数:', resetSeason: '重置当前季节', compExp: '陪伴好感度', resetSpirit: '重置进度', cst: '季蜡', exp: '好感', profPrompt: '请输入自定义解锁方案名称：', errReq: '你还不能解锁', errReq2: '需要总好感度达到', export: '📥 导出', import: '📤 导入', addExp: '增加' },
-    'en': { langLabel: 'Lang', title: 'Season Spirit Calculator', home: '🏠 Home', addProf: '➕ Add Profile', delProf: 'Delete', t1: 'Req. Candles:', t2: 'Total Affection:', t3: 'Spent:', t4: 'Days Left:', resetSeason: 'Reset Season', compExp: 'Companion Aff.', resetSpirit: 'Reset Progress', cst: 'Cost', exp: 'Aff.', profPrompt: 'Enter profile name:', errReq: 'Cannot unlock', errReq2: 'Requires total affection:', export: '📥 Export', import: '📤 Import', addExp: 'Add' }
+    'zh-hant': { langLabel: '語言', title: '季節先祖解鎖計算器', home: '🏠 首頁', addProf: '➕ 新增方案', delProf: '刪除', t1: '總需求:', candle: '蠟燭', seasonCandle: '季蠟', t2: '總好感度:', t3: '目前已花:', t4: '還需天數:', resetSeason: '重置當前季節', compExp: '陪伴好感度', resetSpirit: '重置進度', cst: '蠟燭', cstSeason: '季蠟', exp: '好感', profPrompt: '請輸入自定義解鎖方案名稱：', errReq: '你還不能解鎖', errReq2: '需要總好感度達到', export: '📥 匯出', import: '📤 匯入', addExp: '增加' },
+    'zh': { langLabel: '语言', title: '季节先祖解锁计算器', home: '🏠 首页', addProf: '➕ 新增方案', delProf: '删除', t1: '总需求:', candle: '蜡烛', seasonCandle: '季蜡', t2: '总好感度:', t3: '目前已花:', t4: '还需天数:', resetSeason: '重置当前季节', compExp: '陪伴好感度', resetSpirit: '重置进度', cst: '蜡烛', cstSeason: '季蜡', exp: '好感', profPrompt: '请输入自定义解锁方案名称：', errReq: '你还不能解锁', errReq2: '需要总好感度达到', export: '📥 导出', import: '📤 导入', addExp: '增加' },
+    'en': { langLabel: 'Lang', title: 'Season Spirit Calculator', home: '🏠 Home', addProf: '➕ Add Profile', delProf: 'Delete', t1: 'Required:', candle: 'Candles', seasonCandle: 'Season Candles', t2: 'Total Affection:', t3: 'Spent:', t4: 'Days Left:', resetSeason: 'Reset Season', compExp: 'Companion Aff.', resetSpirit: 'Reset Progress', cst: 'Candles', cstSeason: 'Season Candles', exp: 'Aff.', profPrompt: 'Enter profile name:', errReq: 'Cannot unlock', errReq2: 'Requires total affection:', export: '📥 Export', import: '📤 Import', addExp: 'Add' }
 };
 
 const versionData = [
@@ -249,6 +249,7 @@ let items = [];
 let spiritExpMap = {}; 
 const EXP_PER_ITEM = 1; 
 let totalRequiredCandle = 0;
+let totalRequiredByCur = { c: 0, sc: 0 };
 
 let spiritProfiles = JSON.parse(localStorage.getItem('spiritProfiles')) || [{ id: 'spirit_default', name: '預設方案 / Default' }];
 let currentProfileId = localStorage.getItem('currentSpiritProfileId') || spiritProfiles[0].id;
@@ -423,6 +424,7 @@ function loadSeasonData() {
     items = [];
     spiritExpMap = JSON.parse(localStorage.getItem(`${currentProfileId}_spiritExpMap`) || '{}');
     totalRequiredCandle = 0;
+    totalRequiredByCur = { c: 0, sc: 0 };
     const spiritDataMap = {};
     const seasonData = allSeasonsData[currentSeason];
 
@@ -440,6 +442,7 @@ function loadSeasonData() {
             item.key = `season_data_s${spiritIndex}_lv${item.level}_i${itemIndex}`;
             items.push(item);
             totalRequiredCandle += (parseFloat(item.cst) || 0);
+            totalRequiredByCur[item.cur === 'sc' ? 'sc' : 'c'] += (parseFloat(item.cst) || 0);
         });
     });
 
@@ -491,25 +494,37 @@ function importData(event) {
     reader.readAsText(file);
 }
 
+function fmtCur(t, byCur){
+    const parts = [];
+    if(byCur.c) parts.push(`${t.candle} ${byCur.c}`);
+    if(byCur.sc) parts.push(`${t.seasonCandle} ${byCur.sc}`);
+    return parts.length ? parts.join(' / ') : '0';
+}
 function calcTotals(){
     let totalExp=0, totalCandle=0;
+    const spentByCur = { c: 0, sc: 0 };
     const spiritTotals={};
     const spiritRequiredCandles = {};
+    const spiritRequiredByCur = {};
 
     items.forEach(i=>{
         const c = parseFloat(i.cst)||0;
+        const cur = i.cur === 'sc' ? 'sc' : 'c';
         if(!spiritRequiredCandles[i.spiritKey]) spiritRequiredCandles[i.spiritKey] = 0;
         spiritRequiredCandles[i.spiritKey] += c;
+        if(!spiritRequiredByCur[i.spiritKey]) spiritRequiredByCur[i.spiritKey] = { c: 0, sc: 0 };
+        spiritRequiredByCur[i.spiritKey][cur] += c;
 
         if(i.unlocked){
             const e = parseFloat(i.exp)||0;
-            totalExp+=e; totalCandle+=c;
-            if(!spiritTotals[i.spiritKey]) spiritTotals[i.spiritKey]={exp:0,cst:0};
+            totalExp+=e; totalCandle+=c; spentByCur[cur] += c;
+            if(!spiritTotals[i.spiritKey]) spiritTotals[i.spiritKey]={exp:0,cst:0,byCur:{c:0,sc:0}};
             spiritTotals[i.spiritKey].exp+=e;
             spiritTotals[i.spiritKey].cst+=c;
+            spiritTotals[i.spiritKey].byCur[cur]+=c;
         }
     });
-    return {totalExp,totalCandle,spiritTotals, spiritRequiredCandles};
+    return {totalExp,totalCandle,spentByCur,spiritTotals, spiritRequiredCandles, spiritRequiredByCur};
 }
 
 function calcspiritLevels(spiritItems){
@@ -555,12 +570,12 @@ function updateUI(){
     container.innerHTML='';
 
     const totals = calcTotals();
-    const days = calcDaysRequired(totals.totalCandle, totalRequiredCandle);
+    const days = calcDaysRequired(totals.spentByCur.sc, totalRequiredByCur.sc);
 
     document.getElementById('daysRequired').textContent = days;
     document.getElementById('totalExp').textContent = Math.round(totals.totalExp * 100) / 100;
-    document.getElementById('totalCandle').textContent = totals.totalCandle;
-    document.getElementById('totalRequiredCandle').textContent = totalRequiredCandle;
+    document.getElementById('totalCandle').textContent = fmtCur(t, totals.spentByCur);
+    document.getElementById('totalRequiredCandle').textContent = fmtCur(t, totalRequiredByCur);
 
     let percent = totalRequiredCandle === 0 ? 0 : (totals.totalCandle / totalRequiredCandle) * 100;
     document.getElementById('seasonProgressBar').style.width = `${percent}%`;
@@ -776,12 +791,12 @@ rowCount += nonSeasonRows + seasonRows;
         ancDiv.appendChild(itemsContainer);
 
         const totalspiritExp = calcspiritCurrentExp(spiritKey, spiritItems);
-        const spT = totals.spiritTotals[spiritKey]||{exp:0,cst:0}
-        const spiritTotalRequiredCost = totals.spiritRequiredCandles[spiritKey] || 0;
+        const spT = totals.spiritTotals[spiritKey]||{exp:0,cst:0,byCur:{c:0,sc:0}}
+        const spiritTotalRequiredCost = fmtCur(t, totals.spiritRequiredByCur[spiritKey] || {c:0,sc:0});
 
         const footer = document.createElement('div');
         footer.className='spirit-footer';
-        footer.innerHTML = `<b>${t.t1}</b> ${spiritTotalRequiredCost} <br> <b>${t.t2}</b> ${Math.round(totalspiritExp * 100) / 100}<br><b>${t.t3}</b> ${spT.cst}`;
+        footer.innerHTML = `<b>${t.t1}</b> ${spiritTotalRequiredCost} <br> <b>${t.t2}</b> ${Math.round(totalspiritExp * 100) / 100}<br><b>${t.t3}</b> ${fmtCur(t, spT.byCur)}`;
         ancDiv.appendChild(footer);
 
         container.appendChild(ancDiv);
@@ -799,7 +814,7 @@ function createItemDiv(item, spiritItems, spiritKey, t){
     div.innerHTML=`
         <img class="item-img" src="${item.image || placeholder}" onerror="this.src='${placeholder}'">
         <div>${item.nm}</div>
-        <div>${t.cst}: ${item.cst}</div>
+        <div>${item.cur === 'sc' ? t.cstSeason : t.cst}: ${item.cst}</div>
         <div>${t.exp}: ${item.exp}</div>
     `;
 

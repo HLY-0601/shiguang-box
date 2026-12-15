@@ -168,6 +168,7 @@ button:active, .btn-secondary:active { transform: translateY(0); }
 
     <div class="global-controls">
         <select id="seasonSelect" onchange="switchSeason()"></select>
+        <button class="btn-secondary" onclick="toggleSelectAllGroup()" id="ui-select-all-group">本組全選</button>
         <button class="btn-reset" onclick="resetSeason()" id="ui-reset-season">重置當前季節</button>
         <button class="btn-secondary" onclick="exportData()" id="ui-export">📥 匯出</button>
         <button class="btn-secondary" onclick="document.getElementById('importFile').click()" id="ui-import">📤 匯入</button>
@@ -189,9 +190,9 @@ button:active, .btn-secondary:active { transform: translateY(0); }
 
 <script>
 const uiDict = {
-    'zh-hant': { langLabel: '語言', title: '季節先祖解鎖計算器', home: '🏠 首頁', addProf: '➕ 新增方案', delProf: '刪除', t1: '總需求:', candle: '蠟燭', seasonCandle: '季蠟', t2: '總好感度:', t3: '目前已花:', t4: '還需天數:', resetSeason: '重置當前季節', compExp: '陪伴好感度', resetSpirit: '重置進度', cst: '蠟燭', cstSeason: '季蠟', exp: '好感', profPrompt: '請輸入自定義解鎖方案名稱：', errReq: '你還不能解鎖', errReq2: '需要總好感度達到', export: '📥 匯出', import: '📤 匯入', addExp: '增加' },
-    'zh': { langLabel: '语言', title: '季节先祖解锁计算器', home: '🏠 首页', addProf: '➕ 新增方案', delProf: '删除', t1: '总需求:', candle: '蜡烛', seasonCandle: '季蜡', t2: '总好感度:', t3: '目前已花:', t4: '还需天数:', resetSeason: '重置当前季节', compExp: '陪伴好感度', resetSpirit: '重置进度', cst: '蜡烛', cstSeason: '季蜡', exp: '好感', profPrompt: '请输入自定义解锁方案名称：', errReq: '你还不能解锁', errReq2: '需要总好感度达到', export: '📥 导出', import: '📤 导入', addExp: '增加' },
-    'en': { langLabel: 'Lang', title: 'Season Spirit Calculator', home: '🏠 Home', addProf: '➕ Add Profile', delProf: 'Delete', t1: 'Required:', candle: 'Candles', seasonCandle: 'Season Candles', t2: 'Total Affection:', t3: 'Spent:', t4: 'Days Left:', resetSeason: 'Reset Season', compExp: 'Companion Aff.', resetSpirit: 'Reset Progress', cst: 'Candles', cstSeason: 'Season Candles', exp: 'Aff.', profPrompt: 'Enter profile name:', errReq: 'Cannot unlock', errReq2: 'Requires total affection:', export: '📥 Export', import: '📤 Import', addExp: 'Add' }
+    'zh-hant': { langLabel: '語言', title: '季節先祖解鎖計算器', home: '🏠 首頁', addProf: '➕ 新增方案', delProf: '刪除', t1: '總需求:', candle: '蠟燭', seasonCandle: '季蠟', t2: '總好感度:', t3: '目前已花:', t4: '還需天數:', resetSeason: '重置當前季節', compExp: '陪伴好感度', resetSpirit: '重置進度', cst: '蠟燭', cstSeason: '季蠟', exp: '好感', profPrompt: '請輸入自定義解鎖方案名稱：', errReq: '你還不能解鎖', errReq2: '需要總好感度達到', export: '📥 匯出', import: '📤 匯入', addExp: '增加', selectAll: '全選', deselectAll: '全不選', selectAllGroup: '本組全選', deselectAllGroup: '本組全不選' },
+    'zh': { langLabel: '语言', title: '季节先祖解锁计算器', home: '🏠 首页', addProf: '➕ 新增方案', delProf: '删除', t1: '总需求:', candle: '蜡烛', seasonCandle: '季蜡', t2: '总好感度:', t3: '目前已花:', t4: '还需天数:', resetSeason: '重置当前季节', compExp: '陪伴好感度', resetSpirit: '重置进度', cst: '蜡烛', cstSeason: '季蜡', exp: '好感', profPrompt: '请输入自定义解锁方案名称：', errReq: '你还不能解锁', errReq2: '需要总好感度达到', export: '📥 导出', import: '📤 导入', addExp: '增加', selectAll: '全选', deselectAll: '全不选', selectAllGroup: '本组全选', deselectAllGroup: '本组全不选' },
+    'en': { langLabel: 'Lang', title: 'Season Spirit Calculator', home: '🏠 Home', addProf: '➕ Add Profile', delProf: 'Delete', t1: 'Required:', candle: 'Candles', seasonCandle: 'Season Candles', t2: 'Total Affection:', t3: 'Spent:', t4: 'Days Left:', resetSeason: 'Reset Season', compExp: 'Companion Aff.', resetSpirit: 'Reset Progress', cst: 'Candles', cstSeason: 'Season Candles', exp: 'Aff.', profPrompt: 'Enter profile name:', errReq: 'Cannot unlock', errReq2: 'Requires total affection:', export: '📥 Export', import: '📤 Import', addExp: 'Add', selectAll: 'Select all', deselectAll: 'Deselect all', selectAllGroup: 'Select all in group', deselectAllGroup: 'Deselect all in group' }
 };
 
 const versionData = [
@@ -335,6 +336,7 @@ function updateUIText() {
     document.getElementById('ui-t3').textContent = t.t3;
     document.getElementById('ui-t4').textContent = t.t4;
     document.getElementById('ui-reset-season').textContent = t.resetSeason;
+    refreshSelectAllGroupBtn();
     document.getElementById('ui-export').textContent = t.export;
     document.getElementById('ui-import').textContent = t.import;
 }
@@ -593,6 +595,7 @@ function updateUI(){
 
     let percent = totalRequiredCandle === 0 ? 0 : (totals.totalCandle / totalRequiredCandle) * 100;
     document.getElementById('seasonProgressBar').style.width = `${percent}%`;
+    refreshSelectAllGroupBtn();
 
     const spiritsGrouped = {};
     items.forEach(i=>{
@@ -694,6 +697,14 @@ rowCount += nonSeasonRows + seasonRows;
         // 好感度が付くノードが無い精霊（常駐・再訪済み・案内人など）は陪伴好感度の操作自体が不要。
         // 未再訪シーズンの精霊だけ出す（常駐と同じ並び・費用表記に揃える）。
         if (spiritItems.some(i => (parseFloat(i.exp) || 0) > 0)) ancDiv.appendChild(controlsDiv);
+
+        // 一鍵全選/全不選：這位先祖全部節點一起切換，不受好感門檻限制
+        const btnSelectAll = document.createElement('button');
+        btnSelectAll.className = 'btn-secondary';
+        btnSelectAll.style.cssText = 'margin:4px 0 8px;';
+        btnSelectAll.textContent = spiritItems.every(i => i.unlocked) ? t.deselectAll : t.selectAll;
+        btnSelectAll.onclick = () => toggleSelectAllSpirit(spiritKey);
+        ancDiv.appendChild(btnSelectAll);
 
         const itemsContainer = document.createElement('div');
         itemsContainer.className = 'levels-grid';
@@ -853,6 +864,32 @@ function addspiritExp(spiritKey, amount){
         saveState();
         updateUI();
     }
+}
+
+function refreshSelectAllGroupBtn(){
+    const btn = document.getElementById('ui-select-all-group');
+    if (!btn) return;
+    const t = uiDict[currentLang];
+    btn.textContent = (items.length > 0 && items.every(i => i.unlocked)) ? t.deselectAllGroup : t.selectAllGroup;
+}
+
+// 一鍵全選/全不選（當前分組）：全部節點一起標記/取消，不受好感門檻限制，統計隨 updateUI 同步
+function toggleSelectAllGroup(){
+    if (items.length === 0) return;
+    const target = !items.every(i => i.unlocked);
+    items.forEach(i => i.unlocked = target);
+    saveState();
+    updateUI();
+}
+
+// 一鍵全選/全不選（單一先祖）
+function toggleSelectAllSpirit(spiritKey){
+    const spiritItems = items.filter(i => i.spiritKey === spiritKey);
+    if (spiritItems.length === 0) return;
+    const target = !spiritItems.every(i => i.unlocked);
+    spiritItems.forEach(i => i.unlocked = target);
+    saveState();
+    updateUI();
 }
 
 function resetspirit(spiritKey){

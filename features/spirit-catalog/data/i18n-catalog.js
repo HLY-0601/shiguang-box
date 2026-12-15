@@ -106,6 +106,8 @@ export const I18N = {
     emoteSyncTitleTemplate: { ja: 'エモート管理と同期されます（Lv{level}）', en: 'Synced with Emote Collection (Lv{level})' },
     tierLabelTemplate: { ja: '段 {n}', en: 'Tier {n}' },
     markAllBtn: { ja: 'このツリーを全て解放済みにする', en: 'Mark entire tree as complete' },
+    selectAllBtn: { ja: '全て選択', en: 'Select all' },
+    deselectAllBtn: { ja: '全て解除', en: 'Deselect all' },
     markAllConfirmTemplate: { ja: 'このツリーの未解放ノード {count} 件をすべて解放済みにします。この操作は個別に取り消す必要があります。よろしいですか？', en: 'Mark all {count} remaining locked nodes in this tree as unlocked? You will need to undo them one by one if this was a mistake. Continue?' },
     markAllConfirmBtn: { ja: '実行', en: 'Mark Complete' },
     markAllDoneToast: { ja: '{count}件のノードを解放済みにしました', en: 'Marked {count} nodes as complete' },

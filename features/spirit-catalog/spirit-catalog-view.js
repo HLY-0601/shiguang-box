@@ -808,6 +808,12 @@ function revisitHistoryHtml(s) {
  </div>`;
 }
 
+// 一鍵全選/全不選：未全解放なら全選、全解放なら全不選。再度押すと戻る（確認なし）
+function selectAllArea(spiritGuid, done, total) {
+ if (total <= 0) return '';
+ const allDone = done >= total;
+ return `<button type="button" class="sc-block-btn" style="margin-top:10px;" data-sc-detail-act="select-all-toggle" data-sc-guid="${spiritGuid}">${escapeHtml(t(allDone ? 'detail.deselectAllBtn' : 'detail.selectAllBtn'))}</button>`;
+}
 function markAllArea(spiritGuid, remainingCount) {
  if (remainingCount <= 0) return '';
  if (!markAllConfirming) {
@@ -1037,10 +1043,9 @@ function renderDetail(guid) {
  ${revisitNote}
  </div>
  ${revisitHistoryHtml(s)}
- ${markAllArea(guid, total - done)}
+ ${selectAllArea(guid, done, total)}
  ${markQuestsArea(guid, S.spiritNodesRemaining(s, S.isQuestNode))}
  ${markHeartsArea(guid, S.spiritNodesRemaining(s, S.isHeartNode))}
- ${resetTreeArea(guid, done)}
  ${planterHtml}
  ${bodyHtml}
  </div>`;
@@ -1058,7 +1063,14 @@ function handleDetailClick(ev) {
  const act = btn.dataset.scDetailAct;
  const guid = btn.dataset.scGuid || currentDetailGuid;
  if (act === 'close') { closeDetail(); return; }
- if (act === 'mark-all-start') { markAllConfirming = true; resetTreeConfirming = false; markQuestsConfirming = false; markHeartsConfirming = false; renderDetail(currentDetailGuid); }
+ if (act === 'select-all-toggle') {
+ const sp = S.spiritByGuid[guid];
+ const prog = sp ? S.spiritProgress(sp) : { done: 0, total: 0 };
+ const changed = prog.done >= prog.total ? S.resetTreeToLocked(guid) : S.markTreeCompleteCore(guid);
+ renderDetail(guid); renderGrid();
+ showToast(t(prog.done >= prog.total ? 'detail.resetAllDoneToast' : 'detail.markAllDoneToast', { count: changed }));
+ }
+ else if (act === 'mark-all-start') { markAllConfirming = true; resetTreeConfirming = false; markQuestsConfirming = false; markHeartsConfirming = false; renderDetail(currentDetailGuid); }
  else if (act === 'mark-all-cancel') { markAllConfirming = false; renderDetail(currentDetailGuid); }
  else if (act === 'mark-all-confirm') {
  markAllConfirming = false;

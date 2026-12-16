@@ -12,6 +12,15 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.16.1',
+    title: { ja: '染料計算機を追加', en: 'Dye Calculator added' },
+    date: '2026-12-16',
+    items: [
+      { type: 'new', ja: '染料計算機を追加しました。彩蜡40個で染料1個、手持ちと採る予定の植物（大+26／中+10／小+3）から合成できる数、目標までの不足、足りない分に必要な植物の株数を出します。彩蜡の拾取上限3960（取得上限倍率1.2込み）を超える採集分は、拾えない分として分けて表示します。', en: 'Added the Dye Calculator: 40 color wax forges 1 dye. From what you hold and the plants you plan to gather (large +26 / medium +10 / small +3) it shows how many dyes you can forge, the shortfall to your target, and how many plants cover it. Gathering beyond the 3,960 color-wax pickup cap (which already includes the ×1.2 gain-limit rate) is shown separately as lost.', route: 'dye-calc' },
+      { type: 'improve', ja: '亜文化（夢核）ステッカー風の見た目を追加しました。画面の切り替えボタンでいつでもON／OFFできます。', en: 'Added a subculture (dreamcore) sticker look, switchable on or off at any time with the on-screen toggle.' },
+    ],
+  },
+  {
     version: '2026.12.15.25',
     title: { ja: '画面の動きを統一（入場・ボタン反応）', en: 'Unified UI motion (entrances and button feedback)' },
     date: '2026-12-15',

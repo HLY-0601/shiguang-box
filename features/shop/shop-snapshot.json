@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T02:34:55.521Z",
+  "generatedAt": "2026-12-16T02:39:28.000Z",
   "source": "https://thatskyshop.com/products.json",
   "note": "Build-time fallback snapshot. Runtime data from the live feed takes precedence.",
   "products": [
@@ -9,9 +9,7 @@
       "handle": "bundle-of-warm-memories",
       "type": "Combo",
       "tags": [
-        "Best Value",
-        "STAR",
-        "W18"
+        "STAR"
       ],
       "variants": [
         {
@@ -19,21 +17,21 @@
           "title": "Bundle of Warm Memories Ⅰ",
           "price": 50,
           "compareAt": 58,
-          "available": true
+          "available": false
         },
         {
           "id": 67929088589992,
           "title": "Bundle of Warm Memories Ⅱ",
           "price": 58,
           "compareAt": 66,
-          "available": true
+          "available": false
         },
         {
           "id": 67929088622760,
           "title": "Bundle of Warm Memories Ⅲ",
           "price": 62,
           "compareAt": 73,
-          "available": true
+          "available": false
         }
       ],
       "image": "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W18_BundleofWarmMemories_I_II_III.jpg?v=1795518212",
@@ -49,27 +47,23 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_SkyHat-Crab_-_Rightview1.jpg?v=1784107018"
       ],
       "publishedAt": "2026-11-25T18:00:03-08:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 50,
-      "anyAvailable": true
+      "anyAvailable": false
     },
     {
       "id": 15538628034728,
       "title": "Bundle of Feline Fun",
       "handle": "bundle-of-feline-fun",
       "type": "Combo",
-      "tags": [
-        "Best Value",
-        "MFF",
-        "W18"
-      ],
+      "tags": [],
       "variants": [
         {
           "id": 67929088524456,
           "title": "Bundle of Feline Fun Ⅰ",
           "price": 24,
           "compareAt": 27,
-          "available": true
+          "available": false
         }
       ],
       "image": "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/20261125-154442.jpg?v=1795602523",
@@ -87,9 +81,9 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W18_Sky_Pendant_-_Mischief_Feline_Familiar_-_1500x1500_5.jpg?v=1795506683"
       ],
       "publishedAt": "2026-11-25T18:00:02-08:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 24,
-      "anyAvailable": true
+      "anyAvailable": false
     },
     {
       "id": 15538606899368,
@@ -126,7 +120,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W18_MischiefFelineFamiliarBucketHat_Backview1.jpg?v=1795423190"
       ],
       "publishedAt": "2026-11-25T18:00:01-08:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 20,
       "anyAvailable": true
     },
@@ -161,7 +155,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W18_Winter_Feast_Scarf_Stuffed_Doll_Backview_1.jpg?v=1795572815"
       ],
       "publishedAt": "2026-11-25T18:00:00-08:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 33,
       "anyAvailable": true
     },
@@ -199,7 +193,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W18_Sky_Pendant_-_Mischief_Feline_Familiar_-_1500x1500_1.jpg?v=1795506683"
       ],
       "publishedAt": "2026-11-25T17:59:59-08:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 7,
       "anyAvailable": true
     },
@@ -243,7 +237,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W18_BundleofMischief_VII.jpg?v=1792493454"
       ],
       "publishedAt": "2026-11-25T00:19:03-08:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 40,
       "anyAvailable": false
     },
@@ -287,7 +281,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W18_ElderoftheForestBundle_III.jpg?v=1792492824"
       ],
       "publishedAt": "2026-11-25T00:19:02-08:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 26,
       "anyAvailable": false
     },
@@ -331,7 +325,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W18_BundleofLeisurelySway_III.jpg?v=1792492573"
       ],
       "publishedAt": "2026-11-25T00:19:01-08:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 34,
       "anyAvailable": false
     },
@@ -381,7 +375,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/SkyAcrylicCharm-Embroideredball_-_Leftview1_de74c227-8adb-4134-a917-64c063f18603.jpg?v=1792486425"
       ],
       "publishedAt": "2026-10-25T19:46:17-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 3,
       "anyAvailable": true
     },
@@ -414,7 +408,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_SkyCollectibleCard-MeetingaDeer_-_Backview1.jpg?v=1792484312"
       ],
       "publishedAt": "2026-10-25T19:46:16-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 2,
       "anyAvailable": true
     },
@@ -445,7 +439,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/SkyRotatingAcrylicStand-FlyingUmbrella_-_Backview1.jpg?v=1792481160"
       ],
       "publishedAt": "2026-10-25T19:46:15-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 7,
       "anyAvailable": true
     },
@@ -490,7 +484,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/SkyAcrylicStand-WithaDeer_-_Backview1.jpg?v=1792564981"
       ],
       "publishedAt": "2026-10-25T19:46:14-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 3.5,
       "anyAvailable": true
     },
@@ -521,7 +515,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/SkyAcrylicWobblyKeychain-SeasonoftheNine-ColoredDeer_-_Backview1.jpg?v=1792472993"
       ],
       "publishedAt": "2026-10-25T19:46:13-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 8,
       "anyAvailable": true
     },
@@ -551,7 +545,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/SkyHolographicTicket-DeerDrawsGlow_-_Backview1.jpg?v=1792468366"
       ],
       "publishedAt": "2026-10-25T19:46:12-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 3.5,
       "anyAvailable": true
     },
@@ -582,7 +576,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/SkyAcrylicStand-LotusCompanions_-_Backview1.jpg?v=1792467955"
       ],
       "publishedAt": "2026-10-25T19:46:11-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 8,
       "anyAvailable": true
     },
@@ -616,7 +610,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_DarkDragonPlushKeychainCharm-SpecialEdition_-_Backview1.jpg?v=1792565139"
       ],
       "publishedAt": "2026-10-25T19:46:10-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 22,
       "anyAvailable": true
     },
@@ -650,7 +644,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_CrabPlushKeychainCharm-SpecialEdition_-_Backview1.jpg?v=1792565218"
       ],
       "publishedAt": "2026-10-25T19:46:09-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 19,
       "anyAvailable": true
     },
@@ -690,7 +684,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/E8_Swing_Pin_-_Special_Edition_-_Backview_1.jpg?v=1793065810"
       ],
       "publishedAt": "2026-10-25T19:46:08-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 29,
       "anyAvailable": false
     },
@@ -731,7 +725,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W18_ElderoftheForestPin-SpecialEdition_-_Backview1.jpg?v=1792373327"
       ],
       "publishedAt": "2026-10-25T19:46:07-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 25,
       "anyAvailable": true
     },
@@ -818,7 +812,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_SkyClearCard-AdmiringApricotBlossoms_-_Backview1.jpg?v=1788265870"
       ],
       "publishedAt": "2026-09-01T21:06:54-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 3,
       "anyAvailable": true
     },
@@ -871,7 +865,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_Sky_Cup_-_Hand_in_Hand_-_1500x1500_3.jpg?v=1792651288"
       ],
       "publishedAt": "2026-09-01T21:06:53-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 18,
       "anyAvailable": true
     },
@@ -907,7 +901,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_SkyAcrylicScene-LetterfromAfar_-_1500x1500_1.jpg?v=1791543797"
       ],
       "publishedAt": "2026-09-01T21:06:52-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 14,
       "anyAvailable": true
     },
@@ -946,7 +940,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_SkyPull-outStickyNote-StarlightDelivery_-_Leftview1.jpg?v=1788265038"
       ],
       "publishedAt": "2026-09-01T21:06:51-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 5,
       "anyAvailable": true
     },
@@ -1002,7 +996,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_SkyFloralBookmark-WhiteRose_-_Leftview2.jpg?v=1788264978"
       ],
       "publishedAt": "2026-09-01T21:06:50-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 4.5,
       "anyAvailable": true
     },
@@ -1041,7 +1035,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_Sky_Button_Pin_-_Oil_on_Canvas_-_1500x1500_8.jpg?v=1795601457"
       ],
       "publishedAt": "2026-09-01T21:06:48-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 4.5,
       "anyAvailable": true
     },
@@ -1098,7 +1092,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_SkyButtonPin-Messenger_-_Backview1.jpg?v=1788264333"
       ],
       "publishedAt": "2026-09-01T21:06:47-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 4.5,
       "anyAvailable": true
     },
@@ -1141,7 +1135,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_SkyAcrylicStand-PaintingStarlight_-_Rightview1.jpg?v=1788264007"
       ],
       "publishedAt": "2026-09-01T21:06:46-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 3,
       "anyAvailable": true
     },
@@ -1192,7 +1186,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_SkyStickerSheet-Iris_-_Frontview1.jpg?v=1788263440"
       ],
       "publishedAt": "2026-09-01T21:06:45-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 2,
       "anyAvailable": true
     },
@@ -1248,7 +1242,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_SkyShikishiArtBoard-WhiteRose_-_Backview1.jpg?v=1788263092"
       ],
       "publishedAt": "2026-09-01T21:06:44-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 7,
       "anyAvailable": true
     },
@@ -1281,7 +1275,7 @@
         "https://cdn.shopify.com/s/files/1/0358/8272/9612/files/W17_SkyShikishiArtBoard-StarryNight_-_Backview1.jpg?v=1788262206"
       ],
       "publishedAt": "2026-09-01T21:06:42-07:00",
-      "updatedAt": "2026-12-06T18:34:15-08:00",
+      "updatedAt": "2026-12-15T18:39:29-08:00",
       "minPrice": 8,
       "anyAvailable": true
     }

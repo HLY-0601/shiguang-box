@@ -80,4 +80,7 @@ export const ITEMS = [
   // ── 遥かなる真珠の季節 パック（テスト版） ──
   { id: 'portable_item_066', img: 'assets/fashion-day/the-pearl.png', nameEn: "The Pearl", name: 'ザ・パール', nameZh: '珍珠', event: '遥かなる真珠の季節', cost: 'premium', dye: false, noReprint: true, type: '乗る/船' },
   { id: 'portable_item_067', img: 'assets/collab/bird-paper-umbrella.png', nameEn: "Bird Paper Umbrella", name: '飛鳥の紙傘', nameZh: '飞鸟纸伞', event: '七夕節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
+  {id: "gathering_002", img: "assets/season-gathering/cadet_prop_jar.webp", nameEn: "Humming Scaredy Cadet · Prop Jar", name: "罐子", nameZh: "哼唱怯懦学员罐子道具", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_006", img: "assets/season-gathering/forester_prop_jar.webp", nameEn: "Fragrant Daydream Forester · Prop Jar", name: "罐子", nameZh: "芬芳白日梦林务员罐子道具", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
+  {id: "gathering_018", img: "assets/season-gathering/student_prop_jar.webp", nameEn: "Perfect Scolding Student · Prop Jar", name: "罐子", nameZh: "完美训斥学员罐子道具", event: "集いの季節", cost: "", dye: false, noReprint: false, src: "season-gathering", dark: true },
 ];

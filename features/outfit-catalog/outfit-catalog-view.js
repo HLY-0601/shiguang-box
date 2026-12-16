@@ -88,7 +88,7 @@ const PEARL_EXTRA = [{"slot":"wing","name":"Pearl Ultimate Cape","label":"遥远
 
 // 最近更新装备（上游 outfit-preview 未收）：宴会粉色背带裤
 const RECENT_EXTRA = [
-  { slot: 'body', name: 'Feast Pink Overalls', label: '盛宴粉色背带裤', img: 'assets/feast-2026/pink-outfit.png', seasonLabel: '宴会节' },
+  { slot: 'body', name: 'Feast Pink Overalls', label: '盛宴粉色背带裤', img: 'assets/sky-icons/CharSkyKid_Body_FeastAttireTrousers.png', seasonLabel: '宴会节' },
 ];
 
 function mergeExtra(slots) {

@@ -131,7 +131,6 @@ export const ITEMS = [
   { id: 'outfit_115', img: 'assets/item-icons/showy_merchant_outfit_icon-343663.webp', nameEn: "Showy Merchant Outfit", name: '見せびらかしの商人　アウトフィット', nameZh: '爱炫耀的商人服装', event: '遥かなる真珠の季節', cost: 'free', dye: true, noReprint: false, type: 'onesie' },
   { id: 'outfit_116', img: 'assets/item-icons/wrestling_sailor_outfit_icon-767860.webp', nameEn: "Wrestling Sailor Outfit", name: '腕っぷし自慢の船乗り　アウトフィット', nameZh: '力大无穷的船员服装', event: '遥かなる真珠の季節', cost: 'free', dye: true, noReprint: false, type: 'onesie' },
   // ── お洒落な日々（テスト版） ──
-  { id: 'outfit_119', img: 'assets/fashion-day/wide-leg-jeans-pack.png', nameEn: "Style Wide-Leg Jeans Pack", name: 'スタイル　ワイドレッグジーンズ　パック', nameZh: '时尚阔腿牛仔裤套装', event: 'お洒落な日々', cost: 'premium', dye: false, noReprint: true, type: 'onesie' },
   // ── 聖なる星の日々 2026（テスト版） ──
   { id: 'outfit_121', img: 'assets/kfc/outfit-dress.png', nameEn: "KFC Collab Dress", name: 'ケンタッキーコラボ　ドレス', nameZh: '肯德基联名礼服', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
   { id: 'outfit_122', img: 'assets/collab/cinnamoroll-overalls.png', nameEn: "Cinnamoroll Overalls", name: 'シナモロール　オーバーオール', nameZh: '玉桂狗背带裤', event: 'シナモロールコラボ', cost: 'premium', dye: false, noReprint: true },

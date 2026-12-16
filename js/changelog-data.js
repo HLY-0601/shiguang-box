@@ -12,7 +12,7 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.16.5',
+    version: '2026.12.16.6',
     title: { ja: '染料計算機を追加', en: 'Dye Calculator added' },
     date: '2026-12-16',
     items: [
@@ -21,6 +21,7 @@ export const CHANGELOG = [
       { type: 'improve', ja: '次回の再訪精霊「引っ込み思案な読書家」（12月17日〜21日）が確定したので、再訪精霊データベースの予測表示から確定来訪に移しました。', en: 'The next traveling spirit, Timid Bookworm (Dec 17–21), is now confirmed, so the Revisit Spirit Database shows it as a confirmed visit instead of a prediction.', route: 'tai-revisit' },
       { type: 'fix', ja: '上流データ（SkyGame-Data 1.5.8＋PR #152）に合わせました。いたずらの日々の商店名を「Mischief Prop Box」に直し、愛しみの日々2022の終了日を2月22日に修正、贈り物の日々2026のカードに公式カレンダーへのリンクを付け、常駐商店に「The Pearl」を追加しました。', en: 'Synced with upstream SkyGame-Data 1.5.8 and PR #152: the Days of Mischief shop is now “Mischief Prop Box”, Days of Love 2022 now ends Feb 22, the Days of Giving 2026 card links to the official calendar, and “The Pearl” was added as a permanent shop.', route: 'event-shop' },
       { type: 'improve', ja: '服飾図鑑に集いの季節の罐子道具3点と聖なる星の日々のピンクオーバーオールを追加し、公式商店のフォールバックスナップショットを最新に更新しました。', en: 'Added three Season of Gathering jar props and the Days of Feast pink overalls to the outfit catalog, and refreshed the official-shop fallback snapshot.', route: 'item' },
+      { type: 'fix', ja: '衣装図鑑が「読み込み中」のまま表示されない問題を直しました。データをサイト内に置くようにし、集いの季節の罐子道具3点と聖なる星の日々のピンクオーバーオールも衣装図鑑に載せました。', en: 'Fixed the Outfit Catalog getting stuck on “Loading”: its data is now hosted on this site, and the three Season of Gathering jar props plus the Days of Feast pink overalls were added to it.', route: 'outfit-catalog' },
     ],
   },
   {

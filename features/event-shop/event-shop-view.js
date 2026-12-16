@@ -133,6 +133,7 @@ async function loadData() {
       eventImage: ev && ev.img ? ev.img : '',
       start: inst.d,
       end: inst.end,
+      cal: inst.cal || '',
       shops,
       entryCount: shops.reduce((n, s) => n + s.iaps.length, 0),
     };
@@ -250,6 +251,9 @@ function renderCard(inst, today) {
         return `<div class="es-shop">${head}<div class="es-grid">${items}</div></div>`;
       }).join('')
     : `<div class="es-empty">这次开放没有商店记录</div>`;
+  const calHtml = inst.cal
+    ? `<div class="es-cal"><a href="${escapeHtml(inst.cal)}" target="_blank" rel="noopener">官方日历 ↗</a></div>`
+    : '';
 
   return `
     <details class="es-card" data-guid="${escapeHtml(inst.guid)}"${isOpen ? ' open' : ''}>
@@ -265,7 +269,7 @@ function renderCard(inst, today) {
         </span>
         <span class="es-chev" aria-hidden="true"></span>
       </summary>
-      <div class="es-body">${shopsHtml}</div>
+      <div class="es-body">${calHtml}${shopsHtml}</div>
     </details>`;
 }
 
@@ -570,6 +574,8 @@ function render() {
       .es-pack-price { font-size: 12.5px; font-weight: 700; color: var(--hub-accent-ink); margin-top: 2px;
         font-variant-numeric: tabular-nums; }
 
+      .es-cal { padding: 10px 2px 2px; font-size: 12.5px; }
+      .es-cal a { color: var(--hub-accent-ink); font-weight: 600; text-decoration: none; }
       .es-empty { padding: 26px 4px; text-align: center; font-size: 13px; color: var(--hub-text-3); }
       .es-empty--sm { padding: 8px 2px; text-align: left; font-size: 12px; }
       @media (max-width: 480px) {

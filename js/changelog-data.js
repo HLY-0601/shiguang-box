@@ -12,13 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.16.3',
+    version: '2026.12.16.4',
     title: { ja: '染料計算機を追加', en: 'Dye Calculator added' },
     date: '2026-12-16',
     items: [
       { type: 'new', ja: '染料計算機を追加しました。彩蜡40個で染料1個、手持ちと採る予定の植物（大+26／中+10／小+3）から合成できる数、目標までの不足、足りない分に必要な植物の株数を出します。彩蜡の拾取上限3960（取得上限倍率1.2込み）を超える採集分は、拾えない分として分けて表示します。', en: 'Added the Dye Calculator: 40 color wax forges 1 dye. From what you hold and the plants you plan to gather (large +26 / medium +10 / small +3) it shows how many dyes you can forge, the shortfall to your target, and how many plants cover it. Gathering beyond the 3,960 color-wax pickup cap (which already includes the ×1.2 gain-limit rate) is shown separately as lost.', route: 'dye-calc' },
       { type: 'remove', ja: '亜文化（夢核）ステッカー風の見た目を取りやめ、元の見た目に戻しました。', en: 'Removed the subculture (dreamcore) sticker look and restored the original appearance.' },
       { type: 'improve', ja: '次回の再訪精霊「引っ込み思案な読書家」（12月17日〜21日）が確定したので、再訪精霊データベースの予測表示から確定来訪に移しました。', en: 'The next traveling spirit, Timid Bookworm (Dec 17–21), is now confirmed, so the Revisit Spirit Database shows it as a confirmed visit instead of a prediction.', route: 'tai-revisit' },
+      { type: 'fix', ja: '上流データ（SkyGame-Data 1.5.8＋PR #152）に合わせました。いたずらの日々の商店名を「Mischief Prop Box」に直し、愛しみの日々2022の終了日を2月22日に修正、贈り物の日々2026のカードに公式カレンダーへのリンクを付け、常駐商店に「The Pearl」を追加しました。', en: 'Synced with upstream SkyGame-Data 1.5.8 and PR #152: the Days of Mischief shop is now “Mischief Prop Box”, Days of Love 2022 now ends Feb 22, the Days of Giving 2026 card links to the official calendar, and “The Pearl” was added as a permanent shop.', route: 'event-shop' },
     ],
   },
   {

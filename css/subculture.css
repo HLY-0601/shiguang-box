@@ -1,0 +1,208 @@
+/* ================================================================
+   subculture.css — 亚文化层（miroir-notes design-basics 融合）
+   一套视觉语言：梦核贴纸小窗。装饰从枯昼自己身上来——
+   星点、蜡烛暖光、贴纸描边；不加第二套语言，不靠装饰撑画面。
+   规矩对照：形态先行(14) / 真内容(16) / 装饰有来历(19) /
+   读时静下来(21) / 动效回应操作、不做屏保。
+   开关：html[data-subculture="off"] 时整层失效（js/subculture.js）。
+   ================================================================ */
+
+:root {
+  --sc-ink: #232038;
+  --sc-paper: #fffdf4;
+  --sc-pink: #ffb7d5;
+  --sc-blue: #a8d8ff;
+  --sc-mint: #b8ecd2;
+  --sc-butter: #ffe9a8;
+  --sc-lilac: #d9c8ff;
+  --sc-shadow: rgba(35, 32, 56, 0.16);
+  --sc-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mx: 50%;
+  --my: 30%;
+}
+html[data-theme="dark"] {
+  --sc-ink: #e8e4ff;
+  --sc-paper: #1d1a33;
+  --sc-pink: #8a4a6b;
+  --sc-blue: #3d5a80;
+  --sc-mint: #356653;
+  --sc-butter: #8a7433;
+  --sc-lilac: #5a4a8a;
+  --sc-shadow: rgba(0, 0, 0, 0.45);
+}
+
+/* 梦核底：静态星点格 + 跟随指针的一团柔光（回应操作，不自己动） */
+html:not([data-subculture="off"]) body {
+  background-image:
+    radial-gradient(560px 380px at var(--mx) var(--my), rgba(255, 183, 213, 0.20), transparent 65%),
+    radial-gradient(rgba(90, 80, 160, 0.14) 1px, transparent 1.4px);
+  background-size: auto, 22px 22px;
+  background-attachment: fixed;
+}
+html[data-theme="dark"]:not([data-subculture="off"]) body {
+  background-image:
+    radial-gradient(560px 380px at var(--mx) var(--my), rgba(140, 120, 255, 0.16), transparent 65%),
+    radial-gradient(rgba(220, 215, 255, 0.13) 1px, transparent 1.4px);
+}
+
+/* 标题：贴纸高亮笔触 + 圆润字形（字体先挑气质，不用默认，规矩20） */
+html:not([data-subculture="off"]) .item-large-title,
+html:not([data-subculture="off"]) h1 {
+  font-family: ui-rounded, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background-image: linear-gradient(transparent 62%, var(--sc-butter) 62%, var(--sc-butter) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* 卡片 = 贴纸：描边 + 硬偏移影 + 顶部胶带；hover 上浮微旋（交替方向） */
+html:not([data-subculture="off"]) .cat-card,
+html:not([data-subculture="off"]) .feature-btn,
+html:not([data-subculture="off"]) .welcome-card {
+  position: relative;
+  border: 1.5px solid var(--sc-ink);
+  border-radius: 14px;
+  box-shadow: 3px 4px 0 var(--sc-shadow);
+  transition: transform 260ms var(--sc-spring), box-shadow 260ms ease;
+}
+html:not([data-subculture="off"]) .cat-card::before,
+html:not([data-subculture="off"]) .feature-btn::before,
+html:not([data-subculture="off"]) .welcome-card::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 54px;
+  height: 16px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--sc-pink);
+  opacity: 0.75;
+  border-left: 1px dashed rgba(35, 32, 56, 0.25);
+  border-right: 1px dashed rgba(35, 32, 56, 0.25);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+html:not([data-subculture="off"]) .cat-grid .cat-card:nth-child(3n)::before { background: var(--sc-blue); transform: translateX(-50%) rotate(2.5deg); }
+html:not([data-subculture="off"]) .cat-grid .cat-card:nth-child(3n+1)::before { background: var(--sc-mint); }
+html:not([data-subculture="off"]) .cat-grid .cat-card:nth-child(3n+2)::before { background: var(--sc-butter); transform: translateX(-50%) rotate(-1deg); }
+@media (hover: hover) {
+  html:not([data-subculture="off"]) .cat-card:hover,
+  html:not([data-subculture="off"]) .feature-btn:hover {
+    transform: translateY(-5px) rotate(-0.6deg);
+    box-shadow: 5px 8px 0 var(--sc-shadow);
+  }
+  html:not([data-subculture="off"]) .cat-grid .cat-card:nth-child(even):hover { transform: translateY(-5px) rotate(0.6deg); }
+}
+
+/* 按钮回弹：按下深陷、松开过冲（spring 曲线） */
+html:not([data-subculture="off"]) button:active,
+html:not([data-subculture="off"]) [role="button"]:active,
+html:not([data-subculture="off"]) a:active {
+  transform: scale(0.94);
+  transition: transform 90ms ease;
+}
+
+/* 小窗：侧栏与 dock 加窗框描边 + 标题栏三点 */
+html:not([data-subculture="off"]) .side-panel,
+html:not([data-subculture="off"]) .site-dock {
+  border: 1.5px solid var(--sc-ink);
+  box-shadow: 4px 5px 0 var(--sc-shadow);
+}
+html:not([data-subculture="off"]) .side-panel::before {
+  content: "● ● ●";
+  display: block;
+  font-size: 8px;
+  letter-spacing: 5px;
+  padding: 7px 12px 2px;
+  color: var(--sc-pink);
+  text-shadow: 14px 0 0 var(--sc-butter), 28px 0 0 var(--sc-mint);
+}
+
+/* 悬停标签：贴纸小签（js 注入 .sc-tip，跟随指针微旋） */
+.sc-tip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #232038;
+  background: var(--sc-butter);
+  border: 1.5px solid #232038;
+  border-radius: 999px;
+  box-shadow: 2px 3px 0 rgba(35, 32, 56, 0.25);
+  transform: rotate(-3deg) scale(0.8);
+  opacity: 0;
+  transition: opacity 140ms ease, transform 200ms var(--sc-spring);
+  white-space: nowrap;
+  max-width: 70vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-tip.on { opacity: 1; transform: rotate(-3deg) scale(1); }
+
+/* 点击星屑：回应操作的小反馈，播完即删 */
+.sc-spark {
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  font-size: 13px;
+  color: #e8a13c;
+  text-shadow: 0 0 6px rgba(255, 200, 90, 0.9);
+  animation: sc-spark-fly 620ms ease-out forwards;
+}
+@keyframes sc-spark-fly {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+  to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(70deg); }
+}
+
+/* 亚文化开关贴纸（原位切换，规矩22） */
+.sc-toggle {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  right: 12px;
+  z-index: 9000;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #232038;
+  background: var(--sc-pink);
+  border: 1.5px solid #232038;
+  border-radius: 999px;
+  box-shadow: 2px 3px 0 rgba(35, 32, 56, 0.25);
+  transform: rotate(2deg);
+  cursor: pointer;
+  transition: transform 220ms var(--sc-spring);
+}
+.sc-toggle:hover { transform: rotate(-1deg) scale(1.06); }
+html[data-subculture="off"] .sc-toggle { background: #e8e6df; transform: rotate(0deg); }
+
+/* 星形鼠标（桌面端）；可点元素换实心星 */
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-subculture="off"]) body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M10 1l2.2 6.2L19 8l-5 4.2L15.6 19 10 15.4 4.4 19 6 12.2 1 8l6.8-.8z' fill='%23ffe9a8' stroke='%23232038' stroke-width='1.4'/%3E%3C/svg%3E") 10 10, auto;
+  }
+  html:not([data-subculture="off"]) a,
+  html:not([data-subculture="off"]) button,
+  html:not([data-subculture="off"]) [role="button"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M10 1l2.2 6.2L19 8l-5 4.2L15.6 19 10 15.4 4.4 19 6 12.2 1 8l6.8-.8z' fill='%23ffb7d5' stroke='%23232038' stroke-width='1.4'/%3E%3C/svg%3E") 10 10, pointer;
+  }
+}
+
+/* 选中与焦点：贴纸黄 + 虚线框 */
+html:not([data-subculture="off"]) ::selection { background: var(--sc-butter); color: #232038; }
+html:not([data-subculture="off"]) :focus-visible {
+  outline: 2px dashed #e88bb0;
+  outline-offset: 3px;
+}
+
+/* 读时静下来：减少动效全关（规矩21） */
+@media (prefers-reduced-motion: reduce) {
+  .sc-spark { display: none; }
+  html:not([data-subculture="off"]) .cat-card,
+  html:not([data-subculture="off"]) .feature-btn { transition: none; }
+  html:not([data-subculture="off"]) .cat-card:hover,
+  html:not([data-subculture="off"]) .feature-btn:hover { transform: none; }
+}

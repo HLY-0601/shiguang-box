@@ -20,6 +20,7 @@ const HUB_ONLY_TOOLS = [
   { id: 'wish-plan', afterId: 'coord-diary', icon: 'i-cart', ja: 'ほしいもの計画', en: 'Wishlist Plan', zh: '愿望清单', child: true },
   { id: 'unlock-goals', afterId: 'wish-plan', icon: 'i-check', ja: '解放目標計算機', en: 'Unlock Goal Calculator', zh: '解锁目标计算器', child: true },
   { id: 'wing-checklist', afterId: 'unlock-goals', icon: 'i-wing', ja: '永久翼・光の子チェックリスト', en: 'Wing Buff & Winged Light Checklist', zh: '永久翼 / 光翼清单', child: true },
+  { id: 'closet', afterId: 'wing-checklist', icon: 'i-hanger', ja: 'クローゼット', en: 'Closet', zh: '衣橱拼搭', child: true },
   { id: 'shards', afterId: 'event-shop', icon: 'i-compass', ja: '隕石予測', en: 'Shard Schedule', zh: '落石时间表' },
   { id: 'dye-calc', afterId: 'star-candle', icon: 'i-palette', ja: '染料計算機', en: 'Dye Calculator', zh: '染料计算器' },
   { id: 'price-compare', afterId: 'season-calc', icon: 'i-cart', ja: 'ショップ価格比較', en: 'Shop Price Compare', zh: '商城定价对照' },

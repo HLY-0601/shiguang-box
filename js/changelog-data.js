@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.16.11',
+    version: '2026.12.16.12',
     title: { ja: '染料計算機を追加', en: 'Dye Calculator added' },
     date: '2026-12-16',
     items: [
+      { type: 'new', ja: 'クローゼットを追加しました。図鑑の全アイテムから髪型・マスク・ケープ・服など部位ごとに選んでコーデカードを作り、複数保存して画像で書き出せます。所持していないアイテムも選べます。', en: 'Added the Closet: pick hair, mask, cape, outfit and more per slot from the whole catalog to build an outfit card, save several sets and export them as an image. Items you do not own can be picked too.', route: 'closet' },
       { type: 'new', ja: '永久翼・光の子チェックリストを追加しました。精霊ごとの永久翼（季節143体＋恒常49翼）と地方ごとの光の子124体をチェックでき、取得数・合計・ケープレベルをまとめます。チェックは光の翼管理と共通です。', en: 'Added the Wing Buff & Winged Light Checklist: tick each spirit’s wing buff (143 season spirits plus 49 regular-spirit wings) and 124 Children of Light by realm, with collected counts, total and cape level. Checkmarks are shared with the Wing Tracker.', route: 'wing-checklist' },
       { type: 'new', ja: '解放目標計算機を追加しました。欲しいアイテムや精霊ノードにチェックを入れると、キャンドル・ハート・星のキャンドル・季節キャンドルなどを分けて合計し、手持ちを引いた不足分と、1日の取得量から集める日数を出します。価格表に無い活動・商店アイテムは手入力で足せます。', en: 'Added the Unlock Goal Calculator: tick the items and spirit nodes you want and it totals candles, hearts, ascended and season currencies separately, subtracts what you hold, and estimates the days of gathering left. Event or shop items missing from the price table can be added manually.', route: 'unlock-goals' },
       { type: 'new', ja: '染料計算機を追加しました。彩蜡40個で染料1個、手持ちと採る予定の植物（大+26／中+10／小+3）から合成できる数、目標までの不足、足りない分に必要な植物の株数を出します。彩蜡の拾取上限3960（取得上限倍率1.2込み）を超える採集分は、拾えない分として分けて表示します。', en: 'Added the Dye Calculator: 40 color wax forges 1 dye. From what you hold and the plants you plan to gather (large +26 / medium +10 / small +3) it shows how many dyes you can forge, the shortfall to your target, and how many plants cover it. Gathering beyond the 3,960 color-wax pickup cap (which already includes the ×1.2 gain-limit rate) is shown separately as lost.', route: 'dye-calc' },

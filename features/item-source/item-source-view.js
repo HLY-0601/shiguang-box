@@ -62,10 +62,13 @@ const STATUSES = [
   { key: 'event', ja: 'イベント開催中', en: 'Event live', zh: '活动进行中' },
   { key: 'permanent', ja: '常駐', en: 'Permanent', zh: '常驻可拿' },
   { key: 'waiting', ja: '再訪待ち', en: 'Awaiting return', zh: '等复刻' },
+  { key: 'ultimate', ja: '究極の贈り物・未返場', en: 'Ultimate Gift, not yet returned', zh: '毕业礼未返场' },
+  { key: 'limited', ja: '限定・未返場', en: 'Limited, not yet returned', zh: '联动限定未返场' },
   { key: 'gone', ja: '入手不可', en: 'Unavailable', zh: '已绝版' },
+  { key: 'unknown', ja: '入手方法未確認', en: 'Availability unconfirmed', zh: '入手未确认' },
 ];
 const statusLabel = k => { const s = STATUSES.find(x => x.key === k); return s ? t(s.ja, s.en, s.zh) : k; };
-const STATUS_ORDER = { visiting: 0, event: 1, permanent: 2, waiting: 3, gone: 4, unknown: 5 };
+const STATUS_ORDER = { visiting: 0, event: 1, permanent: 2, waiting: 3, ultimate: 4, limited: 5, gone: 6, unknown: 7 };
 
 let containerEl = null;
 let token = 0;
@@ -208,28 +211,44 @@ async function load() {
       const liveRec = shopRecs.find(r => r.start && r.start <= today && r.end >= today) || null;
       const permShop = shopRecs.find(r => r.permanentShop) || null;
 
-      /* 「已绝版」核对（2026-12-17，Sky Wiki / 官方口径）：noReprint / limited
-         不能直接判绝版——每年复刻的活动（宴会节/时尚节）、已两次返场的
-         AURORA 联动礼包、国服节日限定（次年返场）、当前季节毕业礼、
-         未上线的下季/后篇物品都还会回来。真绝版的是：过往季节毕业礼与
-         吊坠（官方明说不随复刻先祖回来）、周年编号帽、联动礼包、
-         一次性慈善/纪念物品。 */
+      /* 「已绝版」核对（2026-12-17 二次核，Sky Wiki / 官方公告）：
+         官方从未承诺毕业礼/吊坠永不返场——Help Center 现行 FAQ 仍写
+         「计划以其他方式带回、未定案」，只是不随复刻先祖回来；
+         联动礼包的「暂无返场计划」已被小王子（2025 Encore）、
+         九色鹿（2026 月光节）、AURORA、Alice 的返场推翻，国服
+         网易云音乐（2026-11 第五期）、中国绊爱（2022）也返过。
+         所以三档拆分：毕业礼未返场 / 联动限定未返场 / 真绝版。
+         真绝版只剩官方明说当年限定或一次性发放的：周年编号帽、
+         五周年发带/T恤/线框斗篷原版、测试版斗篷（官方明说不补发）、
+         治愈罂粟（慈善一次性）、国服合服纪念。 */
       const src = (cost && cost.source) || '';
       const isUltimate = src.includes('究極の贈り物');
       const recurringEvent = ['聖なる星の日々', 'お洒落な日々', 'AURORAの季節', 'AURORAアンコール・コンサート'].includes(it.event);
+      /* 已有返场实绩的联动（非毕业礼部分）：小王子 2025 Encore、
+         九色鹿 2026 Days of Moonlight、中国绊爱 2022 国服返场、
+         网易云音乐国服多期返场（最近 2026-11-14〜27） */
+      const returnedCollab = ['星の王子さまの季節', '九色の鹿の季節', '中国キズナアイコラボ', 'NetEase Cloud Musicコラボ'].includes(it.event);
       const cnFestival = (String(it.event).includes('国服') || src.includes('国服'))
         && !/联动|コラボ|キズナ|ケンタッキー|合服/.test(`${it.event} ${src}`);
       const upcoming = ['集いの季節', 'ふたつの灯火の季節　後編'].includes(it.event);
       const liveSeason = it.event === '遥かなる真珠の季節' && today <= '2026-12-31';
+      const trueGone = /Anniversary (Hat|Headband|T-shirt)|Birthday Hat|SkyFest Wireframe Cape/.test(it.nameEn || '')
+        || it.nameEn === 'Beta Cape' || it.nameEn === 'Days of Healing Poppy'
+        || String(it.event).startsWith('合服記念');
+      /* 姆明向导的绘本服装/一家肖像画季后常驻兑换；记忆放映机官方明说季后常设 */
+      const moominGuidePerm = it.event === 'ムーミンの季節' && !isUltimate
+        && (/季節の案内人）$/.test(src) || src.includes('ガイドアイテム'));
 
       let status;
       if (revisit && revisit.current) status = 'visiting';
       else if (liveRec || liveSeason) status = 'event';
       else if (it.event === '恒常精霊' || it.event === '初期装備' || it.event === '巣づくり工房'
         || (spirit && (spirit.group === '常駐先祖' || spirit.group === '長老'))
-        || permShop || src.includes('常時引き換え可能')) status = 'permanent';
-      else if (upcoming || cnFestival || (recurringEvent && !isUltimate)) status = 'waiting';
-      else if (it.noReprint || (cost && cost.limited)) status = 'gone';
+        || permShop || src.includes('常時引き換え可能') || it.nameEn === 'Projector of Memories' || moominGuidePerm) status = 'permanent';
+      else if (upcoming || cnFestival || ((recurringEvent || returnedCollab) && !isUltimate)) status = 'waiting';
+      else if (trueGone) status = 'gone';
+      else if (isUltimate) status = 'ultimate';
+      else if (it.noReprint || (cost && cost.limited)) status = 'limited';
       else if (it.event || (cost && cost.source) || spirit) status = 'waiting';
       else status = 'unknown';
 
@@ -293,8 +312,16 @@ function statusNote(it) {
     }
     case 'permanent':
       return t('いつでも入手できます', 'Available anytime', '常驻，现在就能拿');
+    case 'ultimate':
+      return t('究極の贈り物・吊坠はまだ返場していません（公式は別の形で戻す計画と案内中）',
+        'Ultimate Gifts and pendants have not returned yet (officially planned to return in another form)',
+        '毕业礼/吊坠至今未返场（官方称计划以其他方式带回，未定案）');
+    case 'limited':
+      return t('限定品で、まだ返場していません（返場計画は未発表）',
+        'Limited item, not yet returned (no return announced)',
+        '联动/限定物品，至今未返场（暂无返场计划）');
     case 'gone':
-      return t('現在は入手できません（復刻なし）', 'Currently unavailable (no return planned)', '已绝版，现在拿不到');
+      return t('現在は入手できません（当年限定・一度きり）', 'Currently unavailable (one-time / that-year only)', '已绝版，现在拿不到（当年限定/一次性）');
     case 'waiting': {
       if (r && r.next) return t(`次回再訪 ${fmtDate(r.next.date)}〜`, `Next visit from ${fmtDate(r.next.date)}`, `下次复刻 ${fmtDate(r.next.date)} 开始`);
       if (r && r.last) return t(`前回再訪 ${fmtDate(r.last.date)}。次回は未定`, `Last visited ${fmtDate(r.last.date)}; next return TBA`, `上次复刻 ${fmtDate(r.last.date)}，下次未定`);
@@ -311,7 +338,7 @@ function detailHtml(it) {
   const row = (label, val) => { if (val) rows.push(`<div class="is-row"><span>${escapeHtml(label)}</span><b>${val}</b></div>`); };
 
   row(t('状態', 'Status', '现在还能拿吗'),
-    `<span class="is-badge is-${it.status}">${escapeHtml(statusLabel(it.status === 'unknown' ? 'gone' : it.status))}</span> ${escapeHtml(statusNote(it))}`);
+    `<span class="is-badge is-${it.status}">${escapeHtml(statusLabel(it.status))}</span> ${escapeHtml(statusNote(it))}`);
   const src = (it.cost && it.cost.source) || it.event;
   row(t('出どころ', 'Source', '来源'),
     escapeHtml(CURRENT_LANG === 'zh' ? zhTr(src) : src));
@@ -392,7 +419,7 @@ function render() {
     <button class="is-item ${selectedId === i.uid ? 'sel' : ''}" data-pick="${escapeHtml(i.uid)}" title="${escapeHtml(i.name)}">
       <img src="${escapeHtml(i.img)}" alt="" loading="lazy">
       <span class="is-item-name">${escapeHtml(i.name)}</span>
-      <span class="is-badge is-${i.status}">${escapeHtml(statusLabel(i.status === 'unknown' ? 'gone' : i.status))}</span>
+      <span class="is-badge is-${i.status}">${escapeHtml(statusLabel(i.status))}</span>
     </button>`).join('');
 
   const selected = items.find(i => i.uid === selectedId) || null;
@@ -449,6 +476,7 @@ function injectStyles() {
     .item-source-view .is-event{background:#e8590c;color:#fff}
     .item-source-view .is-permanent{background:#4a98e9;color:#fff}
     .item-source-view .is-waiting{background:rgba(128,128,128,.25);color:inherit}
+    .item-source-view .is-ultimate,.item-source-view .is-limited{background:rgba(128,128,128,.2);color:inherit}
     .item-source-view .is-gone,.item-source-view .is-unknown{background:rgba(128,128,128,.15);color:inherit;opacity:.75}
     .item-source-view .is-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
     .item-source-view .is-cats .is-chip{font-size:12px;padding:5px 10px}

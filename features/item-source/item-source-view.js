@@ -220,7 +220,7 @@ async function load() {
          所以三档拆分：毕业礼未返场 / 联动限定未返场 / 真绝版。
          真绝版只剩官方明说当年限定或一次性发放的：周年编号帽、
          五周年发带/T恤/线框斗篷原版、测试版斗篷（官方明说不补发）、
-         治愈罂粟（慈善一次性）、国服合服纪念。 */
+         治愈罂粟（慈善一次性，与 2026 年常驻的 Flower 发饰是两件）、国服合服纪念。秘密区域/常驻商店礼包（支持者礼包、TGC 吉他、FlOw 斗篷、Flower 发饰等）为常驻。 */
       const src = (cost && cost.source) || '';
       const isUltimate = src.includes('究極の贈り物');
       const recurringEvent = ['聖なる星の日々', 'お洒落な日々', 'AURORAの季節', 'AURORAアンコール・コンサート'].includes(it.event);
@@ -244,7 +244,8 @@ async function load() {
       else if (liveRec || liveSeason) status = 'event';
       else if (it.event === '恒常精霊' || it.event === '初期装備' || it.event === '巣づくり工房'
         || (spirit && (spirit.group === '常駐先祖' || spirit.group === '長老'))
-        || permShop || src.includes('常時引き換え可能') || it.nameEn === 'Projector of Memories' || moominGuidePerm) status = 'permanent';
+        || permShop || src.includes('常時引き換え可能') || it.nameEn === 'Projector of Memories' || moominGuidePerm
+        || it.event === '常設ショップ' || (it.event === '秘密のエリア' && it.nameEn !== 'Beta Cape')) status = 'permanent';
       else if (upcoming || cnFestival || ((recurringEvent || returnedCollab) && !isUltimate)) status = 'waiting';
       else if (trueGone) status = 'gone';
       else if (isUltimate) status = 'ultimate';

@@ -208,13 +208,28 @@ async function load() {
       const liveRec = shopRecs.find(r => r.start && r.start <= today && r.end >= today) || null;
       const permShop = shopRecs.find(r => r.permanentShop) || null;
 
+      /* 「已绝版」核对（2026-12-17，Sky Wiki / 官方口径）：noReprint / limited
+         不能直接判绝版——每年复刻的活动（宴会节/时尚节）、已两次返场的
+         AURORA 联动礼包、国服节日限定（次年返场）、当前季节毕业礼、
+         未上线的下季/后篇物品都还会回来。真绝版的是：过往季节毕业礼与
+         吊坠（官方明说不随复刻先祖回来）、周年编号帽、联动礼包、
+         一次性慈善/纪念物品。 */
+      const src = (cost && cost.source) || '';
+      const isUltimate = src.includes('究極の贈り物');
+      const recurringEvent = ['聖なる星の日々', 'お洒落な日々', 'AURORAの季節', 'AURORAアンコール・コンサート'].includes(it.event);
+      const cnFestival = (String(it.event).includes('国服') || src.includes('国服'))
+        && !/联动|コラボ|キズナ|ケンタッキー|合服/.test(`${it.event} ${src}`);
+      const upcoming = ['集いの季節', 'ふたつの灯火の季節　後編'].includes(it.event);
+      const liveSeason = it.event === '遥かなる真珠の季節' && today <= '2026-12-31';
+
       let status;
       if (revisit && revisit.current) status = 'visiting';
-      else if (liveRec) status = 'event';
+      else if (liveRec || liveSeason) status = 'event';
       else if (it.event === '恒常精霊' || it.event === '初期装備' || it.event === '巣づくり工房'
-        || (spirit && (spirit.group === '常駐先祖' || spirit.group === '長老'))) status = 'permanent';
+        || (spirit && (spirit.group === '常駐先祖' || spirit.group === '長老'))
+        || permShop || src.includes('常時引き換え可能')) status = 'permanent';
+      else if (upcoming || cnFestival || (recurringEvent && !isUltimate)) status = 'waiting';
       else if (it.noReprint || (cost && cost.limited)) status = 'gone';
-      else if (permShop) status = 'permanent';
       else if (it.event || (cost && cost.source) || spirit) status = 'waiting';
       else status = 'unknown';
 
@@ -270,10 +285,12 @@ function statusNote(it) {
       return t(`再訪中（${fmtDate(r.current.date)}〜${fmtDate(r.current.endDate || r.current.date)}）`,
         `Visiting now (${fmtDate(r.current.date)}–${fmtDate(r.current.endDate || r.current.date)})`,
         `复刻中（${fmtDate(r.current.date)}–${fmtDate(r.current.endDate || r.current.date)}），现在就能换`);
-    case 'event':
-      return t(`イベント開催中（〜${fmtDate(it.liveRec.end)}）`,
-        `Event live (until ${fmtDate(it.liveRec.end)})`,
-        `活动进行中（到 ${fmtDate(it.liveRec.end)}），现在就能拿`);
+    case 'event': {
+      const end = it.liveRec ? it.liveRec.end : '2026-12-31';
+      return t(`イベント開催中（〜${fmtDate(end)}）`,
+        `Event live (until ${fmtDate(end)})`,
+        `活动进行中（到 ${fmtDate(end)}），现在就能拿`);
+    }
     case 'permanent':
       return t('いつでも入手できます', 'Available anytime', '常驻，现在就能拿');
     case 'gone':

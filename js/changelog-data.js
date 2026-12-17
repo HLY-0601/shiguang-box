@@ -12,12 +12,13 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.17.2',
+    version: '2026.12.17.3',
     title: { ja: 'アイテムの出どころを追加', en: 'Item Source added' },
     date: '2026-12-17',
     items: [
       { type: 'new', ja: 'アイテムの出どころを追加しました。図鑑のアイテムをタップすると、出どころ（季節・イベント・精霊・商店）と価格、今入手できるか（常駐／再訪中／イベント開催中／再訪待ち／入手不可）が出ます。状態や分類で絞り込み、名前・季節・精霊名で検索もできます。', en: 'Added Item Source: tap any catalog item to see where it comes from (season, event, spirit or shop), its price, and whether you can get it now (permanent / visiting / event live / awaiting return / unavailable). Filter by status or category, or search by name, season or spirit.', route: 'item-source' },
       { type: 'fix', ja: 'アイテムの出どころの「入手不可」判定を上流（Sky Wiki・公式）で全件照合しました。毎年戻るイベント（聖なる星の日々・お洒落な日々）、返場実績のあるAURORA礼包、国服の节日限定、開催中の真珠の季節の究極の贈り物、未発売の次シーズン品など43点を「入手不可」から正しい状態に直しました（214→171点）。', en: 'Audited every “Unavailable” item in Item Source against Sky Wiki and official sources: 43 items that do return — yearly events (Feast/Style), AURORA packs that already came back, CN-server festival items, current Season of Pearl Ultimate Gifts, and next-season items — now show their correct status (214 → 171 unavailable).', route: 'item-source' },
+      { type: 'fix', ja: '復古の季節の精霊4体の集体再訪（2026年11月19日〜12月2日）を再訪記録に足し、舞い踊る表現者の追加再訪の終了日を12月2日に直しました。どちらも終了済みで、再訪中とは表示されません。', en: 'Recorded the Season of Revival group return (Nov 19–Dec 2, 2026) for its four spirits and corrected the Dancing Performer bonus return end date to Dec 2. Both have ended and no longer show as visiting.', route: 'tai-revisit' },
     ],
   },
   {

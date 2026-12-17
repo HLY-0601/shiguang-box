@@ -118,7 +118,7 @@ export const ITEMS = [
   { id: 'mask_108', img: 'assets/item-icons/days_of_treasure_mask_icon-d12de9.webp', nameEn: "Treasure Seeker's Bounty Mask", name: 'トレジャーハンターの眼帯', nameZh: '寻宝者眼罩', event: '宝探しの日々', cost: 'premium', dye: true, noReprint: false },
   { id: 'mask_109', img: 'assets/item-icons/fortune_horse_mask_icon-64b7c2.webp', nameEn: "Fortune Horse Mask", name: '来福の午マスク', nameZh: '福运午马面具', event: '来福の日々', cost: 'free', dye: true, noReprint: false },
   { id: 'mask_114', img: 'assets/item-icons/sunlight_snorkel_mask_icon-3aa85b.webp', nameEn: "Sunlight Snorkel Mask", name: '陽光シュノーケルマスク', nameZh: '阳光浮潜面罩', event: '陽光の日々', cost: 'free', dye: false, noReprint: false },
-  { id: 'mask_115', img: 'assets/item-icons/feathery_lash_mask_icon-54f2f4.webp', nameEn: "Feathery Lash Mask", name: '羽まつげのマスク', nameZh: '羽睫面具', event: '夏のキャンプ', cost: 'premium', dye: false, noReprint: false },
+  { id: 'mask_115', img: 'assets/item-icons/feathery_lash_mask_icon-54f2f4.webp', nameEn: "Feathery Lash Mask", name: '羽まつげのマスク', nameZh: '白色睫毛面具（羽睫面具）', event: '夏のキャンプ（国際服）／児童節・回帰童真礼包（国服）', cost: 'premium', dye: false, noReprint: false },
   { id: 'mask_110', img: 'assets/item-icons/sparrow_mask_icon-608188.webp', nameEn: "Sparrow Mask", name: 'すずめマスク', nameZh: '麻雀面具', event: '花鳥花火大会', cost: 'premium', dye: false, noReprint: false },
   { id: 'mask_111', img: 'assets/item-icons/journey_pack_mask_icon_morybel_0146-3972ce.webp', nameEn: "Journey Mask", name: '風ノ旅ビトパック', nameZh: '风之旅人面具', event: '風ノ旅ビトパック', cost: 'premium', dye: false, noReprint: false },
   { id: 'mask_112', img: 'assets/item-icons/transcendent_journey_pack_mask_icon-0616dc.webp', nameEn: "Transcendent Journey Mask", name: '超越せし風ノ旅ビトマスク', nameZh: '超越风之旅人面具', event: '超越せし風ノ旅ビトパック', cost: 'premium', dye: false, noReprint: false },
@@ -129,8 +129,6 @@ export const ITEMS = [
   // ── お洒落な日々（テスト版） ──
   { id: 'mask_119', img: 'assets/fashion-day/mask.png', nameEn: "Style Mask", name: 'スタイル　仮面', nameZh: '时尚假面', event: 'お洒落な日々', cost: 'free', dye: true, noReprint: false },
   { id: 'mask_120', img: 'assets/kfc/mask.png', nameEn: "KFC Collab Mustache Mask", name: 'ケンタッキーコラボ　マスク', nameZh: '肯德基联名胡须面具', event: 'ケンタッキーコラボ', cost: 'premium', dye: false, noReprint: true },
-  { id: 'mask_121', img: 'assets/collab/childlike-mask.png', nameEn: "Back to Childhood Mask", name: '童心に帰る　仮面', nameZh: '回归童心假面', event: '児童節（国服・限定）', cost: 'premium', dye: false, noReprint: false },
-  { id: 'mask_122', img: 'assets/sky-icons/CharSkyKid_Mask_ChildrenWhiteEyelash.png', nameEn: "Children White Eyelash Mask", name: '白いまつげのマスク', nameZh: '白色睫毛面具', event: '' },
   // ── 集いの季節（ベータ）· 羊の仮面 ──
   { id: 'mask_124', img: 'assets/season-gathering/ram_mask.png', nameEn: "Ram Mask", name: '羊の仮面', nameZh: '羊头面具', event: '集いの季節', cost: '', dye: false, noReprint: false, src: 'season-gathering' },
 ];

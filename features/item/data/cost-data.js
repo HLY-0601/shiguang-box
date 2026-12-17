@@ -932,8 +932,7 @@ export const ITEM_COST_DATA = {
     { id: 'mask_118', name: '転げまわる幼子　マスク', nameEn: "Cuddly Rolling Child Mask", source: '遥かなる真珠の季節（季節精霊）', cost: { type: 'candle', value: 18 }, dye: false },
     { id: 'mask_116', name: '月灯りベール', nameEn: "Moonlight Veil", source: '月灯りの日々', cost: { type: 'money', value: 400 }, dye: false },
     // 2026-11-05: itemには有るのに値段表に無く、ウィッシュリストの合計・所持アイテムの合計から漏れていた分
-    { id: 'mask_115', name: '羽まつげのマスク', nameEn: "Feathery Lash Mask", source: '夏のキャンプ', cost: { type: 'money', value: 260 }, dye: false },
-    { id: 'mask_121', name: '童心に帰る　仮面', nameEn: "Back to Childhood Mask", source: '児童節（国服・限定）', cost: { type: 'money', value: 240, note: '元表記は国服で12元。日本円は為替概算（1元≒20円）のため、実際の金額と異なる場合があります。', noteEn: 'Listed at 12 CNY on the Chinese server. The JPY value is a rough currency conversion (1 CNY ~ 20 JPY) and may differ from the actual price.' }, dye: false, limited: true },
+    { id: 'mask_115', name: '羽まつげのマスク', nameEn: "Feathery Lash Mask", source: '夏のキャンプ（国際服）／児童節・回帰童真礼包（国服）', cost: { type: 'money', value: 260, note: '国際服は夏のキャンプ（露営日）の礼包（$1.99）、国服は児童節の回帰童真礼包（12元）。同じ白色睫毛面具で、サーバーによって出どころが違います。', noteEn: 'Global: Summer Camping pack ($1.99). Chinese server: Children\'s Day “Back to Childhood” pack (12 CNY). Same white-eyelash mask; the source differs by server.' }, dye: false },
   ],
   small_placeable: [
     { id: 'small_placeable_001', name: '祖たる賢者 設置アイテム', nameEn: "Memory Lantern Prop", source: '想いを編む季節（季節精霊・過去）', cost: { type: 'candle', value: 10 }, dye: false },

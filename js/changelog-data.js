@@ -12,7 +12,7 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.17.7',
+    version: '2026.12.17.8',
     title: { ja: 'アイテムの出どころを追加', en: 'Item Source added' },
     date: '2026-12-17',
     items: [
@@ -23,6 +23,7 @@ export const CHANGELOG = [
       { type: 'fix', ja: 'アイテムの出どころで、究極の贈り物・吊坠100点を「入手不可」にまとめました。コラボ限定・未返場は別の区分のままです。', en: 'In Item Source, the 100 Ultimate Gifts and pendants are now grouped under “Unavailable”. Collaboration-limited items that have not returned keep their own category.', route: 'item-source' },
       { type: 'fix', ja: '白色睫毛のマスク（羽まつげのマスク）の出どころを直しました。国際服は夏のキャンプの礼包、国服は児童節の回帰童真礼包で、重複していた3件を1件にまとめました。親愛なるファン・ゴッホへの究極の贈り物4点（ヘア・ケープ・ティーセット・吊坠）の名前も揃えました。', en: 'Fixed the source of the white-eyelash (Feathery Lash) mask: Summer Camping pack on global, Children\'s Day pack on the Chinese server; merged its 3 duplicate entries into 1. Also aligned the names of the 4 Dear Van Gogh Ultimate Gifts (hair, cape, teaset, pendant).', route: 'item-source' },
       { type: 'fix', ja: '復古の季節の精霊4体の集体再訪（2026年11月19日〜12月2日）を再訪記録に足し、舞い踊る表現者の追加再訪の終了日を12月2日に直しました。どちらも終了済みで、再訪中とは表示されません。', en: 'Recorded the Season of Revival group return (Nov 19–Dec 2, 2026) for its four spirits and corrected the Dancing Performer bonus return end date to Dec 2. Both have ended and no longer show as visiting.', route: 'tai-revisit' },
+      { type: 'fix', ja: '価格表のIDずれ8件を直しました。ひまわりドレス・ひまわりクロスタイ・ひまわりカチューシャ・春めくクローバー飾り・お洒落ハートのフェイスペイント・お洒落ファーコート・お洒落バタフライクリップの価格が正しいアイテムに付くようになり、峡谷の大精霊フェイスアクセサリーの重複価格を消しました。', en: 'Fixed 8 misaligned price-table IDs: Sunflower Dress, Sunflower Neck Tie, Sunflower Headband, Spring Clover Sprout, Style Blush Accessory, Style Fluffy Coat and Style Butterfly Clips now show their own prices, and a duplicate Elder of the Valley Face Accessory price was removed.', route: 'item-source' },
     ],
   },
   {

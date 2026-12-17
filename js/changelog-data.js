@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.17.1',
+    title: { ja: 'アイテムの出どころを追加', en: 'Item Source added' },
+    date: '2026-12-17',
+    items: [
+      { type: 'new', ja: 'アイテムの出どころを追加しました。図鑑のアイテムをタップすると、出どころ（季節・イベント・精霊・商店）と価格、今入手できるか（常駐／再訪中／イベント開催中／再訪待ち／入手不可）が出ます。状態や分類で絞り込み、名前・季節・精霊名で検索もできます。', en: 'Added Item Source: tap any catalog item to see where it comes from (season, event, spirit or shop), its price, and whether you can get it now (permanent / visiting / event live / awaiting return / unavailable). Filter by status or category, or search by name, season or spirit.', route: 'item-source' },
+    ],
+  },
+  {
     version: '2026.12.16.12',
     title: { ja: '染料計算機を追加', en: 'Dye Calculator added' },
     date: '2026-12-16',

@@ -229,6 +229,7 @@ export const ROUTES = {
   'unlock-goals': lazyToolEntry(() => import('../features/unlock-goals/unlock-goals-view.js'), '解放目標計算機', 'Unlock Goal Calculator'),
   'wing-checklist': lazyToolEntry(() => import('../features/wing-checklist/wing-checklist-view.js'), '永久翼・光の子チェックリスト', 'Wing Buff & Winged Light Checklist'),
   closet: lazyToolEntry(() => import('../features/closet/closet-view.js'), 'クローゼット', 'Closet'),
+  'item-source': lazyToolEntry(() => import('../features/item-source/item-source-view.js'), 'アイテムの出どころ', 'Item Source'),
   'coord-diary': lazyToolEntry(() => import('../features/coord-diary/coord-diary-view.js'), 'コーデ日記', 'Outfit Diary'),
   titles: lazyToolEntry(() => import('../features/titles/titles-view.js'), '称号一覧', 'Titles'),
   'sky-strings': lazyToolEntry(() => import('../features/sky-strings/sky-strings-view.js'), 'ゲーム内テキスト検索', 'In-game Text Search'),

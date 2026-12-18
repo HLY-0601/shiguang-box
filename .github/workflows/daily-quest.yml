@@ -103,8 +103,8 @@ jobs:
           if [ -z "$(git status --porcelain features/daily-quest/daily-snapshot.json features/daily-quest/cn-snapshot.json)" ]; then
             echo 'no change'; exit 0
           fi
-          git config user.name 'daily-quest-bot'
-          git config user.email 'daily-quest-bot@users.noreply.github.com'
+          git config user.name 'HLY-0601'
+          git config user.email '331831410+HLY-0601@users.noreply.github.com'
           git add features/daily-quest/daily-snapshot.json features/daily-quest/cn-snapshot.json
-          git commit -m "chore(daily-quest): snapshot $(date -u '+%Y-%m-%d %H:%MZ')"
+          git commit -m "chore(daily-quest): snapshot $(date -u '+%Y-%m-%d %H:%MZ')" -m "Co-authored-by: zhiyi799 <181837033+zhiyi799@users.noreply.github.com>"
           git push origin HEAD:main

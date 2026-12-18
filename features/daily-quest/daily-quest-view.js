@@ -47,6 +47,9 @@ const STR = {
     noteIntl: '国际服接口由 Sky小真寻（yingling3.cn）提供，未开启跨域，本站按「直连→代理→站内快照」回退。',
     noteCn: '国服任务来自 skydaily.nankki.com 开放接口（游戏内「小精灵」数据，北京时间），本站只读。',
     idLabel: '任务 ID', candles: '大蜡烛 / 季蜡',
+    history: '历史查询', historyQuery: '查询', historyLoading: '正在查…',
+    historyEmpty: '该日无记录。', historyFail: '历史数据取不到，请稍后再试。',
+    abnormal: '⚠ 数据异常：大蜡烛轮替预测为{p}，API 返回为{a}，两者不一致，请以游戏内为准。',
   },
   ja: {
     title: 'デイリータスク', sub: 'グローバル版は今日と明日の4件 · 中国版は今日の4件',
@@ -60,6 +63,9 @@ const STR = {
     noteIntl: 'グローバル版 API: Sky小真寻（yingling3.cn）。CORS 未対応のため直結→プロキシ→スナップショットの順で回退。',
     noteCn: '中国版: skydaily.nankki.com の公開 API（北京時間）。読み取りのみ。',
     idLabel: 'タスク ID', candles: '大キャンドル / 季節キャンドル',
+    history: '履歴検索', historyQuery: '検索', historyLoading: '検索中…',
+    historyEmpty: 'その日の記録はありません。', historyFail: '履歴データを取得できませんでした。',
+    abnormal: '⚠ データ異常：大キャンドルのローテーション予測は{p}、API は{a}で一致しません。ゲーム内を優先してください。',
   },
   en: {
     title: 'Daily Quests', sub: 'Global: 4 for today and tomorrow · China: 4 for today',
@@ -73,6 +79,9 @@ const STR = {
     noteIntl: 'Global API by Sky小真寻 (yingling3.cn); no CORS header, so this page falls back direct → proxy → snapshot.',
     noteCn: 'China quests from the public skydaily.nankki.com API (Beijing time, read-only).',
     idLabel: 'Quest ID', candles: 'Treasure / Seasonal Candles',
+    history: 'History', historyQuery: 'Look up', historyLoading: 'Loading…',
+    historyEmpty: 'No record for that date.', historyFail: 'Could not load the archive. Try again later.',
+    abnormal: '⚠ Data mismatch: treasure-candle rotation predicts {p}, but the API says {a}. Trust the game.',
   },
 };
 STR['zh-TW'] = STR.zh;
@@ -81,7 +90,7 @@ STR.ko = {
   title: '일일 퀘스트', sub: '글로벌: 오늘·내일 각 4개 · 중국: 오늘 4개',
   intl: '글로벌', cn: '중국', today: '오늘', tomorrow: '내일',
   updated: '업데이트', src: '출처', refresh: '새로고침',
-  loading: '불러오는 중…', empty: '퀘스트를 가져오지 못했습니다.', candles: '보물 / 시즌 양초',
+  loading: '불러오는 중…', empty: '퀘스트를 가져오지 못했습니다.', candles: '보물 / 시즌 양초', history: '기록 조회', historyQuery: '조회',
 };
 
 const STYLE = `
@@ -125,11 +134,13 @@ const STYLE = `
 .dq-candle-chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;
   background:rgba(245,158,11,.12);color:#b45309;border:1px solid rgba(245,158,11,.35)}
 [data-theme="dark"] .dq-candle-chip{color:#fbbf24;background:rgba(245,158,11,.16)}
+.dq-hist{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.dq-dateinput{border:1px solid var(--hub-sep,#e5e7eb);background:var(--hub-card,#fff);color:var(--hub-text,#1f2328);border-radius:10px;padding:7px 10px;font-size:13px}
 .dq-empty{padding:20px 0;font-size:13px;color:var(--hub-text-3,#6b7280);text-align:center}
 `;
 
 let container = null;
-let state = { intl: null, cn: null };
+let state = { intl: null, cn: null, historyDate: '', history: null, historyBusy: false };
 let busy = false;
 
 const t = () => STR[LANG] || STR.zh;
@@ -187,6 +198,69 @@ async function getJson(url, withAccept = true) {
   } finally { clearTimeout(timer); }
 }
 
+/* ── 大蜡烛轮替预测 vs API：与 skydata quest.html 同一锚点/顺序 ── */
+const ROTATION_ANCHOR = Date.UTC(2026, 6, 23);
+const ROTATION_REALMS = ['Forest', 'Valley', 'Wasteland', 'Vault', 'Prairie'];
+const REALM_NAMES = {
+  Prairie: { zh: '云野', ja: '草原', en: 'Prairie' },
+  Forest: { zh: '雨林', ja: '雨林', en: 'Forest' },
+  Valley: { zh: '霞谷', ja: '峡谷', en: 'Valley' },
+  Wasteland: { zh: '暮土', ja: '捨てられた地', en: 'Wasteland' },
+  Vault: { zh: '禁阁', ja: '書庫', en: 'Vault' },
+  Isle: { zh: '晨岛', ja: '孤島', en: 'Isle' },
+};
+const REALM_ALIASES = [
+  ['云野', 'Prairie'], ['雲野', 'Prairie'], ['Prairie', 'Prairie'],
+  ['雨林', 'Forest'], ['Forest', 'Forest'],
+  ['霞谷', 'Valley'], ['Valley', 'Valley'],
+  ['暮土', 'Wasteland'], ['Wasteland', 'Wasteland'],
+  ['禁阁', 'Vault'], ['禁閣', 'Vault'], ['Vault', 'Vault'],
+  ['晨岛', 'Isle'], ['晨島', 'Isle'], ['Isle', 'Isle'],
+];
+function realmName(key) {
+  const row = REALM_NAMES[key];
+  if (!row) return key;
+  return row[LANG] || row.en;
+}
+function checkAbnormal(json) {
+  try {
+    const pack = json && (json.cn || json.tw);
+    const date = String((pack && pack.date_today) || '').slice(0, 10);
+    const first = pack && Array.isArray(pack.candles_today) ? String(pack.candles_today[0] || '') : '';
+    if (!date || !first) return null;
+    const hit = REALM_ALIASES.find(([name]) => first.includes(name));
+    if (!hit) return null;
+    const diff = Math.round((Date.parse(date + 'T00:00:00Z') - ROTATION_ANCHOR) / 86400000);
+    const predicted = ROTATION_REALMS[((diff % 5) + 5) % 5];
+    return hit[1] !== predicted ? { predicted, api: hit[1] } : null;
+  } catch { return null; }
+}
+
+/* ── 历史查询：skydata archive/YYYY-MM.json ── */
+function archiveUrls(ym) {
+  return [
+    `https://voidcipher3.github.io/skydata/archive/${ym}.json`,
+    `https://cdn.jsdelivr.net/gh/VoidCipher3/skydata@main/archive/${ym}.json`,
+    `https://raw.githubusercontent.com/VoidCipher3/skydata/main/archive/${ym}.json`,
+  ];
+}
+async function fetchHistory(date) {
+  const ym = date.slice(0, 7);
+  for (const url of archiveUrls(ym)) {
+    try {
+      const json = await getJson(url, false);
+      const day = json && json[date];
+      if (!day) return { date, quests: [], candles: [] };
+      const lk = SKYDATA_LANG[LANG] || 'cn';
+      const quests = Array.isArray(day[lk]) ? day[lk] : (Array.isArray(day.en) ? day.en : []);
+      const candles = Array.isArray(day['candles_' + lk]) ? day['candles_' + lk]
+        : (Array.isArray(day.candles_en) ? day.candles_en : []);
+      return { date, quests: quests.map(String), candles: candles.map(String) };
+    } catch { /* 下一镜像 */ }
+  }
+  return null;
+}
+
 /* ── skydata 的 data.json：{ updated_at, cn/tw/en: { date_today, date_tomorrow, quests_today[4], quests_tomorrow[4] } } ── */
 function normalizeSkydata(json, langKey) {
   const pack = json && (json[langKey] || json.cn);
@@ -203,7 +277,7 @@ function normalizeSkydata(json, langKey) {
   const candles = {};
   if (Array.isArray(pack.candles_today) && pack.candles_today.length) candles[today] = pack.candles_today.map(String);
   if (Array.isArray(pack.candles_tomorrow) && pack.candles_tomorrow.length) candles[tomorrow] = pack.candles_tomorrow.map(String);
-  return { fetchedAt, noStale: true, days: [today, tomorrow], candles, task_list: list };
+  return { fetchedAt, noStale: true, days: [today, tomorrow], candles, abnormal: checkAbnormal(json), task_list: list };
 }
 
 /* ── 国际服：skydata（CORS 直连）→ yingling3 直连 → 代理 ── */
@@ -329,8 +403,33 @@ function intlSection() {
       ${card(d1, t().today, isToday) || `<div class="dq-card"><div class="dq-empty">${esc(t().empty)}</div></div>`}
       ${card(d2, t().tomorrow, false)}
     </div>
+    ${st.abnormal ? `<div class="dq-warn">${esc(t().abnormal.replace('{p}', realmName(st.abnormal.predicted)).replace('{a}', realmName(st.abnormal.api)))}</div>` : ''}
     ${warn ? `<div class="dq-warn">${esc(warn)}</div>` : ''}
     <div class="dq-status">${bits.join('')}</div>
+  </div>`;
+}
+
+function historySection() {
+  const h = state.history;
+  const date = state.historyDate || todayStr(-1);
+  let body = '';
+  if (state.historyBusy) body = `<div class="dq-empty">${esc(t().historyLoading)}</div>`;
+  else if (h && h.error) body = `<div class="dq-warn">${esc(t().historyFail)}</div>`;
+  else if (h && !h.quests.length) body = `<div class="dq-empty">${esc(t().historyEmpty)}</div>`;
+  else if (h) {
+    body = `<div class="dq-card">
+      <div class="dq-cardhead"><span class="dq-date">${esc(h.date.slice(5).replace('-', '/'))}</span><span class="dq-tag">${esc(h.date)}</span></div>
+      ${rowsHtml(h.quests.map((q) => ({ text: q })), false)}
+      ${h.candles.length ? `<div class="dq-candles"><span class="dq-candles-label">${esc(t().candles)}</span>${h.candles.map((c) => `<span class="dq-candle-chip">${esc(c)}</span>`).join('')}</div>` : ''}
+    </div>`;
+  }
+  return `<div class="dq-sec">
+    <div class="dq-sechead"><span class="dq-secname">${esc(t().history)}</span><span class="dq-secflag">skydata archive</span></div>
+    <div class="dq-hist">
+      <input class="dq-dateinput" id="dqHistDate" type="date" value="${esc(date)}" max="${esc(todayStr(0))}">
+      <button class="dq-btn" id="dqHistBtn"${state.historyBusy ? ' disabled' : ''}>${esc(t().historyQuery)}</button>
+    </div>
+    ${body}
   </div>`;
 }
 
@@ -371,11 +470,25 @@ function render() {
     </div>
     ${intlSection()}
     ${cnSection()}
+    ${historySection()}
     ${hasData ? '' : `<div class="dq-card"><div class="dq-empty">${esc(t().loading)}</div></div>`}
   </div>`;
 
   const btn = container.querySelector('#dqRefresh');
   if (btn) btn.addEventListener('click', () => reload());
+  const hBtn = container.querySelector('#dqHistBtn');
+  const hInput = container.querySelector('#dqHistDate');
+  if (hBtn && hInput) hBtn.addEventListener('click', async () => {
+    const date = hInput.value;
+    if (!date || state.historyBusy) return;
+    state.historyDate = date;
+    state.historyBusy = true;
+    render();
+    const res = await fetchHistory(date);
+    state.history = res || { date, quests: [], candles: [], error: true };
+    state.historyBusy = false;
+    render();
+  });
 }
 
 async function reload() {
@@ -404,6 +517,6 @@ export async function mount(cont) {
 
 export function unmount() {
   container = null;
-  state = { intl: null, cn: null };
+  state = { intl: null, cn: null, historyDate: '', history: null, historyBusy: false };
   busy = false;
 }

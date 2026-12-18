@@ -1,7 +1,9 @@
 // shop-view.js — 游戏内商店一览（卡片版）
 //
-// 数据：features/in-game-shop/data/shop-prices.js（由 skydata 的 data/shop.json 生成，静态打包）。
+// 数据：运行时拉 skydata 的 data/shop.json + data/iap.json（+ i18n 名称表），
+//       名称/图标用本地快照（data/shop-prices.js）补齐；拉不到就整表回退本地快照。
 // 上架状态：运行时按 skydata 的 data/events.json（活动时间窗，epoch 秒）算，取不到就标「—」，不猜。
+// 时刻一律按 GMT+8 显示并标注。
 // 口径：价格 0 的是免费试用/赠品类，默认隐藏，可勾选显示；名称对不上站内物品库的保留英文整理名。
 // 样式自带注入，类名 igs- 前缀。
 
@@ -26,10 +28,13 @@ async function importWithRetry(path, test) {
   throw last;
 }
 
-const EVENTS_URLS = [
-  'https://voidcipher3.github.io/skydata/data/events.json',
-  'https://cdn.jsdelivr.net/gh/VoidCipher3/skydata@main/data/events.json',
+const SKYDATA_MIRRORS = [
+  'https://voidcipher3.github.io/skydata/',
+  'https://cdn.jsdelivr.net/gh/VoidCipher3/skydata@main/',
+  'https://raw.githubusercontent.com/VoidCipher3/skydata/main/',
 ];
+const EVENTS_URLS = SKYDATA_MIRRORS.map((b) => b + 'data/events.json');
+let PERM_EVENTS = new Set();
 
 const STR = {
   zh: {
@@ -37,14 +42,15 @@ const STR = {
     sub: '魔法店 · 道具店 · 道具铺 · 玩具店 · 染料店 · 活动摊（共 {n} 条，含免费）',
     tabAll: '全部', tabPacks: '礼包', tabPrice: '游戏内价目',
     packGift: '可赠送', packTier: 'Tier {n}', packContains: '内容物：', packPlatform: '限 {p}',
-    packLiveNote: '价格照「活动与商店」：国服 ￥ / 国际服 $；在售 {a} / 共 {b} 个',
+    packLiveNote: '国服 ￥ / 国际服 $；在售 {a} · 即将开始 {s} · 共 {b} 个',
+    srcLive: '数据：skydata 运行时拉取 · 更新于 {t}', srcSnap: '数据：本地快照（{t}，skydata 拉取失败时兜底）',
     all: '全部',
     shopSpell: '魔法店', shopItem: '道具店', shopProp: '道具铺', shopMischief: '捣蛋节',
     shopDye: '染料店', shopToy: '玩具店', shopEvent: '活动摊', shopOther: '其它',
     search: '搜名字…',
     fCurrency: '币别',
     evAll: '全部活动', stAll: '全部状态',
-    stPermanent: '常驻', stOn: '上架中', stSoon: '即将上架', stOff: '已下架', stUnknown: '—',
+    stPermanent: '常驻', stOn: '在售', stSoon: '即将开始', stOff: '已结束/未排期', stUnknown: '—',
     typeAll: '全部类别',
     typeConsumable: '消耗品', typeUnlock: '物品', typeUpgrade: '升级', typeCurrency: '货币', typeLoot: '宝箱',
     sortDefault: '预设', sortPriceAsc: '价格低→高', sortPriceDesc: '价格高→低', sortName: '名称',
@@ -68,7 +74,8 @@ const STR = {
     sub: 'スペルショップ・アイテムショップ・プロップショップ・おもちゃ屋・染料屋・イベント屋台（全 {n} 件・無料含む）',
     tabAll: 'すべて', tabPacks: 'セット', tabPrice: 'ショップ価格',
     packGift: 'ギフト可', packTier: 'Tier {n}', packContains: '内容物：', packPlatform: '{p} のみ',
-    packLiveNote: '価格は「イベントとショップ」と同じ：中国版 ￥／国際版 $；販売中 {a} / 全 {b}',
+    packLiveNote: '中国版 ￥／国際版 $；販売中 {a} · 販売予定 {s} · 全 {b}',
+    srcLive: 'データ：skydata から取得 · 更新 {t}', srcSnap: 'データ：ローカルスナップショット（{t}）',
     all: 'すべて',
     shopSpell: 'スペルショップ', shopItem: 'アイテムショップ', shopProp: 'プロップショップ', shopMischief: 'いたずらな日々',
     shopDye: '染料屋', shopToy: 'おもちゃ屋', shopEvent: 'イベント屋台', shopOther: 'その他',
@@ -99,7 +106,8 @@ const STR = {
     sub: 'Spell shop · Item shop · Prop shop · Toy shop · Dye shop · Event stall ({n} entries, free included)',
     tabAll: 'All', tabPacks: 'Packs', tabPrice: 'Shop prices',
     packGift: 'Giftable', packTier: 'Tier {n}', packContains: 'Includes: ', packPlatform: 'Only {p}',
-    packLiveNote: 'Prices as on Events & Shops: CN ¥ / Global $; on sale {a} of {b}',
+    packLiveNote: 'CN ¥ / Global $; on sale {a} · coming soon {s} · {b} total',
+    srcLive: 'Data: live from skydata · updated {t}', srcSnap: 'Data: local snapshot ({t}, fallback when skydata is unreachable)',
     all: 'All',
     shopSpell: 'Spell shop', shopItem: 'Item shop', shopProp: 'Prop shop', shopMischief: 'Mischief',
     shopDye: 'Dye shop', shopToy: 'Toy shop', shopEvent: 'Event stall', shopOther: 'Other',
@@ -130,14 +138,15 @@ const STR = {
     sub: '魔法店 · 道具店 · 道具鋪 · 玩具店 · 染料店 · 活動攤（共 {n} 筆，含免費）',
     tabAll: '全部', tabPacks: '禮包', tabPrice: '遊戲內價目',
     packGift: '可贈送', packTier: 'Tier {n}', packContains: '內容物：', packPlatform: '限 {p}',
-    packLiveNote: '價格照「活動與商店」：國服 ￥／國際服 $；在售 {a} / 共 {b} 個',
+    packLiveNote: '國服 ￥／國際服 $；在售 {a} · 即將開始 {s} · 共 {b} 個',
+    srcLive: '資料：skydata 即時拉取 · 更新於 {t}', srcSnap: '資料：本地快照（{t}，skydata 拉取失敗時兜底）',
     all: '全部',
     shopSpell: '魔法店', shopItem: '道具店', shopProp: '道具鋪', shopMischief: '搗蛋節',
     shopDye: '染料店', shopToy: '玩具店', shopEvent: '活動攤', shopOther: '其它',
     search: '搜名字…',
     fCurrency: '幣別',
     evAll: '全部活動', stAll: '全部狀態',
-    stPermanent: '常駐', stOn: '上架中', stSoon: '即將上架', stOff: '已下架', stUnknown: '—',
+    stPermanent: '常駐', stOn: '在售', stSoon: '即將開始', stOff: '已結束/未排期', stUnknown: '—',
     typeAll: '全部類別',
     typeConsumable: '消耗品', typeUnlock: '物品', typeUpgrade: '升級', typeCurrency: '貨幣', typeLoot: '寶箱',
     sortDefault: '預設', sortPriceAsc: '價格低→高', sortPriceDesc: '價格高→低', sortName: '名稱',
@@ -161,7 +170,8 @@ const STR = {
     sub: '주문 상점 · 아이템 상점 · 소품 상점 · 장난감 가게 · 염료 가게 · 이벤트 노점 ({n}건, 무료 포함)',
     tabAll: '전체', tabPacks: '패키지', tabPrice: '상점 가격표',
     packGift: '선물 가능', packTier: 'Tier {n}', packContains: '내용물: ', packPlatform: '{p} 전용',
-    packLiveNote: '가격은「이벤트와 상점」과 동일: 중국 ￥ / 국제 $; 판매 중 {a} / 총 {b}',
+    packLiveNote: '중국 ￥ / 국제 $; 판매 중 {a} · 판매 예정 {s} · 총 {b}',
+    srcLive: '데이터: skydata 실시간 · 업데이트 {t}', srcSnap: '데이터: 로컬 스냅샷 ({t})',
     all: '전체',
     shopSpell: '주문 상점', shopItem: '아이템 상점', shopProp: '소품 상점', shopMischief: '장난의 날들',
     shopDye: '염료 가게', shopToy: '장난감 가게', shopEvent: '이벤트 노점', shopOther: '기타',
@@ -313,6 +323,7 @@ function isLong(row) {
 
 function statusOf(row) {
   if (!row.e) return 'perm';
+  if (PERM_EVENTS.has(row.e)) return 'perm';
   if (isLong(row)) return 'perm';
   const w = windowOf(row.e);
   if (!w) return 'unknown';
@@ -342,12 +353,12 @@ function activeWindow(row) {
 
 function fmtTime(ts) {
   const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', hour12: false,
   }).formatToParts(new Date(ts * 1000));
   const g = {};
   parts.forEach((x) => { g[x.type] = x.value; });
-  return `${g.year}/${g.month}/${g.day} ${String(Number(g.hour) % 24).padStart(2, '0')}:${g.minute}`;
+  return `${g.year}/${g.month}/${g.day} ${String(Number(g.hour) % 24).padStart(2, '0')}:${g.minute} GMT+8`;
 }
 
 function countdownLine(row) {
@@ -466,15 +477,24 @@ function fmtDate(iso) {
   return m ? `${m[1]}/${m[2]}/${m[3]}` : iso;
 }
 
+function packStatus(pk) {
+  if (pk.e) return statusOf({ e: pk.e });
+  if (pk.live) return 'on';
+  return pk.ty === '常驻' ? 'perm' : 'off';
+}
+
 function packCardHtml(pk) {
   const s = t();
   const price = [fmtCny(pk.cny), pk.usd != null ? fmtUsd(pk.usd) : ''].filter(Boolean).join(' / ') || '—';
   const sub = [pk.yr, pk.ev, pk.ty].filter(Boolean).join(' · ');
   const img = pk.i ? `<img class="igs-pack__img" src="${escapeHtml(pk.i)}" alt="" loading="lazy" decoding="async">` : '<span class="igs-pack__ph">🎁</span>';
-  const badge = pk.live ? `<span class="igs-badge igs-badge--on">${escapeHtml(s.stOn)}</span>` : '';
-  const dateLine = pk.dt ? `<span class="igs-dt">${escapeHtml(fmtDate(pk.dt))}</span>` : '';
+  const st = WINDOWS || pk.e ? packStatus(pk) : (pk.live ? 'on' : 'off');
+  const badge = `<span class="igs-badge igs-badge--${st}">${escapeHtml(statusLabel(st))}</span>`;
+  const cd = pk.e ? countdownLine({ e: pk.e }) : '';
+  const dateLine = cd ? `<span class="igs-dt">${escapeHtml(cd)}</span>`
+    : (pk.dt ? `<span class="igs-dt">${escapeHtml(fmtDate(pk.dt))}</span>` : '');
   return `
-    <article class="igs-card igs-card--${pk.live ? 'on' : 'off'} igs-pack">
+    <article class="igs-card igs-card--${st} igs-pack">
       <div class="igs-card__top">
         <h3 class="igs-name">${escapeHtml(pk.n)}</h3>
         ${badge}
@@ -492,14 +512,16 @@ function packCardHtml(pk) {
 
 function packSection() {
   const s = t();
-  const list = PACKS.slice().sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0)
+  const order = { on: 0, soon: 1, perm: 2, off: 3, unknown: 4 };
+  const list = PACKS.slice().sort((a, b) => (order[packStatus(a)] ?? 4) - (order[packStatus(b)] ?? 4)
     || String(b.dt || '').localeCompare(String(a.dt || ''))
     || String(a.n).localeCompare(String(b.n), 'zh'));
   if (!list.length) return '';
-  const liveN = list.filter((x) => x.live).length;
+  const liveN = list.filter((x) => packStatus(x) === 'on').length;
+  const soonN = list.filter((x) => packStatus(x) === 'soon').length;
   return `
     <div class="igs-group igs-group--pack">
-      <h2>${escapeHtml(s.tabPacks)} <span class="igs-gcnt">${list.length}</span><span class="igs-gsub">${escapeHtml(s.packLiveNote.replace('{a}', String(liveN)).replace('{b}', String(list.length)))}</span></h2>
+      <h2>${escapeHtml(s.tabPacks)} <span class="igs-gcnt">${list.length}</span><span class="igs-gsub">${escapeHtml(s.packLiveNote.replace('{a}', String(liveN)).replace('{s}', String(soonN)).replace('{b}', String(list.length)))}</span></h2>
       <div class="igs-grid igs-pack-grid">${list.map(packCardHtml).join('')}</div>
     </div>`;
 }
@@ -534,15 +556,16 @@ function listHtml() {
 function render() {
   const s = t();
   const events = [...new Set(ROWS.map((r) => evLabel(r.e)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-  const chips = ['<button class="igs-chip igs-chip--on" data-shop="all">' + escapeHtml(s.all) + '</button>']
+  const chips = [`<button class="igs-chip${state.shop === 'all' ? ' igs-chip--on' : ''}" data-shop="all">${escapeHtml(s.all)}</button>`]
     .concat(SHOP_ORDER.filter((k) => ROWS.some((r) => r.k === k))
-      .map((k) => `<button class="igs-chip" data-shop="${k}">${escapeHtml(s[SHOP_KEY[k]] || k)}</button>`));
+      .map((k) => `<button class="igs-chip${state.shop === k ? ' igs-chip--on' : ''}" data-shop="${k}">${escapeHtml(s[SHOP_KEY[k]] || k)}</button>`));
 
   root.innerHTML = `
     <section class="igs-wrap">
       <header class="igs-head">
         <h1>${escapeHtml(s.title)}</h1>
         <p>${escapeHtml(s.sub.replace('{n}', META.total))}</p>
+        <p class="igs-src">${escapeHtml((META.live ? s.srcLive : s.srcSnap).replace('{t}', META.live && META.fetchedAt ? fmtTime(META.fetchedAt) : (META.fetched || '--')))}</p>
       </header>
       <div class="igs-tabs">
         ${[['all', s.tabAll], ['iap', s.tabPacks], ['price', s.tabPrice]].map(([k, l]) => `<button class="igs-tab${state.tab === k ? ' igs-tab--on' : ''}" data-tab="${k}">${escapeHtml(l)}${k === 'iap' ? ` <em>${PACKS.length}</em>` : k === 'price' ? ` <em>${META.total}</em>` : ''}</button>`).join('')}
@@ -565,6 +588,7 @@ function render() {
     <style>
       .igs-wrap { padding: 22px 18px 56px; max-width: 1180px; margin: 0 auto; }
       .igs-head h1 { margin: 0 0 6px; font-size: 22px; }
+      .igs-src { margin-top: -8px !important; font-size: 11.5px !important; }
       .igs-head p { margin: 0 0 14px; font-size: 12.5px; color: var(--muted, #6b7280); }
       .igs-tabs { display: flex; gap: 6px; margin: 0 0 12px; flex-wrap: wrap; }
       .igs-tab { font: inherit; font-size: 12.5px; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--line, #e5e7eb); background: var(--card, #fff); color: var(--muted, #4b5563); cursor: pointer; }
@@ -703,6 +727,7 @@ async function loadWindows() {
       const maxSpan = 400 * 86400; // 活动时间窗不超过一年；跨几十年的当「长期」（如 PC 商店）
       const long = new Set();
       for (const [k, v] of Object.entries(ev)) {
+        if (v && v.p) long.add(k);
         if (!v || !Array.isArray(v.w)) continue;
         const wins = [];
         for (const [a, b] of v.w) {
@@ -713,10 +738,127 @@ async function loadWindows() {
         if (wins.length) out[k] = wins;
         else if (long.has(k)) out[k] = [];
       }
-      if (Object.keys(out).length) return { w: out, long };
+      if (Object.keys(out).length || long.size) return { w: out, long };
     } catch { /* 换下一档 */ }
   }
   return null;
+}
+
+/* ── skydata 运行时拉取（失败回退本地快照） ── */
+async function fetchMirror(path) {
+  for (const base of SKYDATA_MIRRORS) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      const res = await fetch(base + path, { cache: 'no-store', signal: ctrl.signal });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } catch { /* 下一镜像 */ } finally { clearTimeout(timer); }
+  }
+  return null;
+}
+
+function prettifyName(raw) {
+  return String(raw || '')
+    .replace(/^CharSkyKid_/, '').replace(/^outfit_/, '').replace(/^commerce_item_name_/, '')
+    .replace(/[_-]+/g, ' ')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/\b\w/g, (m) => m.toUpperCase())
+    .trim();
+}
+
+function shopFamily(shopName) {
+  const sn = String(shopName || '');
+  if (sn.startsWith('SpellShop')) return 'spell';
+  if (sn.startsWith('ItemShop')) return 'item';
+  if (sn.startsWith('PropShop')) return 'prop';
+  if (sn.startsWith('ToyShop')) return 'toy';
+  if (sn.startsWith('DyeShop')) return 'dye';
+  if (sn.startsWith('EventShop')) return 'event';
+  return 'other';
+}
+
+function convertLiveShop(items, names, localRows) {
+  const base = (x) => String(x || '').split('/').pop().replace(/\.(png|webp)$/, '');
+  const byIcon = new Map();
+  localRows.forEach((r) => {
+    const k = base(r.i);
+    if (!byIcon.has(k)) byIcon.set(k, []);
+    byIcon.get(k).push(r);
+  });
+  const itemNames = (names && names.items) || {};
+  const out = [];
+  for (const it of items) {
+    if (!it || !it.currency) continue; // 与快照口径一致：货币为空的剔除
+    const imgName = it.image && it.image.name;
+    const cands = byIcon.get(base(imgName)) || [];
+    const local = cands.find((r) => r.z && r.p === it.cost && (r.e || '') === (it.eventName || ''))
+      || cands.find((r) => r.p === it.cost && (r.e || '') === (it.eventName || ''))
+      || cands.find((r) => r.z) || cands[0];
+    const named = itemNames[it.itemName];
+    const n = (local && local.n) || (named && String(named).trim()) || prettifyName(it.itemName || it.name);
+    const cc = it.currency;
+    out.push({
+      n,
+      z: /[\u4e00-\u9fff]/.test(n) ? 1 : 0,
+      p: it.cost || 0,
+      c: cc === 'candles' || cc.startsWith('event_candle') ? 'candle'
+        : cc === 'heart' ? 'heart' : cc === 'prestige' ? 'prestige'
+        : cc.startsWith('color_') ? 'dye' : 'other',
+      cc,
+      m: it.maxPerCycle || 1,
+      r: { gen_shop_daily_reset: 'd', gen_shop_weekly_reset: 'w', gen_shop_monthly_reset: 'm' }[it.resetEvent]
+        || (String(it.resetEvent || '').startsWith('gen_shop_yearly') ? 'y' : '?'),
+      e: it.eventName || '',
+      k: (local && local.k) || shopFamily(it.shopName),
+      t: it.itemType || '',
+      q: it.itemCount > 1 ? it.itemCount : undefined,
+      i: (local && local.i) || (it.image && it.image.url) || '',
+    });
+  }
+  return out;
+}
+
+function convertLivePacks(items, names) {
+  const commerce = (names && names.commerce) || {};
+  return items.filter(Boolean).map((it) => ({
+    n: commerce[it.nameKey] || prettifyName(it.nameKey || it.id),
+    cny: it.prices && it.prices.CNY != null ? it.prices.CNY : undefined,
+    usd: it.prices && it.prices.USD != null ? it.prices.USD : undefined,
+    ev: evLabel(it.eventName),
+    e: it.eventName || '',
+    ty: it.type || '',
+    i: (it.image && it.image.url) || '',
+    live: false,
+  }));
+}
+
+async function loadLive(localRows) {
+  const nameLang = LANG === 'en' ? 'en' : LANG === 'zh-TW' ? 'tw' : 'cn';
+  const [shop, iap, names, win] = await Promise.all([
+    fetchMirror('data/shop.json'),
+    fetchMirror('data/iap.json'),
+    fetchMirror(`i18n/items.${nameLang}.json`).then((v) => v || fetchMirror('i18n/items.cn.json')),
+    loadWindows(),
+  ]);
+  if (win) { WINDOWS = win.w; PERM_EVENTS = win.long || new Set(); }
+  let changed = !!win;
+  if (shop && Array.isArray(shop.items) && shop.items.length) {
+    const rows = convertLiveShop(shop.items, names, localRows);
+    if (rows.length) {
+      ROWS = rows;
+      META = {
+        ...META, live: true, total: rows.length, raw: shop.items.length,
+        fetchedAt: shop.meta && shop.meta.fetchedAt,
+      };
+      changed = true;
+    }
+  }
+  if (iap && Array.isArray(iap.items) && iap.items.length) {
+    PACKS = convertLivePacks(iap.items, names);
+    changed = true;
+  }
+  if (changed && root && root.querySelector('.igs-list')) render();
 }
 
 export async function mount(container) {
@@ -738,7 +880,7 @@ export async function mount(container) {
     return;
   }
   render();
-  loadWindows().then((res) => { WINDOWS = res ? res.w : null; if (root && root.querySelector('.igs-list')) paint(); });
+  loadLive(ROWS.slice());
 }
 
 export function unmount() { root = null; }

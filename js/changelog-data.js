@@ -12,6 +12,17 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.18.1',
+    title: { ja: 'skydata との連携を強化', en: 'Stronger skydata integration' },
+    date: '2026-12-18',
+    items: [
+      { type: 'new', ja: 'デイリータスクに履歴検索を追加しました。日付を選ぶと、その日のタスクと大キャンドル／季節キャンドルの位置を skydata のアーカイブから表示します。', en: 'Added history lookup to Daily Quests: pick a date to see that day’s quests and treasure/seasonal candle spots from the skydata archive.', route: 'daily-quest' },
+      { type: 'improve', ja: '大キャンドルのローテーション予測と API の値が食い違うとき、デイリータスクのページ上部に警告を出すようにしました（予測と API の両方を表示）。', en: 'Daily Quests now warns when the treasure-candle rotation prediction disagrees with the API, showing both values.', route: 'daily-quest' },
+      { type: 'fix', ja: '「イベントとショップ」に聖なる星の日々2026（12月18日〜1月7日）を追加しました。礼包タブの件数が読み込み後も0のままだった表示も直しました。', en: 'Added Days of Feast 2026 (Dec 18–Jan 7) to Events & Shops, and fixed the packs tab count staying at 0 after loading.', route: 'event-shop' },
+      { type: 'improve', ja: 'ゲーム内ショップ一覧の価格表とセットを skydata からその場で取得するようにしました（取得できないときは同梱スナップショットに自動で戻ります）。セットにも販売中／販売予定／常設／終了の印と、GMT+8 の開始・終了時刻を表示します。', en: 'The In-game Shop List now loads prices and packs live from skydata, falling back to the bundled snapshot when unreachable. Packs also show on-sale / coming-soon / permanent / ended badges with start and end times in GMT+8.', route: 'in-game-shop' },
+    ],
+  },
+  {
     version: '2026.12.17.8',
     title: { ja: 'アイテムの出どころを追加', en: 'Item Source added' },
     date: '2026-12-17',

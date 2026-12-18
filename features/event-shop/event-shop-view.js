@@ -638,7 +638,7 @@ export function mount(cont) {
     loadSeasons().then(list => { seasons = list; if (seasons.length) render(); });
   }
   if (!packsAll) {
-    loadPacksAll().then(list => { packsAll = list; if (state.tab === 'packs') render(); });
+    loadPacksAll().then(list => { packsAll = list; render(); });
   }
 
   if (data) { render(); return; }

@@ -1,27 +1,7 @@
 {
-  "fetched_at": "2026-12-17T10:21:37Z",
+  "fetched_at": "2026-12-18T12:06:21Z",
   "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
-    {
-      "date": "2026-12-17",
-      "quest_id": "",
-      "quest_cn": "收集 30 道烛光"
-    },
-    {
-      "date": "2026-12-17",
-      "quest_id": "",
-      "quest_cn": "呼唤5位不同玩家"
-    },
-    {
-      "date": "2026-12-17",
-      "quest_id": "",
-      "quest_cn": "在暮土墓园中捕捉四散的光"
-    },
-    {
-      "date": "2026-12-17",
-      "quest_id": "",
-      "quest_cn": "前往暮土的墓园找到篝火"
-    },
     {
       "date": "2026-12-18",
       "quest_id": "",
@@ -41,6 +21,26 @@
       "date": "2026-12-18",
       "quest_id": "",
       "quest_cn": "用烛光凝聚成一根蜡烛"
+    },
+    {
+      "date": "2026-12-19",
+      "quest_id": "",
+      "quest_cn": "在蝴蝶原野中冥想"
+    },
+    {
+      "date": "2026-12-19",
+      "quest_id": "",
+      "quest_cn": "向一位玩家鞠躬"
+    },
+    {
+      "date": "2026-12-19",
+      "quest_id": "",
+      "quest_cn": "在云野重温舒展大师的记忆"
+    },
+    {
+      "date": "2026-12-19",
+      "quest_id": "",
+      "quest_cn": "前往云野山洞找到舒适的藏身处"
     }
   ]
 }

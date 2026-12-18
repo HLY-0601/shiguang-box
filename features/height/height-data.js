@@ -85,6 +85,26 @@ function findInObject(obj, key) {
 function plausibleHeight(v) { return typeof v === 'number' && v >= -2.5 && v <= 2.5; }
 function plausibleScale(v) { return typeof v === 'number' && v >= 0 && v <= 2; }
 
+/* 收集装扮：递归找 outfit 对象及所有字符串值（CharSkyKid_* 或槽位键值），供档案卡归槽 */
+export function collectOutfit(obj) {
+  const out = {};
+  const walk = (o) => {
+    if (!o || typeof o !== 'object') return;
+    for (const [k, v] of Object.entries(o)) {
+      if (typeof v === 'string' && v) out[k] = v;
+      else walk(v);
+    }
+  };
+  walk(obj && obj.body ? obj.body : obj);
+  return out;
+}
+
+function outfitFromText(text) {
+  const out = {};
+  for (const m of text.matchAll(/"([A-Za-z_][\w]*)"\s*:\s*"([^"]+)"/g)) out[m[1]] = m[2];
+  return out;
+}
+
 function extractFromText(text) {
   // 1) 正规 JSON 解析
   try {
@@ -94,13 +114,13 @@ function extractFromText(text) {
     let scale = findInObject(body, 'scale');
     if (height === undefined) height = findInObject(obj, 'height');
     if (scale === undefined) scale = findInObject(obj, 'scale');
-    if (plausibleHeight(height) && plausibleScale(scale)) return { height, scale };
+    if (plausibleHeight(height) && plausibleScale(scale)) return { height, scale, outfit: collectOutfit(obj) };
     // v2 短键：JSON.parse 对重复键保留最后一个，h 若为数值即身高
     let h = findInObject(body, 'h');
     let s = findInObject(body, 's');
     if (h === undefined) h = findInObject(obj, 'h');
     if (s === undefined) s = findInObject(obj, 's');
-    if (plausibleHeight(h) && plausibleScale(s)) return { height: h, scale: s };
+    if (plausibleHeight(h) && plausibleScale(s)) return { height: h, scale: s, outfit: collectOutfit(obj) };
   } catch (e) { /* v2 的重复键等情形走文本扫描 */ }
 
   // 2) 文本扫描（处理重复键 JSON 等非标准情形）：
@@ -111,12 +131,12 @@ function extractFromText(text) {
   // v1 全名键的文本兜底
   const hFull = [...text.matchAll(numRe('height'))].map(m => parseFloat(m[1])).filter(plausibleHeight);
   const sFull = [...text.matchAll(numRe('scale'))].map(m => parseFloat(m[1])).filter(plausibleScale);
-  if (hFull.length && sFull.length) return { height: hFull[0], scale: sFull[0] };
+  if (hFull.length && sFull.length) return { height: hFull[0], scale: sFull[0], outfit: outfitFromText(text) };
   if (hs.length && ss.length) {
     const h = hs[hs.length - 1];
     const after = ss.filter(x => x.i > h.i);
     const s = (after.length ? after[0] : ss[ss.length - 1]).v;
-    return { height: h.v, scale: s };
+    return { height: h.v, scale: s, outfit: outfitFromText(text) };
   }
   return null;
 }

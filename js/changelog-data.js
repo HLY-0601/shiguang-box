@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.18.1',
+    version: '2026.12.18.2',
     title: { ja: 'skydata との連携を強化', en: 'Stronger skydata integration' },
     date: '2026-12-18',
     items: [
+      { type: 'new', ja: '身高ページに光崽档案カードを追加しました。o= リンクを貼るか QR スクリーンショットを上げると、現在の身高・S/H 値・理論上の最高/最矮と 9 部位のコーデをカード表示し、PNG で書き出せます。中国服・国際服どちらも同じ形式で、解析はすべて端末内です。', en: 'Added a Skykid archive card to the Height page: paste an o= link or upload the QR screenshot to see current height, S/H values, theoretical tallest/shortest and the 9 outfit slots as a card, exportable as PNG. Works for both CN and global servers, parsed entirely on-device.', route: 'height' },
       { type: 'new', ja: 'デイリータスクに履歴検索を追加しました。日付を選ぶと、その日のタスクと大キャンドル／季節キャンドルの位置を skydata のアーカイブから表示します。', en: 'Added history lookup to Daily Quests: pick a date to see that day’s quests and treasure/seasonal candle spots from the skydata archive.', route: 'daily-quest' },
       { type: 'improve', ja: '大キャンドルのローテーション予測と API の値が食い違うとき、デイリータスクのページ上部に警告を出すようにしました（予測と API の両方を表示）。', en: 'Daily Quests now warns when the treasure-candle rotation prediction disagrees with the API, showing both values.', route: 'daily-quest' },
       { type: 'fix', ja: '「イベントとショップ」に聖なる星の日々2026（12月18日〜1月7日）を追加しました。礼包タブの件数が読み込み後も0のままだった表示も直しました。', en: 'Added Days of Feast 2026 (Dec 18–Jan 7) to Events & Shops, and fixed the packs tab count staying at 0 after loading.', route: 'event-shop' },

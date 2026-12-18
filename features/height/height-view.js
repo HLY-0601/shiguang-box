@@ -22,7 +22,7 @@ const SLOTS = [
   ['prop', '背饰', ['prop', 'back']],
   ['feet', '鞋', ['feet', 'foot', 'shoes']],
 ];
-const PREFIX_SLOT = { Hair: 'hair', Wing: 'wing', Body: 'body', Horn: 'horn', Neck: 'neck', Mask: 'mask', Face: 'mask', Hat: 'hat', Prop: 'prop', Feet: 'feet', Foot: 'feet' };
+const PREFIX_SLOT = { Hair: 'hair', Wing: 'wing', Body: 'body', Horn: 'horn', Neck: 'neck', Mask: 'mask', Hat: 'hat', Prop: 'prop', Feet: 'feet', Foot: 'feet' };
 
 export function mount(cont) { container = cont; render(); loadOutfitIndex(); }
 export function unmount() { if (container) container.innerHTML = ''; container = null; lastCard = null; }
@@ -97,12 +97,13 @@ function slotItems(outfit) {
 }
 
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+const fmt5 = n => (Math.round(n * 100000) / 100000).toFixed(5).replace(/0+$/, '').replace(/\.$/, '.0');
 const fmt = n => (Math.round(n * 10000) / 10000).toFixed(4).replace(/0+$/, '').replace(/\.$/, '.0');
 
 function renderCard(stats, outfit, nick) {
   const items = slotItems(outfit);
   lastCard = { stats, items, nick };
-  const pct = Math.max(0, Math.min(100, ((stats.current - stats.tallest) / (stats.shortest - stats.tallest)) * 100));
+  const pct = Math.max(0, Math.min(100, ((stats.shortest - stats.current) / (stats.shortest - stats.tallest)) * 100));
   const now = new Date();
   const time = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
   const el = container.querySelector('#ac-card');
@@ -116,10 +117,10 @@ function renderCard(stats, outfit, nick) {
         <div class="ac-cur-label">当前身高</div>
         <div class="ac-cur">${fmt(stats.current)}</div>
         <div class="ac-bar-wrap"><span>MIN</span><div class="ac-bar"><i style="width:${pct}%"></i><b style="left:${pct}%"></b></div><span>MAX</span></div>
-        <div class="ac-row"><span>体型 S 值</span><b>${fmt(stats.scale)}</b></div>
-        <div class="ac-row"><span>身高 H 值</span><b>${fmt(stats.height)}</b></div>
-        <div class="ac-row"><span>理论最高</span><b>${fmt(stats.tallest)}</b></div>
-        <div class="ac-row"><span>理论最矮</span><b>${fmt(stats.shortest)}</b></div>
+        <div class="ac-row"><span>体型 S 值</span><b>${fmt5(stats.scale)}</b></div>
+        <div class="ac-row"><span>身高 H 值</span><b>${fmt5(stats.height)}</b></div>
+        <div class="ac-row"><span>理论最高</span><b>${fmt5(stats.tallest)}</b></div>
+        <div class="ac-row"><span>理论最矮</span><b>${fmt5(stats.shortest)}</b></div>
       </div>
     </div>
     <div class="ac-grid">
@@ -142,13 +143,22 @@ async function exportPng() {
   ctx.fillStyle = '#fff'; ctx.font = '700 40px sans-serif'; ctx.fillText('光崽档案', 60, 92);
   ctx.font = '28px sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.75)';
   ctx.fillText('@' + (nick || '光崽'), 60, 134);
+  const _n = new Date(), _p = x => String(x).padStart(2, '0');
+  ctx.font = '22px sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.5)';
+  ctx.fillText(`${_n.getFullYear()}-${_p(_n.getMonth()+1)}-${_p(_n.getDate())} ${_p(_n.getHours())}:${_p(_n.getMinutes())}:${_p(_n.getSeconds())}`, 60, 168);
   ctx.fillStyle = '#2dd4bf'; ctx.font = '600 26px sans-serif'; ctx.fillText('当前身高', 60, 262);
   ctx.fillStyle = '#fff'; ctx.font = '700 84px sans-serif'; ctx.fillText(fmt(stats.current), 56, 352);
+  const _pct = Math.max(0, Math.min(100, ((stats.shortest - stats.current) / (stats.shortest - stats.tallest)) * 100));
+  ctx.font = '20px sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.6)';
+  ctx.fillText('MIN', 60, 392); ctx.textAlign = 'right'; ctx.fillText('MAX', 424, 392); ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(255,255,255,.15)'; ctx.beginPath(); ctx.roundRect(116, 380, 248, 10, 5); ctx.fill();
+  ctx.fillStyle = '#2dd4bf'; ctx.beginPath(); ctx.roundRect(116, 380, 248 * _pct / 100, 10, 5); ctx.fill();
+  ctx.beginPath(); ctx.arc(116 + 248 * _pct / 100, 385, 9, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
   ctx.font = '26px sans-serif';
   [['体型 S 值', stats.scale], ['身高 H 值', stats.height], ['理论最高', stats.tallest], ['理论最矮', stats.shortest]]
     .forEach(([k, v], i) => {
       ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.fillText(k, 60, 440 + i * 56);
-      ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.fillText(fmt(v), 424, 440 + i * 56); ctx.textAlign = 'left';
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.fillText(fmt5(v), 424, 440 + i * 56); ctx.textAlign = 'left';
     });
   for (let i = 0; i < items.length; i++) {
     const it = items[i], x = 512 + (i % 3) * 248, y = 64 + Math.floor(i / 3) * 212;

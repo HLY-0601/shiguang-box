@@ -83,7 +83,7 @@ function findInObject(obj, key) {
 }
 
 function plausibleHeight(v) { return typeof v === 'number' && v >= -2.5 && v <= 2.5; }
-function plausibleScale(v) { return typeof v === 'number' && v >= 0 && v <= 2; }
+function plausibleScale(v) { return typeof v === 'number' && v >= -0.5 && v <= 2; }
 
 /* 收集装扮：递归找 outfit 对象及所有字符串值（CharSkyKid_* 或槽位键值），供档案卡归槽 */
 export function collectOutfit(obj) {

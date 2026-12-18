@@ -12,11 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.18.3',
+    version: '2026.12.18.4',
     title: { ja: 'skydata との連携を強化', en: 'Stronger skydata integration' },
     date: '2026-12-18',
     items: [
-      { type: 'new', ja: '身高ページに光崽档案カードを追加しました。o= リンクを貼るか QR スクリーンショットを上げると、現在の身高・S/H 値・理論上の最高/最矮と 9 部位のコーデをカード表示し、PNG で書き出せます。中国服・国際服どちらも同じ形式で、解析はすべて端末内です。', en: 'Added a Skykid archive card to the Height page: paste an o= link or upload the QR screenshot to see current height, S/H values, theoretical tallest/shortest and the 9 outfit slots as a card, exportable as PNG. Works for both CN and global servers, parsed entirely on-device.', route: 'height' },
+      { type: 'new', ja: '身高ページに光崽档案カードを追加しました。o= リンクを貼るか QR スクリーンショットを上げると、現在の身高・S/H 値・理論上の最高/最矮と 9 部位のコーデをカード表示し、PNG で書き出せます。国際服は端末内で解析します。中国服には外観QRがないため、網易蔵宝閣の商品リンクを貼ると体型・身高・卒業シーズン・無翼を読み取ります（説明データにCORSヘッダーがないため公開プロキシ経由になる場合があります）。', en: 'Added a Skykid archive card to the Height page: paste an o= link or upload the QR screenshot to see current height, S/H values, theoretical tallest/shortest and the 9 outfit slots as a card, exportable as PNG. Parsed on-device for global; the CN server has no outfit QR, so paste a NetEase CBG listing link to read scale/height/graduations/wingless (via public proxies when needed, as the description data sends no CORS headers).', route: 'height' },
       { type: 'fix', ja: '档案カードの MIN/MAX バーの向きを修正し、S/H 値と理論上の最高/最矮を小数 5 桁まで表示するようにしました。書き出し PNG にもバーと時刻を追加しました。', en: 'Fixed the archive card MIN/MAX bar direction, show S/H and theoretical tallest/shortest to 5 decimals, and added the bar and timestamp to the exported PNG.', route: 'height' },
       { type: 'new', ja: 'デイリータスクに履歴検索を追加しました。日付を選ぶと、その日のタスクと大キャンドル／季節キャンドルの位置を skydata のアーカイブから表示します。', en: 'Added history lookup to Daily Quests: pick a date to see that day’s quests and treasure/seasonal candle spots from the skydata archive.', route: 'daily-quest' },
       { type: 'improve', ja: '大キャンドルのローテーション予測と API の値が食い違うとき、デイリータスクのページ上部に警告を出すようにしました（予測と API の両方を表示）。', en: 'Daily Quests now warns when the treasure-candle rotation prediction disagrees with the API, showing both values.', route: 'daily-quest' },

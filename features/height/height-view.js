@@ -1,7 +1,7 @@
 /* ================================================================
    height-view.js — 身高仪 + 光崽档案卡
    上半：档案卡模式（粘贴 o= 链接 / 上传二维码截图，本地解析，
-   国服国际服同格式）；下半：用户新版身高仪 iframe。
+   国际服 o= / 国服藏宝阁链接）；下半：用户新版身高仪 iframe。
    装扮图标复用 outfitdefs + assets/sky-icons，无图标占位。
    ================================================================ */
 import { decodeOutfitCode, calculateStats } from './height-data.js';
@@ -100,9 +100,9 @@ function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;
 const fmt5 = n => (Math.round(n * 100000) / 100000).toFixed(5).replace(/0+$/, '').replace(/\.$/, '.0');
 const fmt = n => (Math.round(n * 10000) / 10000).toFixed(4).replace(/0+$/, '').replace(/\.$/, '.0');
 
-function renderCard(stats, outfit, nick) {
+function renderCard(stats, outfit, nick, extra) {
   const items = slotItems(outfit);
-  lastCard = { stats, items, nick };
+  lastCard = { stats, items, nick, extra };
   const pct = Math.max(0, Math.min(100, ((stats.shortest - stats.current) / (stats.shortest - stats.tallest)) * 100));
   const now = new Date();
   const time = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
@@ -121,6 +121,7 @@ function renderCard(stats, outfit, nick) {
         <div class="ac-row"><span>身高 H 值</span><b>${fmt5(stats.height)}</b></div>
         <div class="ac-row"><span>理论最高</span><b>${fmt5(stats.tallest)}</b></div>
         <div class="ac-row"><span>理论最矮</span><b>${fmt5(stats.shortest)}</b></div>
+        ${extra ? extra.map(([k,v])=>`<div class="ac-row"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('') : ''}
       </div>
     </div>
     <div class="ac-grid">
@@ -133,7 +134,7 @@ function renderCard(stats, outfit, nick) {
 
 async function exportPng() {
   if (!lastCard) return;
-  const { stats, items, nick } = lastCard;
+  const { stats, items, nick, extra } = lastCard;
   const W = 1280, H = 720, cv = document.createElement('canvas');
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
@@ -160,6 +161,7 @@ async function exportPng() {
       ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.fillText(k, 60, 440 + i * 56);
       ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.fillText(fmt5(v), 424, 440 + i * 56); ctx.textAlign = 'left';
     });
+  if (extra) extra.slice(0,3).forEach(([k,v],i)=>{ ctx.fillStyle='rgba(255,255,255,.65)'; ctx.fillText(k,60,664+i*0); ctx.fillStyle='#fff'; ctx.textAlign='right'; ctx.fillText(String(v),424,664); ctx.textAlign='left'; });
   for (let i = 0; i < items.length; i++) {
     const it = items[i], x = 512 + (i % 3) * 248, y = 64 + Math.floor(i / 3) * 212;
     ctx.fillStyle = '#0b0f14'; ctx.beginPath(); ctx.roundRect(x, y, 160, 140, 24); ctx.fill();
@@ -175,6 +177,42 @@ async function exportPng() {
   const a = document.createElement('a');
   a.download = 'voidborn-archive-card.png';
   a.href = cv.toDataURL('image/png'); a.click();
+}
+
+
+/* 藏宝阁：链接取商品 ID，读 cbg-other-desc 描述 JSON（无 CORS 头，代理兜底） */
+const CBG_DESC = 'https://cbg-other-desc.res.netease.com/sky/static/equipdesc/';
+const CBG_PROXIES = [
+  u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+  u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
+  u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
+];
+async function fetchCbg(text) {
+  const m = String(text || '').match(/\/equip\/\d+\/([0-9a-fA-F-]{8,})/);
+  if (!m) return null;
+  const target = CBG_DESC + m[1] + '.json';
+  let lastErr = null;
+  for (const url of [target, ...CBG_PROXIES.map(f => f(target))]) {
+    try {
+      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      const ed = typeof json.equip_desc === 'string' ? JSON.parse(json.equip_desc) : json.equip_desc;
+      const rc = ed.raw_content || ed;
+      const eo = rc.equipped_outfit;
+      if (!eo || typeof eo.scale !== 'number' || typeof eo.height !== 'number') throw new Error('商品描述里没有体型/身高');
+      const extra = [];
+      const grad = typeof rc.season_graduation_count === 'number' ? rc.season_graduation_count
+        : Array.isArray(rc.season_graduation) ? rc.season_graduation.length : null;
+      if (grad != null) extra.push(['毕业季', grad + ' 季']);
+      if (typeof rc.is_wingless === 'boolean') extra.push(['无翼', rc.is_wingless ? '是' : '否']);
+      if (typeof rc.prestige === 'number') extra.push(['光翼（prestige）', rc.prestige]);
+      if (typeof rc.candles === 'number') extra.push(['蜡烛', rc.candles]);
+      if (typeof rc.heart === 'number') extra.push(['爱心', rc.heart]);
+      return { scale: eo.scale, height: eo.height, extra };
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('藏宝阁读取失败');
 }
 
 function render() {
@@ -217,10 +255,10 @@ function render() {
   <div class="ac-wrap">
     <section class="ac-panel">
       <h3>光崽档案卡</h3>
-      <p class="ac-guide">国服：设置 → 更多/账号 → 线下活动外观二维码，截图后上传，或扫出链接粘贴。<br>
-      国际服：Settings → Account → Outfit QR Code，截图上传或粘贴 sky.thatg.co/o= 链接。全部本地解析，不上传、不耗好友码。</p>
+      <p class="ac-guide">国服：没有外观二维码。粘贴网易藏宝阁商品链接（sky.cbg.163.com 的 equip 链接）直读体型/身高/毕业季/无翼；藏宝阁数据接口不带跨域头，会依次尝试直连与公开代理读取商品描述（代理能看到商品 ID，介意勿用）。<br>
+      国际服：Settings → Account → Outfit QR Code，截图上传或粘贴 sky.thatg.co/o= 链接，本地解析、不耗好友码。</p>
       <div class="ac-rowin">
-        <input class="ac-input" id="ac-link" placeholder="粘贴 o= 链接 / 分享码">
+        <input class="ac-input" id="ac-link" placeholder="粘贴藏宝阁链接（国服）/ o= 链接（国际服）">
         <input class="ac-nickin" id="ac-nick" placeholder="昵称（可选）">
         <label class="ac-btn" style="margin-top:0">上传二维码截图<input type="file" id="ac-file" accept="image/*" hidden></label>
         <button class="ac-btn" id="ac-go" style="margin-top:0">生成档案卡</button>
@@ -233,8 +271,20 @@ function render() {
   const status = t => { container.querySelector('#ac-status').textContent = t; };
   const go = async (text) => {
     await loadOutfitIndex();
+    if (/cbg\.163\.com|\/equip\/\d+\//.test(text || '')) {
+      status('读取藏宝阁商品描述中…');
+      try {
+        const c = await fetchCbg(text);
+        if (!c) { status('没解析出商品 ID，确认是藏宝阁 equip 链接。'); return; }
+        const stats = calculateStats(c.height, c.scale);
+        if (stats.error) { status('数值超出范围。'); return; }
+        status('藏宝阁装扮是数字 ID，暂不映射图标，9 槽留空。');
+        renderCard(stats, {}, container.querySelector('#ac-nick').value.trim() || '藏宝阁光崽', c.extra);
+      } catch (e) { status('藏宝阁读取失败（直连与代理都不通）：' + (e.message || e)); }
+      return;
+    }
     const d = decodeOutfitCode(text);
-    if (d.error) { status('解析失败：请确认是 o= 外观二维码链接/截图。'); return; }
+    if (d.error) { status('解析失败：国际服请确认是 o= 链接/截图；国服请粘贴藏宝阁链接。'); return; }
     const stats = calculateStats(d.height, d.scale);
     if (stats.error) { status('数值超出范围，换一张码试试。'); return; }
     status('');

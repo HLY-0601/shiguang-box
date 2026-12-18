@@ -12,7 +12,7 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.18.4',
+    version: '2026.12.18.5',
     title: { ja: 'skydata との連携を強化', en: 'Stronger skydata integration' },
     date: '2026-12-18',
     items: [

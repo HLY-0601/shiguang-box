@@ -1,27 +1,7 @@
 {
-  "fetched_at": "2026-12-18T12:06:21Z",
+  "fetched_at": "2026-12-19T12:58:12Z",
   "source": "https://raw.githubusercontent.com/VoidCipher3/skydata/main/data.json",
   "task_list": [
-    {
-      "date": "2026-12-18",
-      "quest_id": "",
-      "quest_cn": "在禁阁中重温一位先灵的记忆"
-    },
-    {
-      "date": "2026-12-18",
-      "quest_id": "",
-      "quest_cn": "坐赏禁阁小树苗"
-    },
-    {
-      "date": "2026-12-18",
-      "quest_id": "",
-      "quest_cn": "在禁阁重温祈祷圣徒的记忆"
-    },
-    {
-      "date": "2026-12-18",
-      "quest_id": "",
-      "quest_cn": "用烛光凝聚成一根蜡烛"
-    },
     {
       "date": "2026-12-19",
       "quest_id": "",
@@ -41,6 +21,26 @@
       "date": "2026-12-19",
       "quest_id": "",
       "quest_cn": "前往云野山洞找到舒适的藏身处"
+    },
+    {
+      "date": "2026-12-20",
+      "quest_id": "",
+      "quest_cn": "和朋友击掌"
+    },
+    {
+      "date": "2026-12-20",
+      "quest_id": "",
+      "quest_cn": "点亮 20 根蜡烛"
+    },
+    {
+      "date": "2026-12-20",
+      "quest_id": "",
+      "quest_cn": "找出沮丧猎人"
+    },
+    {
+      "date": "2026-12-20",
+      "quest_id": "",
+      "quest_cn": "在雨林小溪捕捉四散的光"
     }
   ]
 }
